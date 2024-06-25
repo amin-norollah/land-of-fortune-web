@@ -50,18 +50,18 @@ jobs:
             
             echo "--------------------------------------------"
             echo "⚠️ Installing dependencies... ⚠️"
-            npm install
+            sudo npm install
             
             echo "--------------------------------------------"
             echo "⚠️ Building Docker image... ⚠️"
-            if ! npm run docker-compose:build; then
+            if ! sudo npm run docker-compose:build; then
               echo "❌ Error during Docker build. Exiting. ❌"
               exit 1
             fi
 
             echo "--------------------------------------------"
             echo "⚠️ Building the application... ⚠️"
-            npm run build:prod
+            npm sudo run build:prod
 
             echo "--------------------------------------------"
             echo "✅ Build process completed successfully! ✅"
