@@ -13,26 +13,39 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-     - name: Set environment variable
+      - name: Set environment variable
         run: echo "IMAGE_NAME=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
-        
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
       - name: Checkout code
         uses: actions/checkout@v3
 
-     - name: Set-up SSH
+      - name: Set-up SSH
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-     - name: Copy files to server
-        run: |
-          scp -r -o StrictHostKeyChecking=no * ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/psycho-front
-
       - name: SSH into server and run the build process
         run: |
-          echo "Connecting to the server and running build process..."
-          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'          
+          echo "❗ Copying new files to the server... ❗"
+          scp -r -o StrictHostKeyChecking=no -P 1045 * ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/
 
+          echo "❗ Removing old files and building application... ❗"
+          ssh -o StrictHostKeyChecking=no -p 1045 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            echo "--------------------------------------------"
+            echo "⚠️ Removing old files from /var/www/psycho-front... ⚠️"
+            sudo rm -rf /var/www/psycho-front/*
+            
+            echo "--------------------------------------------"
+            echo "⚠️ Moving new files to /var/www/psycho-front... ⚠️"
+            sudo mv /tmp/* /var/www/psycho-front/
+
+            echo "--------------------------------------------"
+            echo "⚠️ building application... ⚠️"        
             cd /var/www/psycho-front
             
             echo "--------------------------------------------"
@@ -61,6 +74,11 @@ jobs:
     steps:
       - name: Set environment variable
         run: echo "IMAGE_NAME=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
         
       - name: Checkout code
         uses: actions/checkout@v3
@@ -70,33 +88,29 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-     - name: Copy files to server
-        run: |
-          scp -r -o StrictHostKeyChecking=no * ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/psycho-front
-
       - name: Deploy to server
         run: |
           echo "Deploying application to server..."
-          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+          ssh -o StrictHostKeyChecking=no -p 1045 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
             cd /var/www/psycho-front
 
             echo "--------------------------------------------"
             echo "⚠️ Installing dependencies... ⚠️"
-            npm install
+            sudo npm install
 
             echo "--------------------------------------------"
             echo "⚠️ Restarting Docker ⚠️"
-            docker-compose down
+            sudo npm run docker-compose:down
 
             # Run docker-compose build, exit if it fails
-            if ! npm run docker-compose:build; then
+            if ! sudo npm run docker-compose:build; then
               echo "❌ Error during Docker build. Exiting. ❌"
               exit 1
             fi
 
             # Run docker-compose up, exit if it fails
             echo "⚠️ Starting Docker containers... ⚠️"
-            if ! npm run docker-compose:up; then
+            if ! sudo npm run docker-compose:up; then
               echo "❌ Error during Docker startup. Exiting. ❌"
               exit 1
             fi
