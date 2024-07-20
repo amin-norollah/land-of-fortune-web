@@ -1,0 +1,15 @@
+@if(items.length>0){
+<main class="pr-map">
+  @for (columns of items; track columns) {
+  <div class="pr-map--row">
+    @for (item of columns; track item; let i = $index) {
+    <pr-hexagon
+      [image]="item.image!"
+      [rotate]="item.rotate"
+      (click)="hexClicked(item)"
+    ></pr-hexagon>
+    }
+  </div>
+  }
+</main>
+}

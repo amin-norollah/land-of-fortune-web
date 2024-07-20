@@ -1,0 +1,7 @@
+@for (item of block.items; track item; let i = $index) {
+<pr-hexagon
+  [image]="item.image!"
+  [rotate]="item.rotate"
+  (click)="hexClicked(item)"
+></pr-hexagon>
+}

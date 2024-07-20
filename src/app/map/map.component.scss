@@ -1,0 +1,13 @@
+.pr-map {
+  display: block;
+//   margin: -68px -78px;
+
+  &--row {
+    display: flex;
+    margin: -50px 0;
+
+    & > *:nth-child(odd) {
+      margin:  33px -22px 0 -22px;
+    }
+  }
+}
