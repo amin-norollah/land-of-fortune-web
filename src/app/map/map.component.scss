@@ -1,13 +1,28 @@
 .pr-map {
-  display: block;
-//   margin: -68px -78px;
+  position: relative;
+  // display: flex;
+  // flex-wrap: wrap;
+  //   margin: -68px -78px;
 
-  &--row {
-    display: flex;
-    margin: -50px 0;
+  & > pr-block {
+    position: absolute;
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    grid-template-rows: 33% 33% 33%;
+    width: 174px;
+    height: 200px;
 
-    & > *:nth-child(odd) {
-      margin:  33px -22px 0 -22px;
-    }
+    // &:nth-child(odd) {
+    //   margin-top: -33px;
+    // }
   }
+
+  // &--row {
+  //   display: flex;
+  //   margin: -50px 0;
+
+  //   & > *:nth-child(odd) {
+  //     margin: 33px -22px 0 -22px;
+  //   }
+  // }
 }

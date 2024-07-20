@@ -1,4 +1,4 @@
-@if(items.length>0){
+<!-- @if(items.length>0){
 <main class="pr-map">
   @for (columns of items; track columns) {
   <div class="pr-map--row">
@@ -12,4 +12,18 @@
   </div>
   }
 </main>
-}
+} -->
+
+<main
+  class="pr-map"
+  (window:mousedown)="onMouseDown($event)"
+  (window:mousemove)="onMouseMove($event)"
+  (window:mouseup)="onMouseUp($event)"
+  (window:touchstart)="onTouchStart($event)"
+  (window:touchmove)="onTouchMove($event)"
+  (window:touchend)="onTouchEnd($event)"
+>
+  @for (block of blocks; track block) {
+  <pr-block [block]="block" [style.left.px]="block.position?.x" [style.top.px]="block.position?.y"></pr-block>
+  }
+</main>
