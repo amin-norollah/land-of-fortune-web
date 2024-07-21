@@ -1,0 +1,43 @@
+// Color palette
+$color-primary: #fff;
+$color-secondary: #9fa8da;
+$back-color-1: #000;
+$back-color-2: #1d1d1f;
+
+$highlight-color-1: rgba(255, 255, 255, 0.15);
+
+// Text colors
+$text-color: #d4cdc8;
+$link-color: $color-secondary;
+$link-hover-color: lighten($color-secondary, 5%);
+
+// System colors
+$color-success: #28a745;
+$color-danger: #dc3545;
+$color-warning: #ffc107;
+$color-info: #17a2b8;
+
+// Typography
+$font-family: 'Roboto', tahoma, sans-serif;
+$font-family-title: 'play', tahoma, sans-serif;
+$font-size-base: 0.9rem;
+$line-height-base: 1.5;
+
+// Border
+$border-radius: 8px;
+$border-width: 1px;
+$border-color: rgba(161, 164, 168, 0.5);
+
+// Z-index
+$z-index-0: 1;
+$z-index-1: 5;
+$z-index-2: 10;
+$z-index-3: 15;
+$z-index-4: 20;
+$z-index-5: 25;
+
+// Animation
+$translation-time: 0.25s;
+
+// Shadow
+$box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;

@@ -1,0 +1,18 @@
+.pr-map {
+  position: relative;
+  background-image: url('/assets/textures/clouds.jpg');
+  background-repeat: repeat;
+  width: 100%;
+  height: 100%;
+
+  & > pr-block {
+    position: absolute;
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    grid-template-rows: 33% 33% 33%;
+    width: 174px;
+    height: 200px;
+
+    // z-index: $z-index-0;
+  }
+}

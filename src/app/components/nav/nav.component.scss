@@ -1,0 +1,52 @@
+@import '../../../assets/scss/variables';
+
+.pr-navbar {
+  display: grid;
+  grid-template-columns: 17% 17% 1fr 17% 17%;
+  align-items: end;
+  gap: 2%;
+
+  &--item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: $border-radius;
+    margin-bottom: 7px;
+
+    & > img {
+      margin-top: 3px;
+      width: 42px;
+      aspect-ratio: 1/1;
+    }
+
+    & > h4 {
+      margin: 0 0 3px 0;
+    }
+  }
+  .active {
+    background-color: $highlight-color-1;
+
+    & > h4 {
+      color: $color-primary;
+    }
+  }
+
+  &--bold {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    & > img {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      z-index: $z-index-1;
+    }
+  }
+}
+/* Landscape mode styles */
+@media (orientation: landscape) {
+  .pr-navbar {
+    grid-template-columns: 20% 20% 1fr 20% 20%;
+  }
+}

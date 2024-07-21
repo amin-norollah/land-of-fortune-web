@@ -1,0 +1,285 @@
+import { Component, HostListener, Input, ViewEncapsulation } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { BlockComponent } from './block/block.component';
+import { IMapCoordinate, IMapBlock } from '../../shared/models/map.model';
+import { MapCalcService } from '../../shared/services/map-calc.service';
+import { MapService } from '../../shared/services/map.service';
+
+@Component({
+  selector: 'pr-map-element',
+  standalone: true,
+  imports: [CommonModule, BlockComponent],
+  templateUrl: './map-element.component.html',
+  styleUrl: './map-element.component.scss',
+  encapsulation: ViewEncapsulation.None,
+})
+export class MapElementComponent {
+  @Input()
+  userCoordinate: IMapCoordinate = { x: 0, y: 0 };
+
+  blocks: IMapBlock[] = [];
+
+  //mouse events
+  isDragging = false;
+  lastX: number = 0;
+  lastY: number = 0;
+  dx: number = 0;
+  dy: number = 0;
+
+  //detectOverflow
+  isNewRequestSent = false;
+
+  constructor(private mapService: MapService, private calcService: MapCalcService, private router: Router) {}
+
+  ngOnInit() {
+    //user location
+    const temp = localStorage.getItem('PR_coordinate')?.split(',');
+    if (temp) {
+      this.userCoordinate = { x: +temp[0], y: +temp[1] };
+    } else {
+      this.router.navigate(['error']); //TODO:
+    }
+
+    setTimeout(() => {
+      this.calcService.calculatePageSize();
+      this.initialBlocks(); //TODO: the proper time to fetch data
+    }, 1000);
+  }
+
+  /////////////////////////////////////////////////////////
+  // HostListener
+  /////////////////////////////////////////////////////////
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.calcService.calculatePageSize(event);
+  }
+
+  @HostListener('document:mousemove', ['$event'])
+  detectionWithMouse(event: MouseEvent) {
+    this.checkMousePositionOutsideComponents(event.clientX, event.clientY);
+  }
+  @HostListener('document:touchmove', ['$event'])
+  detectionWithTouch(event: TouchEvent) {
+    this.checkMousePositionOutsideComponents(event.touches[0].clientX, event.touches[0].clientY);
+  }
+
+  /////////////////////////////////////////////////////////
+  // Initialize
+  /////////////////////////////////////////////////////////
+  initialBlocks() {
+    this.mapService.getBlocks(this.calcService.getCoordinate4InitialBlocks(this.userCoordinate)).subscribe((blocks) => {
+      blocks.forEach((block) => {
+        block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
+      });
+      this.blocks = blocks;
+    });
+  }
+
+  /////////////////////////////////////////////////////////
+  // Detect and render new blocks
+  /////////////////////////////////////////////////////////
+  loadNewBlocks(direction: 'top' | 'bottom' | 'right' | 'left') {
+    if (this.isNewRequestSent) return;
+    this.isNewRequestSent = true;
+
+    //find related last blocks
+    const lastTopRight = this.lastBlock('lastTopRight');
+    const lastBottomLeft = this.lastBlock('lastBottomLeft');
+
+    //get requests
+    const requests = this.calcService.getCoordinate4NewBlocks(
+      direction,
+      this.userCoordinate,
+      lastTopRight,
+      lastBottomLeft
+    );
+
+    //for top blocks
+    if (direction === 'top' && requests.length > 0)
+      this.mapService.getBlocks(requests).subscribe((blocks) => {
+        const lastTopRight = this.lastBlock('lastTopRight');
+        const lastBottomLeft = this.lastBlock('lastBottomLeft');
+
+        //add new blocks
+        blocks.forEach((block) => {
+          block.position = this.calcService.calcNewPosition('top', block.coordinate, lastTopRight);
+          this.blocks.push(block);
+        });
+
+        //remove old blocks
+        this.blocks = this.blocks.filter((block) => !(lastBottomLeft.coordinate.y - block.coordinate.y <= 1));
+
+        this.isNewRequestSent = false;
+      });
+
+    //for bottom blocks
+    if (direction === 'bottom' && requests.length > 0)
+      this.mapService.getBlocks(requests).subscribe((blocks) => {
+        const lastBottomRight = this.lastBlock('lastBottomRight');
+        const lastTopLeft = this.lastBlock('lastTopLeft');
+
+        //add new blocks
+        blocks.forEach((block) => {
+          block.position = this.calcService.calcNewPosition('bottom', block.coordinate, lastBottomRight);
+          this.blocks.push(block);
+        });
+
+        //remove old blocks
+        this.blocks = this.blocks.filter((block) => !(block.coordinate.y - lastTopLeft.coordinate.y <= 1));
+        this.isNewRequestSent = false;
+      });
+
+    //for right blocks
+    if (direction === 'right' && requests.length > 0)
+      this.mapService.getBlocks(requests).subscribe((blocks) => {
+        const lastTopRight = this.lastBlock('lastTopRight');
+        const lastBottomLeft = this.lastBlock('lastBottomLeft');
+
+        //add new blocks
+        blocks.forEach((block) => {
+          block.position = this.calcService.calcNewPosition('right', block.coordinate, lastTopRight);
+          this.blocks.push(block);
+        });
+
+        //remove old blocks
+        this.blocks = this.blocks.filter((block) => !(block.coordinate.x - lastBottomLeft.coordinate.x <= 1));
+
+        this.isNewRequestSent = false;
+      });
+
+    //for left blocks
+    if (direction === 'left' && requests.length > 0)
+      this.mapService.getBlocks(requests).subscribe((blocks) => {
+        const lastTopRight = this.lastBlock('lastTopRight');
+        const lastTopLeft = this.lastBlock('lastTopLeft');
+
+        //add new blocks
+        blocks.forEach((block) => {
+          block.position = this.calcService.calcNewPosition('left', block.coordinate, lastTopLeft);
+          this.blocks.push(block);
+        });
+
+        //remove old blocks
+        this.blocks = this.blocks.filter((block) => !(lastTopRight.coordinate.x - block.coordinate.x <= 1));
+
+        this.isNewRequestSent = false;
+      });
+  }
+
+  private lastBlock(mode: string) {
+    return this.blocks.reduce((result, currentBlock) => {
+      if (
+        currentBlock.coordinate &&
+        (!result.coordinate ||
+          (mode === 'lastTopRight' &&
+            currentBlock.coordinate.x >= result.coordinate.x &&
+            currentBlock.coordinate.y <= result.coordinate.y) ||
+          (mode === 'lastTopLeft' &&
+            currentBlock.coordinate.x <= result.coordinate.x &&
+            currentBlock.coordinate.y <= result.coordinate.y) ||
+          (mode === 'lastBottomRight' &&
+            currentBlock.coordinate.x >= result.coordinate.x &&
+            currentBlock.coordinate.y >= result.coordinate.y) ||
+          (mode === 'lastBottomLeft' &&
+            currentBlock.coordinate.x <= result.coordinate.x &&
+            currentBlock.coordinate.y >= result.coordinate.y))
+      ) {
+        return currentBlock;
+      }
+      return result;
+    }, this.blocks[0]);
+  }
+
+  /////////////////////////////////////////////////////////
+  // Mouse and touch events
+  /////////////////////////////////////////////////////////
+  onMouseDown(event: MouseEvent) {
+    this.isDragging = true;
+    this.lastX = event.clientX - this.dx;
+    this.lastY = event.clientY - this.dy;
+  }
+
+  onMouseMove(event: MouseEvent) {
+    this.updatePositions(event.clientX, event.clientY);
+  }
+
+  onMouseUp(event: MouseEvent) {
+    this.isDragging = false;
+  }
+
+  onTouchStart(event: TouchEvent) {
+    this.isDragging = true;
+    this.lastX = event.touches[0].clientX - this.dx;
+    this.lastY = event.touches[0].clientY - this.dy;
+  }
+
+  onTouchMove(event: TouchEvent) {
+    this.updatePositions(event.touches[0].clientX, event.touches[0].clientY);
+  }
+
+  onTouchEnd(event: TouchEvent) {
+    this.isDragging = false;
+  }
+
+  private updatePositions(clientX: number, clientY: number) {
+    if (this.isDragging) {
+      this.dx = clientX - this.lastX;
+      this.dy = clientY - this.lastY;
+
+      this.blocks.forEach((block) => {
+        if (block.position) {
+          block.position.x += this.dx * 0.3;
+          block.position.y += this.dy * 0.3;
+        }
+      });
+
+      this.lastX = clientX - this.dx * 0.3;
+      this.lastY = clientY - this.dy * 0.3;
+    }
+  }
+
+  /////////////////////////////////////////////////////////
+  // Detect when mouse or touch are in outside of blocks
+  // then add new blocks and remove old blocks
+  /////////////////////////////////////////////////////////
+  outsideTimer: any;
+  checkMousePositionOutsideComponents(clientX: number, clientY: number) {
+    if (this.outsideTimer || this.isNewRequestSent) return;
+
+    this.outsideTimer = setTimeout(() => {
+      let left = this.blocks.every((block) => {
+        if (!block.position) return false;
+        return clientX < block.position.x;
+      });
+      let right = this.blocks.every((block) => {
+        if (!block.position) return false;
+        return clientX > block.position.x + 174;
+      });
+      let top = this.blocks.every((block) => {
+        if (!block.position) return false;
+        return clientY < block.position.y;
+      });
+      let bottom = this.blocks.every((block) => {
+        if (!block.position) return false;
+        return clientY > block.position.y + 200;
+      });
+
+      //to load new data after detect overflow
+      if (left || right || top || bottom) {
+        if (!bottom && !top && !right && !left) {
+          return;
+        }
+
+        //manage blocks
+        if (left && !right && !top && !bottom) this.loadNewBlocks('left');
+        else if (!left && right && !top && !bottom) this.loadNewBlocks('right');
+        else if (!left && !right && top && !bottom) this.loadNewBlocks('top');
+        else if (!left && !right && !top && bottom) this.loadNewBlocks('bottom');
+      }
+
+      //reset for next detection
+      this.outsideTimer = null;
+    }, 100);
+  }
+}

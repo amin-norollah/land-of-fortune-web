@@ -1,0 +1,13 @@
+<div class="hex-touch" (dblclick)="oneClick($event)"></div>
+<img
+  [ngStyle]="{ transform: 'rotate(' + rotate * 60 + 'deg)' }"
+  [src]="'assets/textures/' + image + '.png'"
+  width="80"
+  height="80"
+/>
+@if(village.exist){
+<div class="hex-label">
+  <small id="badge">{{ village.level }}</small>
+  <small id="label">{{ village.name }}</small>
+</div>
+}

@@ -1,6 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from './http.service';
-import { IMapBlock, IMapCoordinate, MapItemCode, MapItemType } from '../models/map.model';
+import {
+  IMapBlock,
+  IMapBlockCompressed,
+  IMapCoordinate,
+  IMapItem,
+  MapItemCode,
+  MapItemType,
+} from '../models/map.model';
 import { Observable, map } from 'rxjs';
 
 @Injectable({
@@ -10,24 +17,28 @@ export class MapService {
   constructor(private httpService: HttpService) {}
 
   getBlocks(coordinates: IMapCoordinate[]): Observable<IMapBlock[]> {
-    return this.httpService.post(`maps`, coordinates).pipe(
-      map((result) =>
-        result.data.map((block: any) => {
+    return this.httpService.post(`maps`, coordinates).pipe(map((result) => this.uncompressed(result.data)));
+  }
+
+  private uncompressed(data: IMapBlockCompressed[]): IMapBlock[] {
+    return data.map((block) => {
+      const coordinate= block.c.split(",");
+      return {
+        id: block.id,
+        coordinate: {
+          x: +coordinate[0],
+          y: +coordinate[1],
+        },
+        items: block.i.map((item) => {
           return {
-            id: block.id,
-            coordinate: block.coordinate,
-            items: block.items.map((item: { id: number; code: MapItemCode; rotate: number }) => {
-              return {
-                id: item.id,
-                code: item.code,
-                type: this.findType(item.code),
-                rotate: item.rotate,
-              };
-            }),
-          };
-        })
-      )
-    );
+            id: item.id,
+            code: item.c,
+            type: this.findType(item.c),
+            extra: item.e,
+          } as IMapItem;
+        }),
+      } as IMapBlock;
+    });
   }
 
   private findType(code: MapItemCode): MapItemType {

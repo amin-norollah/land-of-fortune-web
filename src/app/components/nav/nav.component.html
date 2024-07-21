@@ -1,0 +1,26 @@
+<section class="pr-navbar">
+  <!-- user section -->
+  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 0 }" (click)="onClicked(0)">
+    <img src="assets/icons/nav-user.png" />
+    <h4>User</h4>
+  </div>
+  <!-- mining section -->
+  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 1 }" (click)="onClicked(1)">
+    <img src="assets/icons/nav-mining.png" />
+    <h4>Resource</h4>
+  </div>
+  <!-- map section -->
+  <div class="pr-navbar--bold"  (click)="onClicked(2)">
+    <img src="assets/icons/nav-world.png" />
+  </div>
+  <!-- friends section -->
+  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 3 }" (click)="onClicked(3)">
+    <img src="assets/icons/nav-friends.png" />
+    <h4>Friends</h4>
+  </div>
+  <!-- airdrop section -->
+  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 4 }" (click)="onClicked(4)">
+    <img src="assets/icons/nav-airdrop.png" />
+    <h4>Airdrop</h4>
+  </div>
+</section>

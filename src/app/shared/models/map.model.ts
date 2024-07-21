@@ -18,11 +18,7 @@ export type MapItemCode =
   | 'se4'
   | 'se5'
   | 'se6'
-  | 'vi-l1'
-  | 'vi-l2'
-  | 'vi-l3-1'
-  | 'vi-l3-2'
-  | 'vi-l4';
+  | 'vi';
 
 export interface IMapBlock {
   id: number;
@@ -33,11 +29,11 @@ export interface IMapBlock {
 
 export interface IMapItem {
   id: number;
-  coordinate?: IMapCoordinate;
+  // coordinate?: IMapCoordinate;
   code: MapItemCode;
   type: MapItemType;
   resources?: IResources;
-  rotate: number;
+  extra?: string;
 }
 
 export interface IMapCoordinate {
@@ -45,13 +41,19 @@ export interface IMapCoordinate {
   y: number;
 }
 
-
-
-export interface IMapDirection{
-  
+export interface IMapDirection {
   left: boolean;
   right: boolean;
   top: boolean;
   bottom: boolean;
+}
 
+export interface IMapBlockCompressed {
+  id: number;
+  c: string;
+  i: {
+    id: number;
+    c: MapItemCode;
+    e?: string;
+  }[];
 }
