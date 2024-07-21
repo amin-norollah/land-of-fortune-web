@@ -17,23 +17,23 @@ export class NavComponent {
   }[] = [
     {
       index: 0,
-      name: 'overview',
+      name: 'main/overview',
     },
     {
       index: 1,
-      name: 'mine',
+      name: 'main/mine',
     },
     {
       index: 2,
-      name: 'map',
+      name: 'main/map',
     },
     {
       index: 3,
-      name: 'friends',
+      name: 'main/friends',
     },
     {
       index: 4,
-      name: 'airdrop',
+      name: 'main/airdrop',
     },
   ];
 

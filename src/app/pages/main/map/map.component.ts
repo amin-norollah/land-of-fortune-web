@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import { MapElementComponent } from '../../components/map/map-element.component';
-import { IMapCoordinate } from '../../shared/models/map.model';
 import { Router } from '@angular/router';
-import { SpinnerComponent } from '../../components/spinner/spinner.component';
+import { MapElementComponent } from '../../../components/map/map-element.component';
+import { SpinnerComponent } from '../../../components/spinner/spinner.component';
+import { IMapCoordinate } from '../../../shared/models/map.model';
+
 
 @Component({
   selector: 'pr-map',

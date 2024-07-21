@@ -13,6 +13,6 @@ export class ErrorComponent {
   constructor(private router: Router) {}
 
   goTo() {
-    this.router.navigate(['overview']);
+    this.router.navigate(['main/overview']);
   }
 }
