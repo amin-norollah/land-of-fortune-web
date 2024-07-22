@@ -4,35 +4,18 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100%;
-  gap: 6px;
+  gap: $gap;
 
   &--header {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: $gap;
   }
 
   &--body {
-    // padding: 10px;
     height: 100%;
-    background-color: $back-color-2;
     border-radius: $border-radius;
 
-    background: linear-gradient(to bottom, #35353d 0%, #1d1d1f 25%, #1d1d1f 75%, #35353d 100%);
-
     overflow: hidden;
-  }
-
-  /////////////////////////////////////////////
-  //ng deeps
-  /////////////////////////////////////////////
-  ::ng-deep .p-button {
-    min-width: 5rem;
-    min-height: 24px;
-    padding: 3px 5px;
-  }
-
-  ::ng-deep .p-button {
-    gap: 3px;
   }
 }
