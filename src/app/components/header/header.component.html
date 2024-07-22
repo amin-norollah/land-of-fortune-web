@@ -12,42 +12,42 @@
   <div></div>
 </section>
 
-<section class="pr-header--resource">
+<section class="pr-header--resource" [style.height]="show ? '40px' : '0'">
   <!-- wood -->
-  <span>
-    <img src="assets/icons/wood.png" />
+  <span pTooltip="Hourly wood production rate" tooltipPosition="right" hideDelay="1300">
+    <img src="assets/icons/h-wood.png" />
     <div>
       <small>Per hour</small>
       <h4>+150.1K</h4>
     </div>
   </span>
-  <!-- wheat -->
-  <span>
-    <img src="assets/icons/wheat.png" />
+  <!-- food -->
+  <span pTooltip="Hourly food production rate" tooltipPosition="bottom" hideDelay="1300">
+    <img src="assets/icons/h-food.png" />
     <div>
       <small>Per hour</small>
       <h4>+1.33M</h4>
     </div>
   </span>
   <!-- stone -->
-  <span>
-    <img src="assets/icons/stone.png" />
+  <span pTooltip="Hourly stone production rate" tooltipPosition="bottom" hideDelay="1300">
+    <img src="assets/icons/h-stone.png" />
     <div>
       <small>Per hour</small>
       <h4>+100</h4>
     </div>
   </span>
   <!-- iron -->
-  <span>
-    <img src="assets/icons/iron.png" />
+  <span pTooltip="Hourly iron manufacturing rate" tooltipPosition="bottom" hideDelay="1300">
+    <img src="assets/icons/h-iron.png" />
     <div>
       <small>Per hour</small>
       <h4>+93.4M</h4>
     </div>
   </span>
   <!-- coin -->
-  <span>
-    <img src="assets/icons/coin.png" />
+  <span pTooltip="Hourly coin generation rate" tooltipPosition="left" hideDelay="1300">
+    <img src="assets/icons/h-coin.png" />
     <div>
       <small>Per hour</small>
       <h4>+100</h4>

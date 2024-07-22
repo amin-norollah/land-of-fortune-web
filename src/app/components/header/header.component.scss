@@ -20,12 +20,15 @@
     grid-template-columns: 19% 19% 19% 19% 19%;
     gap: 1.25%;
 
+    overflow: hidden;
+    transition: all 2* $translation-time;
+
     & > span {
       display: flex;
       align-items: center;
       justify-content: space-evenly;
       padding: 6px 3px;
-      background-color: $highlight-color-1;
+      background-color: $highlight-color-transparent;
       border-radius: $border-radius;
 
       & > img {
@@ -39,12 +42,12 @@
         align-items: center;
 
         & small {
-          font-size: 0.5 * $font-size-base;
+          // font-size: 0.7 * $font-size-base;
         }
 
         & h4 {
           margin: 0;
-          font-size: 0.6 * $font-size-base;
+          font-size: 0.7 * $font-size-base;
         }
       }
     }

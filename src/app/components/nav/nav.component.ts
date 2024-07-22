@@ -33,7 +33,7 @@ export class NavComponent {
     },
     {
       index: 4,
-      name: 'main/airdrop',
+      name: 'main/tasks',
     },
   ];
 
