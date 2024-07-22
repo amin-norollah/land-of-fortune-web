@@ -1,1 +1,99 @@
-<p>mine works!</p>
+<section class="pr-mine">
+  <!-- coin farm -->
+  <h3 style="text-align: center">Coin Farm</h3>
+  <div class="pr-card pr-mine--coin">
+    <h4>Farming reward</h4>
+    <pr-farming-container class="pr-card pr-mine--coin-farm" />
+    <small>The max number of coins claimable from the farming process is 800 per day.</small>
+    <p-button>
+      <img src="assets/icons/h-coin.png" height="28px" />
+      <p>Claim</p>
+    </p-button>
+
+    <p-button id="button-info" icon="pi pi-info" [rounded]="true" />
+  </div>
+
+  <h3 style="text-align: center">Storage and Market</h3>
+
+  <section class="pr-mine--resource">
+    <!-- stone card -->
+    <div class="pr-card pr-mine--resource-card">
+      <div class="pr-mine--resource-card-info">
+        <img src="assets/icons/re-stone.png" />
+        <div>
+          <small>Stone per hour: +100K</small>
+          <div class="pr-mine--resource-storage">
+            <h4>180.1K/200k</h4>
+            <img src="assets/icons/re-storage.png" height="16px" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-mine--resource-card-ctrl">
+        <p-button id="button-green" label="Buy" />
+        <p-button id="button-red" label="Sell" />
+      </div>
+      <p-button id="button-info" icon="pi pi-info" [rounded]="true" />
+    </div>
+
+    <!-- Wood card -->
+    <div class="pr-card pr-mine--resource-card">
+      <div class="pr-mine--resource-card-info">
+        <img src="assets/icons/re-wood.png" />
+        <div>
+          <small>Wood per hour: +100K</small>
+          <div class="pr-mine--resource-storage">
+            <h4>180.1K/200k</h4>
+            <img src="assets/icons/re-storage.png" height="16px" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-mine--resource-card-ctrl">
+        <p-button id="button-green" label="Buy" />
+        <p-button id="button-red" label="Sell" />
+      </div>
+      <p-button id="button-info" icon="pi pi-info" [rounded]="true" />
+    </div>
+
+    <!-- wheat card -->
+    <div class="pr-card pr-mine--resource-card">
+      <div class="pr-mine--resource-card-info">
+        <img src="assets/icons/re-food.png" />
+        <div>
+          <small>Wheat per hour: +100K</small>
+          <div class="pr-mine--resource-storage">
+            <h4>180.1K/200k</h4>
+            <img src="assets/icons/re-storage.png" height="16px" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-mine--resource-card-ctrl">
+        <p-button id="button-green" label="Buy" />
+        <p-button id="button-red" label="Sell" />
+      </div>
+      <p-button id="button-info" icon="pi pi-info" [rounded]="true" />
+    </div>
+
+    <!-- iron card -->
+    <div class="pr-card pr-mine--resource-card">
+      <div class="pr-mine--resource-card-info">
+        <img src="assets/icons/re-iron.png" />
+        <div>
+          <small>Iron per hour: +100K</small>
+          <div class="pr-mine--resource-storage">
+            <h4>180.1K/200k</h4>
+            <img src="assets/icons/re-storage.png" height="16px" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-mine--resource-card-ctrl">
+        <p-button id="button-green" label="Buy" />
+        <p-button id="button-red" label="Sell" />
+      </div>
+      <p-button id="button-info" icon="pi pi-info" [rounded]="true" />
+    </div>
+  </section>
+</section>

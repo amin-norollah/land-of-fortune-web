@@ -1,12 +1,69 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { ProgressBarModule } from 'primeng/progressbar';
 
 @Component({
   selector: 'pr-overview',
   standalone: true,
-  imports: [],
+  imports: [ProgressBarModule],
   templateUrl: './overview.component.html',
-  styleUrl: './overview.component.scss'
+  styleUrl: './overview.component.scss',
 })
 export class OverviewComponent {
+  @ViewChild('reCoinSub', { static: true }) reCoinSub!: ElementRef;
+  centerX: number = 0;
+  imageRotation = 'rotate(0)';
 
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.calculateImageCenter();
+    }, 100);
+  }
+
+  calculateImageCenter() {
+    this.centerX = window.innerWidth / 2;
+  }
+
+  private isHandleClickExecuted: boolean = false;
+  handleClick(event: MouseEvent | TouchEvent) {
+    if (!this.isHandleClickExecuted) {
+      this.isHandleClickExecuted = true;
+
+      let clientX: number, clientY: number;
+      if (event instanceof MouseEvent) {
+        clientX = event.clientX;
+        clientY = event.clientY;
+      } else {
+        clientX = event.touches[0].clientX;
+        clientY = event.touches[0].clientY;
+      }
+
+      //coin animation
+      console.log('clientX', clientX, this.centerX);
+      const rotate = clientX - this.centerX > 0 ? 5 : -5;
+      this.imageRotation = `rotate(${rotate}deg) scale(0.99)`;
+
+      //tap animation
+      const reCoinSubElement = this.reCoinSub.nativeElement;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = '+1';
+      paragraph.style.position = 'fixed';
+      paragraph.style.top = clientY - 24 + 'px';
+      paragraph.style.left = clientX - 8 + 'px';
+      paragraph.style.color = '#fff';
+      paragraph.style.fontSize = '20px';
+      paragraph.style.fontWeight = 'bold';
+
+      paragraph.className = 'animated-element';
+      reCoinSubElement.appendChild(paragraph);
+
+      //timeouts
+      setTimeout(() => {
+        reCoinSubElement.removeChild(paragraph);
+      }, 750);
+      setTimeout(() => {
+        this.imageRotation = `rotate(0) scale(1)`;
+        this.isHandleClickExecuted = false;
+      }, 150);
+    }
+  }
 }

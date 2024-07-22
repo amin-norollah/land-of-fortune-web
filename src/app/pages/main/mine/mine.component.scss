@@ -1,0 +1,118 @@
+@import '../../../../assets/scss/variables';
+
+.pr-mine {
+  display: grid;
+  grid-template-rows: 30px 30% 30px auto;
+  gap: $gap;
+  height: 100%;
+
+  & h3,
+  & h4 {
+    margin: 0;
+  }
+
+  & small {
+    color: $text-color-2;
+  }
+
+  &--coin {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+    position: relative;
+
+    &-farm {
+      width: 80%;
+    }
+  }
+
+  &--resource {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: $gap;
+
+    &-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      position: relative;
+
+      &-info {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+
+        & > img {
+          height: 50px;
+          width: 100%;
+        }
+
+        & > div {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      &-ctrl {
+        display: flex;
+        justify-content: center;
+        gap: $gap;
+        margin: 10px 0 3px 0;
+        width: 100%;
+        position: relative;
+
+        ::ng-deep .p-button {
+          padding: 8px 21px;
+        }
+
+        ::ng-deep #button-green .p-button {
+          background-color: #6cc75e;
+          color: #094d00;
+        }
+
+        ::ng-deep #button-red .p-button {
+          background-color: #d85858;
+          color: #5c0000;
+        }
+
+        ::ng-deep .pi-caret-up {
+          color: #094d00;
+        }
+
+        ::ng-deep .pi-caret-down {
+          color: #5c0000;
+        }
+      }
+    }
+
+    &-storage {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+  }
+
+  #button-info {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+  }
+}
+
+/* image position */
+@media (min-height: 750px) {
+  .pr-mine--resource-card {
+    justify-content: space-evenly;
+
+    &-info {
+      flex-direction: column;
+      > img {
+        height: 100px;
+      }
+    }
+  }
+}
