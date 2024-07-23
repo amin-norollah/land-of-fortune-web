@@ -25,10 +25,12 @@
   font-size: 0.9 * $font-size-base;
 }
 
-::ng-deep .pi-info {
-  font-size: 10px;
-}
-
 ::ng-deep .p-progressbar {
   border-radius: 5px;
+}
+
+::ng-deep .p-inputtext {
+  font-size: 0.8 * $font-size-base;
+  padding: 6px;
+  width: 100%;
 }

@@ -29,6 +29,10 @@
     padding: 0 7px;
     border-radius: $border-radius;
 
+    & > h3:first-child {
+      color: $text-color-gold;
+    }
+
     & > h3:nth-child(2) {
       color: $color-secondary;
     }

@@ -17,7 +17,7 @@ export class HeaderComponent {
     //router events to detect navigation changes
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.show = ['main/overview', 'main/map'].includes(event.url.slice(1));
+        this.show = ['main/overview', 'main/world'].includes(event.url.slice(1));
       }
     });
   }

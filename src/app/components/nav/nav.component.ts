@@ -25,7 +25,7 @@ export class NavComponent {
     },
     {
       index: 2,
-      name: 'main/map',
+      name: 'main/world',
     },
     {
       index: 3,

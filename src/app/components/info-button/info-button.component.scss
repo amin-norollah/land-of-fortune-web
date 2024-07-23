@@ -1,0 +1,20 @@
+@import '../../../assets/scss/variables';
+
+#button-info {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+
+  ::ng-deep .pi-info {
+    font-size: 8px;
+  }
+
+  ::ng-deep .p-button {
+    min-width: auto;
+    height: 20px;
+    width: 20px;
+    gap: 0;
+    background: $highlight-color-transparent;
+    color: $text-color-2;
+  }
+}

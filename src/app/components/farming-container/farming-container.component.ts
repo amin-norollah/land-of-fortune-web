@@ -10,7 +10,7 @@ import { DecimalPipe } from '@angular/common';
   styleUrl: './farming-container.component.scss',
 })
 export class FarmingContainerComponent {
-  @Input() value: number = 799;
+  @Input() value: number = 0;
   @Input() max: number = 800;
   @Input() factor: number = 0.01;
 
@@ -21,7 +21,8 @@ export class FarmingContainerComponent {
     this.interval = setInterval(() => {
       if (this.value < this.max) {
         this.value = this.gService.fixValue(this.value + this.factor);
-        this.progress = (this.value / this.max) * 100;
+        const tmp = (this.value / this.max) * 100;
+        this.progress = tmp > 3 ? tmp : 3;
       }
     }, 1000);
   }
