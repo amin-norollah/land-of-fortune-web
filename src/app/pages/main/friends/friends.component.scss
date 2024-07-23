@@ -1,0 +1,117 @@
+@import '../../../../assets/scss/variables';
+
+.pr-friends {
+  display: grid;
+  grid-template-rows: 22px 10% 50vh;
+  gap: $gap;
+  height: 100%;
+  overflow: auto;
+
+  & h3,
+  & h4 {
+    margin: 0;
+    text-align: center;
+  }
+
+  & small {
+    color: $text-color-2;
+  }
+
+  &--rewards {
+    display: flex;
+    flex-direction: row;
+    gap: $gap;
+
+    & > h2:first-child {
+      color: $text-color-gold;
+    }
+
+    & > h2:nth-child(2) {
+      color: $color-secondary;
+    }
+  }
+
+  &--invite {
+    display: grid;
+    grid-template-rows: 27px 35px 22px 1fr;
+    grid-template-columns: 95%;
+    align-items: start;
+    justify-items: center;
+    gap: $gap;
+    position: relative;
+    overflow: auto;
+
+    & > * {
+      width: 100%;
+    }
+
+    &-link {
+      display: grid;
+      grid-template-columns: 1fr 86px 45px;
+      gap: $gap;
+
+      position: relative;
+      width: 100%;
+
+      #msg-copied {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        background-color: white;
+        color: black;
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+
+      & ::ng-deep .p-button {
+        height: 100%;
+      }
+    }
+
+    &-lst {
+      width: 100%;
+
+      &-header {
+        display: grid;
+        grid-template-columns: 45px 1fr 120px;
+        margin: 0 5px;
+        padding: 0 5px;
+
+        & > div:last-child {
+          text-align: end;
+        }
+      }
+      &-item {
+        display: grid;
+        grid-template-columns: 45px 1fr 120px;
+        background: $highlight-color-transparent-2;
+        border-radius: $border-radius;
+        margin: 5px;
+        padding: 5px 10px;
+
+        & > div:first-child {
+          border-radius: 50%;
+          height: 18px;
+          width: 18px;
+          text-align: center;
+          background-color: $color-secondary;
+          color: black;
+          font-weight: bold;
+        }
+
+        & > div:last-child {
+          text-align: end;
+        }
+      }
+
+      #no-friends {
+        background: $highlight-color-transparent-2;
+        border-radius: $border-radius;
+        margin: 5px;
+        padding: 5px 10px;
+        font-size: 0.7 * $font-size-base;
+        text-align: center;
+      }
+    }
+  }
+}

@@ -1,1 +1,50 @@
-<p>friends works!</p>
+<section class="pr-friends">
+  <!-- total reward -->
+  <h3>Total Rewards</h3>
+  <div class="pr-card pr-friends--rewards">
+    <h2>+333.24</h2>
+    <h2>Coin</h2>
+    <h3 style="margin-top: 5px">per hour</h3>
+  </div>
+
+  <!-- invitations -->
+  <div class="pr-card pr-friends--invite">
+    <!-- invitation link -->
+    <h3>My Invitation Link</h3>
+    <div class="pr-friends--invite-link">
+      <input type="text" pInputText [ngModel]="invitationLink" (click)="copyInviteLink()" />
+      <p-button label="Invite friends" (onClick)="onInvite()" />
+      <p-button icon="pi pi-share-alt" label="" (onClick)="onShared()" />
+
+      @if(showInvitationMsg){
+      <p id="msg-copied">Copied!</p>
+      }
+    </div>
+
+    <!-- friends -->
+    <h3>My Friends</h3>
+    <div class="pr-friends--invite-lst">
+      <div class="pr-friends--invite-lst-header">
+        <div>Level</div>
+        <div>Name</div>
+        <div>Reward</div>
+      </div>
+      @for (friend of friends; track friend){
+      <div class="pr-friends--invite-lst-item">
+        <div>{{ friend.level }}</div>
+        <div>{{ friend.name }}</div>
+        <div>+{{ friend.reward | number : '1.2-2' }} Coin</div>
+      </div>
+      } @if(friends.length ===0){
+      <p id="no-friends">No friends added yet? Copy this link and pass it along to your crew.</p>
+      }
+    </div>
+  </div>
+
+  <!-- <div class="pr-card pr-friends--squad">
+    <h3>My Squad</h3>
+    <pr-info-button />
+  </div> -->
+  <div></div>
+  <div></div>
+</section>
