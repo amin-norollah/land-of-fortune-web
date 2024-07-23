@@ -47,8 +47,8 @@ export class OverviewComponent {
       const paragraph = document.createElement('p');
       paragraph.textContent = '+1';
       paragraph.style.position = 'fixed';
-      paragraph.style.top = clientY - 24 + 'px';
-      paragraph.style.left = clientX - 8 + 'px';
+      paragraph.style.top = clientY - 45 + 'px';
+      paragraph.style.left = clientX - 10 + 'px';
       paragraph.style.color = '#fff';
       paragraph.style.fontSize = '20px';
       paragraph.style.fontWeight = 'bold';

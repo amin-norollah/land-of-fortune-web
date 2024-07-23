@@ -1,0 +1,9 @@
+@if(isLoading){
+
+<pr-spinner />
+
+}@else{ @if(targetCoordinate!==null){
+<section class="pr-world">
+    <pr-map-element [userCoordinate]="targetCoordinate" />
+</section>
+} }

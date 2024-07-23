@@ -17,6 +17,10 @@
         font-weight: bold;
       }
 
+      & > h2:first-child {
+        color: $text-color-gold;
+      }
+
       & > h2:nth-child(2) {
         color: $color-secondary;
       }
