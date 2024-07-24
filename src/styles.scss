@@ -32,8 +32,7 @@ body {
 
   padding: 0 10px;
 
-
-  background-image: radial-gradient( circle farthest-corner at 15% 30%,  #7b3581 0%, #0d2936 70%, #000000 100% );
+  background-image: radial-gradient(circle farthest-corner at 15% 30%, #7b3581 0%, #0d2936 70%, #000000 100%);
 }
 
 /////////////////////////////////////////////
@@ -70,6 +69,7 @@ h4 {
 // Small
 small {
   font-size: 0.6 * $font-size-base;
+  color: $text-color-2;
 }
 
 // Strong

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VillageComponent } from './village.component';
+import { AllianceComponent } from './alliance.component';
 
-describe('VillageComponent', () => {
-  let component: VillageComponent;
-  let fixture: ComponentFixture<VillageComponent>;
+describe('AllianceComponent', () => {
+  let component: AllianceComponent;
+  let fixture: ComponentFixture<AllianceComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [VillageComponent]
+      imports: [AllianceComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(VillageComponent);
+    fixture = TestBed.createComponent(AllianceComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

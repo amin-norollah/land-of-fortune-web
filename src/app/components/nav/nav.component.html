@@ -10,7 +10,8 @@
     <h4>Resource</h4>
   </div>
   <!-- world section -->
-  <div class="pr-navbar--bold"  (click)="onClicked(2)">
+  <div class="pr-navbar--bold" [ngStyle]="{ scale: selectedPageIndex === 2 ? '0.7' : '1',
+  transform: selectedPageIndex === 2 ? 'translateY(12px)' : '' }" (click)="onClicked(2)">
     <img src="assets/icons/nav-world.png" />
   </div>
   <!-- friends section -->

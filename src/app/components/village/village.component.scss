@@ -1,0 +1,15 @@
+@import '../../../assets/scss/variables';
+
+.pr-village {
+  display: flex;
+  align-items: center;
+  border-radius: $gap;
+  overflow: hidden;
+  background-color: #000;
+//   height: 100%;
+
+  & > img {
+    width: 100%;
+    aspect-ratio: 5/7;
+  }
+}
