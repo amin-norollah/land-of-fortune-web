@@ -10,4 +10,11 @@ import { HeaderComponent } from '../../components/header/header.component';
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
 })
-export class MainComponent {}
+export class MainComponent {
+  onGestureChange(event: any) {
+    //check if the event is a pinch gesture and  revent the default behavior
+    if (event.type === 'pinch') event.preventDefault();
+
+    console.log(event.type);
+  }
+}
