@@ -30,7 +30,7 @@ $font-size-base: 0.9rem;
 $line-height-base: 1.5;
 
 // Border
-$border-radius: 8px;
+$border-radius: 1vh;
 $border-width: 1px;
 $border-color: #3c3c46;
 
@@ -46,7 +46,9 @@ $z-index-5: 25;
 $translation-time: 0.25s;
 
 //gap
-$gap: 8px;
+$gap: 1vh;
 
-// Shadow
-$box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+
+//padding
+
+$padding-1: 6px 3px;

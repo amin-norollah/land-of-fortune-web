@@ -34,13 +34,13 @@ export class FriendsComponent {
     {
       id: 'sdf',
       name: 'mohammad hossein',
-      level: 3,
+      level: 13,
       reward: 80.12,
     },
   ];
 
   constructor() {
-    // this.friends = [...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends];
+     this.friends = [];// [...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends];
   }
 
   copyInviteLink() {

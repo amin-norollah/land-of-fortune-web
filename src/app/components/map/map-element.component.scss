@@ -1,9 +1,12 @@
+@import '../../../assets/scss/variables';
+
 .pr-map {
   position: relative;
   background-image: url('/assets/textures/clouds.jpg');
   background-repeat: repeat;
   width: 100%;
   height: 100%;
+  border-radius: $border-radius;
 
   & > pr-block {
     position: absolute;

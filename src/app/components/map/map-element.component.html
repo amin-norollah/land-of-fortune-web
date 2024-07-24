@@ -1,3 +1,8 @@
+@if(isLoading){
+<pr-spinner />
+}@else if(isError) {
+<pr-internal-error-message title="map"></pr-internal-error-message>
+}@else {
 <main
   class="pr-map"
   (window:mousedown)="onMouseDown($event)"
@@ -10,9 +15,6 @@
   @for (block of blocks; track block) {
   <pr-block [block]="block" [style.left.px]="block.position?.x" [style.top.px]="block.position?.y"></pr-block>
   }
-
-  <!-- <p class="pr-map--msg-top">Click to expand</p>
-  <p class="pr-map--msg-bottom">Click to expand</p>
-  <p class="pr-map--msg-right">Click to expand</p>
-  <p class="pr-map--msg-left">Click to expand</p> -->
 </main>
+
+}

@@ -5,11 +5,13 @@ import { BlockComponent } from './block/block.component';
 import { IMapCoordinate, IMapBlock } from '../../shared/models/map.model';
 import { MapCalcService } from '../../shared/services/map-calc.service';
 import { MapService } from '../../shared/services/map.service';
+import { SpinnerComponent } from '../spinner/spinner.component';
+import { InternalErrorMessageComponent } from '../internal-error-message/internal-error-message.component';
 
 @Component({
   selector: 'pr-map-element',
   standalone: true,
-  imports: [CommonModule, BlockComponent],
+  imports: [CommonModule, BlockComponent, SpinnerComponent,InternalErrorMessageComponent],
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -30,9 +32,16 @@ export class MapElementComponent {
   //detectOverflow
   isNewRequestSent = false;
 
+  //general
+  isLoading = true;
+  isError = false;
+
   constructor(private mapService: MapService, private calcService: MapCalcService, private router: Router) {}
 
   ngOnInit() {
+    this.isError = false;
+    this.isLoading = true;
+
     //user location
     const temp = localStorage.getItem('PR_coordinate')?.split(',');
     if (temp) {
@@ -68,11 +77,19 @@ export class MapElementComponent {
   // Initialize
   /////////////////////////////////////////////////////////
   initialBlocks() {
-    this.mapService.getBlocks(this.calcService.getCoordinate4InitialBlocks(this.userCoordinate)).subscribe((blocks) => {
-      blocks.forEach((block) => {
-        block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
-      });
-      this.blocks = blocks;
+    this.mapService.getBlocks(this.calcService.getCoordinate4InitialBlocks(this.userCoordinate)).subscribe({
+      next: (blocks) => {
+        blocks.forEach((block) => {
+          block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
+        });
+        this.blocks = blocks;
+
+        this.isLoading = false;
+      },
+      error: (error) => {
+        this.isError = true;
+        this.isLoading = false;
+      },
     });
   }
 

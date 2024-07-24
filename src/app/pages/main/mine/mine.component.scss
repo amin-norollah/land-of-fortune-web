@@ -2,7 +2,7 @@
 
 .pr-mine {
   display: grid;
-  grid-template-rows: 22px 30% 22px auto;
+  grid-template-rows: 1.7rem 30% 1.7rem auto;
   gap: $gap;
   height: 100%;
 
@@ -10,7 +10,7 @@
   & h4 {
     margin: 0;
   }
-  
+
   & > h3 {
     text-align: center;
   }
@@ -28,6 +28,13 @@
     &-farm {
       width: 80%;
     }
+
+    &-button {
+      display: flex;
+      padding: 0.25rem 0.5rem;
+      align-items: center;
+      gap: 0.3rem;
+    }
   }
 
   &--resource {
@@ -39,19 +46,18 @@
     &-card {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-evenly;
       width: 100%;
       position: relative;
 
       &-info {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         align-items: center;
-        gap: 8px;
+        gap: $gap;
 
         & > img {
-          height: 50px;
-          width: 100%;
+          scale: 1.3;
         }
 
         & > div {
@@ -65,12 +71,12 @@
         display: flex;
         justify-content: center;
         gap: $gap;
-        margin: 10px 0 3px 0;
+        margin: 0.75rem 0 0.25rem 0;
         width: 100%;
         position: relative;
 
         ::ng-deep .p-button {
-          padding: 8px 21px;
+          padding: 0.3rem 1rem;
         }
 
         ::ng-deep #button-green .p-button {
@@ -96,22 +102,24 @@
     &-storage {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: $gap/2;
+
+      & > img {
+        height: 1rem;
+      }
     }
   }
-
-
 }
 
-/* image position */
-@media (min-height: 750px) {
+/* small mobile */
+@media (min-aspect-ratio: 1/2) {
   .pr-mine--resource-card {
-    justify-content: space-evenly;
+    justify-content: center;
 
     &-info {
-      flex-direction: column;
+      flex-direction: row;
       > img {
-        height: 100px;
+        height: 4vh;
       }
     }
   }
