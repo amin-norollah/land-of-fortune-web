@@ -27,8 +27,9 @@ export class WorldComponent {
     //user location
     const temp = localStorage.getItem('PR_coordinate')?.split(',');
     setTimeout(() => {
-      if (temp) this.targetCoordinate = { x: +temp[0], y: +temp[1] };
-      else this.router.navigate(['login']);
+      //TODO:
+      // if (temp) this.targetCoordinate = { x: +temp[0], y: +temp[1] };
+      // else this.router.navigate(['login']);
 
       this.isLoading = false;
     }, 300);

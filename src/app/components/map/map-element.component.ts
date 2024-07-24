@@ -42,13 +42,14 @@ export class MapElementComponent {
     this.isError = false;
     this.isLoading = true;
 
+    //TODO:
     //user location
-    const temp = localStorage.getItem('PR_coordinate')?.split(',');
-    if (temp) {
-      this.userCoordinate = { x: +temp[0], y: +temp[1] };
-    } else {
-      this.router.navigate(['error']); //TODO:
-    }
+    // const temp = localStorage.getItem('PR_coordinate')?.split(',');
+    // if (temp) {
+    //   this.userCoordinate = { x: +temp[0], y: +temp[1] };
+    // } else {
+    //   this.router.navigate(['error']);
+    // }
 
     setTimeout(() => {
       this.calcService.calculatePageSize();
