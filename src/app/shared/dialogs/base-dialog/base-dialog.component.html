@@ -1,0 +1,24 @@
+<p-dialog
+  maskStyleClass="p-mask-backdrop"
+  [modal]="true"
+  [(visible)]="visible"
+  position="bottom"
+  [dismissableMask]="true"
+  [style]="{ width: '90%', height: '80%' }"
+  (onHide)="onHide()"
+  (onShow)="onShow()"
+  transitionOptions="300ms cubic-bezier(0, 0, 0.2, 1)"
+>
+  >
+  <ng-template pTemplate="headless">
+    <section class="pr-dialog" [ngStyle]="{ 'background-color': backgroundColor, 'background-image': backgroundImage }">
+      <!-- close button -->
+      <img class="pr-dialog--close" src="assets/icons/close.svg" (click)="onHide()" />
+
+      <!-- body -->
+      <div class="pr-dialog--body">
+        <ng-content #body></ng-content>
+      </div>
+    </section>
+  </ng-template>
+</p-dialog>

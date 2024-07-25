@@ -6,35 +6,8 @@
   gap: $gap;
   height: 100%;
 
-  & h3,
-  & h4 {
-    margin: 0;
-  }
-
   & > h3 {
     text-align: center;
-  }
-
-  & small {
-    color: $text-color-2;
-  }
-
-  &--coin {
-    display: flex;
-    flex-direction: column;
-    gap: $gap;
-    position: relative;
-
-    &-farm {
-      width: 80%;
-    }
-
-    &-button {
-      display: flex;
-      padding: 0.25rem 0.5rem;
-      align-items: center;
-      gap: 0.3rem;
-    }
   }
 
   &--resource {

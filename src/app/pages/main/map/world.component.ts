@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 import { MapElementComponent } from '../../../components/map/map-element.component';
 import { SpinnerComponent } from '../../../components/spinner/spinner.component';
 import { IMapCoordinate } from '../../../shared/models/map.model';
 import { VillageComponent } from '../../../components/village/village.component';
 import { CommonModule } from '@angular/common';
+import { UserService } from '../../../shared/services/user.service';
 
 @Component({
   selector: 'pr-world',
@@ -19,19 +19,15 @@ export class WorldComponent {
 
   targetCoordinate: IMapCoordinate | null = null;
 
-  constructor(private router: Router) {}
+  constructor(private userService: UserService) {}
 
   ngOnInit() {
     this.targetCoordinate = null;
 
     //user location
-    const temp = localStorage.getItem('PR_coordinate')?.split(',');
-    setTimeout(() => {
-      //TODO:
-      // if (temp) this.targetCoordinate = { x: +temp[0], y: +temp[1] };
-      // else this.router.navigate(['login']);
-
-      this.isLoading = false;
-    }, 300);
+    this.userService.getUser().subscribe((user) => {
+      const temp = user.coordinate.split(',');
+      this.targetCoordinate = { x: +temp[0], y: +temp[1] };
+    });
   }
 }

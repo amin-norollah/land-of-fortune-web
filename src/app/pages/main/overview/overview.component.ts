@@ -1,10 +1,22 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { BalanceComponent } from '../../../components/balance/balance.component';
+import { FarmingContainerComponent } from '../../../components/farming-container/farming-container.component';
+import { ButtonModule } from 'primeng/button';
+import { InfoButtonComponent } from '../../../components/info-button/info-button.component';
+import { UserProfileComponent } from '../../../components/user-profile/user-profile.component';
 
 @Component({
   selector: 'pr-overview',
   standalone: true,
-  imports: [ProgressBarModule],
+  imports: [
+    ProgressBarModule,
+    BalanceComponent,
+    FarmingContainerComponent,
+    ButtonModule,
+    InfoButtonComponent,
+    UserProfileComponent,
+  ],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
 })

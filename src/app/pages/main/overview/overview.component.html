@@ -1,35 +1,24 @@
 <section class="pr-overview">
+  <!-- user -->
+  <pr-user-profile></pr-user-profile>
+
   <!-- balance -->
-  <div class="pr-card pr-overview--balance">
-    <h3>Total balance</h3>
-    <div>
-      <h2>21,333.2</h2>
-      <h2>Coin</h2>
-    </div>
-  </div>
+  <pr-balance [balance]="10000"></pr-balance>
 
-  <!-- coin card -->
+  <!-- coin farm -->
   <div class="pr-card pr-overview--coin">
-    <div class="pr-overview--coin-img">
-      <img
-        #reCoinImage
-        src="assets/icons/re-coin.png"
-        [style.transform]="imageRotation"
-        (click)="handleClick($event)"
-        (touchstart)="handleClick($event)"
-      />
-      <div #reCoinSub class="pr-overview--coin-sub"></div>
-    </div>
-
-    <div class="pr-overview--coin-tap">
-      <small id="dark-color">Tap to earn more!</small>
-      <div class="pr-overview--coin-tap-num">
-        <img src="assets/icons/energy.svg" width="16px" height="16px" />
-        <h3>250/500</h3>
+    <h4>Farming reward</h4>
+    <pr-farming-container class="pr-card pr-overview--coin-farm" />
+    <small>Upgrade your village to earn higher farming rewards per hour.</small>
+    <p-button>
+      <div class="pr-overview--coin-button">
+        <img src="assets/icons/h-coin.png" />
+        <p>Claim</p>
       </div>
-    </div>
+    </p-button>
 
-    <p-progressBar [value]="50" />
+    <pr-info-button />
   </div>
+
   <div class="pr-card pr-overview--options"></div>
 </section>
