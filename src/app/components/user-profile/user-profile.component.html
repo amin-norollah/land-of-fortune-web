@@ -1,0 +1,32 @@
+<div class="pr-user-profile">
+  <!-- profile skin image -->
+  <img class="pr-user-profile--skin" src="assets/avatars/woman5.png" />
+
+  <div class="pr-user-profile--info">
+    <!-- username -->
+    <h4>{{ user.prefix | titlecase }} {{ user.name | titlecase }} ({{ user.username }})</h4>
+    <div class="pr-user-profile--info-scores">
+      <span class="pr-user-profile--info-score">
+        <small>Overall Score</small>
+        <div>
+          <img src="assets/icons/score-overall.png" />
+          <h5>{{ user.scores.total }}</h5>
+        </div>
+      </span>
+      <span class="pr-user-profile--info-score">
+        <small>Attack Score</small>
+        <div>
+          <img src="assets/icons/score-attack.png" />
+          <h5>{{ user.scores.attack }}%</h5>
+        </div>
+      </span>
+      <span class="pr-user-profile--info-score">
+        <small>Defense Score</small>
+        <div>
+          <img src="assets/icons/score-defense.png" />
+          <h5>{{ user.scores.defense }}%</h5>
+        </div>
+      </span>
+    </div>
+  </div>
+</div>

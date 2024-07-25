@@ -1,0 +1,57 @@
+@import '../../../assets/scss/variables';
+
+.pr-user-profile {
+  display: flex;
+  gap: $gap;
+
+  &--skin {
+    height: 11vh;
+    border-radius: 50%;
+  }
+
+  &--info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: $gap/2;
+    width: 100%;
+    position: relative;
+
+    & > h4 {
+      margin-left: 0.5vh;
+    }
+
+    &-scores {
+      display: flex;
+      gap: $gap;
+      width: 100%;
+    }
+
+    &-score {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      background-color: $highlight-color-transparent;
+      border-radius: $border-radius;
+      padding: 0.5vh;
+      width: 100%;
+
+      & > small {
+        margin-left: 0.2rem;
+      }
+
+      & > div {
+        display: grid;
+        grid-template-columns: 3vh 1fr;
+        align-items: center;
+        justify-items: center;
+        width: 100%;
+
+        & > img {
+          height: 2.5vh;
+        }
+      }
+    }
+  }
+}

@@ -1,11 +1,17 @@
 @import '../assets/scss/variables';
+
+.pr {
+  height: 100%;
+  padding: 0 0.6rem;
+}
+
 /////////////////////////////////////////////
 //ng deeps
 /////////////////////////////////////////////
 ::ng-deep .p-button {
   min-width: 10vw;
   padding: 2px 5px;
-  border-radius: $border-radius/2;
+  border-radius: calc($border-radius / 2);
 }
 
 ::ng-deep .p-button.p-button-icon-only.p-button-rounded {
@@ -34,5 +40,9 @@
   font-size: 0.8 * $font-size-base;
   padding: 0.5rem;
   width: 100%;
-  border-radius: $border-radius/2;
+  border-radius: calc($border-radius / 2);
+}
+
+::ng-deep .p-dialog {
+  display: block;
 }

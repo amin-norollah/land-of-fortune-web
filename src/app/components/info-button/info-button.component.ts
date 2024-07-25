@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
@@ -6,13 +6,16 @@ import { ButtonModule } from 'primeng/button';
   standalone: true,
   imports: [ButtonModule],
   templateUrl: './info-button.component.html',
-  styleUrl: './info-button.component.scss'
+  styleUrl: './info-button.component.scss',
 })
 export class InfoButtonComponent {
-@Output() click = new EventEmitter<void>();
+  @Input() top: string = '0.1rem';
+  @Output() click = new EventEmitter<void>();
 
+  dialogVisible = false;
 
-onClicked(){
-  this.click.emit();
-}
+  onClicked() {
+    this.click.emit();
+    this.dialogVisible = true;
+  }
 }

@@ -9,6 +9,9 @@
   padding: 0;
 }
 
+:host {
+}
+
 html,
 body {
   height: 100%;
@@ -31,7 +34,6 @@ body {
   line-height: $line-height-base;
   color: $text-color;
 
-  padding: 0 0.6rem;
 
   background-image: radial-gradient(circle farthest-corner at 15% 30%, #7b3581 0%, #0d2936 70%, #000000 100%);
 }
@@ -131,4 +133,8 @@ blockquote {
     transform: translateY(-30px);
     opacity: 0;
   }
+}
+
+.p-mask-backdrop {
+  backdrop-filter: blur(5px);
 }

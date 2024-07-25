@@ -1,6 +1,5 @@
 import { Component, HostListener, Input, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
 import { BlockComponent } from './block/block.component';
 import { IMapCoordinate, IMapBlock } from '../../shared/models/map.model';
 import { MapCalcService } from '../../shared/services/map-calc.service';
@@ -11,7 +10,7 @@ import { InternalErrorMessageComponent } from '../internal-error-message/interna
 @Component({
   selector: 'pr-map-element',
   standalone: true,
-  imports: [CommonModule, BlockComponent, SpinnerComponent,InternalErrorMessageComponent],
+  imports: [CommonModule, BlockComponent, SpinnerComponent, InternalErrorMessageComponent],
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -36,25 +35,20 @@ export class MapElementComponent {
   isLoading = true;
   isError = false;
 
-  constructor(private mapService: MapService, private calcService: MapCalcService, private router: Router) {}
+  constructor(
+    private mapService: MapService,
+    private calcService: MapCalcService
+  ) {}
 
   ngOnInit() {
     this.isError = false;
     this.isLoading = true;
 
-    //TODO:
-    //user location
-    // const temp = localStorage.getItem('PR_coordinate')?.split(',');
-    // if (temp) {
-    //   this.userCoordinate = { x: +temp[0], y: +temp[1] };
-    // } else {
-    //   this.router.navigate(['error']);
-    // }
-
+    //TODO: the proper time to fetch data
     setTimeout(() => {
       this.calcService.calculatePageSize();
-      this.initialBlocks(); //TODO: the proper time to fetch data
-    }, 1000);
+      this.initialBlocks();
+    }, 100);
   }
 
   /////////////////////////////////////////////////////////
