@@ -2,7 +2,7 @@
 
 .pr-friends {
   display: grid;
-  grid-template-rows: 1.7rem 10% 1fr;
+  grid-template-rows: 1.7rem 10% 1.7rem 1fr;
   gap: $gap;
   height: 100%;
   overflow: auto;
@@ -28,11 +28,12 @@
 
   &--invite {
     display: grid;
-    grid-template-rows: 1.7rem 3rem 1.4rem 1fr;
+    grid-template-rows: 1.2rem 3rem 1rem 1fr;
     grid-template-columns: 95%;
     align-items: start;
     justify-items: center;
     gap: $gap;
+    padding: 2vh 0;
     position: relative;
     overflow: auto;
 
@@ -42,7 +43,7 @@
 
     &-link {
       display: grid;
-      grid-template-columns: 1fr 5rem 3rem;
+      grid-template-columns: 1fr 3rem 3rem;
       gap: $gap;
 
       position: relative;
@@ -91,7 +92,7 @@
         background: $highlight-color-transparent-2;
         padding: 0.25rem 0.5rem;
 
-        & > small:first-child {
+        & > p:first-child {
           display: flex;
           align-items: center;
           justify-content: center;
@@ -103,7 +104,7 @@
           font-weight: bold;
         }
 
-        & > small:last-child {
+        & > p:last-child {
           text-align: end;
         }
       }
@@ -115,14 +116,15 @@
       align-items: center;
       justify-content: center;
       gap: 2 * $gap;
-      background: $highlight-color-transparent-2;
-      border-radius: $border-radius;
-      margin: 5px;
-      padding: 1.25rem 0.5rem;
+      margin: 2rem;
       font-size: 0.65 * $font-size-base;
 
       & > img {
         height: 16vh;
+      }
+
+      & > p {
+        text-align: center;
       }
     }
   }

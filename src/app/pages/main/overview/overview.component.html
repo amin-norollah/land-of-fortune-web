@@ -8,16 +8,17 @@
   <!-- coin farm -->
   <div class="pr-card pr-overview--coin">
     <h3>Farming reward</h3>
-    <pr-farming-container class="pr-card pr-overview--coin-farm" />
     <small>Upgrade your village to earn higher farming rewards per hour.</small>
-    <p-button>
-      <div class="pr-overview--coin-button">
-        <img src="assets/icons/h-coin.png" />
-        <p>Claim</p>
-      </div>
-    </p-button>
+    <div class="pr-overview--coin-farm">
+      <pr-farming-container class="pr-card" />
+      <p-button>
+        <div class="pr-overview--coin-button">
+          <img src="assets/icons/h-coin.png" />
+          <p>Claim</p>
+        </div>
+      </p-button>
+    </div>
 
     <pr-info-button />
   </div>
-
 </section>

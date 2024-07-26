@@ -12,9 +12,11 @@ import { InfoDialogComponent } from './shared/dialogs/info-dialog/info-dialog.co
 })
 export class AppComponent {
   title = 'psychoRealm';
+  myScreenOrientation = window.screen.orientation;
+
+  constructor() {}
 
   ngOnInit(): void {
-    console.log("width", window.innerWidth);
   }
-  
+
 }

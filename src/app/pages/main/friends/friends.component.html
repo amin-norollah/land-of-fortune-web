@@ -8,12 +8,13 @@
   </div>
 
   <!-- invitations -->
+  <h3>Referrals</h3>
   <div class="pr-card pr-friends--invite">
     <!-- invitation link -->
-    <h3>My Invitation Link</h3>
+    <h4>My Invitation Link</h4>
     <div class="pr-friends--invite-link">
       <input type="text" pInputText [ngModel]="invitationLink" (click)="copyInviteLink()" />
-      <p-button label="Invite friends" (onClick)="onInvite()" />
+      <p-button label="Invite" (onClick)="onInvite()" />
       <p-button icon="pi pi-share-alt" (onClick)="onShared()" />
 
       @if(showInvitationMsg){
@@ -22,7 +23,8 @@
     </div>
 
     <!-- friends -->
-    <h3>My Friends</h3>
+    <h4>{{ friends.length > 0 ? 'My Friends' : '' }}</h4>
+
     <div class="pr-friends--invite-lst">
       @if(friends.length >0){
       <div class="pr-friends--invite-lst-header">
@@ -32,15 +34,14 @@
       </div>
       @for (friend of friends; track friend){
       <div class="pr-friends--invite-lst-item">
-        <small>{{ friend.level }}</small>
-        <small>{{ friend.name }}</small>
-        <small>+{{ friend.reward | number : '1.2-2' }} Coin</small>
+        <p>{{ friend.level }}</p>
+        <p>{{ friend.name }}</p>
+        <p>+{{ friend.reward | number : '1.2-2' }} Coin</p>
       </div>
       } } @else{
       <div class="pr-friends--invite-no-friends">
         <img src="assets/imgs/no-friends.png" />
         <p>No friends added yet? Copy above link and pass it along to your crew.</p>
-        
       </div>
 
       }

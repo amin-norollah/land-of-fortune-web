@@ -2,7 +2,7 @@
 
 .pr-overview {
   display: grid;
-  grid-template-rows: 16vh 16vh 1fr;
+  grid-template-rows: 16vh 16vh 19vh 1fr;
   gap: $gap;
   height: 100%;
 
@@ -17,20 +17,27 @@
     position: relative;
     height: 100%;
 
-    & > h3 {
-      margin-bottom: 3vh;
-    }
-
     &-farm {
-      width: 80%;
-      margin-bottom: 1vh;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: $gap;
+      width: 95%;
+      margin-top: 0.5rem;
+
+      & > pr-farming-container {
+        width: 100%;
+      }
     }
 
     &-button {
       display: flex;
-      padding: 0.25rem 0.5rem;
       align-items: center;
       gap: 0.3rem;
+
+      & > img {
+        height: 1.75rem;
+      }
     }
   }
 }
@@ -38,6 +45,6 @@
 /* small mobile */
 @media (min-aspect-ratio: 1/2) {
   .pr-overview {
-    grid-template-rows: 20vh 17.5vh 1fr;
+    grid-template-rows: 20vh 17.5vh 19vh 1fr;
   }
 }

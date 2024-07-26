@@ -19,7 +19,7 @@ export class FixAspectRatioDirective implements AfterViewInit {
     clearTimeout(this.timeout);
     this.timeout = setTimeout(() => {
       this.setAspectRatio();
-    }, 1000);
+    }, 50);
   }
 
   private setAspectRatio() {

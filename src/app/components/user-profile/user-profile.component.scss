@@ -4,9 +4,10 @@
   display: flex;
   gap: $gap;
   height: 100%;
+  align-items: center;
 
   &--skin {
-    height: 100%;
+    height: 90%;
     border-radius: 50%;
   }
 

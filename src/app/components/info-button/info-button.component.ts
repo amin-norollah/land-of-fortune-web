@@ -10,7 +10,7 @@ import { InfoDialogComponent } from '../../shared/dialogs/info-dialog/info-dialo
   styleUrl: './info-button.component.scss',
 })
 export class InfoButtonComponent {
-  @Input() top: string = '0.1rem';
+  @Input() top: string = '0.3rem';
   @Output() click = new EventEmitter<void>();
 
   dialogVisible = false;

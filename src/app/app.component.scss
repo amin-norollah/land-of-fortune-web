@@ -2,7 +2,7 @@
 
 .pr {
   height: 100%;
-  padding: 0 0.6rem;
+  padding: 0.3rem 1.2rem;
 }
 
 /////////////////////////////////////////////
@@ -11,7 +11,7 @@
 ::ng-deep .p-button {
   min-width: 10vw;
   padding: 2px 5px;
-  border-radius: calc($border-radius / 2);
+  border-radius: $border-radius;
 }
 
 ::ng-deep .p-button.p-button-icon-only.p-button-rounded {
@@ -41,6 +41,7 @@
   padding: 0.5rem;
   width: 100%;
   border-radius: calc($border-radius / 2);
+  background-color: $back-color-1;
 }
 
 ::ng-deep .p-dialog {

@@ -42,7 +42,7 @@ export class FriendsComponent {
   ];
 
   constructor() {
-     this.friends = [];// [...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends];
+     this.friends = [...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends];
   }
 
   copyInviteLink() {
