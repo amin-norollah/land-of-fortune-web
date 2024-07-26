@@ -7,25 +7,27 @@
     <h4>{{ user.prefix | titlecase }} {{ user.name | titlecase }} ({{ user.username }})</h4>
     <div class="pr-user-profile--info-scores">
       <span class="pr-user-profile--info-score">
-        <small>Overall Score</small>
-        <div>
-          <img src="assets/icons/score-overall.png" />
-          <h5>{{ user.scores.total }}</h5>
-        </div>
+        <small>Ranking</small>
+        <h4>#{{ user.rank }}</h4>
+        <img src="assets/icons/ranking.png" />
       </span>
+
+      <span class="pr-user-profile--info-score">
+        <small>Overall Score</small>
+        <h4>{{ user.scores.total | number : '1.1-1' }} %</h4>
+        <img src="assets/icons/score-overall.png" />
+      </span>
+
       <span class="pr-user-profile--info-score">
         <small>Attack Score</small>
-        <div>
-          <img src="assets/icons/score-attack.png" />
-          <h5>{{ user.scores.attack }}%</h5>
-        </div>
+        <h4>{{ user.scores.attack | number : '1.1-1' }}%</h4>
+        <img src="assets/icons/score-attack.png" />
       </span>
+
       <span class="pr-user-profile--info-score">
         <small>Defense Score</small>
-        <div>
-          <img src="assets/icons/score-defense.png" />
-          <h5>{{ user.scores.defense }}%</h5>
-        </div>
+        <img src="assets/icons/score-defense.png" />
+        <h4>{{ user.scores.defense | number : '1.1-1' }}%</h4>
       </span>
     </div>
   </div>

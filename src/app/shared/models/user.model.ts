@@ -8,6 +8,8 @@ export interface IUser {
   telegramId: string;
   username: string;
   coordinate: string;
+  rank: number;
+  level: number;
   scores: IUserScores;
 }
 

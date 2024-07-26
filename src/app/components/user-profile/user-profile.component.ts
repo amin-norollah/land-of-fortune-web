@@ -1,4 +1,4 @@
-import { TitleCasePipe } from '@angular/common';
+import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { IUser } from '../../shared/models/user.model';
 import { InfoButtonComponent } from '../info-button/info-button.component';
@@ -7,7 +7,7 @@ import { UserService } from '../../shared/services/user.service';
 @Component({
   selector: 'pr-user-profile',
   standalone: true,
-  imports: [TitleCasePipe, InfoButtonComponent],
+  imports: [TitleCasePipe, InfoButtonComponent, DecimalPipe],
   templateUrl: './user-profile.component.html',
   styleUrl: './user-profile.component.scss',
 })
@@ -20,6 +20,8 @@ export class UserProfileComponent {
     telegramId: '',
     username: 'balrug',
     coordinate: '',
+    level: 5,
+    rank: 100,
     scores: {
       total: 0,
       attack: 0,
