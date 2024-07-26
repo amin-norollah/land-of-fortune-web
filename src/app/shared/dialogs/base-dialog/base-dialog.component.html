@@ -15,7 +15,14 @@
       <!-- close button -->
       <img class="pr-dialog--close" src="assets/icons/close.svg" (click)="onHide()" />
 
-      <!-- body -->
+      <!-- background image  -->
+      @if(image !==''){
+      <div class="pr-dialog--image">
+        <img [src]="image" />
+      </div>
+      }
+
+      <!-- main body -->
       <div class="pr-dialog--body">
         <ng-content #body></ng-content>
       </div>

@@ -34,7 +34,6 @@ body {
   line-height: $line-height-base;
   color: $text-color;
 
-
   background-image: radial-gradient(circle farthest-corner at 15% 30%, #7b3581 0%, #0d2936 70%, #000000 100%);
 }
 
@@ -65,7 +64,8 @@ h3 {
   font-size: 1.2 * $font-size-base;
 }
 
-h4 {
+h4,
+p {
   font-size: 0.9 * $font-size-base;
 }
 
@@ -137,4 +137,20 @@ blockquote {
 
 .p-mask-backdrop {
   backdrop-filter: blur(5px);
+}
+
+/////////////////////////////////////////////
+//Medias
+/////////////////////////////////////////////
+/* Desktop detection */
+// @media all and (display-mode: browser) {
+//   html {
+//     font-size: 20px;
+//   }
+// }
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 20px;
+  }
 }

@@ -2,7 +2,7 @@
 
 .pr-overview {
   display: grid;
-  grid-template-rows: 11vh 15vh 26vh 1fr;
+  grid-template-rows: 11vh 15vh 32vh 1fr;
   gap: $gap;
   height: 100%;
 
@@ -16,6 +16,10 @@
     gap: $gap;
     position: relative;
     height: 100%;
+
+    & > h3 {
+      margin-bottom: 3vh;
+    }
 
     &-farm {
       width: 80%;

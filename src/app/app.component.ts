@@ -12,10 +12,4 @@ import { InfoDialogComponent } from './shared/dialogs/info-dialog/info-dialog.co
 })
 export class AppComponent {
   title = 'psychoRealm';
-  fff = false;
-  constructor() {
-    setTimeout(() => {
-      this.fff = true;
-    }, 1000);
-  }
 }

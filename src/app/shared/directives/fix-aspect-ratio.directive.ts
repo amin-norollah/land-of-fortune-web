@@ -1,4 +1,4 @@
-import { Directive, ElementRef, AfterViewInit } from '@angular/core';
+import { Directive, ElementRef, AfterViewInit, HostListener } from '@angular/core';
 
 @Directive({
   selector: '[appFixAspectRatio]',
@@ -11,7 +11,15 @@ export class FixAspectRatioDirective implements AfterViewInit {
 
   ngAfterViewInit() {
     this.setAspectRatio();
-    window.addEventListener('resize', this.setAspectRatio.bind(this));
+  }
+
+  timeout:any;
+  @HostListener('window:resize', [])
+  onWindowResize() {
+    clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => {
+      this.setAspectRatio();
+    }, 1000);
   }
 
   private setAspectRatio() {
@@ -19,8 +27,9 @@ export class FixAspectRatioDirective implements AfterViewInit {
     const height = this.el.nativeElement.offsetHeight;
     const aspectRatio = width / height;
 
-    console.log(aspectRatio);
-    if (aspectRatio > this.MOBILE_ASPECT_RATIO) {
+    console.log("ddd", aspectRatio);
+
+    if (aspectRatio >= this.MOBILE_ASPECT_RATIO) {
       this.el.nativeElement.style.aspectRatio = `1/2`;
       this.el.nativeElement.style.margin = `auto`;
     } else {

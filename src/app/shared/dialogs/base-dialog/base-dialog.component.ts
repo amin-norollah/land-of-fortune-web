@@ -24,6 +24,7 @@ export class BaseDialogComponent {
   @Output() visibleChange = new EventEmitter<boolean>();
 
   @Input() colors: string[] = [];
+  @Input() image: string = '';
 
   backgroundColor: string = '#6c2874';
   backgroundImage: string = 'radial-gradient(circle farthest-corner at 15% 30%, #6c2874 0%, #132b35 100%)';

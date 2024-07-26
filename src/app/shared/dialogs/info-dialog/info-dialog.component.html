@@ -1,3 +1,7 @@
-<pr-base-dialog [(visible)]="visible" [colors]="colors">
-    <p>ssssssssss</p>
+<pr-base-dialog [(visible)]="visible" [colors]="colors" [image]="image">
+  <div class="pr-info-dialog">
+    @for (text of texts; track $index) {
+    <p>{{ text }}</p>
+    }
+  </div>
 </pr-base-dialog>

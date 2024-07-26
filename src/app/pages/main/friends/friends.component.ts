@@ -6,6 +6,7 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MessagesModule } from 'primeng/messages';
 import { IFriends } from '../../../shared/models/friends.model';
+import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 
 @Component({
   selector: 'pr-friends',
@@ -13,6 +14,7 @@ import { IFriends } from '../../../shared/models/friends.model';
   imports: [CommonModule, FormsModule, ButtonModule, InfoButtonComponent, InputTextModule, MessagesModule, DecimalPipe],
   templateUrl: './friends.component.html',
   styleUrl: './friends.component.scss',
+  animations: [fadeAnimation],
 })
 export class FriendsComponent {
   invitationLink: string = 'https://t.me/psycho_realm?referral=ab359d91c51003bf';

@@ -5,6 +5,7 @@ import { FarmingContainerComponent } from '../../../components/farming-container
 import { ButtonModule } from 'primeng/button';
 import { InfoButtonComponent } from '../../../components/info-button/info-button.component';
 import { UserProfileComponent } from '../../../components/user-profile/user-profile.component';
+import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 
 @Component({
   selector: 'pr-overview',
@@ -19,6 +20,7 @@ import { UserProfileComponent } from '../../../components/user-profile/user-prof
   ],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
+  animations: [fadeAnimation],
 })
 export class OverviewComponent {
   @ViewChild('reCoinSub', { static: true }) reCoinSub!: ElementRef;

@@ -1,0 +1,9 @@
+@import '../../../../assets/scss/variables';
+
+.pr-info-dialog {
+  & p {
+    text-align: justify;
+    margin-bottom: 0.5rem;
+    font-size: 0.8 * $font-size-base;
+  }
+}

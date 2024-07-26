@@ -5,6 +5,7 @@ import { IMapCoordinate } from '../../../shared/models/map.model';
 import { VillageComponent } from '../../../components/village/village.component';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../../shared/services/user.service';
+import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 
 @Component({
   selector: 'pr-world',
@@ -12,6 +13,7 @@ import { UserService } from '../../../shared/services/user.service';
   imports: [CommonModule, MapElementComponent, SpinnerComponent, VillageComponent],
   templateUrl: './world.component.html',
   styleUrl: './world.component.scss',
+  animations: [fadeAnimation],
 })
 export class WorldComponent {
   isLoading: boolean = true;
