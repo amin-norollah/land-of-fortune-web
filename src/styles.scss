@@ -25,10 +25,10 @@ html {
   -ms-user-select: none; /* IE10+/Edge */
 
   @include fontSize(tab-land) {
-    font-size: 120%;
+    font-size: 150%;
   }
   @include fontSize(tab-port) {
-    font-size: 120%;
+    font-size: 150%;
   }
   @include fontSize(big-desktop) {
     font-size: 75%;
