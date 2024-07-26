@@ -2,7 +2,7 @@
 
 .pr-overview {
   display: grid;
-  grid-template-rows: 16vh 16vh 32vh 1fr;
+  grid-template-rows: 16vh 16vh 1fr;
   gap: $gap;
   height: 100%;
 
@@ -32,10 +32,6 @@
       align-items: center;
       gap: 0.3rem;
     }
-  }
-
-  &--options {
-    height: 100%;
   }
 }
 
