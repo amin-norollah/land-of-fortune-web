@@ -1,3 +1,15 @@
-<div [@fadeAnimation]>
+<section class="pr-tasks" [@fadeAnimation]>
+  <div class="pr-tasks-container">
+    <!-- main tab menu -->
+    <p-tabMenu [model]="tabs" (activeItemChange)="onActiveTabChange($event)" />
+  </div>
 
-</div>
+  <!-- sections -->
+  @if(activeTab.id ==='main'){
+  <div class="pr-card pr-tasks-section">aaaaaa</div>
+  }@else if (activeTab.id ==='ref') {
+  <div class="pr-card pr-tasks-section">ddddddddd</div>
+  }@else if (activeTab.id ==='special') {
+  <div class="pr-card pr-tasks-section">fffffffff</div>
+  }
+</section>

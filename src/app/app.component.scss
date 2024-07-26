@@ -46,3 +46,11 @@
 ::ng-deep .p-dialog {
   display: block;
 }
+
+::ng-deep .p-tabmenu-nav {
+  justify-content: space-evenly;
+}
+
+::ng-deep .p-tabmenu .p-tabmenu-nav {
+  border: none;
+}

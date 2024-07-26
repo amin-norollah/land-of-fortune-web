@@ -5,7 +5,7 @@ import { Directive, ElementRef, AfterViewInit, HostListener } from '@angular/cor
   standalone: true,
 })
 export class FixAspectRatioDirective implements AfterViewInit {
-  private readonly MOBILE_ASPECT_RATIO = 0.5; // mobile aspect ratio
+  private readonly MOBILE_ASPECT_RATIO = 0.6; // mobile aspect ratio
 
   constructor(private el: ElementRef) {}
 
@@ -30,7 +30,7 @@ export class FixAspectRatioDirective implements AfterViewInit {
     console.log("ddd", aspectRatio);
 
     if (aspectRatio >= this.MOBILE_ASPECT_RATIO) {
-      this.el.nativeElement.style.aspectRatio = `1/2`;
+      this.el.nativeElement.style.aspectRatio = `0.6`;
       this.el.nativeElement.style.margin = `auto`;
     } else {
       this.el.nativeElement.style.aspectRatio = `auto`;

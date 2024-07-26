@@ -114,15 +114,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: $gap;
+      gap: 2 * $gap;
       background: $highlight-color-transparent-2;
       border-radius: $border-radius;
       margin: 5px;
       padding: 1.25rem 0.5rem;
       font-size: 0.65 * $font-size-base;
 
-      & > img{
-        height: 18vh;
+      & > img {
+        height: 16vh;
       }
     }
   }

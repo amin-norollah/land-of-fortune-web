@@ -1,0 +1,17 @@
+.pr-tasks {
+  display: grid;
+  grid-template-rows: 6vh 1fr;
+  height: 100%;
+  gap: 2vh;
+
+  &-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  &-section {
+    height: 100%;
+  }
+}
