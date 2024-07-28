@@ -4,6 +4,8 @@ import { FixAspectRatioDirective } from './shared/directives/fix-aspect-ratio.di
 import { InfoDialogComponent } from './shared/dialogs/info-dialog/info-dialog.component';
 import { TelegramWebappService } from '@zakarliuka/ng-telegram-webapp';
 
+// import { WebAppData } from 'telegram-web-app';
+
 // declare var telegramJSObjName:any;
 
 // declare var telegramJSObjName:any;
@@ -24,11 +26,13 @@ export class AppComponent {
 
   ngOnInit(): void {
     // telegramJSObjName.func1();
-    setInterval(() => {
+    setTimeout(() => {
       // console.log('telegramService', this.telegramService.initData);
       // if (window.telegram && window.telegram.webapp) {
 
-        console.log('******Telegram Web App:', (window as any).telegram?.webapp);
+      ;
+
+        console.log('******Telegram Web App:', this.telegramService.initDataUnsafe);
 
       // } else {
       //   console.log('Telegram Web App not available');
