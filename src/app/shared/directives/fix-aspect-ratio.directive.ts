@@ -27,8 +27,6 @@ export class FixAspectRatioDirective implements AfterViewInit {
     const height = this.el.nativeElement.offsetHeight;
     const aspectRatio = width / height;
 
-    console.log("ddd", aspectRatio);
-
     if (aspectRatio >= this.MOBILE_ASPECT_RATIO) {
       this.el.nativeElement.style.aspectRatio = `0.6`;
       this.el.nativeElement.style.margin = `auto`;

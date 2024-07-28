@@ -1,8 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FixAspectRatioDirective } from './shared/directives/fix-aspect-ratio.directive';
 import { InfoDialogComponent } from './shared/dialogs/info-dialog/info-dialog.component';
+import { TelegramWebappService } from '@zakarliuka/ng-telegram-webapp';
 
+// declare var telegramJSObjName:any;
+
+// declare var telegramJSObjName:any;
 @Component({
   selector: 'pr-root',
   standalone: true,
@@ -14,9 +18,22 @@ export class AppComponent {
   title = 'psychoRealm';
   myScreenOrientation = window.screen.orientation;
 
+  private readonly telegramService = inject(TelegramWebappService);
+
   constructor() {}
 
   ngOnInit(): void {
-  }
+    // telegramJSObjName.func1();
+    setInterval(() => {
+      // console.log('telegramService', this.telegramService.initData);
+      // if (window.telegram && window.telegram.webapp) {
 
+        console.log('******Telegram Web App:', (window as any).telegram?.webapp);
+
+      // } else {
+      //   console.log('Telegram Web App not available');
+      // }
+      // // console.log("telegramJSObjName",telegramJSObjName.func1());
+    }, 5000);
+  }
 }

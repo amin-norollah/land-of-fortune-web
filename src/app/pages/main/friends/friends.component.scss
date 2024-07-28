@@ -56,7 +56,7 @@
         background-color: white;
         color: black;
         padding: 0.22rem 0.5rem;
-        border-radius: $border-radius/2;
+        border-radius: calc($border-radius/2);
       }
 
       & ::ng-deep .p-button {
