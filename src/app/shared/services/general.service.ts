@@ -15,4 +15,33 @@ export class GeneralService {
 
     return formattedNumber;
   }
+
+  formatProductionRate(rate: number, fixPoint: number = 2): string {
+    const formatOptions: [number, string][] = [
+      [1000, ''],
+      [1000000, 'K'],
+      [1000000000, 'M'],
+      [1000000000000, 'B'],
+    ];
+
+    for (const [divisor, suffix] of formatOptions) {
+      if (rate < divisor) {
+        return `${(rate / (divisor / 1000)).toFixed(fixPoint)}${suffix}`;
+      }
+    }
+
+    return `${rate}`;
+  }
+
+  calcResource(amount: number, rate: number, max: number, updatedAt: Date): number {
+    const hours = this.getDifferenceInHours(new Date(), new Date(updatedAt));
+
+    return Math.min(max, Math.floor(amount + hours * rate));
+  }
+
+  getDifferenceInHours(date1: Date, date2: Date): number {
+    const diffInMilliseconds = Math.abs(date2.getTime() - date1.getTime());
+    const diffInHours = diffInMilliseconds / (1000 * 60 * 60);
+    return diffInHours;
+  }
 }

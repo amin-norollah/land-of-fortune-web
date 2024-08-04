@@ -1,34 +1,102 @@
-import { Injectable } from '@angular/core';
+import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
-import { Observable, map, of, shareReplay } from 'rxjs';
-import { IUser } from '../models/user.model';
+import { Observable, catchError, map, of, shareReplay, switchMap, throwError } from 'rxjs';
+import { ILoginToken, IUSerData, IUpdateUserConfig, IUserConfig, IUserScores } from '../models/user.model';
+import { JwtService } from './jwt.service';
+import { IResponse } from '../models/response.model';
+
+export interface IUserConfigResponse {
+  user: IUSerData;
+  config: IUserConfig;
+  scores: IUserScores;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
   private readonly cacheExpirationInMinutes = 30;
-  private userCache: IUser | null = null;
+  private userConfigCache: IUserConfigResponse | null = null;
   private lastFetchTimestamp: number | null = null;
+  scoresSignal: WritableSignal<IUserScores | null> = signal(null);
+  configSignal: WritableSignal<IUserConfig | null> = signal(null);
+  userSignal: WritableSignal<IUSerData | null> = signal(null);
 
-  constructor(private httpService: HttpService) {}
+  constructor(private httpService: HttpService, private jwtService: JwtService) {}
 
-  getUser(): Observable<IUser> {
+  /**
+   * Logs the user in and returns the login token.
+   * @param telObj - The login credentials object.
+   * @returns An Observable that emits the login token.
+   */
+  login(telObj: any): Observable<string> {
+    return this.httpService.post('auth/login', telObj).pipe(
+      switchMap((response: IResponse<ILoginToken>) => {
+        return this.jwtService
+          .setToken(response.data!.accessToken, response.data!.refreshToken)
+          .pipe(map(() => (response.data!.new ? 'new' : 'exist')));
+      }),
+      catchError((error: any) => {
+        throw error;
+      })
+    );
+  }
+
+  /**
+   * Refreshes the access token using the refresh token.
+   * @param refreshToken - The refresh token.
+   * @returns An Observable that emits the new access token.
+   */
+  refreshToken(refreshToken: string | null): Observable<string> {
+    if (!refreshToken) {
+      return throwError(() => new Error('Refresh token is null'));
+    }
+
+    return this.httpService.post('auth/refresh', { refreshToken }).pipe(
+      map((response) => response.data.accessToken),
+      catchError((error) => {
+        throw error;
+      })
+    );
+  }
+
+  /**
+   * Refreshes the access token using the refresh token.
+   * @param refreshToken - The refresh token.
+   * @returns An Observable that emits the new access token.
+   */
+  createUserConfig(config: IUpdateUserConfig): Observable<void> {
+    return this.httpService.post('users/config', config).pipe(
+      map((response) => {
+        this.userConfigCache = response.data;
+        this.lastFetchTimestamp = Date.now();
+      })
+    );
+  }
+
+  /**
+   *
+   * @returns
+   */
+  getUserConfig(): Observable<IUserConfigResponse> {
     //check if the cache is valid
-    if (this.userCache && this.lastFetchTimestamp && this.isCacheValid()) {
-      return of(this.userCache);
+    if (this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
+      return of(this.userConfigCache);
     }
 
     //fetch the kiosk info from the backend
-    return this.fetchUser().pipe(
+    return this.fetchUserConfig().pipe(
       shareReplay(1) //cache the response for the next subscribers
     );
   }
 
-  private fetchUser(): Observable<IUser> {
-    return this.httpService.get(`user`).pipe(
+  private fetchUserConfig(): Observable<IUserConfigResponse> {
+    return this.httpService.get('users/config').pipe(
       map((response) => {
-        this.userCache = response.data;
+        this.userConfigCache = response.data;
+        this.scoresSignal.set(response.data.scores);
+        this.configSignal.set(response.data.config);
+        this.userSignal.set(response.data.user);
         this.lastFetchTimestamp = Date.now();
         return response.data;
       })

@@ -2,7 +2,7 @@
 @import 'assets/scss/mixin';
 @import 'primeng/resources/primeng.css';
 @import 'primeicons/primeicons.css';
-@import 'primeng/resources/themes/mdc-dark-indigo/theme.css';
+@import 'primeng/resources/themes/mdc-light-deeppurple/theme.css';
 
 * {
   box-sizing: border-box;
@@ -44,7 +44,7 @@ body {
   line-height: $line-height-base;
   color: $text-color;
 
-  background-image: radial-gradient(circle farthest-corner at 15% 30%, #7b3581 0%, #0d2936 70%, #000000 100%);
+  // background-image: radial-gradient(circle farthest-corner at 15% 30%, #7b3581 0%, #0d2936 70%, #000000 100%);
 }
 
 /////////////////////////////////////////////
@@ -60,6 +60,7 @@ h4 {
   line-height: $line-height-base;
   margin-bottom: 0;
   color: $text-color;
+  text-shadow: $shadow-text;
 }
 
 h1 {
@@ -112,6 +113,21 @@ blockquote {
   margin-right: 1.5 * $font-size-base;
 }
 
+strong {
+  font-style: italic;
+}
+
+/////////////////////////////////////////////
+// remove the blue highlight of button on mobile
+input,
+textarea,
+button,
+select,
+li,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /////////////////////////////////////////////
 //Shared
 /////////////////////////////////////////////
@@ -123,6 +139,7 @@ blockquote {
   padding: 0.3rem;
   border-radius: $border-radius;
   background-color: $highlight-color-transparent;
+  box-shadow: $shadow-card;
 
   #header {
     color: $color-primary;

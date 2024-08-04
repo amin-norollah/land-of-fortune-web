@@ -1,4 +1,4 @@
-import { IResources } from './resource.model';
+import { IResource } from './resource.model';
 
 export type MapItemType = 'land' | 'mountain' | 'forest' | 'sea' | 'village';
 export type MapItemCode =
@@ -32,7 +32,7 @@ export interface IMapItem {
   // coordinate?: IMapCoordinate;
   code: MapItemCode;
   type: MapItemType;
-  resources?: IResources;
+  resources?: IResource[];
   extra?: string;
 }
 

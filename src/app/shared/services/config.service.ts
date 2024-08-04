@@ -1,0 +1,144 @@
+import { Injectable } from '@angular/core';
+import { HttpService } from './http.service';
+import { Observable, map, of, shareReplay } from 'rxjs';
+import {
+  IBuildingGift,
+  IBuildingReq,
+  IBuildingType,
+  IConfigData,
+  IPeopleReq,
+  IPeopleType,
+  IResponseConfigData,
+} from '../models/config.model';
+import { IResponse } from '../models/response.model';
+import { IResource } from '../models/resource.model';
+
+export type ConfigTypes =
+  | 'userPrefix'
+  | 'resourceTypes'
+  | 'peopleTypes'
+  | 'peopleReqs'
+  | 'buildingTypes'
+  | 'buildingGifts'
+  | 'buildingReqs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ConfigService {
+  private readonly cacheExpirationInMinutes = 30;
+  private configCache: IConfigData | null = null;
+  private lastFetchTimestamp: number | null = null;
+
+  constructor(private httpService: HttpService) {}
+
+  /**
+   *
+   * @returns
+   */
+  getConfig(type: ConfigTypes): Observable<any | undefined> {
+    return this.getConfigs().pipe(
+      map((configs: IConfigData) => {
+        switch (type) {
+          case 'userPrefix':
+            return configs.userPrefix;
+          case 'resourceTypes':
+            return configs.resourceTypes;
+          case 'peopleTypes':
+            return configs.peopleTypes;
+          case 'peopleReqs':
+            return configs.peopleReqs;
+          case 'buildingTypes':
+            return configs.buildingTypes;
+          case 'buildingGifts':
+            return configs.buildingGifts;
+          case 'buildingReqs':
+            return configs.buildingReqs;
+          default:
+            return undefined;
+        }
+      })
+    );
+  }
+
+  /**
+   *
+   * @returns
+   */
+  getConfigs(): Observable<IConfigData> {
+    //check if the cache is valid
+    if (this.configCache && this.lastFetchTimestamp && this.isCacheValid()) {
+      return of(this.configCache);
+    }
+
+    //fetch the kiosk info from the backend
+    return this.fetchConfig().pipe(
+      shareReplay(1) //cache the response for the next subscribers
+    );
+  }
+
+  private fetchConfig(): Observable<IConfigData> {
+    return this.httpService.get('configs/statics').pipe(
+      map((response: IResponse<IResponseConfigData>) => {
+        this.configCache = {
+          userPrefix: response.data!.userPrefix,
+          resourceTypes: response.data!.resourceTypes,
+          peopleTypes: response.data!.peopleTypes.map((data) => {
+            return {
+              id: data.id,
+              name: data.na,
+              type: data.ty,
+              factor: data.fa,
+              attack: data.at,
+              defense: data.de,
+              speed: data.sp,
+              time: data.ti,
+              food: data.fo,
+            } as IPeopleType;
+          }),
+          peopleReqs: response.data!.peopleReqs.map((data) => {
+            return {
+              id: data.id,
+              value: data.val,
+              peopleTypesId: data.pTId,
+              resourceTypesId: data.rTId,
+            } as IPeopleReq;
+          }),
+          buildingTypes: response.data!.buildingTypes.map((data) => {
+            return {
+              id: data.id,
+              name: data.na,
+              factor: data.fa,
+              time: data.ti,
+            } as IBuildingType;
+          }),
+          buildingGifts: response.data!.buildingGifts.map((data) => {
+            return {
+              id: data.id,
+              value: data.va,
+              buildingTypesId: data.bTId,
+              resourceTypesId: data.rTId,
+              peopleTypesId: data.pTId,
+            } as IBuildingGift;
+          }),
+          buildingReqs: response.data!.buildingReqs.map((data) => {
+            return {
+              id: data.id,
+              value: data.va,
+              buildingTypesId: data.bTId,
+              resourceTypesId: data.rTId,
+              peopleTypesId: data.pTId,
+            } as IBuildingReq;
+          }),
+        };
+        this.lastFetchTimestamp = Date.now();
+        return this.configCache;
+      })
+    );
+  }
+
+  private isCacheValid(): boolean {
+    const cacheExpirationTimestamp = this.lastFetchTimestamp! + this.cacheExpirationInMinutes * 60 * 1000;
+    return cacheExpirationTimestamp > Date.now();
+  }
+}

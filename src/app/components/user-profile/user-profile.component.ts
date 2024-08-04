@@ -1,8 +1,9 @@
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { IUser } from '../../shared/models/user.model';
-import { InfoButtonComponent } from '../info-button/info-button.component';
-import { UserService } from '../../shared/services/user.service';
+import { Component, effect } from '@angular/core';
+import { IUserConfigResponse, UserService } from '../../shared/services/user.service';
+import { StorageMap } from '@ngx-pwa/local-storage';
+import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
+import { IUSerData, IUserConfig, IUserScores } from '../../shared/models/user.model';
 
 @Component({
   selector: 'pr-user-profile',
@@ -12,26 +13,33 @@ import { UserService } from '../../shared/services/user.service';
   styleUrl: './user-profile.component.scss',
 })
 export class UserProfileComponent {
-  user: IUser = {
-    id: 0,
-    name: 'amin',
-    image: '',
-    prefix: 'overlord',
-    telegramId: '',
-    username: 'balrug',
-    coordinate: '',
-    level: 5,
-    rank: 100,
-    scores: {
-      total: 0,
-      attack: 0,
-      defense: 0,
-    },
-  };
+  // data?: IUserConfigResponse;
 
-  constructor(private userService: UserService) {}
+  userSignal: IUSerData | null = null;
+  scoresSignal: IUserScores | null = null;
+  configSignal: IUserConfig | null = null;
+
+  constructor(private userService: UserService, private storage: StorageMap) {
+    //signals
+    effect(() => {
+      this.userSignal = this.userService.userSignal();
+      this.scoresSignal = this.userService.scoresSignal();
+      this.configSignal = this.userService.configSignal();
+    });
+  }
 
   ngOnInit(): void {
-    this.userService.getUser().subscribe((user: IUser) => (this.user = user));
+    //call to ensure at least one component fetch config for signal process
+    this.userService.getUserConfig().subscribe(() => {});
+  }
+
+  getRank() {
+    const rank = this.scoresSignal?.rank || 100000;
+    return rank >= 10000 ? '+100,000' : rank;
+  }
+
+  getTotal() {
+    if (this.scoresSignal) return (this.scoresSignal.attack / this.scoresSignal.defense) * 100;
+    else return 0;
   }
 }

@@ -9,6 +9,10 @@
       align-items: center;
       gap: $gap;
 
+      & * {
+        text-shadow: $shadow-text;
+      }
+
       & > i {
         padding: 0.3rem 0.2rem;
       }
@@ -21,7 +25,7 @@
     gap: 1.25%;
 
     overflow: hidden;
-    transition: all 2* $translation-time;
+    transition: all 2 * $translation-time;
 
     & > span {
       display: flex;
@@ -29,6 +33,7 @@
       justify-content: space-evenly;
       background-color: $highlight-color-transparent;
       border-radius: $border-radius;
+      box-shadow: $shadow-card;
 
       & > img {
         width: 30%;

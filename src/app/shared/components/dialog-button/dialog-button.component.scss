@@ -1,0 +1,22 @@
+@import '../../../../assets/scss/variables';
+
+.pr-dialog-button {
+  ::ng-deep .p-button {
+    padding: 0.75rem 1.5rem;
+    color: #fff;
+    background-color: #675488;
+    border-radius: 1.75rem;
+    border-image: url(/assets/other/btn-border.png) 30 / 30px round;
+    transition: filter 0.1s;
+    gap: 5px;
+
+    &:active {
+      filter: brightness(0.8);
+    }
+  }
+
+  ::ng-deep .p-button-label {
+    font-family: $font-family-button;
+    font-size: $font-size-base;
+  }
+}

@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, effect } from '@angular/core';
 import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
+import { ResourceService } from '../../shared/services/resource.service';
 
 @Component({
   selector: 'pr-balance',
@@ -12,5 +13,11 @@ import { CompactNumberPipe } from '../../shared/pipes/compact-number.pipe';
 export class BalanceComponent {
   @Input() balance: number = 0;
 
+  constructor(private resourceService: ResourceService) {
+    effect(() => {
+      this.balance = this.resourceService.coinSignal()?.amount || 0;
+    });
+  }
 
+  ngOnInit(): void {}
 }

@@ -10,19 +10,19 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-stone.png" />
         <div>
-          <small>Stone per hour: +10.00 K</small>
+          <small>Stone per hour: +{{ generalService.formatProductionRate(stone?.rate || 1) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>180.1K</h4>
+            <h4>{{ stoneProduction }}</h4>
             <p>of</p>
-            <h4>200k</h4>
+            <h4>{{ generalService.formatProductionRate(stone?.maximum || 1) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <p-button id="button-green" label="Buy" />
-        <p-button id="button-red" label="Sell" />
+        <pr-green-button label="Buy" (onClicked)="trade('buy', 'stone')" />
+        <pr-red-button label="Sell" (onClicked)="trade('sell', 'stone')" />
       </div>
       <pr-info-button />
     </div>
@@ -32,19 +32,19 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-wood.png" />
         <div>
-          <small>Wood per hour: +10.00 K</small>
+          <small>Wood per hour: +{{ generalService.formatProductionRate(wood?.rate || 1) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>180.1K</h4>
+            <h4>{{ woodProduction }}</h4>
             <p>of</p>
-            <h4>200k</h4>
+            <h4>{{ generalService.formatProductionRate(wood?.maximum || 1) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <p-button id="button-green" label="Buy" />
-        <p-button id="button-red" label="Sell" />
+        <pr-green-button label="Buy" (onClicked)="trade('buy', 'wood')" />
+        <pr-red-button label="Sell" (onClicked)="trade('sell', 'wood')" />
       </div>
       <pr-info-button />
     </div>
@@ -54,19 +54,19 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-food.png" />
         <div>
-          <small>Wheat per hour: +10.00 K</small>
+          <small>Food per hour: +{{ generalService.formatProductionRate(food?.rate || 1) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>180.1K</h4>
+            <h4>{{ foodProduction }}</h4>
             <p>of</p>
-            <h4>200k</h4>
+            <h4>{{ generalService.formatProductionRate(food?.maximum || 1) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <p-button id="button-green" label="Buy" />
-        <p-button id="button-red" label="Sell" />
+        <pr-green-button label="Buy" (onClicked)="trade('buy', 'food')" />
+        <pr-red-button label="Sell" (onClicked)="trade('buy', 'food')" />
       </div>
       <pr-info-button />
     </div>
@@ -76,21 +76,23 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-iron.png" />
         <div>
-          <small>Iron per hour: +10.00 K</small>
+          <small>Iron per hour: +{{ generalService.formatProductionRate(iron?.rate || 1) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>180.1K</h4>
+            <h4>{{ ironProduction }}</h4>
             <p>of</p>
-            <h4>200k</h4>
+            <h4>{{ generalService.formatProductionRate(iron?.maximum || 1) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <p-button id="button-green" label="Buy" />
-        <p-button id="button-red" label="Sell" />
+        <pr-green-button label="Buy" (onClicked)="trade('sell', 'iron')" />
+        <pr-red-button label="Sell" (onClicked)="trade('sell', 'iron')" />
       </div>
       <pr-info-button />
     </div>
   </section>
+
+  <pr-trade-dialog [visible]="true" resourceType="stone" />
 </section>

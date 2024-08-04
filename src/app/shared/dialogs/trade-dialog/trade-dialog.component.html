@@ -1,0 +1,63 @@
+<pr-base-dialog [(visible)]="visible" [image]="'assets/dialogs/trade/' + resourceType + '.jpg'" (onShow)="onShow()">
+  <div class="pr-trade-dialog">
+    <h3>{{ mode | titlecase }} {{ resourceType | titlecase }}</h3>
+    <small>
+      How many {{ resourceType }} buckets would you like to buy? Each bucket contains 250 units of {{ resourceType }}.
+    </small>
+    <div class="pr-trade-dialog--input">
+      <p>Buckets:</p>
+      <p-inputNumber inputId="minmax" [min]="1" [max]="max" [(ngModel)]="buckets" (ngModelChange)="calcPrice()" />
+      <pr-dialog-button
+        [label]="'+' + generalService.formatProductionRate(addButtonBucketSize, 0)"
+        (onClicked)="bucketClicked('normal')"
+      />
+      <pr-dialog-button label="Max" (onClicked)="bucketClicked('max')" />
+    </div>
+    <br />
+
+    <!-- current  -->
+    <p-divider align="center">
+      <h3>Current Resource</h3>
+    </p-divider>
+    <div class="pr-trade-dialog--current">
+      <small>Coin: {{ generalService.formatProductionRate(coinSignal?.amount || 0) }}</small>
+      <small
+        >{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(targetResource?.amount || 0) }}</small
+      >
+    </div>
+
+    <!-- price  -->
+    <p-divider align="center">
+      <h3>Price</h3>
+    </p-divider>
+    <div class="pr-trade-dialog--price">
+      <small
+        >{{ resourceType | titlecase }} price per unit: {{ mode === 'buy' ? 'increased' : 'decreased' }} from
+        {{ prices.initial }} to {{ prices.end }}</small
+      >
+    </div>
+
+    <!-- estimate  -->
+    <p-divider align="center">
+      <h3>Estimate</h3>
+    </p-divider>
+    <div class="pr-trade-dialog--estimate">
+      <div>
+        <small>Requires:</small>
+        <small>Coin: 100</small>
+        <small>Commission: 2%</small>
+      </div>
+      <div>
+        <small>Receives:</small>
+        <small>{{ resourceType | titlecase }}: 1000 ± 10</small>
+      </div>
+    </div>
+
+    <br />
+    <!-- control -->
+    <div class="pr-trade-dialog--control">
+      <pr-dialog-button label="Close" (onClicked)="visible = false" />
+      <pr-green-button label="Send" (onClicked)="sendTrade()" />
+    </div>
+  </div>
+</pr-base-dialog>

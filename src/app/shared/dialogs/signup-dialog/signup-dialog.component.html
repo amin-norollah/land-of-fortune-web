@@ -1,0 +1,86 @@
+<pr-base-dialog [(visible)]="visible" [height]="height" [closable]="closable">
+  <div class="pr-signup-dialog">
+    <p-stepper>
+      <!-- step 1  -->
+      <p-stepperPanel>
+        <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
+          <div class="pr-signup-dialog-step">
+            <h2>Avatar</h2>
+            <p>Select an Avatar</p>
+            <div class="pr-signup-dialog-items">
+              @for (avatar of avatars; track $index) {
+              <div class="item" (click)="selectAvatar(avatar)">
+                <img [src]="avatar.img" />
+                @if(avatar.id === selectedAvatar){
+                <div class="item-selected"><i class="pi pi-check"></i></div>
+                }
+              </div>
+              }
+            </div>
+          </div>
+          <div class="pr-signup-dialog-control">
+            <pr-dialog-button label="Next" [loading]="buttonLoading" (onClicked)="nextCallback.emit()" /></div
+        ></ng-template>
+      </p-stepperPanel>
+
+      <!-- step 2  -->
+      <p-stepperPanel>
+        <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
+          <div class="pr-signup-dialog-step">
+            <h2>Prefix</h2>
+            <p>Select a prefix for your account or use the default</p>
+            <div class="pr-signup-dialog-prefix">
+              <div *ngFor="let prefix of userPrefix" class="field-checkbox">
+                <p-radioButton name="prefix" [value]="prefix" [(ngModel)]="selectedPrefix" />
+                <label [for]="prefix" class="ml-2">
+                  {{ prefix | titlecase }}
+                </label>
+              </div>
+            </div>
+            <br />
+            <br />
+            <h2>Language</h2>
+            <p>Select the language you would like to use</p>
+            <div class="pr-signup-dialog-language">
+              <div *ngFor="let lang of languages" class="field-checkbox">
+                <p-radioButton name="lang" [value]="lang.id" [(ngModel)]="selectedLanguage" />
+                <label [for]="lang.name" class="ml-2">
+                  {{ lang.name | titlecase }}
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="pr-signup-dialog-control">
+            <pr-dialog-button label="Next" [loading]="buttonLoading" (onClicked)="nextCallback.emit()" />
+          </div>
+        </ng-template>
+      </p-stepperPanel>
+
+      <!-- step 3  -->
+      <p-stepperPanel>
+        <ng-template pTemplate="content" let-prevCallback="prevCallback" let-index="index">
+          <div class="pr-signup-dialog-step">
+            <h3>Welcome to the Land of Fortune!</h3>
+            <br />
+            <p>
+              <strong>Play the game actively</strong> - you can play actively by gathering resources, upgrading your
+              village, and even raiding other players to collect their resources and coins.
+            </p>
+            <p-divider align="center">
+              <b>OR</b>
+            </p-divider>
+            <p>
+              <strong>Check the game daily</strong> - If you prefer a more passive approach, you can simply log in daily
+              to claim your coins and complete any available tasks to earn more.
+            </p>
+            <br />
+            <p>We respect whichever choice you make, and we appreciate your support.</p>
+          </div>
+          <div class="pr-signup-dialog-control">
+            <pr-dialog-button label="Create your account" [loading]="buttonLoading" (onClicked)="applyConfig()" />
+          </div>
+        </ng-template>
+      </p-stepperPanel>
+    </p-stepper>
+  </div>
+</pr-base-dialog>

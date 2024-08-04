@@ -1,8 +1,14 @@
 <div class="pr-farming">
-  <div class="pr-farming--progress" [style.width]="progress + '%'"></div>
+  <div class="pr-farming--progress">
+    <div class="pr-farming--progress-container" [style.width]="progress + '%'">
+      <div></div>
+    </div>
+  </div>
 
   <div class="pr-farming--value">
-    <h3>{{ value | number : '1.2-2' }}</h3>
-    <h3>Coin</h3>
+    <div>
+      <h3>{{ value | number : '1.2-2' }}</h3>
+      <h3>Coin</h3>
+    </div>
   </div>
 </div>

@@ -27,9 +27,11 @@ export class WorldComponent {
     this.targetCoordinate = null;
 
     //user location
-    this.userService.getUser().subscribe((user) => {
-      const temp = user.coordinate.split(',');
-      this.targetCoordinate = { x: +temp[0], y: +temp[1] };
+    this.userService.getUserConfig().subscribe((user) => {
+      //todo:
+      // const temp = user.coordinate.split(',');
+      // this.targetCoordinate = { x: +temp[0], y: +temp[1] };
     });
   }
 }
+``

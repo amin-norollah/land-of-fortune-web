@@ -3,9 +3,11 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { BalanceComponent } from '../../../components/balance/balance.component';
 import { FarmingContainerComponent } from '../../../components/farming-container/farming-container.component';
 import { ButtonModule } from 'primeng/button';
-import { InfoButtonComponent } from '../../../components/info-button/info-button.component';
 import { UserProfileComponent } from '../../../components/user-profile/user-profile.component';
 import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
+import { InfoButtonComponent } from '../../../shared/components/info-button/info-button.component';
+import { ResourceService } from '../../../shared/services/resource.service';
+import { BorderButtonComponent } from '../../../shared/components/border-button/border-button.component';
 
 @Component({
   selector: 'pr-overview',
@@ -17,6 +19,7 @@ import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
     ButtonModule,
     InfoButtonComponent,
     UserProfileComponent,
+    BorderButtonComponent,
   ],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
@@ -26,6 +29,10 @@ export class OverviewComponent {
   @ViewChild('reCoinSub', { static: true }) reCoinSub!: ElementRef;
   centerX: number = 0;
   imageRotation = 'rotate(0)';
+
+  claimable: boolean = false;
+
+  constructor(private resourceService: ResourceService) {}
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -79,5 +86,12 @@ export class OverviewComponent {
         this.isHandleClickExecuted = false;
       }, 150);
     }
+  }
+
+  /**
+   *
+   */
+  claimCoins() {
+    this.resourceService.claimCoins().subscribe((res) => {});
   }
 }

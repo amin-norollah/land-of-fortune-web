@@ -6,13 +6,15 @@ $back-color-2: #1f1d1f;
 $back-color-3: #26282b;
 
 $highlight-color: #26282b;
-$highlight-color-transparent: #0000007c;
+$highlight-color-transparent: rgba(0, 0, 0, 0.9);
 $highlight-color-transparent-2: #000000b2;
 $highlight-color-transparent-3: #343a6373;
 
 // Text colors
 $text-color: #d4cdc8;
-$text-color-2: #857e97;
+$text-color-2: #b49fe7;
+$text-color-3: #5d3c97;
+$text-color-4: #b488ff;
 $text-color-gold: #ffa600;
 $link-color: $color-secondary;
 $link-hover-color: lighten($color-secondary, 5%);
@@ -26,11 +28,12 @@ $color-info: #17a2b8;
 // Typography
 $font-family: 'Roboto', tahoma, sans-serif;
 $font-family-title: 'play', tahoma, sans-serif;
+$font-family-button: 'Open Sans', tahoma, sans-serif;
 $font-size-base: 0.9rem;
 $line-height-base: 1.5;
 
 // Border
-$border-radius: 1vh;
+$border-radius: 0.75vh;
 $border-width: 1px;
 $border-color: #3c3c46;
 
@@ -45,6 +48,10 @@ $z-index-5: 25;
 // Animation
 $translation-time: 0.25s;
 
+// card shadow
+// $shadow-card: inset 3px 3px 2px -2px $text-color-4, inset -3px -3px 2px -2px black;
+$shadow-card: inset 0px 4px 4px -3px #b08deb, inset 0px -6px 3px -2px black;
+$shadow-text: 1px 1px 1px black;
+
 //gap
 $gap: 1vh;
-

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
-import { InfoDialogComponent } from '../../shared/dialogs/info-dialog/info-dialog.component';
+import { InfoDialogComponent } from '../../dialogs/info-dialog/info-dialog.component';
 
 @Component({
   selector: 'pr-info-button',

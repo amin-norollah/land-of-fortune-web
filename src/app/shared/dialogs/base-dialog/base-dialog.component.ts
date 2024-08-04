@@ -2,11 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
+import { ImageBorderComponent } from '../../components/img-border/img-border.component';
 
 @Component({
   selector: 'pr-base-dialog',
   standalone: true,
-  imports: [CommonModule, DialogModule, ButtonModule],
+  imports: [CommonModule, DialogModule, ButtonModule, ImageBorderComponent],
   templateUrl: './base-dialog.component.html',
   styleUrl: './base-dialog.component.scss',
 })
@@ -22,21 +23,20 @@ export class BaseDialogComponent {
     this.visibleChange.emit(value);
   }
   @Output() visibleChange = new EventEmitter<boolean>();
+  @Output() onShow = new EventEmitter<void>();
 
-  @Input() colors: string[] = [];
+  @Input() height: string = '80%';
+  @Input() closable: boolean = true;
   @Input() image: string = '';
 
   backgroundColor: string = '#6c2874';
   backgroundImage: string = 'radial-gradient(circle farthest-corner at 15% 30%, #6c2874 0%, #132b35 100%)';
 
-  ngOnInit(): void {
-    if (this.colors.length === 2) {
-      this.backgroundColor = this.colors[0];
-      this.backgroundImage = `radial-gradient(circle farthest-corner at 15% 30%, ${this.colors[0]} 0%,  ${this.colors[1]} 100%)`;
-    }
-  }
+  ngOnInit(): void {}
 
-  onShow() {}
+  onShown() {
+    this.onShow.emit();
+  }
 
   onHide() {
     this.visibleChange.emit(false);

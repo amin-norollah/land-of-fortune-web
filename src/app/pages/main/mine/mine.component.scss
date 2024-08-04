@@ -16,6 +16,10 @@
     grid-template-rows: 1fr 1fr;
     gap: $gap;
 
+    & h4 {
+      text-shadow: none;
+    }
+
     &-card {
       display: flex;
       flex-direction: column;

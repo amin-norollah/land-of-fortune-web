@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="22px" height="22px" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
 viewBox="0 0 22 22">
  <g>
-  <rect style="fill:#fff" transform="matrix(0.601718 -0.601718 0.601718 0.601718 0.470103 2.87671)" width="3" height="31" rx="2.35" ry="2.35"/>
-  <rect style="fill:#fff" transform="matrix(-0.601718 -0.601718 -0.601718 0.601718 20.9289 2.87671)" width="3" height="31" rx="2.35" ry="2.35"/>
+  <rect style="fill:black" transform="matrix(0.601718 -0.601718 0.601718 0.601718 0.470103 2.87671)" width="3" height="31" rx="2.35" ry="2.35"/>
+  <rect style="fill:black" transform="matrix(-0.601718 -0.601718 -0.601718 0.601718 20.9289 2.87671)" width="3" height="31" rx="2.35" ry="2.35"/>
  </g>
 </svg>

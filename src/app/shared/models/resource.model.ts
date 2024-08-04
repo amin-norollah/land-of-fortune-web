@@ -1,7 +1,24 @@
-export interface IResources {
-  coin: number;
-  wood: number;
-  iron: number;
-  stone: number;
-  wheat: number;
+export type ResourceFixTypes = 'coin' | 'wood' | 'stone' | 'iron' | 'food';
+
+export interface IResource {
+  id: number;
+  amount: number;
+  rate: number;
+  maximum: number;
+  price: number;
+  updatedAt: Date;
+  usersId: string;
+  resourceTypesId: number;
+  resourceTypesName: string;
+}
+
+export interface ICreateTrade {
+  type: string;
+  resourceId: number;
+  numBuckets: number;
+}
+
+export interface IResponseTrade {
+  coin: IResource;
+  target: IResource;
 }

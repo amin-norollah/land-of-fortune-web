@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
-import { InfoButtonComponent } from '../../../components/info-button/info-button.component';
 import { InputTextModule } from 'primeng/inputtext';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MessagesModule } from 'primeng/messages';
 import { IFriends } from '../../../shared/models/friends.model';
 import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
+import { InfoButtonComponent } from '../../../shared/components/info-button/info-button.component';
 
 @Component({
   selector: 'pr-friends',

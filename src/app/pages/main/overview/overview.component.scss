@@ -2,7 +2,7 @@
 
 .pr-overview {
   display: grid;
-  grid-template-rows: 16vh 16vh 19vh 1fr;
+  grid-template-rows: 16vh 16vh 25vh 1fr;
   gap: $gap;
   height: 100%;
 
@@ -17,17 +17,8 @@
     position: relative;
     height: 100%;
 
-    &-farm {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: $gap;
+    & > pr-farming-container {
       width: 90%;
-      margin-top: 0.5rem;
-
-      & > pr-farming-container {
-        width: 100%;
-      }
     }
 
     &-button {
@@ -38,6 +29,10 @@
       & > img {
         height: 1.75rem;
       }
+
+      & > p {
+        color: white;
+      }
     }
   }
 }
@@ -45,6 +40,6 @@
 /* small mobile */
 @media (min-aspect-ratio: 1/2) {
   .pr-overview {
-    grid-template-rows: 20vh 17.5vh 19vh 1fr;
+    grid-template-rows: 20vh 17.5vh 29vh 1fr;
   }
 }

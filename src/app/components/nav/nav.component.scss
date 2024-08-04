@@ -21,7 +21,7 @@
     }
   }
   .active {
-    background-color: $highlight-color-transparent;
+    background-color: $highlight-color-transparent-3;
 
     & > h4 {
       color: $color-primary;
@@ -37,7 +37,7 @@
 
     & > img {
       position: absolute;
-      bottom: 1.75vh;
+      bottom: 3vh;
       width: 100%;
       z-index: $z-index-1;
     }

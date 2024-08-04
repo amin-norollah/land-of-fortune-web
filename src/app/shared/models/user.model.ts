@@ -1,20 +1,41 @@
 export type UserPrefix = 'king' | 'queen' | 'monarch' | 'overlord';
 
-export interface IUser {
-  id: number;
+export interface ILoginToken {
+  new: boolean;
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface IUSerData {
   name: string;
-  image: string;
-  prefix: UserPrefix;
-  telegramId: string;
   username: string;
   coordinate: string;
-  rank: number;
-  level: number;
-  scores: IUserScores;
 }
 
 export interface IUserScores {
-  total: number;
+  rank: number;
   attack: number;
   defense: number;
+}
+
+export interface IUserConfig {
+  id: number;
+  prefix: UserPrefix;
+  image: string;
+  level: number;
+  lang: string;
+  usersId: string;
+}
+
+export interface IDecodedToken {
+  sub: string;
+  username: string;
+  iat: number;
+  exp: number;
+}
+
+export interface IUpdateUserConfig {
+  prefix: UserPrefix;
+  image: string;
+  lang: string;
 }

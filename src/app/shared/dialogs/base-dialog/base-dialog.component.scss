@@ -2,37 +2,23 @@
 
 .pr-dialog {
   height: 100%;
-  border-radius: $border-radius $border-radius 0 0;
-  background-color: #120916;
+  border-radius: $border-radius;
+  background-color: #f1c998;
   position: relative;
+  border-image: url('/assets/other/dialog-border.png') 40 / 40px round;
+  padding: 1.5rem;
 
   &--close {
     position: absolute;
-    top: 1vh;
+    top: 1.15vh;
     right: 1vh;
-    height: 1.5vh;
-    width: 1.5vh;
+    height: 1vh;
+    width: 1vh;
     z-index: $z-index-2;
   }
 
-  &--image {
-    position: relative;
-    height: 25vh;
-    overflow: hidden;
-    border-radius: $border-radius $border-radius 0 0;
-
-    & > img {
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 100%;
-      width: 100%;
-      object-fit: cover;
-    }
-  }
-
   &--body {
-    padding: 3vh 1.75vh 2.5vh 1.75vh;
+    height: 100%;
+    padding: 1rem 0.5rem;
   }
 }

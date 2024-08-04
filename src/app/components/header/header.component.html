@@ -14,43 +14,43 @@
 
 <section class="pr-header--resource" [style.height]="show ? '2.3rem' : '0'">
   <!-- wood -->
-  <span pTooltip="Hourly wood production rate" tooltipPosition="right" hideDelay="1300">
+  <span pTooltip="Hourly wood production rate" tooltipPosition="right" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-wood.png" />
     <div>
       <small>Per hour</small>
-      <h4>+150.1K</h4>
+      <h4>+{{getResourceProduction('wood')}}</h4>
     </div>
   </span>
   <!-- food -->
-  <span pTooltip="Hourly food production rate" tooltipPosition="bottom" hideDelay="1300">
+  <span pTooltip="Hourly food production rate" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-food.png" />
     <div>
       <small>Per hour</small>
-      <h4>+1.33M</h4>
+      <h4>+{{getResourceProduction('food')}}</h4>
     </div>
   </span>
   <!-- stone -->
-  <span pTooltip="Hourly stone production rate" tooltipPosition="bottom" hideDelay="1300">
+  <span pTooltip="Hourly stone production rate" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-stone.png" />
     <div>
       <small>Per hour</small>
-      <h4>+100</h4>
+      <h4>+{{getResourceProduction('stone')}}</h4>
     </div>
   </span>
   <!-- iron -->
-  <span pTooltip="Hourly iron manufacturing rate" tooltipPosition="bottom" hideDelay="1300">
+  <span pTooltip="Hourly iron manufacturing rate" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-iron.png" />
     <div>
       <small>Per hour</small>
-      <h4>+93.4M</h4>
+      <h4>+{{getResourceProduction('iron')}}</h4>
     </div>
   </span>
   <!-- coin -->
-  <span pTooltip="Hourly coin generation rate" tooltipPosition="left" hideDelay="1300">
+  <span pTooltip="Hourly coin generation rate" tooltipPosition="left" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-coin.png" />
     <div>
       <small>Per hour</small>
-      <h4>+100</h4>
+      <h4>+{{getResourceProduction('coin')}}</h4>
     </div>
   </span>
 </section>

@@ -38,7 +38,8 @@
       gap: calc($gap/2);
       background-color: $highlight-color-transparent;
       border-radius: $border-radius;
-      padding: 0.5vh 0.5vh 0.5vh 2.5vh;
+      box-shadow: $shadow-card;
+      padding: 0.5vh 0.5vh 0.5vh 3.5vh;
       width: 100%;
       position: relative;
 

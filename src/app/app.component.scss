@@ -2,7 +2,7 @@
 
 .pr {
   height: 100%;
-  padding: 0.3rem 1.2rem;
+  // padding: 0.3rem 1.2rem;
 }
 
 /////////////////////////////////////////////
@@ -41,11 +41,61 @@
   padding: 0.5rem;
   width: 100%;
   border-radius: calc($border-radius / 2);
-  background-color: $back-color-1;
+  background-color: $text-color-2;
 }
 
 ::ng-deep .p-dialog {
   display: block;
+
+  & h2,
+  & h3 {
+    color: $text-color-3;
+    font-weight: bold;
+    text-shadow: none;
+  }
+
+  & p,
+  & label {
+    color: #3a2609;
+    font-family: $font-family;
+  }
+
+  & p {
+    font-size: $font-size-base;
+  }
+
+  & small {
+    color: #7e643f;
+    font-size: 0.7 * $font-size-base;
+  }
+
+  & label {
+    font-size: 0.8 * $font-size-base;
+  }
+
+  & strong {
+    color: $text-color-3;
+  }
+
+  ::ng-deep .p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
+    background-color: #644900;
+  }
+
+  ::ng-deep .p-stepper .p-stepper-header.p-highlight .p-stepper-number {
+    background: #eba020b4;
+    color: #502204;
+  }
+
+  ::ng-deep .p-inputtext {
+    text-align: center;
+    font-size: $font-size-base;
+    background-color: #f1c998;
+    border-image: url('/assets/other/img-border.png') 40 / 40px round;
+  }
+
+  ::ng-deep .p-divider {
+    width: 300px;
+  }
 }
 
 ::ng-deep .p-tabmenu-nav {
@@ -54,4 +104,27 @@
 
 ::ng-deep .p-tabmenu .p-tabmenu-nav {
   border: none;
+}
+
+::ng-deep .p-component {
+  font-family: $font-family-title;
+  font-weight: bold;
+}
+
+::ng-deep .p-divider {
+  width: 50%;
+}
+
+::ng-deep .p-stepper {
+  width: 100%;
+}
+::ng-deep .p-stepper .p-stepper-panels {
+  background: transparent;
+  height: 100%;
+  width: 100%;
+}
+
+::ng-deep .p-divider .p-divider-content {
+  background-color: #f1c998;
+  padding: 0.5rem;
 }

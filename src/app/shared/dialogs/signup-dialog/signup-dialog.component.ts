@@ -1,0 +1,171 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { BaseDialogComponent } from '../base-dialog/base-dialog.component';
+import { IUpdateUserConfig, UserPrefix } from '../../models/user.model';
+import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
+import { RadioButtonModule } from 'primeng/radiobutton';
+import { CommonModule, TitleCasePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { StepperModule } from 'primeng/stepper';
+import { DividerModule } from 'primeng/divider';
+
+@Component({
+  selector: 'pr-signup-dialog',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    TitleCasePipe,
+    BaseDialogComponent,
+    DialogButtonComponent,
+    RadioButtonModule,
+    StepperModule,
+    DividerModule,
+  ],
+  templateUrl: './signup-dialog.component.html',
+  styleUrl: './signup-dialog.component.scss',
+})
+export class SignupDialogComponent {
+  private _visible = false;
+  @Input()
+  get visible(): boolean {
+    return this._visible;
+  }
+
+  set visible(value: boolean) {
+    this._visible = value;
+    this.visibleChange.emit(value);
+  }
+
+  @Input() height: string = '80%';
+  @Input() buttonLoading: boolean = false;
+  @Input() closable: boolean = false;
+  @Output() visibleChange = new EventEmitter<boolean>();
+  @Output() userConfigChange = new EventEmitter<IUpdateUserConfig>();
+
+  //prefixes
+  userPrefix: UserPrefix[] = ['king', 'queen', 'monarch', 'overlord'];
+  selectedPrefix: UserPrefix = 'king';
+
+  //languages
+  languages: { id: string; name: string }[] = [
+    {
+      id: 'en',
+      name: 'English',
+    },
+    {
+      id: 'es',
+      name: 'Spanish',
+    },
+    {
+      id: 'pt',
+      name: 'Portuguese',
+    },
+    {
+      id: 'ru',
+      name: 'Russian',
+    },
+    {
+      id: 'fr',
+      name: 'French',
+    },
+    {
+      id: 'sv',
+      name: 'Swedish',
+    },
+    {
+      id: 'de',
+      name: 'German',
+    },
+    {
+      id: 'zh',
+      name: 'Chinese',
+    },
+    {
+      id: 'ja',
+      name: 'Japanese',
+    },
+    {
+      id: 'hi',
+      name: 'Hindi',
+    },
+    {
+      id: 'ar',
+      name: 'Arabic',
+    },
+    {
+      id: 'fa',
+      name: 'Persian',
+    },
+  ];
+  selectedLanguage: string = 'en';
+
+  //avatars
+  selectedAvatar = Math.ceil(Math.random() * 12);
+  avatars: { id: number; img: string }[] = [
+    /////////
+    {
+      id: 1,
+      img: 'assets/avatars/signup/m-1.jpg',
+    },
+    {
+      id: 2,
+      img: 'assets/avatars/signup/m-2.jpg',
+    },
+    {
+      id: 7,
+      img: 'assets/avatars/signup/w-1.jpg',
+    },
+    {
+      id: 8,
+      img: 'assets/avatars/signup/w-2.jpg',
+    },
+    /////////
+    {
+      id: 3,
+      img: 'assets/avatars/signup/m-3.jpg',
+    },
+    {
+      id: 4,
+      img: 'assets/avatars/signup/m-4.jpg',
+    },
+    {
+      id: 9,
+      img: 'assets/avatars/signup/w-3.jpg',
+    },
+    {
+      id: 10,
+      img: 'assets/avatars/signup/w-4.jpg',
+    },
+    /////////
+    {
+      id: 5,
+      img: 'assets/avatars/signup/m-5.jpg',
+    },
+    {
+      id: 6,
+      img: 'assets/avatars/signup/m-6.jpg',
+    },
+    {
+      id: 11,
+      img: 'assets/avatars/signup/w-5.jpg',
+    },
+    {
+      id: 12,
+      img: 'assets/avatars/signup/w-6.jpg',
+    },
+  ];
+
+  selectAvatar(avatar: { id: number; img: string }) {
+    this.selectedAvatar = avatar.id;
+  }
+
+  applyConfig() {
+    const image = this.avatars.find((x) => x.id === this.selectedAvatar)?.img || this.avatars[0].img;
+    this.userConfigChange.emit({
+      prefix: this.selectedPrefix,
+      image: image,
+      lang: this.selectedLanguage,
+    });
+    this.visible = false;
+  }
+}

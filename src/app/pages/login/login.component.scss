@@ -1,0 +1,72 @@
+@import '../../../assets/scss/variables';
+
+.pr-login {
+  position: relative;
+  background-image: url('/assets/imgs/login.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+
+  &-logo {
+    position: absolute;
+    top: 2rem;
+
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    z-index: 1102;
+    pointer-events: none;
+
+    & > img {
+      height: auto;
+    }
+  }
+
+  &-social {
+    position: fixed;
+    bottom: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+
+    & > p {
+      background-color: $back-color-1;
+      padding: 5px 1rem;
+      border-radius: 50px;
+    }
+  }
+
+  &-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+
+    & > h3 {
+      width: 80%;
+      text-align: center;
+      color: $text-color-gold;
+      background-color: $back-color-1;
+      padding: 5px 1rem;
+      border-radius: $border-radius;
+    }
+  }
+}
+
+@media (max-height: 700px) {
+  .pr-login-logo {
+    top: 1rem;
+
+    > img {
+      height: 16vh;
+    }
+  }
+}
