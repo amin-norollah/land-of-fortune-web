@@ -1,63 +1,143 @@
-<pr-base-dialog [(visible)]="visible" [image]="'assets/dialogs/trade/' + resourceType + '.jpg'" (onShow)="onShow()">
+<pr-base-dialog
+  [(visible)]="visible"
+  [image]="'assets/dialogs/trade/' + resourceType + '.jpg'"
+  height="100%"
+  (onShow)="onShow()"
+>
   <div class="pr-trade-dialog">
     <h3>{{ mode | titlecase }} {{ resourceType | titlecase }}</h3>
-    <small>
-      How many {{ resourceType }} buckets would you like to buy? Each bucket contains 250 units of {{ resourceType }}.
-    </small>
+    <small> How many {{ resourceType }} buckets would you like to buy? </small>
+    <small>Each bucket contains 250 units of {{ resourceType }}.</small>
+
+    <!-- inputs -->
     <div class="pr-trade-dialog--input">
-      <p>Buckets:</p>
-      <p-inputNumber inputId="minmax" [min]="1" [max]="max" [(ngModel)]="buckets" (ngModelChange)="calcPrice()" />
+      <p-inputNumber inputId="minmax" [min]="1" [max]="max" [(ngModel)]="trade.buckets" (ngModelChange)="calcTrade()" />
+
       <pr-dialog-button
         [label]="'+' + generalService.formatProductionRate(addButtonBucketSize, 0)"
         (onClicked)="bucketClicked('normal')"
       />
       <pr-dialog-button label="Max" (onClicked)="bucketClicked('max')" />
     </div>
-    <br />
 
     <!-- current  -->
     <p-divider align="center">
-      <h3>Current Resource</h3>
+      <h4>Current Resources</h4>
     </p-divider>
     <div class="pr-trade-dialog--current">
-      <small>Coin: {{ generalService.formatProductionRate(coinSignal?.amount || 0) }}</small>
-      <small
-        >{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(targetResource?.amount || 0) }}</small
-      >
+      <span>
+        <img src="assets/icons/h-coin.png" height="20px" />
+        <small>{{ generalService.formatProductionRate(coinSignal?.amount || 0) }}</small>
+      </span>
+      <span>
+        <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" height="20px" />
+        <small
+          >{{ generalService.formatProductionRate(targetResource?.amount || 0) }}/
+          {{ generalService.formatProductionRate(targetResource?.maximum || 0) }}</small
+        >
+      </span>
     </div>
 
     <!-- price  -->
     <p-divider align="center">
-      <h3>Price</h3>
+      <h4>Price</h4>
     </p-divider>
     <div class="pr-trade-dialog--price">
+      @if(trade.prices.initial!==trade.prices.end){
+      <small>
+        {{ resourceType | titlecase }} price per unit: {{ mode === 'buy' ? 'increased' : 'decreased' }} from
+        {{ generalService.formatNumber(trade.prices.initial, 2, 3) }} to
+        {{ generalService.formatNumber(trade.prices.end, 2, 3) }} coins
+      </small>
+      <small>{{ resourceType | titlecase }} commission per unit: 0.02 coin</small>
+      }@else {
       <small
-        >{{ resourceType | titlecase }} price per unit: {{ mode === 'buy' ? 'increased' : 'decreased' }} from
-        {{ prices.initial }} to {{ prices.end }}</small
+        >{{ resourceType | titlecase }} price per unit:
+        {{ generalService.formatNumber(trade.prices.initial, 2, 3) }}</small
       >
+      }
     </div>
 
     <!-- estimate  -->
     <p-divider align="center">
-      <h3>Estimate</h3>
+      <h4>Estimate</h4>
     </p-divider>
+    @if(mode==='buy'){
     <div class="pr-trade-dialog--estimate">
+      <img src="assets/icons/down.png" width="30px" />
       <div>
-        <small>Requires:</small>
-        <small>Coin: 100</small>
-        <small>Commission: 2%</small>
-      </div>
-      <div>
-        <small>Receives:</small>
-        <small>{{ resourceType | titlecase }}: 1000 ± 10</small>
-      </div>
-    </div>
+        <h4>coin:</h4>
 
-    <br />
+        <span>
+          <img src="assets/icons/h-coin.png" height="20px" />
+          <small [ngClass]="{ red: !trade.coin.valid }">{{
+            generalService.formatProductionRate(trade.coin.value)
+          }}</small>
+        </span>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <h4>Receives:</h4>
+        <span>
+          <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" height="20px" />
+          @if(trade.target.value>0){
+          <small
+            >{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(trade.target.value) }} ±
+            {{ generalService.formatProductionRate(trade.target.value / 100, 0) }}</small
+          >
+          }@else {
+          <small>{{ resourceType | titlecase }}: 0</small>
+          }
+        </span>
+      </div>
+      <img src="assets/icons/up.png" width="30px" />
+    </div>
+    }@else {
+    <div class="pr-trade-dialog--estimate">
+      <img src="assets/icons/down.png" width="30px" />
+      <div>
+        <h4>coin:</h4>
+        <span>
+          <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" height="20px" />
+          @if(trade.target.value>0){
+          <small>{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(trade.target.value) }}</small>
+          }@else {
+          <small>{{ resourceType | titlecase }}: 0</small>
+          }
+        </span>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <h4>Receives:</h4>
+        <span>
+          <img src="assets/icons/h-coin.png" height="20px" />
+          <small [ngClass]="{ red: !trade.coin.valid }">{{
+            generalService.formatProductionRate(trade.coin.value)
+          }}</small>
+        </span>
+      </div>
+      <img src="assets/icons/up.png" width="30px" />
+    </div>
+    }
+
     <!-- control -->
     <div class="pr-trade-dialog--control">
       <pr-dialog-button label="Close" (onClicked)="visible = false" />
-      <pr-green-button label="Send" (onClicked)="sendTrade()" />
+      @if(mode==='buy'){
+      <pr-green-button
+        [label]="mode | titlecase"
+        (onClicked)="sendTrade()"
+        [loading]="isLoading"
+        [disabled]="!trade.valid"
+      />
+      }@else {
+      <pr-red-button
+        [label]="mode | titlecase"
+        (onClicked)="sendTrade()"
+        [loading]="isLoading"
+        [disabled]="!trade.valid"
+      />
+      }
     </div>
   </div>
 </pr-base-dialog>

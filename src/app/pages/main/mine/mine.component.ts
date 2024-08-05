@@ -21,7 +21,7 @@ import { TradeDialogComponent } from '../../../shared/dialogs/trade-dialog/trade
     FarmingContainerComponent,
     InfoButtonComponent,
     BalanceComponent,
-    TradeDialogComponent
+    TradeDialogComponent,
   ],
   templateUrl: './mine.component.html',
   styleUrl: './mine.component.scss',
@@ -37,6 +37,12 @@ export class MineComponent {
   ironProduction: string = '0';
   stoneProduction: string = '0';
   foodProduction: string = '0';
+
+  trade: { visible: boolean; mode: 'sell' | 'buy'; resourceType: ResourceFixTypes } = {
+    visible: false,
+    mode: 'buy',
+    resourceType: 'food',
+  };
 
   constructor(protected generalService: GeneralService, private resourceService: ResourceService) {
     //signals
@@ -118,9 +124,11 @@ export class MineComponent {
   }
 
   /**
-   * 
+   *
    */
-  trade(mode: 'sell' | 'buy', type: ResourceFixTypes) {
-
+  openTradingWindow(mode: 'sell' | 'buy', type: ResourceFixTypes) {
+    this.trade.mode = mode;
+    this.trade.resourceType = type;
+    this.trade.visible = true;
   }
 }

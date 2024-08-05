@@ -20,7 +20,7 @@
     position: relative;
 
     & > h4 {
-      margin-left: 0.5vh;
+      margin-left: 0.25rem;
     }
 
     &-scores {
@@ -39,15 +39,15 @@
       background-color: $highlight-color-transparent;
       border-radius: $border-radius;
       box-shadow: $shadow-card;
-      padding: 0.5vh 0.5vh 0.5vh 3.5vh;
+      padding: 0.25rem 0.25rem 0.25rem 1.75rem;
       width: 100%;
       position: relative;
 
       & > img {
         position: absolute;
-        top: 1.25vh;
-        left: 1vh;
-        height: 3.5vh;
+        top: 0.6rem;
+        left: 0.5rem;
+        height: 1.75rem;
       }
     }
   }

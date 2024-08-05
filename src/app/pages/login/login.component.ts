@@ -8,6 +8,7 @@ import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
 import { Observable, forkJoin } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
+import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 
 @Component({
   selector: 'pr-login',
@@ -15,6 +16,7 @@ import { ResourceService } from '../../shared/services/resource.service';
   imports: [SignupDialogComponent, SpinnerComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
+  animations: [fadeAnimation],
 })
 export class LoginComponent {
   signup: {

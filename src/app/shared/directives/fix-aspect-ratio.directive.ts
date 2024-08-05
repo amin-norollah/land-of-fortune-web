@@ -13,7 +13,7 @@ export class FixAspectRatioDirective implements AfterViewInit {
     this.setAspectRatio();
   }
 
-  timeout:any;
+  timeout: any;
   @HostListener('window:resize', [])
   onWindowResize() {
     clearTimeout(this.timeout);
@@ -27,7 +27,7 @@ export class FixAspectRatioDirective implements AfterViewInit {
     const height = this.el.nativeElement.offsetHeight;
     const aspectRatio = width / height;
 
-    if (aspectRatio >= this.MOBILE_ASPECT_RATIO) {
+    if (aspectRatio >= this.MOBILE_ASPECT_RATIO && width > 500) {
       this.el.nativeElement.style.aspectRatio = `0.6`;
       this.el.nativeElement.style.margin = `auto`;
     } else {

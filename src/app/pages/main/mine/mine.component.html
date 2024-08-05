@@ -21,8 +21,8 @@
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <pr-green-button label="Buy" (onClicked)="trade('buy', 'stone')" />
-        <pr-red-button label="Sell" (onClicked)="trade('sell', 'stone')" />
+        <pr-green-button label="Buy" (onClicked)="openTradingWindow('buy', 'stone')" />
+        <pr-red-button label="Sell" (onClicked)="openTradingWindow('sell', 'stone')" />
       </div>
       <pr-info-button />
     </div>
@@ -43,8 +43,8 @@
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <pr-green-button label="Buy" (onClicked)="trade('buy', 'wood')" />
-        <pr-red-button label="Sell" (onClicked)="trade('sell', 'wood')" />
+        <pr-green-button label="Buy" (onClicked)="openTradingWindow('buy', 'wood')" />
+        <pr-red-button label="Sell" (onClicked)="openTradingWindow('sell', 'wood')" />
       </div>
       <pr-info-button />
     </div>
@@ -65,8 +65,8 @@
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <pr-green-button label="Buy" (onClicked)="trade('buy', 'food')" />
-        <pr-red-button label="Sell" (onClicked)="trade('buy', 'food')" />
+        <pr-green-button label="Buy" (onClicked)="openTradingWindow('buy', 'food')" />
+        <pr-red-button label="Sell" (onClicked)="openTradingWindow('buy', 'food')" />
       </div>
       <pr-info-button />
     </div>
@@ -87,12 +87,12 @@
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <pr-green-button label="Buy" (onClicked)="trade('sell', 'iron')" />
-        <pr-red-button label="Sell" (onClicked)="trade('sell', 'iron')" />
+        <pr-green-button label="Buy" (onClicked)="openTradingWindow('sell', 'iron')" />
+        <pr-red-button label="Sell" (onClicked)="openTradingWindow('sell', 'iron')" />
       </div>
       <pr-info-button />
     </div>
   </section>
 
-  <pr-trade-dialog [visible]="true" resourceType="stone" />
+  <pr-trade-dialog [(visible)]="trade.visible" [mode]="trade.mode" [resourceType]="trade.resourceType" />
 </section>

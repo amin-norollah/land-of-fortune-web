@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavComponent } from '../../components/nav/nav.component';
 import { HeaderComponent } from '../../components/header/header.component';
+import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 
 @Component({
   selector: 'pr-main',
@@ -9,6 +10,7 @@ import { HeaderComponent } from '../../components/header/header.component';
   imports: [RouterOutlet, HeaderComponent, NavComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.scss',
+  animations: [fadeAnimation],
 })
 export class MainComponent {
   onGestureChange(event: any) {

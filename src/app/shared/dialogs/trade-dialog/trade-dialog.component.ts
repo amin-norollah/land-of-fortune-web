@@ -4,12 +4,30 @@ import { IUpdateUserConfig } from '../../models/user.model';
 import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IResource, ResourceFixTypes } from '../../models/resource.model';
+import { ICreateTrade, IResource, ResourceFixTypes } from '../../models/resource.model';
 import { ResourceService } from '../../services/resource.service';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { GeneralService } from '../../services/general.service';
 import { DividerModule } from 'primeng/divider';
 import { GreenButtonComponent } from '../../components/green-button/green-button.component';
+import { RedButtonComponent } from '../../components/red-button/red-button.component';
+
+export interface ITrade {
+  valid: boolean;
+  buckets: number;
+  coin: {
+    valid: boolean;
+    value: number;
+    commission: number;
+  };
+  target: {
+    value: number;
+  };
+  prices: {
+    initial: number;
+    end: number;
+  };
+}
 
 @Component({
   selector: 'pr-trade-dialog',
@@ -21,6 +39,7 @@ import { GreenButtonComponent } from '../../components/green-button/green-button
     BaseDialogComponent,
     DialogButtonComponent,
     GreenButtonComponent,
+    RedButtonComponent,
     InputNumberModule,
     DividerModule,
   ],
@@ -47,15 +66,24 @@ export class TradeDialogComponent {
 
   readonly bucketSize: number = 250;
 
-  buckets: number = 1;
-  max: number = 1;
+  isLoading: boolean = false;
+  max: number = 0;
   addButtonBucketSize: number = 1;
-  prices: {
-    initial: number;
-    end: number;
-  } = {
-    initial: 1,
-    end: 1,
+  trade: ITrade = {
+    valid: false,
+    buckets: 0,
+    coin: {
+      valid: true,
+      value: 0,
+      commission: 0.02,
+    },
+    target: {
+      value: 0,
+    },
+    prices: {
+      initial: 1,
+      end: 1,
+    },
   };
 
   coinSignal: IResource | null = null;
@@ -79,33 +107,64 @@ export class TradeDialogComponent {
    *
    */
   onShow() {
+    //initial
+    this.isLoading = false;
+    this.trade = {
+      valid: false,
+      buckets: 0,
+      coin: {
+        valid: true,
+        value: 0,
+        commission: 0.02,
+      },
+      target: {
+        value: 0,
+      },
+      prices: {
+        initial: 1,
+        end: 1,
+      },
+    };
+
     switch (this.resourceType) {
       case 'wood':
-        this.max = this.woodSignal
-          ? Math.ceil((this.woodSignal?.maximum - this.woodSignal?.amount) / this.bucketSize)
-          : 0;
-        this.prices.initial = this.woodSignal?.price || 1;
+        if (this.mode === 'buy') {
+          this.max = this.woodSignal
+            ? Math.ceil((this.woodSignal?.maximum - this.woodSignal?.amount) / this.bucketSize)
+            : 0;
+        } else this.max = this.woodSignal ? Math.ceil(this.woodSignal?.amount / this.bucketSize) : 0;
+
+        this.trade.prices.initial = this.woodSignal?.price || 1;
         this.targetResource = this.woodSignal;
         break;
       case 'stone':
-        this.max = this.stoneSignal
-          ? Math.ceil((this.stoneSignal?.maximum - this.stoneSignal?.amount) / this.bucketSize)
-          : 0;
-        this.prices.initial = this.stoneSignal?.price || 1;
+        if (this.mode === 'buy') {
+          this.max = this.stoneSignal
+            ? Math.ceil((this.stoneSignal?.maximum - this.stoneSignal?.amount) / this.bucketSize)
+            : 0;
+        } else this.max = this.stoneSignal ? Math.ceil(this.stoneSignal?.amount / this.bucketSize) : 0;
+
+        this.trade.prices.initial = this.stoneSignal?.price || 1;
         this.targetResource = this.stoneSignal;
         break;
       case 'iron':
-        this.max = this.ironSignal
-          ? Math.ceil((this.ironSignal?.maximum - this.ironSignal?.amount) / this.bucketSize)
-          : 0;
-        this.prices.initial = this.ironSignal?.price || 1;
+        if (this.mode === 'buy') {
+          this.max = this.ironSignal
+            ? Math.ceil((this.ironSignal?.maximum - this.ironSignal?.amount) / this.bucketSize)
+            : 0;
+        } else this.max = this.ironSignal ? Math.ceil(this.ironSignal?.amount / this.bucketSize) : 0;
+
+        this.trade.prices.initial = this.ironSignal?.price || 1;
         this.targetResource = this.ironSignal;
         break;
       case 'food':
-        this.max = this.foodSignal
-          ? Math.ceil((this.foodSignal?.maximum - this.foodSignal?.amount) / this.bucketSize)
-          : 0;
-        this.prices.initial = this.foodSignal?.price || 1;
+        if (this.mode === 'buy') {
+          this.max = this.foodSignal
+            ? Math.ceil((this.foodSignal?.maximum - this.foodSignal?.amount) / this.bucketSize)
+            : 0;
+        } else this.max = this.foodSignal ? Math.ceil(this.foodSignal?.amount / this.bucketSize) : 0;
+
+        this.trade.prices.initial = this.foodSignal?.price || 1;
         this.targetResource = this.foodSignal;
         break;
       default:
@@ -115,32 +174,82 @@ export class TradeDialogComponent {
     this.addButtonBucketSize = Math.ceil(this.max / 10);
 
     //first calculation
-    this.calcPrice();
+    this.calcTrade();
   }
 
   bucketClicked(mode: 'normal' | 'max') {
     if (mode === 'normal') {
-      const tmp = this.addButtonBucketSize + this.buckets;
-      this.buckets = Math.min(tmp, this.max);
-    } else this.buckets = this.max;
+      const tmp = this.addButtonBucketSize + this.trade.buckets;
+      this.trade.buckets = Math.min(tmp, this.max);
+    } else this.trade.buckets = this.max;
 
-    this.calcPrice();
+    this.calcTrade();
   }
 
-  calcPrice() {
-    if (this.mode === 'buy') {
-      //new price
-      this.prices.end = this.prices.initial + this.prices.initial * 0.0075 * this.buckets;
-      this.prices.end = Math.floor(this.prices.end * 1000) / 1000;
-    } else {
-      //new price
-      this.prices.end = this.prices.initial - this.prices.initial * 0.0075 * this.buckets;
-      this.prices.end = this.prices.end < 0.1 ? 0.1 : this.prices.end;
-      this.prices.end = Math.floor(this.prices.end * 1000) / 1000;
+  // calcPrice() {
+  //   const priceChange = this.mode === 'buy' ? 0.0075 : -0.0075;
+
+  //   //new price
+  //   this.trade.prices.end = this.trade.prices.initial + this.trade.prices.initial * priceChange * this.trade.buckets;
+  //   this.trade.prices.end = Math.max(0.1, Math.floor(this.trade.prices.end * 1000) / 1000);
+  // }
+
+  calcTrade() {
+    if (!this.targetResource || !this.coinSignal) return;
+
+    let numItemInTrade = 0;
+    let worth = 0;
+    let newPrice = this.targetResource.price;
+    for (let i = 1; i <= this.trade.buckets; i++) {
+      if (this.mode === 'buy') {
+        if (i * this.bucketSize + this.targetResource.amount <= this.targetResource.maximum) {
+          numItemInTrade += this.bucketSize;
+          worth += this.bucketSize * (newPrice + this.trade.coin.commission);
+          newPrice = newPrice + newPrice * 0.0075;
+        } else {
+          worth +=
+            (this.targetResource.maximum - this.targetResource.amount - numItemInTrade) *
+            (newPrice + this.trade.coin.commission);
+          numItemInTrade = this.targetResource.maximum - this.targetResource.amount;
+          break;
+        }
+      } else {
+        numItemInTrade += this.bucketSize;
+        if (numItemInTrade <= this.targetResource.amount) {
+          worth += this.bucketSize * (newPrice - this.trade.coin.commission);
+        } else {
+          numItemInTrade = this.targetResource.amount;
+          worth += numItemInTrade * (newPrice - this.trade.coin.commission);
+        }
+        newPrice = newPrice - newPrice * 0.0075;
+        newPrice = newPrice < 0.1 ? 0.1 : newPrice;
+      }
     }
+
+    this.trade.prices.end = newPrice;
+    this.trade.coin.value = worth;
+    this.trade.target.value = numItemInTrade;
+    this.trade.valid = numItemInTrade > 0 && this.coinSignal.amount >= worth;
+    this.trade.coin.valid = this.coinSignal.amount >= worth;
   }
 
   sendTrade() {
-    //todo:
+    this.isLoading = true;
+    if (this.targetResource) {
+      const createTrade: ICreateTrade = {
+        type: this.mode,
+        resourceId: this.targetResource?.id,
+        resourceTypeName: this.targetResource.resourceTypesName,
+        numBuckets: this.trade.buckets,
+      };
+      this.resourceService.createTrade(createTrade).subscribe((result: boolean) => {
+        if (result) {
+          this.visible = false;
+          this.isLoading = false;
+        } else {
+          //error management
+        }
+      });
+    }
   }
 }

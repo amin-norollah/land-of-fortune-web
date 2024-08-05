@@ -10,15 +10,15 @@
 
   &--close {
     position: absolute;
-    top: 1.15vh;
-    right: 1vh;
-    height: 1vh;
-    width: 1vh;
+    top: 0.7rem;
+    right: 0.65rem;
+    height: 0.5rem;
+    width: 0.5rem;
     z-index: $z-index-2;
   }
 
   &--body {
     height: 100%;
-    padding: 1rem 0.5rem;
+    padding: 0.5rem;
   }
 }

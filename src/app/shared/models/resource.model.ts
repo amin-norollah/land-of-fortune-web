@@ -15,6 +15,7 @@ export interface IResource {
 export interface ICreateTrade {
   type: string;
   resourceId: number;
+  resourceTypeName: string;
   numBuckets: number;
 }
 

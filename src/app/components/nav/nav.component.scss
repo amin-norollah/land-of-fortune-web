@@ -15,8 +15,8 @@
     padding-bottom: 0.25rem;
 
     & > img {
-      margin-top: 0.75vh;
-      width: 5vh;
+      margin-top: 0.5rem;
+      width: 2.2rem;
       aspect-ratio: 1/1;
     }
   }
@@ -37,7 +37,7 @@
 
     & > img {
       position: absolute;
-      bottom: 3vh;
+      bottom: 1.3rem;
       width: 100%;
       z-index: $z-index-1;
     }

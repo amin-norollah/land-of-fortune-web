@@ -11,8 +11,12 @@ export class GeneralService {
   }
 
   formatNumber(input: number | string, digits: number, decimals: number): string {
-    const formattedNumber = (+input).toFixed(decimals).slice(0, -decimals + digits);
-
+    const number = typeof input === 'string' ? parseFloat(input) : input;
+    const formattedNumber = number.toLocaleString(undefined, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping: false
+    });
     return formattedNumber;
   }
 

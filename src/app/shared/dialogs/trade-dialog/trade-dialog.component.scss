@@ -20,20 +20,34 @@
 
   &--input {
     display: grid;
-    grid-template-columns: 3.75rem auto 1fr 1fr;
+    grid-template-columns: auto 1fr 1fr;
     align-items: center;
     width: 100%;
-    gap: 0.75rem;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
   }
 
   &--current {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    width: 100%;
+
+    & > span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+  }
+
+  &--price {
+    height: 3rem;
   }
 
   &--estimate {
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: 30px 1fr 1px 1fr 30px;
+    align-items: center;
     width: 100%;
 
     & > div {
@@ -41,11 +55,40 @@
       flex-direction: column;
       align-items: center;
       width: 100%;
+      height: 100%;
+
+      & > h4 {
+        margin-bottom: 0.3rem;
+      }
+
+      & > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .red {
+        color: red;
+        font-weight: bold;
+      }
+    }
+
+    .divider {
+      border-left: 1px solid #cfad82;
     }
   }
 
   &--control {
     display: flex;
     gap: 0.5rem;
+    margin-top: 3rem;
+  }
+}
+
+/* small mobile */
+@media (max-height: 680px) {
+  .pr-trade-dialog--control {
+    margin-top: 0.6rem;
   }
 }

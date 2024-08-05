@@ -48,7 +48,8 @@
   display: block;
 
   & h2,
-  & h3 {
+  & h3,
+  & h4 {
     color: $text-color-3;
     font-weight: bold;
     text-shadow: none;
@@ -95,6 +96,16 @@
 
   ::ng-deep .p-divider {
     width: 300px;
+  }
+
+  ::ng-deep .p-button:disabled {
+    .p-button-label {
+      color: rgba(255, 255, 255, 0.38) !important;
+    }
+
+    spinnericon {
+      color: rgba(255, 255, 255, 0.38) !important;
+    }
   }
 }
 
