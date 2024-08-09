@@ -29,7 +29,7 @@ export interface IMapBlock {
 
 export interface IMapItem {
   id: number;
-  // coordinate?: IMapCoordinate;
+  coordinate: IMapCoordinate;
   code: MapItemCode;
   type: MapItemType;
   resources?: IResource[];
@@ -53,7 +53,8 @@ export interface IMapBlockCompressed {
   c: string;
   i: {
     id: number;
-    c: MapItemCode;
+    c: string;
+    co: MapItemCode;
     e?: string;
   }[];
 }

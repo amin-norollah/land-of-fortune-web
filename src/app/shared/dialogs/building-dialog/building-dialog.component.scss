@@ -1,0 +1,33 @@
+@import '../../../../assets/scss/variables';
+
+.pr-builing-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // justify-content: space-between;
+  // gap: 1.3rem;
+  // height: 100%;
+
+  & > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  & p {
+    text-align: justify;
+  }
+
+  &--control {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 3rem;
+  }
+}
+
+/* small mobile */
+@media (max-height: 680px) {
+  .pr-trade-dialog--control {
+    margin-top: 0.6rem;
+  }
+}

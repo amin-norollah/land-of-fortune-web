@@ -62,12 +62,13 @@
     <p-divider align="center">
       <h4>Estimate</h4>
     </p-divider>
+
+    <!-- for buying -->
     @if(mode==='buy'){
     <div class="pr-trade-dialog--estimate">
       <img src="assets/icons/down.png" width="30px" />
       <div>
-        <h4>coin:</h4>
-
+        <h4>Requires:</h4>
         <span>
           <img src="assets/icons/h-coin.png" height="20px" />
           <small [ngClass]="{ red: !trade.coin.valid }">{{
@@ -92,11 +93,12 @@
       </div>
       <img src="assets/icons/up.png" width="30px" />
     </div>
-    }@else {
+    } @else {
+    <!-- for selling -->
     <div class="pr-trade-dialog--estimate">
       <img src="assets/icons/down.png" width="30px" />
       <div>
-        <h4>coin:</h4>
+        <h4>Requires:</h4>
         <span>
           <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" height="20px" />
           @if(trade.target.value>0){

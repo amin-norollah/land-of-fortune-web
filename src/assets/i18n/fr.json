@@ -1,0 +1,104 @@
+{
+  "general": {
+    "per-hour": "Par heure",
+    "coin": "Pièce",
+    "level": "Niveau",
+    "of": "de"
+  },
+  "signup": {
+    "avatar": {
+      "title": "Avatar",
+      "subtitle": "Sélectionnez un avatar :"
+    },
+    "prefix": {
+      "title": "Préfixe",
+      "subtitle": "Sélectionnez un préfixe pour votre compte ou utilisez le préfixe par défaut :"
+    },
+    "language": {
+      "title": "Langue",
+      "subtitle": "Sélectionnez la langue que vous souhaitez utiliser :"
+    },
+    "welcome": {
+      "title": "Bienvenue dans le Pays de la Fortune !",
+      "respect": "Nous respectons quel que soit votre choix, et nous apprécions votre soutien.",
+      "first": {
+        "bold": "Jouez activement au jeu",
+        "message": "vous pouvez jouer activement en rassemblant des ressources, en améliorant votre village et même en attaquant d'autres joueurs pour récupérer leurs ressources et leurs pièces."
+      },
+      "second": {
+        "bold": "Connectez-vous quotidiennement",
+        "message": "si vous préférez une approche plus passive, vous pouvez simplement vous connecter tous les jours pour réclamer vos pièces et accomplir les tâches disponibles pour gagner davantage."
+      },
+      "or": "OU",
+      "button": "Créez votre compte"
+    },
+    "next": "Suivant"
+  },
+  "overview": {
+    "ranking": "Classement",
+    "overall": "Score global",
+    "attack": "Score d'attaque",
+    "defense": "Score de défense"
+  },
+  "resource": {
+    "title": "Stockage et Marché",
+    "stone": "Pierre par heure",
+    "wood": "Bois par heure",
+    "food": "Nourriture par heure",
+    "iron": "Fer par heure",
+    "buy": "Acheter",
+    "sell": "Vendre"
+  },
+  "friends": {
+    "total": "Récompenses totales",
+    "referrals": "Parrainages",
+    "invitation": "Mon lien d'invitation",
+    "copied": "Copié !",
+    "invite": "Inviter",
+    "friends": "Mes amis",
+    "level": "Niveau",
+    "name": "Nom",
+    "reward": "Récompense",
+    "no-friends": "Pas encore d'amis ajoutés ? Copiez le lien ci-dessus et transmettez-le à vos amis."
+  },
+  "header": {
+    "wood": "Taux de production horaire de bois",
+    "food": "Taux de production horaire de nourriture",
+    "stone": "Taux de production horaire de pierre",
+    "iron": "Taux de production horaire de fer",
+    "coin": "Taux de production horaire de pièces"
+  },
+  "navigation": {
+    "user": "Utilisateur",
+    "resource": "Ressources",
+    "friends": "Amis",
+    "tasks": "Tâches"
+  },
+  "balance": {
+    "title": "Solde total"
+  },
+  "farming": {
+    "title": "Récompense de culture",
+    "subtitle": "Améliorez votre village pour gagner des récompenses de culture plus élevées par heure.",
+    "claim": "Réclamer les pièces"
+  },
+  "user-prefix": {
+    "king": "Roi",
+    "queen": "Reine",
+    "monarch": "Monarque",
+    "overlord": "Seigneur suprême"
+  },
+  "level-prefix": {
+    "beginner": "Débutant",
+    "novice": "Novice",
+    "adept": "Compétent",
+    "proficient": "Chevronné",
+    "skilled": "Qualifié",
+    "expert": "Expert",
+    "master": "Maître",
+    "luminary": "Lumière",
+    "authority": "Autorité",
+    "eminence": "Éminence",
+    "grandmaster": "Grand maître"
+  }
+}

@@ -29,6 +29,7 @@ export class BaseDialogComponent {
   @Input() closable: boolean = true;
   @Input() image: string = '';
 
+
   backgroundColor: string = '#6c2874';
   backgroundImage: string = 'radial-gradient(circle farthest-corner at 15% 30%, #6c2874 0%, #132b35 100%)';
 

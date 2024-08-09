@@ -4,11 +4,12 @@ import { IUserConfigResponse, UserService } from '../../shared/services/user.ser
 import { StorageMap } from '@ngx-pwa/local-storage';
 import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
 import { IUSerData, IUserConfig, IUserScores } from '../../shared/models/user.model';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'pr-user-profile',
   standalone: true,
-  imports: [TitleCasePipe, InfoButtonComponent, DecimalPipe],
+  imports: [TitleCasePipe, InfoButtonComponent, DecimalPipe, TranslateModule],
   templateUrl: './user-profile.component.html',
   styleUrl: './user-profile.component.scss',
 })

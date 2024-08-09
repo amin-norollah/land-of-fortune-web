@@ -8,6 +8,7 @@ import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 import { InfoButtonComponent } from '../../../shared/components/info-button/info-button.component';
 import { ResourceService } from '../../../shared/services/resource.service';
 import { BorderButtonComponent } from '../../../shared/components/border-button/border-button.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'pr-overview',
@@ -20,6 +21,7 @@ import { BorderButtonComponent } from '../../../shared/components/border-button/
     InfoButtonComponent,
     UserProfileComponent,
     BorderButtonComponent,
+    TranslateModule,
   ],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
@@ -32,7 +34,8 @@ export class OverviewComponent {
 
   claimable: boolean = false;
 
-  constructor(private resourceService: ResourceService) {}
+  constructor(private resourceService: ResourceService) {
+  }
 
   ngAfterViewInit(): void {
     setTimeout(() => {

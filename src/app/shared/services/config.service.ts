@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
 import { Observable, map, of, shareReplay } from 'rxjs';
 import {
@@ -29,6 +29,12 @@ export class ConfigService {
   private readonly cacheExpirationInMinutes = 30;
   private configCache: IConfigData | null = null;
   private lastFetchTimestamp: number | null = null;
+
+  buildingTypesSignal: WritableSignal<IBuildingType[] | null> = signal(null);
+  buildingReqsSignal: WritableSignal<IBuildingReq[] | null> = signal(null);
+  buildingGiftsSignal: WritableSignal<IBuildingGift[] | null> = signal(null);
+  peopleReqsSignal: WritableSignal<IPeopleReq[] | null> = signal(null);
+  peopleTypesSignal: WritableSignal<IPeopleType[] | null> = signal(null);
 
   constructor(private httpService: HttpService) {}
 
@@ -88,7 +94,6 @@ export class ConfigService {
               id: data.id,
               name: data.na,
               type: data.ty,
-              factor: data.fa,
               attack: data.at,
               defense: data.de,
               speed: data.sp,
@@ -132,6 +137,14 @@ export class ConfigService {
           }),
         };
         this.lastFetchTimestamp = Date.now();
+
+        //signals
+        this.buildingTypesSignal.set(this.configCache.buildingTypes);
+        this.buildingReqsSignal.set(this.configCache.buildingReqs);
+        this.buildingGiftsSignal.set(this.configCache.buildingGifts);
+        this.peopleTypesSignal.set(this.configCache.peopleTypes);
+        this.peopleReqsSignal.set(this.configCache.peopleReqs);
+
         return this.configCache;
       })
     );

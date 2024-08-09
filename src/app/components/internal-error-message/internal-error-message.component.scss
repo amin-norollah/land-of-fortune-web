@@ -12,4 +12,8 @@
   padding: 0 1.5rem;
   font-size: 0.65 * $font-size-base;
   height: 20rem;
+
+  & > img {
+    height: 8rem;
+  }
 }

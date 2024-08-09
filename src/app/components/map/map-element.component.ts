@@ -6,6 +6,7 @@ import { MapCalcService } from '../../shared/services/map-calc.service';
 import { MapService } from '../../shared/services/map.service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { InternalErrorMessageComponent } from '../internal-error-message/internal-error-message.component';
+import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 
 @Component({
   selector: 'pr-map-element',
@@ -14,6 +15,7 @@ import { InternalErrorMessageComponent } from '../internal-error-message/interna
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',
   encapsulation: ViewEncapsulation.None,
+  animations: [fadeAnimation],
 })
 export class MapElementComponent {
   @Input()
@@ -35,10 +37,7 @@ export class MapElementComponent {
   isLoading = true;
   isError = false;
 
-  constructor(
-    private mapService: MapService,
-    private calcService: MapCalcService
-  ) {}
+  constructor(private mapService: MapService, private calcService: MapCalcService) {}
 
   ngOnInit() {
     this.isError = false;

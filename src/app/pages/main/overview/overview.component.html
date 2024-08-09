@@ -7,12 +7,12 @@
 
   <!-- coin farm -->
   <div class="pr-card pr-overview--coin">
-    <h3>Farming reward</h3>
-    <small>Upgrade your village to earn higher farming rewards per hour.</small>
+    <h3>{{ 'comp.farming.title' | translate }}</h3>
+    <small>{{ 'comp.farming.subtitle' | translate }}</small>
     <!-- <div class="pr-overview--coin-farm"> -->
     <pr-farming-container (claimable)="claimable = $event" />
     <pr-border-button
-      label="Claim Coins"
+      label="{{'comp.farming.claim'|translate}}"
       image="assets/icons/h-coin.png"
       (onClicked)="claimCoins()"
       [disabled]="!claimable"

@@ -69,7 +69,7 @@ export class LoginComponent {
       next: (type: string) => {
         switch (type) {
           case 'new':
-            //show user data and get confirm
+            //show user data and get confirmD
             this.signup.visible = true;
             break;
           case 'exist':

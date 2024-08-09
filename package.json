@@ -20,6 +20,8 @@
     "@angular/router": "^17.3.0",
     "@auth0/angular-jwt": "^5.2.0",
     "@ngx-pwa/local-storage": "^17.0.0",
+    "@ngx-translate/core": "^15.0.0",
+    "@ngx-translate/http-loader": "^8.0.0",
     "@zakarliuka/ng-telegram-webapp": "^1.0.6",
     "primeicons": "^7.0.0",
     "primeng": "^17.18.5",

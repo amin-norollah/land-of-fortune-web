@@ -62,7 +62,6 @@ export class TradeDialogComponent {
   @Input() resourceType: ResourceFixTypes = 'wood';
   @Input() buttonLoading: boolean = false;
   @Output() visibleChange = new EventEmitter<boolean>();
-  @Output() userConfigChange = new EventEmitter<IUpdateUserConfig>();
 
   readonly bucketSize: number = 250;
 

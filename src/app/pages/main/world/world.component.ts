@@ -6,11 +6,15 @@ import { VillageComponent } from '../../../components/village/village.component'
 import { CommonModule } from '@angular/common';
 import { UserService } from '../../../shared/services/user.service';
 import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
+import { VillageService } from '../../../shared/services/village.service';
+import { forkJoin, tap } from 'rxjs';
+import { ConfigService } from '../../../shared/services/config.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'pr-world',
   standalone: true,
-  imports: [CommonModule, MapElementComponent, SpinnerComponent, VillageComponent],
+  imports: [CommonModule, TranslateModule, MapElementComponent, SpinnerComponent, VillageComponent],
   templateUrl: './world.component.html',
   styleUrl: './world.component.scss',
   animations: [fadeAnimation],
@@ -21,17 +25,28 @@ export class WorldComponent {
 
   targetCoordinate: IMapCoordinate | null = null;
 
-  constructor(private userService: UserService) {}
+
+  constructor(
+    private userService: UserService,
+    private villageService: VillageService,
+    private configService: ConfigService
+  ) {
+  }
 
   ngOnInit() {
     this.targetCoordinate = null;
+    this.isLoading = true;
 
-    //user location
-    this.userService.getUserConfig().subscribe((user) => {
-      //todo:
-      // const temp = user.coordinate.split(',');
-      // this.targetCoordinate = { x: +temp[0], y: +temp[1] };
-    });
+    forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
+      .pipe(
+        tap(([villages, user]) => {
+          //TODO: map location
+          const temp = user.user.coordinate.split(',');
+          this.targetCoordinate = { x: +temp[0], y: +temp[1] };
+
+          this.isLoading = false;
+        })
+      )
+      .subscribe(() => {});
   }
 }
-``

@@ -7,10 +7,11 @@ import { ResourceService } from '../../shared/services/resource.service';
 import { forkJoin, tap } from 'rxjs';
 import { IResource, ResourceFixTypes } from '../../shared/models/resource.model';
 import { GeneralService } from '../../shared/services/general.service';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'pr-header',
   standalone: true,
-  imports: [ProgressBarModule, TooltipModule],
+  imports: [ProgressBarModule, TooltipModule, TranslateModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -20,17 +21,17 @@ export class HeaderComponent {
   slogan: string = '';
 
   readonly levelPrefix: string[] = [
-    'Beginner',
-    'Novice',
-    'Adept',
-    'Proficient',
-    'Skilled',
-    'Expert',
-    'Master',
-    'Luminary',
-    'Authority',
-    'Eminence',
-    'Grandmaster',
+    'beginner',
+    'novice',
+    'adept',
+    'proficient',
+    'skilled',
+    'expert',
+    'master',
+    'luminary',
+    'authority',
+    'eminence',
+    'grandmaster',
   ];
 
   coin: IResource | null = null;

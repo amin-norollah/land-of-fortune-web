@@ -1,36 +1,36 @@
 <section class="pr-friends" [@fadeAnimation]>
   <!-- total reward -->
-  <h3>Total Rewards</h3>
+  <h3>{{ 'page.friends.total' | translate }}</h3>
   <div class="pr-card pr-friends--rewards">
     <h2>+333.24</h2>
-    <h2>Coin</h2>
-    <h3 style="margin-top: 5px">per hour</h3>
+    <h2>{{ 'general.coin' | translate }}</h2>
+    <h3 style="margin-top: 5px">{{ 'general.per-hour' | translate }}</h3>
   </div>
 
   <!-- invitations -->
-  <h3>Referrals</h3>
+  <h3>{{ 'page.friends.referrals' | translate }}</h3>
   <div class="pr-card pr-friends--invite">
     <!-- invitation link -->
-    <h4>My Invitation Link</h4>
+    <h4>{{ 'page.friends.invitation' | translate }}</h4>
     <div class="pr-friends--invite-link">
       <input type="text" pInputText [ngModel]="invitationLink" (click)="copyInviteLink()" />
-      <p-button label="Invite" (onClick)="onInvite()" />
+      <p-button label="{{ 'page.friends.invite' | translate }}" (onClick)="onInvite()" />
       <p-button icon="pi pi-share-alt" (onClick)="onShared()" />
 
       @if(showInvitationMsg){
-      <p id="msg-copied">Copied!</p>
+      <p id="msg-copied">{{ 'page.friends.copied' | translate }}</p>
       }
     </div>
 
     <!-- friends -->
-    <h4>{{ friends.length > 0 ? 'My Friends' : '' }}</h4>
+    <h4>{{ getFriendsInvitationMessage() }}</h4>
 
     <div class="pr-friends--invite-lst">
       @if(friends.length >0){
       <div class="pr-friends--invite-lst-header">
-        <div>Level</div>
-        <div>Name</div>
-        <div>Reward</div>
+        <div>{{ 'page.friends.level' | translate }}</div>
+        <div>{{ 'page.friends.name' | translate }}</div>
+        <div>{{ 'page.friends.reward' | translate }}</div>
       </div>
       @for (friend of friends; track friend){
       <div class="pr-friends--invite-lst-item">
@@ -41,17 +41,13 @@
       } } @else{
       <div class="pr-friends--invite-no-friends">
         <img src="assets/imgs/no-friends.png" />
-        <p>No friends added yet? Copy above link and pass it along to your crew.</p>
+        <p>{{ 'page.friends.no-friends' | translate }}</p>
       </div>
 
       }
     </div>
   </div>
 
-  <!-- <div class="pr-card pr-friends--squad">
-    <h3>My Squad</h3>
-    <pr-info-button />
-  </div> -->
   <div></div>
   <div></div>
 </section>

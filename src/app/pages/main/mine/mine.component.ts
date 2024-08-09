@@ -10,6 +10,7 @@ import { GeneralService } from '../../../shared/services/general.service';
 import { RedButtonComponent } from '../../../shared/components/red-button/red-button.component';
 import { GreenButtonComponent } from '../../../shared/components/green-button/green-button.component';
 import { TradeDialogComponent } from '../../../shared/dialogs/trade-dialog/trade-dialog.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'pr-mine',
@@ -22,6 +23,7 @@ import { TradeDialogComponent } from '../../../shared/dialogs/trade-dialog/trade
     InfoButtonComponent,
     BalanceComponent,
     TradeDialogComponent,
+    TranslateModule,
   ],
   templateUrl: './mine.component.html',
   styleUrl: './mine.component.scss',

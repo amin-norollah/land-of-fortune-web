@@ -1,3 +1,201 @@
-<div class="pr-village">
-  <img src="assets/imgs/village3.jpg" />
+<div class="pr-village" [@fadeAnimation]>
+  <!-- general info -->
+  <section class="pr-village-info">
+    <div class="pr-village-info-item">
+      <h5>{{ 'page.village.people' | translate }}</h5>
+      <div>
+        <img src="assets/icons/wo-people.png" />
+        <div id="container">
+          <span>
+            <small>{{ 'page.village.total' | translate }}</small>
+            <h4>{{ numPeople }}</h4>
+          </span>
+          <span>
+            <small>{{ 'general.per-hour' | translate }}</small>
+            <h4>+{{ numPeople }}</h4>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="pr-village-info-item">
+      <h5>{{ 'page.village.warriors' | translate }}</h5>
+      <div>
+        <img src="assets/icons/wo-warriors.png" />
+        <div id="container">
+          <span>
+            <small>{{ 'page.village.total' | translate }}</small>
+            <h4>{{ numWarriors }}</h4>
+          </span>
+          <span>
+            <small>{{ 'page.village.blocked' | translate }}</small>
+            <h4>{{ numWarriors }}</h4>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- indoor map -->
+  <section class="pr-village-indoor">
+    <!-- bakery -->
+    <div style="z-index: 1">
+      <pr-buildings
+        name="Bakery"
+        [building]="getBuilding('bakery')"
+        image="Bakery"
+        imageSize="13vw"
+        left="19.3%"
+        top="35.2%"
+        (onClick)="openDialog($event, 'bakery')"
+      />
+    </div>
+
+    <!-- granary -->
+    <div style="z-index: 2">
+      <pr-buildings
+        name="Granary"
+        [building]="getBuilding('granary')"
+        image="granary"
+        imageSize="14vw"
+        left="14.5%"
+        top="43%"
+        (onClick)="openDialog($event, 'granary')"
+      />
+    </div>
+
+    <!-- barracks -->
+    <div style="z-index: 3">
+      <pr-buildings
+        name="Barracks"
+        [building]="getBuilding('barracks')"
+        image="barracks"
+        imageSize="17vw"
+        left="29%"
+        top="49.4%"
+        (onClick)="openDialog($event, 'barracks')"
+      />
+    </div>
+
+    <!-- sawmill -->
+    <div style="z-index: 1">
+      <pr-buildings
+        name="Sawmill"
+        [building]="getBuilding('sawmill')"
+        image="sawmill"
+        imageSize="14vw"
+        right="43.5%"
+        top="27%"
+        (onClick)="openDialog($event, 'sawmill')"
+      />
+    </div>
+
+    <!-- Blacksmith -->
+    <div style="z-index: 2">
+      <pr-buildings
+        name="Blacksmith"
+        [building]="getBuilding('blacksmith')"
+        image="Blacksmith"
+        imageSize="12vw"
+        right="34.5%"
+        top="32.6%"
+        (onClick)="openDialog($event, 'blacksmith')"
+      />
+    </div>
+
+    <!-- Defense castle -->
+    <div style="z-index: 4">
+      <pr-buildings
+        name="Defense castle"
+        [building]="getBuilding('defense castle')"
+        image="Defense castle"
+        imageSize="17vw"
+        left="41.5%"
+        top="57.4%"
+        (onClick)="openDialog($event, 'defense castle')"
+      />
+    </div>
+
+    <!-- Embassy -->
+    <div style="z-index: 3">
+      <pr-buildings
+        name="Embassy"
+        [building]="getBuilding('embassy')"
+        image="Embassy"
+        imageSize="13.5vw"
+        right="19%"
+        top="36%"
+        (onClick)="openDialog($event, 'embassy')"
+      />
+    </div>
+
+    <!-- farm house -->
+    <div style="z-index: 4">
+      <pr-buildings
+        name="Farm"
+        [building]="getBuilding('farm')"
+        image="farm house"
+        imageSize="12vw"
+        right="9.4%"
+        top="49%"
+        (onClick)="openDialog($event, 'farm')"
+      />
+    </div>
+
+    <!-- palace -->
+    <div style="z-index: 5">
+      <pr-buildings
+        name="Palace"
+        [building]="getBuilding('palace')"
+        image="palace"
+        imageSize="14vw"
+        right="39.5%"
+        top="40%"
+        (onClick)="openDialog($event, 'palace')"
+      />
+    </div>
+
+    <!-- houses -->
+    <div style="z-index: 3">
+      <pr-buildings image="house2" imageSize="9vw" left="56%" top="42%" />
+    </div>
+    <div style="z-index: 3">
+      <pr-buildings image="house1" imageSize="9.2vw" left="35%" top="40%" />
+    </div>
+    <div style="z-index: 2">
+      <pr-buildings image="house1" imageSize="9.2vw" left="42%" top="37.5%" />
+    </div>
+    <div style="z-index: 1">
+      <pr-buildings image="house1" imageSize="9.2vw" left="33%" top="31.3%" />
+    </div>
+
+    <!-- main background -->
+    <img src="assets/village/background.jpg" />
+
+    <!-- select village dropdown -->
+    <p-dropdown
+      class="pr-village-indoor-selector"
+      [options]="villageSignal!"
+      [(ngModel)]="selectedVillage"
+      placeholder="Select a village"
+      appendTo="body"
+    >
+      <ng-template pTemplate="selectedItem">
+        @if(selectedVillage){
+        <div class="pr-village-indoor-selector-item">
+          <p>{{ selectedVillage.level }}</p>
+          <p>{{ selectedVillage.title }}</p>
+        </div>
+        }
+      </ng-template>
+      <ng-template let-village pTemplate="item">
+        <div class="pr-village-indoor-selector-item">
+          <p>{{ village.level }}</p>
+          <p>{{ village.title }}</p>
+        </div>
+      </ng-template>
+    </p-dropdown>
+  </section>
+
+  <!-- building dialog  -->
+  <pr-building-dialog [(visible)]="dialogVisible" [building]="dialogBuilding" [buildingType]="dialogType" />
 </div>

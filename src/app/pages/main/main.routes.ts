@@ -3,7 +3,7 @@ import { FriendsComponent } from './friends/friends.component';
 import { MineComponent } from './mine/mine.component';
 import { OverviewComponent } from './overview/overview.component';
 import { TasksComponent } from './tasks/tasks.component';
-import { WorldComponent } from './map/world.component';
+import { WorldComponent } from './world/world.component';
 
 export const routes: Routes = [
   { path: 'overview', title: 'Psycho-Realm: user', component: OverviewComponent },

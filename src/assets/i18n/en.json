@@ -1,0 +1,150 @@
+{
+  "page": {
+    "signup": {
+      "avatar": {
+        "title": "Avatar",
+        "subtitle": "Select an avatar:"
+      },
+      "prefix": {
+        "title": "Prefix",
+        "subtitle": "Select a prefix for your account or use the default:"
+      },
+      "language": {
+        "title": "Language",
+        "subtitle": "Select the language you would like to use:"
+      },
+      "welcome": {
+        "title": "Welcome to the Land of Fortune!",
+        "respect": "We respect whichever choice you make, and we appreciate your support.",
+        "first": {
+          "bold": "Play the game actively",
+          "message": "you can play actively by gathering resources, upgrading your village, and even raiding other players to collect their resources and coins."
+        },
+        "second": {
+          "bold": "Check the game daily",
+          "message": "if you prefer a more passive approach, you can simply log in daily to claim your coins and complete any available tasks to earn more."
+        },
+        "or": "OR",
+        "button": "Create your account"
+      },
+      "next": "Next"
+    },
+    "overview": {
+      "ranking": "Ranking",
+      "overall": "Overall Score",
+      "attack": "Attack Score",
+      "defense": "Defense Score"
+    },
+    "resource": {
+      "title": "Storage and Market",
+      "stone": "Stone per hour",
+      "wood": "Wood per hour",
+      "food": "Food per hour",
+      "iron": "Iron per hour",
+      "buy": "Buy",
+      "sell": "Sell"
+    },
+    "friends": {
+      "total": "Total Rewards",
+      "referrals": "Referrals",
+      "invitation": "My Invitation Link",
+      "copied": "Copied!",
+      "invite": "Invite",
+      "friends": "My Friends",
+      "level": "Level",
+      "name": "Name",
+      "reward": "Reward",
+      "no-friends": "No friends added yet? Copy above link and pass it along to your crew."
+    },
+    "world": {
+      "village": "Village",
+      "map": "Map",
+      "battle": "Report",
+      "alliance": "Alliance"
+    },
+    "village": {
+      "people": "People",
+      "warriors": "Warriors",
+      "total": "Total",
+      "blocked": "Blocked"
+    },
+    "map": {
+      "error": {
+        "title": "Oops, Map Trouble!",
+        "message": "The map page isn't working right now. Could you please check your internet and try again later? I'm sure it'll be up and running soon!"
+      }
+    }
+  },
+  "comp": {
+    "header": {
+      "wood": "Hourly wood production rate",
+      "food": "Hourly food production rate",
+      "stone": "Hourly stone production rate",
+      "iron": "Hourly iron production rate",
+      "coin": "Hourly coin production rate"
+    },
+    "navigation": {
+      "user": "User",
+      "resource": "Resource",
+      "friends": "Friends",
+      "tasks": "Tasks"
+    },
+    "balance": {
+      "title": "Total Balance"
+    },
+    "farming": {
+      "title": "Farming Reward",
+      "subtitle": "Upgrade your village to earn higher farming rewards per hour.",
+      "claim": "Claim coins"
+    }
+  },
+  "general": {
+    "per-hour": "Per Hour",
+    "coin": "Coin",
+    "level": "Level",
+    "of": "of"
+  },
+  "user-prefix": {
+    "king": "King",
+    "queen": "Queen",
+    "monarch": "Monarch",
+    "overlord": "Overlord"
+  },
+  "level-prefix": {
+    "beginner": "Beginner",
+    "novice": "Novice",
+    "adept": "Adept",
+    "proficient": "Proficient",
+    "skilled": "Skilled",
+    "expert": "Expert",
+    "master": "Master",
+    "luminary": "Luminary",
+    "authority": "Authority",
+    "eminence": "Eminence",
+    "grandmaster": "Grandmaster"
+  },
+  "building-types": {
+    "palace": "Palace",
+    "farm": "Farm",
+    "barracks": "Barracks",
+    "granary": "Granary",
+    "sawmill": "Sawmill",
+    "blacksmith": "Blacksmith",
+    "embassy": "Embassy",
+    "bakery": "Bakery",
+    "defense-castle": "Defense Castle",
+    "prison": "Prison",
+    "walls": "Walls"
+  },
+  "people-types": {
+    "unemployed": "Unemployed",
+    "worker": "Worker",
+    "settler": "Settler",
+    "scout": "Scout",
+    "swordsman": "Swordsman",
+    "axe-man": "Axe-man",
+    "archer": "Archer",
+    "cavalry": "Cavalry",
+    "heavy-cavalry": "Heavy Cavalry"
+  }
+}

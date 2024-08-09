@@ -17,7 +17,6 @@ export interface IPeopleType {
   id: number;
   name: string;
   type: boolean;
-  factor: number;
   attack: number;
   defense: number;
   speed: number;
@@ -70,7 +69,6 @@ export interface IResponsePeopleTypes {
   id: number;
   na: string;
   ty: boolean;
-  fa: number;
   at: number;
   de: number;
   sp: number;

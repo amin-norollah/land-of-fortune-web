@@ -1,0 +1,136 @@
+import { Injectable, WritableSignal, signal } from '@angular/core';
+import { HttpService } from './http.service';
+import { BehaviorSubject, Observable, catchError, forkJoin, map, of, shareReplay } from 'rxjs';
+import { IResponse } from '../models/response.model';
+import { ConfigService } from './config.service';
+import {
+  ICreateVillageAttack,
+  IGetVillageAttacks,
+  IVillageAttacks,
+  IVillageAttacksWithPeople,
+  IVillageWithBuilding,
+} from '../models/village.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class VillageService {
+  private readonly cacheExpirationInMinutes = 30;
+  private villageCache: IVillageWithBuilding[] | null = null;
+  private lastFetchTimestamp: number | null = null;
+  villageSignal: WritableSignal<IVillageWithBuilding[] | null> = signal(null);
+
+  constructor(private httpService: HttpService, private configService: ConfigService) {}
+
+  /**
+   *
+   * @returns
+   */
+  getVillage(villageId: number): Observable<IVillageWithBuilding | undefined> {
+    return this.getVillages().pipe(
+      map((villages) => villages.find((vil) => vil.id === villageId)),
+      catchError((error) => {
+        console.error('Error getting village:', error);
+        return of(undefined);
+      })
+    );
+  }
+
+  /**
+   *
+   * @returns
+   */
+  getVillages(): Observable<IVillageWithBuilding[]> {
+    //check if the cache is valid
+    if (this.villageCache && this.lastFetchTimestamp && this.isCacheValid()) {
+      return of(this.villageCache);
+    }
+
+    //fetch the kiosk info from the backend
+    return this.fetchVillages().pipe(
+      shareReplay(1) //cache the response for the next subscribers
+    );
+  }
+
+  /**
+   *
+   */
+  updateTitle(vilId: number, name: string): Observable<boolean> {
+    return this.httpService
+      .put(`village/${vilId}`, {
+        name: name,
+      })
+      .pipe(
+        map((response: IResponse<IVillageWithBuilding>) => {
+          const vil = this.villageCache?.find((vil) => vil.id === vilId);
+          if (vil) {
+            vil.title = name;
+            return true;
+          } else return false;
+        }),
+        catchError((error) => {
+          console.error('Error updating village name:', error);
+          return of(false);
+        })
+      );
+  }
+
+  /**
+   *
+   */
+  createAttack(attack: ICreateVillageAttack): Observable<IVillageAttacks | null> {
+    return this.httpService.post('villages/attack', attack).pipe(
+      map((response: IResponse<IVillageAttacks>) => response.data),
+      catchError((error) => {
+        console.error('Error creating village attack:', error);
+        return of(null);
+      })
+    );
+  }
+
+  /**
+   *
+   */
+  getAttacks(vilId: number): Observable<IGetVillageAttacks | null> {
+    return this.httpService.get(`villages/${vilId}/attack`).pipe(
+      map((response: IResponse<IGetVillageAttacks>) => response.data),
+      catchError((error) => {
+        console.error('Error get village attacks:', error);
+        return of(null);
+      })
+    );
+  }
+
+  /**
+   *
+   */
+  claimRewards(vilId: number, attackId: number): Observable<boolean> {
+    return this.httpService.get(`villages/${vilId}/attack/${attackId}`).pipe(
+      map((_) => true),
+      catchError((error) => {
+        console.error('Error claim village attack:', error);
+        return of(false);
+      })
+    );
+  }
+
+  private fetchVillages(): Observable<IVillageWithBuilding[]> {
+    return this.httpService.get('villages').pipe(
+      map((response: IResponse<IVillageWithBuilding[]>) => {
+        this.villageCache = response.data;
+        this.lastFetchTimestamp = Date.now();
+
+        //signals
+        this.villageSignal.set(null); //to reset
+        this.villageSignal.set(response.data);
+
+        return response.data!;
+      })
+    );
+  }
+
+  private isCacheValid(): boolean {
+    const cacheExpirationTimestamp = this.lastFetchTimestamp! + this.cacheExpirationInMinutes * 60 * 1000;
+    return cacheExpirationTimestamp > Date.now();
+  }
+}

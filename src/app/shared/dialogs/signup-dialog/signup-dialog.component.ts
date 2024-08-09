@@ -7,6 +7,7 @@ import { CommonModule, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StepperModule } from 'primeng/stepper';
 import { DividerModule } from 'primeng/divider';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'pr-signup-dialog',
@@ -15,6 +16,7 @@ import { DividerModule } from 'primeng/divider';
     CommonModule,
     FormsModule,
     TitleCasePipe,
+    TranslateModule,
     BaseDialogComponent,
     DialogButtonComponent,
     RadioButtonModule,
@@ -36,7 +38,7 @@ export class SignupDialogComponent {
     this.visibleChange.emit(value);
   }
 
-  @Input() height: string = '80%';
+  @Input() height: string = '85%';
   @Input() buttonLoading: boolean = false;
   @Input() closable: boolean = false;
   @Output() visibleChange = new EventEmitter<boolean>();
@@ -155,8 +157,14 @@ export class SignupDialogComponent {
     },
   ];
 
+  constructor(private tranService: TranslateService) {}
+
   selectAvatar(avatar: { id: number; img: string }) {
     this.selectedAvatar = avatar.id;
+  }
+
+  switchLanguage() {
+    this.tranService.use(this.selectedLanguage);
   }
 
   applyConfig() {

@@ -5,8 +5,8 @@
       <p-stepperPanel>
         <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
           <div class="pr-signup-dialog-step">
-            <h2>Avatar</h2>
-            <p>Select an Avatar</p>
+            <h2>{{ 'page.signup.avatar.title' | translate }}</h2>
+            <p>{{ 'page.signup.avatar.subtitle' | translate }}</p>
             <div class="pr-signup-dialog-items">
               @for (avatar of avatars; track $index) {
               <div class="item" (click)="selectAvatar(avatar)">
@@ -19,7 +19,11 @@
             </div>
           </div>
           <div class="pr-signup-dialog-control">
-            <pr-dialog-button label="Next" [loading]="buttonLoading" (onClicked)="nextCallback.emit()" /></div
+            <pr-dialog-button
+              label="{{ 'page.signup.next' | translate }}"
+              [loading]="buttonLoading"
+              (onClicked)="nextCallback.emit()"
+            /></div
         ></ng-template>
       </p-stepperPanel>
 
@@ -27,23 +31,28 @@
       <p-stepperPanel>
         <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
           <div class="pr-signup-dialog-step">
-            <h2>Prefix</h2>
-            <p>Select a prefix for your account or use the default</p>
+            <h2>{{ 'page.signup.prefix.title' | translate }}</h2>
+            <p>{{ 'page.signup.prefix.subtitle' | translate }}</p>
             <div class="pr-signup-dialog-prefix">
               <div *ngFor="let prefix of userPrefix" class="field-checkbox">
                 <p-radioButton name="prefix" [value]="prefix" [(ngModel)]="selectedPrefix" />
                 <label [for]="prefix" class="ml-2">
-                  {{ prefix | titlecase }}
+                  {{ 'user-prefix.' + prefix | translate }}
                 </label>
               </div>
             </div>
             <br />
             <br />
-            <h2>Language</h2>
-            <p>Select the language you would like to use</p>
+            <h2>{{ 'page.signup.language.title' | translate }}</h2>
+            <p>{{ 'page.signup.language.subtitle' | translate }}</p>
             <div class="pr-signup-dialog-language">
               <div *ngFor="let lang of languages" class="field-checkbox">
-                <p-radioButton name="lang" [value]="lang.id" [(ngModel)]="selectedLanguage" />
+                <p-radioButton
+                  name="lang"
+                  [value]="lang.id"
+                  [(ngModel)]="selectedLanguage"
+                  (ngModelChange)="switchLanguage()"
+                />
                 <label [for]="lang.name" class="ml-2">
                   {{ lang.name | titlecase }}
                 </label>
@@ -51,7 +60,11 @@
             </div>
           </div>
           <div class="pr-signup-dialog-control">
-            <pr-dialog-button label="Next" [loading]="buttonLoading" (onClicked)="nextCallback.emit()" />
+            <pr-dialog-button
+              label="{{ 'page.signup.next' | translate }}"
+              [loading]="buttonLoading"
+              (onClicked)="nextCallback.emit()"
+            />
           </div>
         </ng-template>
       </p-stepperPanel>
@@ -60,24 +73,28 @@
       <p-stepperPanel>
         <ng-template pTemplate="content" let-prevCallback="prevCallback" let-index="index">
           <div class="pr-signup-dialog-step">
-            <h3>Welcome to the Land of Fortune!</h3>
+            <h3>{{ 'page.signup.welcome.title' | translate }}</h3>
             <br />
             <p>
-              <strong>Play the game actively</strong> - you can play actively by gathering resources, upgrading your
-              village, and even raiding other players to collect their resources and coins.
+              <strong>{{ 'page.signup.welcome.first.bold' | translate }}</strong> -
+              {{ 'page.signup.welcome.first.message' | translate }}
             </p>
             <p-divider align="center">
-              <b>OR</b>
+              <b>{{ 'page.signup.welcome.or' | translate }}</b>
             </p-divider>
             <p>
-              <strong>Check the game daily</strong> - If you prefer a more passive approach, you can simply log in daily
-              to claim your coins and complete any available tasks to earn more.
+              <strong>{{ 'page.signup.welcome.second.bold' | translate }}</strong> -
+              {{ 'page.signup.welcome.second.message' | translate }}
             </p>
             <br />
-            <p>We respect whichever choice you make, and we appreciate your support.</p>
+            <p>{{ 'page.signup.welcome.respect' | translate }}</p>
           </div>
           <div class="pr-signup-dialog-control">
-            <pr-dialog-button label="Create your account" [loading]="buttonLoading" (onClicked)="applyConfig()" />
+            <pr-dialog-button
+              label="{{ 'page.signup.welcome.button' | translate }}"
+              [loading]="buttonLoading"
+              (onClicked)="applyConfig()"
+            />
           </div>
         </ng-template>
       </p-stepperPanel>

@@ -22,7 +22,7 @@ export class MapService {
 
   private uncompressed(data: IMapBlockCompressed[]): IMapBlock[] {
     return data.map((block) => {
-      const coordinate= block.c.split(",");
+      const coordinate = block.c.split(',');
       return {
         id: block.id,
         coordinate: {
@@ -30,10 +30,15 @@ export class MapService {
           y: +coordinate[1],
         },
         items: block.i.map((item) => {
+          const coordinate = item.c.split(',');
           return {
             id: item.id,
-            code: item.c,
-            type: this.findType(item.c),
+            code: item.co,
+            coordinate: {
+              x: +coordinate[0],
+              y: +coordinate[1],
+            },
+            type: this.findType(item.co),
             extra: item.e,
           } as IMapItem;
         }),

@@ -7,11 +7,21 @@ import { MessagesModule } from 'primeng/messages';
 import { IFriends } from '../../../shared/models/friends.model';
 import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 import { InfoButtonComponent } from '../../../shared/components/info-button/info-button.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'pr-friends',
   standalone: true,
-  imports: [CommonModule, FormsModule, ButtonModule, InfoButtonComponent, InputTextModule, MessagesModule, DecimalPipe],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ButtonModule,
+    TranslateModule,
+    InfoButtonComponent,
+    InputTextModule,
+    MessagesModule,
+    DecimalPipe,
+  ],
   templateUrl: './friends.component.html',
   styleUrl: './friends.component.scss',
   animations: [fadeAnimation],
@@ -41,8 +51,15 @@ export class FriendsComponent {
     },
   ];
 
-  constructor() {
-     this.friends = [...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends, ...this.friends];
+  constructor(private translateService: TranslateService) {
+    this.friends = [
+      ...this.friends,
+      ...this.friends,
+      ...this.friends,
+      ...this.friends,
+      ...this.friends,
+      ...this.friends,
+    ];
   }
 
   copyInviteLink() {
@@ -61,4 +78,12 @@ export class FriendsComponent {
 
   onShared() {}
   onInvite() {}
+
+  getFriendsInvitationMessage(): string {
+    if (this.friends.length > 0) {
+      return this.translateService.instant('page.friends.friends');
+    } else {
+      return '';
+    }
+  }
 }

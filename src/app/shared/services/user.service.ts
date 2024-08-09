@@ -4,6 +4,7 @@ import { Observable, catchError, map, of, shareReplay, switchMap, throwError } f
 import { ILoginToken, IUSerData, IUpdateUserConfig, IUserConfig, IUserScores } from '../models/user.model';
 import { JwtService } from './jwt.service';
 import { IResponse } from '../models/response.model';
+import { TranslateService } from '@ngx-translate/core';
 
 export interface IUserConfigResponse {
   user: IUSerData;
@@ -22,7 +23,11 @@ export class UserService {
   configSignal: WritableSignal<IUserConfig | null> = signal(null);
   userSignal: WritableSignal<IUSerData | null> = signal(null);
 
-  constructor(private httpService: HttpService, private jwtService: JwtService) {}
+  constructor(
+    private httpService: HttpService,
+    private jwtService: JwtService,
+    private translateService: TranslateService
+  ) {}
 
   /**
    * Logs the user in and returns the login token.
@@ -98,6 +103,11 @@ export class UserService {
         this.configSignal.set(response.data.config);
         this.userSignal.set(response.data.user);
         this.lastFetchTimestamp = Date.now();
+
+        //change language
+        localStorage.setItem('def_lang', response.data.config.lang);
+        this.translateService.use(response.data.config.lang);
+
         return response.data;
       })
     );
