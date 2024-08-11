@@ -11,10 +11,10 @@
   & > pr-block {
     position: absolute;
     display: grid;
-    grid-template-columns: 33% 33% 33%;
-    grid-template-rows: 33% 33% 33%;
-    width: 174px;
-    height: 200px;
+    grid-template-columns: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
+    grid-template-rows: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
+    width: 216px;
+    height: 250px;
 
     // z-index: $z-index-0;
   }

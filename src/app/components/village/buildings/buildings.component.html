@@ -7,7 +7,7 @@
   }
 
   <img
-    [style.width]="imageSize"
+    [style.width]="imageSize + 'px'"
     [src]="'assets/village/' + image + '.png'"
     (click)="name ? onClick.emit(building) : null"
   />

@@ -54,6 +54,8 @@ export class MineComponent {
       this.stone = this.resourceService.stoneSignal();
       this.food = this.resourceService.foodSignal();
 
+      console.log(this.food);
+
       this.woodProduction = this.calcValue('wood');
       this.ironProduction = this.calcValue('iron');
       this.stoneProduction = this.calcValue('stone');

@@ -20,8 +20,8 @@ export class MapCalcService {
 
     this.centerWindow = { x: Math.floor(width / 2), y: Math.floor(height / 2) };
 
-    this.numRows = Math.ceil(width / 174 + 2); //block width
-    this.numColumns = Math.ceil(height / 200 + 2); //block height
+    this.numRows = Math.ceil(width / 218 + 1); //block width
+    this.numColumns = Math.ceil(height / 252 + 1); //block height
 
     //use for adding new blocks
     this.isMobile = event?.target.innerWidth ?? window.innerWidth <= 768;
@@ -44,10 +44,9 @@ export class MapCalcService {
 
   calcInitialPosition(coordinate: IMapCoordinate, center: IMapCoordinate) {
     const tmp = {
-      x: (coordinate.x - center.x) * 173 + this.centerWindow.x,
-      y: (coordinate.y - center.y) * 199 + this.centerWindow.y,
+      x: (coordinate.x - center.x) * 214 + this.centerWindow.x,
+      y: (coordinate.y - center.y) * 248 + this.centerWindow.y,
     };
-    tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
     return tmp;
   }
 
@@ -60,7 +59,7 @@ export class MapCalcService {
     let request: IMapCoordinate[] = [];
 
     if (direction === 'top') {
-      for (let i = 0; i < 2; i++)
+      for (let i = 0; i < 1; i++)
         for (let j = 0; j < this.numRows; j++) {
           request.push({
             x: lastTopRight.coordinate.x - j,
@@ -68,7 +67,7 @@ export class MapCalcService {
           });
         }
     } else if (direction === 'bottom') {
-      for (let i = 0; i < 2; i++)
+      for (let i = 0; i < 1; i++)
         for (let j = 0; j < this.numRows; j++) {
           request.push({
             x: lastBottomLeft.coordinate.x + j,
@@ -76,7 +75,7 @@ export class MapCalcService {
           });
         }
     } else if (direction === 'right') {
-      for (let i = 0; i < 2; i++)
+      for (let i = 0; i < 1; i++)
         for (let j = 0; j < this.numColumns; j++) {
           request.push({
             x: i + 1 + lastTopRight.coordinate.x,
@@ -84,7 +83,7 @@ export class MapCalcService {
           });
         }
     } else if (direction === 'left') {
-      for (let i = 0; i < 2; i++)
+      for (let i = 0; i < 1; i++)
         for (let j = 0; j < this.numColumns; j++) {
           request.push({
             x: lastBottomLeft.coordinate.x - i - 1,
@@ -100,32 +99,32 @@ export class MapCalcService {
     let tmp: IMapCoordinate;
     if (direction === 'top') {
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 173 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 199 + last.position!.y,
+        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y,
       };
-      tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
-      if (this.isMobile) tmp.y = tmp.y + 33;
+      // tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
+      // if (this.isMobile) tmp.y = tmp.y + 33;
     } else if (direction === 'bottom') {
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 173 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 199 + last.position!.y,
+        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y,
       };
-      tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
-      if (this.isMobile) tmp.y = tmp.y + 33;
+      // tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
+      // if (this.isMobile) tmp.y = tmp.y + 33;
     } else if (direction === 'right') {
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 173 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 199 + last.position!.y,
+        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y,
       };
-      tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
-      if (this.isMobile) tmp.y = tmp.y + 33;
+      // tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
+      // if (this.isMobile) tmp.y = tmp.y + 33;
     } else {
       //left
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 173 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 199 + last.position!.y + 33,
+        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y + 33,
       };
-      tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
+      tmp.y = tmp.y - 33;
     }
 
     return tmp;

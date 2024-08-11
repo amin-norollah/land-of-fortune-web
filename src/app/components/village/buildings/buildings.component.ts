@@ -17,7 +17,7 @@ export class BuildingsComponent {
   @Input() name: string = '';
   @Input() building?: IBuildingsWithUpdateRequests;
   @Input() image: string = '';
-  @Input() imageSize: string = '50%';
+  @Input() imageSize: number = 0;
 
   @Output() onClick = new EventEmitter<IBuildingsWithUpdateRequests>();
 }

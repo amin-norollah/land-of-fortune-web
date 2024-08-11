@@ -119,7 +119,7 @@ export class MapElementComponent {
         });
 
         //remove old blocks
-        this.blocks = this.blocks.filter((block) => !(lastBottomLeft.coordinate.y - block.coordinate.y <= 1));
+        this.blocks = this.blocks.filter((block) => !(lastBottomLeft.coordinate.y - block.coordinate.y <= 0));
 
         this.isNewRequestSent = false;
       });
@@ -137,7 +137,7 @@ export class MapElementComponent {
         });
 
         //remove old blocks
-        this.blocks = this.blocks.filter((block) => !(block.coordinate.y - lastTopLeft.coordinate.y <= 1));
+        this.blocks = this.blocks.filter((block) => !(block.coordinate.y - lastTopLeft.coordinate.y <= 0));
         this.isNewRequestSent = false;
       });
 
@@ -154,7 +154,7 @@ export class MapElementComponent {
         });
 
         //remove old blocks
-        this.blocks = this.blocks.filter((block) => !(block.coordinate.x - lastBottomLeft.coordinate.x <= 1));
+        this.blocks = this.blocks.filter((block) => !(block.coordinate.x - lastBottomLeft.coordinate.x <= 0));
 
         this.isNewRequestSent = false;
       });
@@ -172,7 +172,7 @@ export class MapElementComponent {
         });
 
         //remove old blocks
-        this.blocks = this.blocks.filter((block) => !(lastTopRight.coordinate.x - block.coordinate.x <= 1));
+        this.blocks = this.blocks.filter((block) => !(lastTopRight.coordinate.x - block.coordinate.x <= 0));
 
         this.isNewRequestSent = false;
       });

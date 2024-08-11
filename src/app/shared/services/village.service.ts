@@ -1,14 +1,13 @@
 import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
-import { BehaviorSubject, Observable, catchError, forkJoin, map, of, shareReplay } from 'rxjs';
+import { Observable, catchError, map, of, shareReplay } from 'rxjs';
 import { IResponse } from '../models/response.model';
 import { ConfigService } from './config.service';
 import {
   ICreateVillageAttack,
   IGetVillageAttacks,
   IVillageAttacks,
-  IVillageAttacksWithPeople,
-  IVillageWithBuilding,
+  IVillageWithBuildingAndPeople,
 } from '../models/village.model';
 
 @Injectable({
@@ -16,9 +15,9 @@ import {
 })
 export class VillageService {
   private readonly cacheExpirationInMinutes = 30;
-  private villageCache: IVillageWithBuilding[] | null = null;
+  private villageCache: IVillageWithBuildingAndPeople[] | null = null;
   private lastFetchTimestamp: number | null = null;
-  villageSignal: WritableSignal<IVillageWithBuilding[] | null> = signal(null);
+  villageSignal: WritableSignal<IVillageWithBuildingAndPeople[] | null> = signal(null);
 
   constructor(private httpService: HttpService, private configService: ConfigService) {}
 
@@ -26,7 +25,7 @@ export class VillageService {
    *
    * @returns
    */
-  getVillage(villageId: number): Observable<IVillageWithBuilding | undefined> {
+  getVillage(villageId: number): Observable<IVillageWithBuildingAndPeople | undefined> {
     return this.getVillages().pipe(
       map((villages) => villages.find((vil) => vil.id === villageId)),
       catchError((error) => {
@@ -40,7 +39,7 @@ export class VillageService {
    *
    * @returns
    */
-  getVillages(): Observable<IVillageWithBuilding[]> {
+  getVillages(): Observable<IVillageWithBuildingAndPeople[]> {
     //check if the cache is valid
     if (this.villageCache && this.lastFetchTimestamp && this.isCacheValid()) {
       return of(this.villageCache);
@@ -61,7 +60,7 @@ export class VillageService {
         name: name,
       })
       .pipe(
-        map((response: IResponse<IVillageWithBuilding>) => {
+        map((response: IResponse<IVillageWithBuildingAndPeople>) => {
           const vil = this.villageCache?.find((vil) => vil.id === vilId);
           if (vil) {
             vil.title = name;
@@ -114,9 +113,9 @@ export class VillageService {
     );
   }
 
-  private fetchVillages(): Observable<IVillageWithBuilding[]> {
+  private fetchVillages(): Observable<IVillageWithBuildingAndPeople[]> {
     return this.httpService.get('villages').pipe(
-      map((response: IResponse<IVillageWithBuilding[]>) => {
+      map((response: IResponse<IVillageWithBuildingAndPeople[]>) => {
         this.villageCache = response.data;
         this.lastFetchTimestamp = Date.now();
 

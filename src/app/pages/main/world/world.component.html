@@ -15,15 +15,15 @@
 
   <!-- mode change (village and map) -->
   <div class="pr-world--mode">
-    <div [ngClass]="{ active: mode === 'village' }" (click)="mode = 'village'">
+    <div [ngClass]="{ active: mode === 'village' }" (click)="changeMode($event, 'village')">
       <img src="assets/icons/wo-home.png" />
       <h3>Village</h3>
     </div>
-    <div [ngClass]="{ active: mode === 'map' }" (click)="mode = 'map'">
+    <div [ngClass]="{ active: mode === 'map' }" (click)="changeMode($event, 'map')">
       <img src="assets/icons/wo-map.png" />
       <h3>Map</h3>
     </div>
-    <div [ngClass]="{ active: mode === 'alliance' }" (click)="mode = 'alliance'">
+    <div [ngClass]="{ active: mode === 'alliance' }" (click)="changeMode($event, 'alliance')">
       <img src="assets/icons/wo-alliance.png" />
       <h3>Alliance</h3>
     </div>

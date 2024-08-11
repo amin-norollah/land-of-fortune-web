@@ -7,7 +7,8 @@ export type BuildingFixTypes =
   | 'blacksmith'
   | 'embassy'
   | 'bakery'
-  | 'defense castle'
+  | 'fortress'
+  | 'prison'
   | 'walls';
 
 export interface IBuildings {

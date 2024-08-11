@@ -1,9 +1,9 @@
-import { Component, effect } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, effect } from '@angular/core';
 import { BuildingsComponent } from './buildings/buildings.component';
 import { BuildingDialogComponent } from '../../shared/dialogs/building-dialog/building-dialog.component';
 import { BuildingFixTypes, IBuildingsWithUpdateRequests } from '../../shared/models/building.model';
 import { VillageService } from '../../shared/services/village.service';
-import { IVillageWithBuilding } from '../../shared/models/village.model';
+import { IVillageWithBuildingAndPeople } from '../../shared/models/village.model';
 import { DropdownModule } from 'primeng/dropdown';
 import { FormsModule } from '@angular/forms';
 import { ConfigService } from '../../shared/services/config.service';
@@ -23,18 +23,21 @@ import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 export class VillageComponent {
   dialogVisible: boolean = false;
   dialogBuilding: IBuildingsWithUpdateRequests | null = null;
-  dialogType: BuildingFixTypes = 'bakery';
+  dialogBuildingName: BuildingFixTypes = 'bakery';
 
   //signals
   buildingTypesSignal: IBuildingType[] | null = null;
-  villageSignal: IVillageWithBuilding[] | null = null;
+  villageSignal: IVillageWithBuildingAndPeople[] | null = null;
   peopleTypesSignal: IPeopleType[] | null = null;
 
-  selectedVillage: IVillageWithBuilding | null = null;
+  selectedVillage: IVillageWithBuildingAndPeople | null = null;
 
   numVillages: number = 1;
   numPeople: number = 0;
   numWarriors: number = 0;
+
+  @ViewChild('back', { static: true }) backImage!: ElementRef<HTMLImageElement>;
+  backFactor: number = 1;
 
   constructor(private configService: ConfigService, private villageService: VillageService) {
     //signals
@@ -63,6 +66,25 @@ export class VillageComponent {
     });
   }
 
+  ngOnInit(): void {
+    this.getBackgroundSize();
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    this.getBackgroundSize();
+  }
+
+  getBackgroundSize() {
+    if (this.backImage) {
+      const nativeElement = this.backImage.nativeElement;
+      const width = nativeElement.width;
+      const height = nativeElement.height;
+      console.log(`Image size: ${width} x ${height}`);
+      this.backFactor = width / 336.6;
+    }
+  }
+
   getBuilding(name: BuildingFixTypes) {
     if (!this.selectedVillage) return undefined;
 
@@ -76,6 +98,6 @@ export class VillageComponent {
   openDialog(building: IBuildingsWithUpdateRequests, buildingType: BuildingFixTypes) {
     this.dialogVisible = true;
     this.dialogBuilding = building;
-    this.dialogType = buildingType;
+    this.dialogBuildingName = buildingType;
   }
 }

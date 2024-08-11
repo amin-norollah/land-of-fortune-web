@@ -4,9 +4,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  // justify-content: space-between;
-  // gap: 1.3rem;
-  // height: 100%;
+  height: 100%;
+  justify-content: space-between;
 
   & > span {
     display: flex;
@@ -14,14 +13,58 @@
     align-items: center;
   }
 
-  & p {
+  & p,
+  & small {
     text-align: justify;
+  }
+
+  &--main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+
+    &-inprogress {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      margin-top: 2rem;
+    }
+
+    &-upgrade {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      width: 100%;
+
+      &-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.25rem 1rem 0.25rem;
+        margin: 0.25rem 0;
+        border-radius: $border-radius;
+        box-shadow: #32325d40 0px 2px 5px -1px, #0000004d 0px 1px 3px -1px;
+      }
+
+      > span {
+        display: flex;
+        justify-content: center;
+        // width: 4rem;
+        gap: 0.2rem;
+
+        & > img {
+          width: 1rem;
+        }
+      }
+    }
   }
 
   &--control {
     display: flex;
     gap: 0.5rem;
-    margin-top: 3rem;
   }
 }
 

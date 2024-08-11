@@ -50,19 +50,34 @@ export class LoginComponent {
 
     let telObj;
     if (isDevMode()) {
-      telObj = {
-        query_id: 'AAF48K1OAgAAAHjwrU5Agk4X',
-        user: {
-          id: 5614989432,
-          first_name: 'Amin',
-          last_name: '',
-          username: 'Balrug',
-          language_code: 'en',
-          allows_write_to_pm: true,
-        },
-        auth_date: '1722237858',
-        hash: '5c4d058afeef8d3b4f9d57a1a9c5fe9af2d3a780a8444c9778852607a282f283',
-      };
+      telObj = true
+        ? {
+            query_id: 'AAF48K1OAgAAAHjwrU5Agk4X',
+            user: {
+              id: 5614989432,
+              first_name: 'Amin',
+              last_name: '',
+              username: 'Balrug',
+              language_code: 'en',
+              allows_write_to_pm: true,
+            },
+            auth_date: '1722237858',
+            hash: '5c4d058afeef8d3b4f9d57a1a9c5fe9af2d3a780a8444c9778852607a282f283',
+          }
+        : {
+            user: {
+              id: 77909800,
+              first_name: 'DDerafshi',
+              last_name: '',
+              username: 'Derafshidanesh',
+              language_code: 'en',
+              allows_write_to_pm: true,
+            },
+            chat_instance: '-2970625864477061931',
+            chat_type: 'sender',
+            auth_date: '1722860079',
+            hash: '36879b4b264e069ec2c41310944d14023b46b4fd6ed67b6fe38ff600f00451ff',
+          };
     } else telObj = this.telegramService.initDataUnsafe;
 
     this.userService.login(telObj).subscribe({

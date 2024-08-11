@@ -8,7 +8,7 @@ import { IMapBlock, IMapItem } from '../../../shared/models/map.model';
   imports: [HexagonComponent],
   templateUrl: './block.component.html',
   styleUrl: './block.component.scss',
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
 })
 export class BlockComponent {
   @Input() block: IMapBlock = {
@@ -17,7 +17,7 @@ export class BlockComponent {
     items: [],
   };
 
-  test: boolean = false;
+  test: boolean = true;
 
   constructor() {}
 

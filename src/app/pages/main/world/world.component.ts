@@ -11,6 +11,8 @@ import { forkJoin, tap } from 'rxjs';
 import { ConfigService } from '../../../shared/services/config.service';
 import { TranslateModule } from '@ngx-translate/core';
 
+export type WorldMode = 'village' | 'map' | 'report' | 'alliance';
+
 @Component({
   selector: 'pr-world',
   standalone: true,
@@ -21,17 +23,15 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class WorldComponent {
   isLoading: boolean = true;
-  mode: 'village' | 'map' | 'alliance' = 'village';
+  mode: WorldMode = 'village';
 
   targetCoordinate: IMapCoordinate | null = null;
-
 
   constructor(
     private userService: UserService,
     private villageService: VillageService,
     private configService: ConfigService
-  ) {
-  }
+  ) {}
 
   ngOnInit() {
     this.targetCoordinate = null;
@@ -48,5 +48,10 @@ export class WorldComponent {
         })
       )
       .subscribe(() => {});
+  }
+
+  changeMode(event: Event, mode: WorldMode) {
+    this.mode = mode;
+    event.stopPropagation();
   }
 }

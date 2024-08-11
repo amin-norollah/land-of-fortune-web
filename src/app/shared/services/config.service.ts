@@ -8,6 +8,7 @@ import {
   IConfigData,
   IPeopleReq,
   IPeopleType,
+  IResourceType,
   IResponseConfigData,
 } from '../models/config.model';
 import { IResponse } from '../models/response.model';
@@ -35,6 +36,7 @@ export class ConfigService {
   buildingGiftsSignal: WritableSignal<IBuildingGift[] | null> = signal(null);
   peopleReqsSignal: WritableSignal<IPeopleReq[] | null> = signal(null);
   peopleTypesSignal: WritableSignal<IPeopleType[] | null> = signal(null);
+  resourceTypesSignal: WritableSignal<IResourceType[] | null> = signal(null);
 
   constructor(private httpService: HttpService) {}
 
@@ -144,6 +146,7 @@ export class ConfigService {
         this.buildingGiftsSignal.set(this.configCache.buildingGifts);
         this.peopleTypesSignal.set(this.configCache.peopleTypes);
         this.peopleReqsSignal.set(this.configCache.peopleReqs);
+        this.resourceTypesSignal.set(this.configCache.resourceTypes);
 
         return this.configCache;
       })

@@ -66,7 +66,26 @@
       "people": "People",
       "warriors": "Warriors",
       "total": "Total",
-      "blocked": "Blocked"
+      "blocked": "Blocked",
+      "buildings": {
+        "palace": "The center of your empire, the Palace serves as the seat of your power. Upgrade it to unlock advancements for your civilization.",
+        "farm": "Farms produce the food that sustains your population. Expand and upgrade your farms to grow your empire's food supply.",
+        "barracks": "In the Barracks, you train new warriors to defend your lands. Upgrade the Barracks to recruit more powerful soldiers.",
+        "granary": "The Granary stores your empire's resource reserves, protecting your supplies from depletion. Expand the Granary to hold more resources.",
+        "sawmill": "The Sawmill provides the wood resources needed for construction and technological progress. Upgrade the Sawmill to increase wood production.",
+        "blacksmith": "At the Blacksmith, you can research new weapon and armor technologies to equip your army with more powerful military might. Upgrade the Blacksmith to increase iron production.",
+        "embassy": "The Embassy facilitates diplomatic relations and treaty negotiations with rival civilizations. Upgrade it to unlock new diplomatic options and increase population rate.",
+        "bakery": "The Bakery converts your grain stores into bread, providing a steady food source for your people. Expand the Bakery to feed more mouths.",
+        "fortress": "Your Fortress is a heavily fortified structure that can withstand enemy attacks. Upgrade the Fortress to bolster your defensive capabilities.",
+        "prison": "The Prison holds captured enemy soldiers and spies. Expand the Prison to detain more prisoners of war.",
+        "walls": "Your city's defensive Walls protect against invading forces. Strengthen the Walls to make your settlement more difficult to breach.",
+
+        "error": "Insufficient resources for this upgrade.",
+        "claim": "Claim Gifts",
+        "benefits": "Upgrade Benefits",
+        "requirements": "Upgrade Requirements",
+        "in-progress": "Upgrade in Progress"
+      }
     },
     "map": {
       "error": {
@@ -101,8 +120,15 @@
   "general": {
     "per-hour": "Per Hour",
     "coin": "Coin",
+    "wood": "Wood",
+    "iron": "Iron",
+    "stone": "Stone",
+    "food": "Food",
+    "people": "People",
+    "time": "Time",
     "level": "Level",
-    "of": "of"
+    "of": "of",
+    "upgrade": "Upgrade"
   },
   "user-prefix": {
     "king": "King",
@@ -132,7 +158,7 @@
     "blacksmith": "Blacksmith",
     "embassy": "Embassy",
     "bakery": "Bakery",
-    "defense-castle": "Defense Castle",
+    "fortress": "fortress",
     "prison": "Prison",
     "walls": "Walls"
   },
@@ -143,6 +169,7 @@
     "scout": "Scout",
     "swordsman": "Swordsman",
     "axe-man": "Axe-man",
+    "heavy-axe-man": "Heavy Axe-man",
     "archer": "Archer",
     "cavalry": "Cavalry",
     "heavy-cavalry": "Heavy Cavalry"

@@ -40,7 +40,8 @@ export class UserProfileComponent {
   }
 
   getTotal() {
-    if (this.scoresSignal) return (this.scoresSignal.attack / this.scoresSignal.defense) * 100;
+    if (this.scoresSignal && this.scoresSignal.defense)
+      return (this.scoresSignal.attack / this.scoresSignal.defense) * 100;
     else return 0;
   }
 }

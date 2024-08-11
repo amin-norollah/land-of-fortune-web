@@ -42,24 +42,37 @@
       <pr-buildings
         name="Bakery"
         [building]="getBuilding('bakery')"
-        image="Bakery"
-        imageSize="13vw"
-        left="19.3%"
-        top="35.2%"
+        image="bakery"
+        [imageSize]="47 * backFactor"
+        [left]="119 * backFactor + 'px'"
+        [top]="83 * backFactor + 'px'"
         (onClick)="openDialog($event, 'bakery')"
       />
     </div>
 
-    <!-- granary -->
+    <!-- Fortress -->
+    <div style="z-index: 1">
+      <pr-buildings
+        name="Fortress"
+        [building]="getBuilding('fortress')"
+        image="fortress"
+        [imageSize]="65 * backFactor"
+        [left]="60 * backFactor + 'px'"
+        [top]="111 * backFactor + 'px'"
+        (onClick)="openDialog($event, 'fortress')"
+      />
+    </div>
+
+    <!-- sawmill -->
     <div style="z-index: 2">
       <pr-buildings
-        name="Granary"
-        [building]="getBuilding('granary')"
-        image="granary"
-        imageSize="14vw"
-        left="14.5%"
-        top="43%"
-        (onClick)="openDialog($event, 'granary')"
+        name="Sawmill"
+        [building]="getBuilding('sawmill')"
+        image="sawmill"
+        [imageSize]="48 * backFactor"
+        [left]="44 * backFactor + 'px'"
+        [top]="152 * backFactor + 'px'"
+        (onClick)="openDialog($event, 'sawmill')"
       />
     </div>
 
@@ -69,23 +82,36 @@
         name="Barracks"
         [building]="getBuilding('barracks')"
         image="barracks"
-        imageSize="17vw"
-        left="29%"
-        top="49.4%"
+        [imageSize]="88 * backFactor"
+        [left]="53 * backFactor + 'px'"
+        [top]="203 * backFactor + 'px'"
         (onClick)="openDialog($event, 'barracks')"
       />
     </div>
 
-    <!-- sawmill -->
+    <!-- prison -->
+    <div style="z-index: 4">
+      <pr-buildings
+        name="Prison"
+        [building]="getBuilding('prison')"
+        image="prison"
+        [imageSize]="80 * backFactor"
+        [left]="141 * backFactor + 'px'"
+        [bottom]="143 * backFactor + 'px'"
+        (onClick)="openDialog($event, 'prison')"
+      />
+    </div>
+
+    <!-- granary -->
     <div style="z-index: 1">
       <pr-buildings
-        name="Sawmill"
-        [building]="getBuilding('sawmill')"
-        image="sawmill"
-        imageSize="14vw"
-        right="43.5%"
-        top="27%"
-        (onClick)="openDialog($event, 'sawmill')"
+        name="Granary"
+        [building]="getBuilding('granary')"
+        image="granary"
+        [imageSize]="70 * backFactor"
+        [right]="99 * backFactor + 'px'"
+        [top]="97 * backFactor + 'px'"
+        (onClick)="openDialog($event, 'granary')"
       />
     </div>
 
@@ -94,24 +120,11 @@
       <pr-buildings
         name="Blacksmith"
         [building]="getBuilding('blacksmith')"
-        image="Blacksmith"
-        imageSize="12vw"
-        right="34.5%"
-        top="32.6%"
+        image="blacksmith"
+        [imageSize]="70 * backFactor"
+        [right]="45 * backFactor + 'px'"
+        [top]="120 * backFactor + 'px'"
         (onClick)="openDialog($event, 'blacksmith')"
-      />
-    </div>
-
-    <!-- Defense castle -->
-    <div style="z-index: 4">
-      <pr-buildings
-        name="Defense castle"
-        [building]="getBuilding('defense castle')"
-        image="Defense castle"
-        imageSize="17vw"
-        left="41.5%"
-        top="57.4%"
-        (onClick)="openDialog($event, 'defense castle')"
       />
     </div>
 
@@ -120,10 +133,10 @@
       <pr-buildings
         name="Embassy"
         [building]="getBuilding('embassy')"
-        image="Embassy"
-        imageSize="13.5vw"
-        right="19%"
-        top="36%"
+        image="embassy"
+        [imageSize]="65 * backFactor"
+        [right]="56 * backFactor + 'px'"
+        [top]="172 * backFactor + 'px'"
         (onClick)="openDialog($event, 'embassy')"
       />
     </div>
@@ -133,10 +146,10 @@
       <pr-buildings
         name="Farm"
         [building]="getBuilding('farm')"
-        image="farm house"
-        imageSize="12vw"
-        right="9.4%"
-        top="49%"
+        image="farm"
+        [imageSize]="60 * backFactor"
+        [right]="18 * backFactor + 'px'"
+        [top]="235 * backFactor + 'px'"
         (onClick)="openDialog($event, 'farm')"
       />
     </div>
@@ -147,15 +160,15 @@
         name="Palace"
         [building]="getBuilding('palace')"
         image="palace"
-        imageSize="14vw"
-        right="39.5%"
-        top="40%"
+        [imageSize]="120 * backFactor"
+        [right]="104 * backFactor + 'px'"
+        [top]="155 * backFactor + 'px'"
         (onClick)="openDialog($event, 'palace')"
       />
     </div>
 
     <!-- houses -->
-    <div style="z-index: 3">
+    <!-- <div style="z-index: 3">
       <pr-buildings image="house2" imageSize="9vw" left="56%" top="42%" />
     </div>
     <div style="z-index: 3">
@@ -166,10 +179,10 @@
     </div>
     <div style="z-index: 1">
       <pr-buildings image="house1" imageSize="9.2vw" left="33%" top="31.3%" />
-    </div>
+    </div> -->
 
     <!-- main background -->
-    <img src="assets/village/background.jpg" />
+    <img #back src="assets/village/background.jpg" />
 
     <!-- select village dropdown -->
     <p-dropdown
@@ -197,5 +210,5 @@
   </section>
 
   <!-- building dialog  -->
-  <pr-building-dialog [(visible)]="dialogVisible" [building]="dialogBuilding" [buildingType]="dialogType" />
+  <pr-building-dialog [(visible)]="dialogVisible" [building]="dialogBuilding" [buildingName]="dialogBuildingName" />
 </div>

@@ -133,7 +133,7 @@ export class ResourceService {
         this.lastFetchTimestamp = Date.now();
 
         //signals
-        this.resourceCache!.forEach((updatedResource) => {
+        response.data!.forEach((updatedResource) => {
           switch (updatedResource.resourceTypesName) {
             case 'coin':
               this.coinSignal.set(updatedResource);
@@ -150,6 +150,8 @@ export class ResourceService {
             case 'food':
               this.foodSignal.set(updatedResource);
               break;
+            default:
+              console.log('signal error', updatedResource);
           }
         });
         return this.resourceCache!;

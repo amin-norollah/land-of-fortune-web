@@ -18,6 +18,12 @@
     grid-template-columns: 1fr 1fr 1fr;
     gap: $gap;
 
+    position: absolute;
+    bottom: 0.3rem;
+    left: 0.3rem;
+    right: 0.3rem;
+    z-index: $z-index-2;
+
     & > div {
       display: flex;
       align-items: center;
@@ -43,11 +49,5 @@
 @media (min-aspect-ratio: 1/2) {
   .pr-world--resource {
     display: none;
-  }
-  .pr-world--mode {
-    position: absolute;
-    bottom: 0;
-    left: 0.3rem;
-    right: 0.3rem;
   }
 }

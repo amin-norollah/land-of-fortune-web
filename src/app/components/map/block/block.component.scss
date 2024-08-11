@@ -1,8 +1,6 @@
 pr-hexagon {
   position: relative;
 }
-pr-hexagon:nth-child(2),
-pr-hexagon:nth-child(5),
-pr-hexagon:nth-child(8) {
-  margin-top: -35px;
+pr-hexagon:nth-child(even) {
+  margin-top: -20px;
 }

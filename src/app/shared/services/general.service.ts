@@ -15,7 +15,7 @@ export class GeneralService {
     const formattedNumber = number.toLocaleString(undefined, {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
-      useGrouping: false
+      useGrouping: false,
     });
     return formattedNumber;
   }
@@ -47,5 +47,24 @@ export class GeneralService {
     const diffInMilliseconds = Math.abs(date2.getTime() - date1.getTime());
     const diffInHours = diffInMilliseconds / (1000 * 60 * 60);
     return diffInHours;
+  }
+
+  secondsToTimeFormat(seconds: number): string {
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor((seconds % 86400) / 3600);
+    const minutes = Math.floor(((seconds % 86400) % 3600) / 60);
+    const remainingSeconds = Math.floor(((seconds % 86400) % 3600) % 60);
+
+    let timeFormat = '';
+
+    if (days > 0) {
+      timeFormat += `${days}day${days > 1 ? 's' : ''}`;
+    }
+
+    timeFormat += ` ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${remainingSeconds
+      .toString()
+      .padStart(2, '0')}`;
+
+    return timeFormat.trim();
   }
 }

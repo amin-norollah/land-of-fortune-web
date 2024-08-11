@@ -1,7 +1,7 @@
 import { IBuildingsWithUpdateRequests } from './building.model';
 import { IPeople } from './people.model';
 
-export interface IVillageWithBuilding {
+export interface IVillageWithBuildingAndPeople {
   id: number;
   title: string;
   level: number;
