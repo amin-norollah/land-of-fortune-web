@@ -34,11 +34,11 @@ export class HeaderComponent {
     'grandmaster',
   ];
 
-  coin: IResource | null = null;
-  wood: IResource | null = null;
-  iron: IResource | null = null;
-  stone: IResource | null = null;
-  food: IResource | null = null;
+  coin?: IResource;
+  wood?: IResource;
+  iron?: IResource;
+  stone?: IResource;
+  food?: IResource;
 
   constructor(
     private router: Router,

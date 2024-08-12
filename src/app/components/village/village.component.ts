@@ -11,6 +11,7 @@ import { IBuildingType, IPeopleType } from '../../shared/models/config.model';
 import { LetDirective } from '../../shared/directives/ngLet.directive';
 import { TranslateModule } from '@ngx-translate/core';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
+import { IPeople } from '../../shared/models/people.model';
 
 @Component({
   selector: 'pr-village',
@@ -24,13 +25,15 @@ export class VillageComponent {
   dialogVisible: boolean = false;
   dialogBuilding: IBuildingsWithUpdateRequests | null = null;
   dialogBuildingName: BuildingFixTypes = 'bakery';
+  dialogPeople: IPeople[] = [];
+  dialogUnemployedId: number = 0;
 
   //signals
-  buildingTypesSignal: IBuildingType[] | null = null;
-  villageSignal: IVillageWithBuildingAndPeople[] | null = null;
-  peopleTypesSignal: IPeopleType[] | null = null;
+  buildingTypesSignal?: IBuildingType[];
+  villageSignal?: IVillageWithBuildingAndPeople[];
+  peopleTypesSignal?: IPeopleType[];
 
-  selectedVillage: IVillageWithBuildingAndPeople | null = null;
+  selectedVillage?: IVillageWithBuildingAndPeople;
 
   numVillages: number = 1;
   numPeople: number = 0;
@@ -99,5 +102,7 @@ export class VillageComponent {
     this.dialogVisible = true;
     this.dialogBuilding = building;
     this.dialogBuildingName = buildingType;
+    this.dialogPeople = this.selectedVillage?.people || [];
+    this.dialogUnemployedId = this.peopleTypesSignal?.find((x) => x.name === 'unemployed')?.id || 0;
   }
 }

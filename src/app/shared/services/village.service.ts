@@ -15,9 +15,9 @@ import {
 })
 export class VillageService {
   private readonly cacheExpirationInMinutes = 30;
-  private villageCache: IVillageWithBuildingAndPeople[] | null = null;
+  private villageCache?: IVillageWithBuildingAndPeople[];
   private lastFetchTimestamp: number | null = null;
-  villageSignal: WritableSignal<IVillageWithBuildingAndPeople[] | null> = signal(null);
+  villageSignal: WritableSignal<IVillageWithBuildingAndPeople[] | undefined> = signal(undefined);
 
   constructor(private httpService: HttpService, private configService: ConfigService) {}
 
@@ -77,12 +77,12 @@ export class VillageService {
   /**
    *
    */
-  createAttack(attack: ICreateVillageAttack): Observable<IVillageAttacks | null> {
+  createAttack(attack: ICreateVillageAttack): Observable<IVillageAttacks | undefined> {
     return this.httpService.post('villages/attack', attack).pipe(
       map((response: IResponse<IVillageAttacks>) => response.data),
       catchError((error) => {
         console.error('Error creating village attack:', error);
-        return of(null);
+        return of(undefined);
       })
     );
   }
@@ -90,12 +90,12 @@ export class VillageService {
   /**
    *
    */
-  getAttacks(vilId: number): Observable<IGetVillageAttacks | null> {
+  getAttacks(vilId: number): Observable<IGetVillageAttacks | undefined> {
     return this.httpService.get(`villages/${vilId}/attack`).pipe(
       map((response: IResponse<IGetVillageAttacks>) => response.data),
       catchError((error) => {
         console.error('Error get village attacks:', error);
-        return of(null);
+        return of(undefined);
       })
     );
   }
@@ -113,6 +113,38 @@ export class VillageService {
     );
   }
 
+  /**
+   *
+   */
+  upgradeBuilding(vilId: number, buildingId: number): Observable<boolean> {
+    return this.httpService.post('buildings', { vilId, buildingId }).pipe(
+      map((_) => {
+        this.villageCache = undefined; //invalid cache
+        return true;
+      }),
+      catchError((error) => {
+        console.error('Error upgrade building:', error);
+        return of(false);
+      })
+    );
+  }
+
+  /**
+   *
+   */
+  claimBuildingGifts(vilId: number, buildingId: number): Observable<boolean> {
+    return this.httpService.put(`buildings/${buildingId}?villageId=${vilId}`, null).pipe(
+      map((_) => {
+        this.villageCache = undefined; //invalid cache
+        return true;
+      }),
+      catchError((error) => {
+        console.error('Error upgrade building:', error);
+        return of(false);
+      })
+    );
+  }
+
   private fetchVillages(): Observable<IVillageWithBuildingAndPeople[]> {
     return this.httpService.get('villages').pipe(
       map((response: IResponse<IVillageWithBuildingAndPeople[]>) => {
@@ -120,7 +152,7 @@ export class VillageService {
         this.lastFetchTimestamp = Date.now();
 
         //signals
-        this.villageSignal.set(null); //to reset
+        this.villageSignal.set(undefined); //to reset
         this.villageSignal.set(response.data);
 
         return response.data!;

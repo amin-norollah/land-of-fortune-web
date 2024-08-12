@@ -30,10 +30,10 @@ import { TranslateModule } from '@ngx-translate/core';
   animations: [fadeAnimation],
 })
 export class MineComponent {
-  wood: IResource | null = null;
-  iron: IResource | null = null;
-  stone: IResource | null = null;
-  food: IResource | null = null;
+  wood?: IResource;
+  iron?: IResource;
+  stone?: IResource;
+  food?: IResource;
 
   woodProduction: string = '0';
   ironProduction: string = '0';

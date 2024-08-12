@@ -28,9 +28,8 @@ export interface IBuildingUpdate {
 
 export interface IBuildingsWithUpdateRequests {
   id: number;
-  mode: boolean;
   level: number;
   buildingTypeId: number;
   villageId: number;
-  buildingUpdate: IBuildingUpdate;
+  buildingUpdate?: IBuildingUpdate;
 }

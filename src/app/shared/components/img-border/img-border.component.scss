@@ -1,6 +1,6 @@
 .pr-img-border {
   position: relative;
-  height: 25vh;
+  // height: 25vh;
   overflow: hidden;
 
   display: flex;
@@ -21,8 +21,8 @@
   }
 
   & > img {
-    height: 95%;
-    width: 95%;
+    scale: 0.95;
+    width: 100%;
     object-fit: cover;
   }
 }

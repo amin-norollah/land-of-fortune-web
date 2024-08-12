@@ -1,7 +1,7 @@
 <pr-base-dialog
   [(visible)]="visible"
   [image]="'assets/dialogs/buildings/' + buildingName + '.jpg'"
-  height="100%"
+  height="85%"
   (onShow)="onShow()"
 >
   <div class="pr-builing-dialog">
@@ -15,98 +15,124 @@
       <!------------------------------------->
       <!-- if building is in progress mode -->
       <!------------------------------------->
-      @if(building.mode){
-
+      @if(mode==='waiting' || mode ==='claim'){
       <div class="pr-builing-dialog--main-inprogress">
-        <p-knob [(ngModel)]="progress.percent" valueTemplate="{value}%" />
-        <p>{{ progress.time }}</p>
+        <p-knob [ngModel]="progress.percent" valueTemplate="{value}%" />
+        <p>{{ generalService.secondsToTimeFormat(progress.time) }}</p>
         <small>{{ 'page.village.buildings.in-progress' | translate }}</small>
       </div>
-
       }@else{
       <!----------------------------------->
       <!----------------------------------->
       <!-- Upgrade Benefits -->
       <div class="pr-builing-dialog--main-upgrade-container" [style.background]="'#8ae0003a'">
-        <h4>{{ 'page.village.buildings.benefits' | translate }}</h4>
+        <h4>
+          {{ 'general.level' | translate }} {{ building.level + 1 }} {{ 'page.village.buildings.benefits' | translate }}
+        </h4>
+
         <div class="pr-builing-dialog--main-upgrade">
+          @if(upgradeGift.coin >0){
           <span>
             <img src="assets/icons/h-coin.png" />
-            <p>{{ 'general.coin' | translate }}:</p>
-            <p>{{ 0 }}</p>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.coin) }}</p>
+            <small>({{ 'general.per-hour' | translate }})</small>
           </span>
+          } @if(upgradeGift.wood >0){
           <span>
             <img src="assets/icons/h-wood.png" />
-            <p>{{ 'general.wood' | translate }}:</p>
-            <p>{{ 0 }}</p>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.wood, 0) }}</p>
+            <small>({{ 'general.per-hour' | translate }})</small>
           </span>
+          } @if(upgradeGift.stone >0){
           <span>
             <img src="assets/icons/h-stone.png" />
-            <p>{{ 'general.stone' | translate }}:</p>
-            <p>{{ 0 }}</p>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.stone, 0) }}</p>
+            <small>({{ 'general.per-hour' | translate }})</small>
           </span>
+          } @if(upgradeGift.iron >0){
           <span>
             <img src="assets/icons/h-iron.png" />
-            <p>{{ 'general.iron' | translate }}:</p>
-            <p>{{ 0 }}</p>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.iron, 0) }}</p>
+            <small>({{ 'general.per-hour' | translate }})</small>
           </span>
+          } @if(upgradeGift.food >0){
           <span>
             <img src="assets/icons/h-food.png" />
-            <p>{{ 'general.food' | translate }}:</p>
-            <p>{{ 0 }}</p>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.food, 0) }}</p>
+            <small>({{ 'general.per-hour' | translate }})</small>
           </span>
+          } @if(upgradeGift.people >0){
           <span>
             <img src="assets/icons/wo-people.png" />
-            <p>{{ 'general.people' | translate }}:</p>
-            <p>{{ 0 }}</p>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.people, 0) }}</p>
+            <small>({{ 'general.per-hour' | translate }})</small>
           </span>
+          }@if(upgradeGift.defense >0){
+          <span>
+            <small>Defense</small>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.defense, 0) }}</p>
+          </span>
+          } @if(upgradeGift.traps >0){
+          <span>
+            <small>Traps</small>
+            <p>+{{ generalService.formatProductionRate(upgradeGift.traps, 0) }}</p>
+          </span>
+          }
         </div>
       </div>
 
       <!-- Upgrade Requirements -->
       <div class="pr-builing-dialog--main-upgrade-container" [style.background]="'#e000003a'">
-        <h4>{{ 'page.village.buildings.requirements' | translate }}</h4>
+        <h4>
+          {{ 'general.level' | translate }}
+          {{ building.level + 1 }} {{ 'page.village.buildings.requirements' | translate }}
+        </h4>
         <div class="pr-builing-dialog--main-upgrade">
-          @if(upgradeReq.coin >0){
+          @if(upgradeReq.coin.value >0){
           <span>
             <img src="assets/icons/h-coin.png" />
-            <p>{{ 'general.coin' | translate }}:</p>
-            <p>{{ generalService.formatProductionRate(upgradeReq.coin) }}</p>
+            <p [ngClass]="{ error: !upgradeReq.coin.valid }">
+              {{ generalService.formatProductionRate(upgradeReq.coin.value) }}
+            </p>
           </span>
-          } @if(upgradeReq.wood >0){
+          } @if(upgradeReq.wood.value >0){
           <span>
             <img src="assets/icons/h-wood.png" />
-            <p>{{ 'general.wood' | translate }}:</p>
-            <p>{{ generalService.formatProductionRate(upgradeReq.wood, 0) }}</p>
+            <p [ngClass]="{ error: !upgradeReq.wood.valid }">
+              {{ generalService.formatProductionRate(upgradeReq.wood.value) }}
+            </p>
           </span>
-          } @if(upgradeReq.stone >0){
+          } @if(upgradeReq.stone.value >0){
           <span>
             <img src="assets/icons/h-stone.png" />
-            <p>{{ 'general.stone' | translate }}:</p>
-            <p>{{ generalService.formatProductionRate(upgradeReq.stone, 0) }}</p>
+            <p [ngClass]="{ error: !upgradeReq.stone.valid }">
+              {{ generalService.formatProductionRate(upgradeReq.stone.value) }}
+            </p>
           </span>
-          } @if(upgradeReq.iron >0){
+          } @if(upgradeReq.iron.value >0){
           <span>
             <img src="assets/icons/h-iron.png" />
-            <p>{{ 'general.iron' | translate }}:</p>
-            <p>{{ generalService.formatProductionRate(upgradeReq.iron, 0) }}</p>
+            <p [ngClass]="{ error: !upgradeReq.iron.valid }">
+              {{ generalService.formatProductionRate(upgradeReq.iron.value) }}
+            </p>
           </span>
-          } @if(upgradeReq.food >0){
+          } @if(upgradeReq.food.value >0){
           <span>
             <img src="assets/icons/h-food.png" />
-            <p>{{ 'general.food' | translate }}:</p>
-            <p>{{ generalService.formatProductionRate(upgradeReq.food, 0) }}</p>
+            <p [ngClass]="{ error: !upgradeReq.food.valid }">
+              {{ generalService.formatProductionRate(upgradeReq.food.value) }}
+            </p>
           </span>
-          } @if(upgradeReq.people >0){
+          } @if(upgradeReq.people.value >0){
           <span>
             <img src="assets/icons/wo-people.png" />
-            <p>{{ 'general.people' | translate }}:</p>
-            <p>{{ generalService.formatProductionRate(upgradeReq.people, 0) }}</p>
+            <p [ngClass]="{ error: !upgradeReq.people.valid }">
+              {{ generalService.formatProductionRate(upgradeReq.people.value, 0) }}
+            </p>
           </span>
           }
           <span>
             <img src="assets/icons/h-time.png" />
-            <p>{{ 'general.time' | translate }}:</p>
             <p>{{ generalService.secondsToTimeFormat(upgradeReq.time) }}</p>
           </span>
         </div>
@@ -115,16 +141,16 @@
     </div>
 
     @if(inSufficientError){
-    <small>{{ 'page.village.buildings.error' | translate }}</small
+    <small class="error">{{ 'page.village.buildings.error' | translate }}</small
     >}
 
     <!-- control -->
     <div class="pr-builing-dialog--control">
       <pr-dialog-button label="Close" (onClicked)="visible = false" />
-      @if(building?.mode){
+      @if(building.buildingUpdate){
       <pr-green-button
         [label]="'page.village.buildings.claim' | translate"
-        (onClicked)="sendUpgrade()"
+        (onClicked)="claimGift()"
         [loading]="isLoading"
         [disabled]="!giftValid"
       />

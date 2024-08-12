@@ -85,12 +85,12 @@ export class TradeDialogComponent {
     },
   };
 
-  coinSignal: IResource | null = null;
-  woodSignal: IResource | null = null;
-  ironSignal: IResource | null = null;
-  stoneSignal: IResource | null = null;
-  foodSignal: IResource | null = null;
-  targetResource: IResource | null = null;
+  coinSignal?: IResource;
+  woodSignal?: IResource;
+  ironSignal?: IResource;
+  stoneSignal?: IResource;
+  foodSignal?: IResource;
+  targetResource?: IResource;
 
   constructor(protected generalService: GeneralService, private resourceService: ResourceService) {
     effect(() => {

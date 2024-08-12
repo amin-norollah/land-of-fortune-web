@@ -11,13 +11,13 @@ import { IResourceType } from '../models/config.model';
 })
 export class ResourceService {
   private readonly cacheExpirationInMinutes = 30;
-  private resourceCache: IResource[] | null = null;
-  private lastFetchTimestamp: number | null = null;
-  coinSignal: WritableSignal<IResource | null> = signal(null);
-  woodSignal: WritableSignal<IResource | null> = signal(null);
-  ironSignal: WritableSignal<IResource | null> = signal(null);
-  stoneSignal: WritableSignal<IResource | null> = signal(null);
-  foodSignal: WritableSignal<IResource | null> = signal(null);
+  private resourceCache?: IResource[];
+  private lastFetchTimestamp?: number;
+  coinSignal: WritableSignal<IResource | undefined> = signal(undefined);
+  woodSignal: WritableSignal<IResource | undefined> = signal(undefined);
+  ironSignal: WritableSignal<IResource | undefined> = signal(undefined);
+  stoneSignal: WritableSignal<IResource | undefined> = signal(undefined);
+  foodSignal: WritableSignal<IResource | undefined> = signal(undefined);
 
   constructor(private httpService: HttpService, private configService: ConfigService) {}
 

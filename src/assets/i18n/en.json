@@ -82,8 +82,8 @@
 
         "error": "Insufficient resources for this upgrade.",
         "claim": "Claim Gifts",
-        "benefits": "Upgrade Benefits",
-        "requirements": "Upgrade Requirements",
+        "benefits": "Benefits",
+        "requirements": "Requirements",
         "in-progress": "Upgrade in Progress"
       }
     },

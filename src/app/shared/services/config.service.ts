@@ -31,12 +31,12 @@ export class ConfigService {
   private configCache: IConfigData | null = null;
   private lastFetchTimestamp: number | null = null;
 
-  buildingTypesSignal: WritableSignal<IBuildingType[] | null> = signal(null);
-  buildingReqsSignal: WritableSignal<IBuildingReq[] | null> = signal(null);
-  buildingGiftsSignal: WritableSignal<IBuildingGift[] | null> = signal(null);
-  peopleReqsSignal: WritableSignal<IPeopleReq[] | null> = signal(null);
-  peopleTypesSignal: WritableSignal<IPeopleType[] | null> = signal(null);
-  resourceTypesSignal: WritableSignal<IResourceType[] | null> = signal(null);
+  buildingTypesSignal: WritableSignal<IBuildingType[] | undefined> = signal(undefined);
+  buildingReqsSignal: WritableSignal<IBuildingReq[] | undefined> = signal(undefined);
+  buildingGiftsSignal: WritableSignal<IBuildingGift[] | undefined> = signal(undefined);
+  peopleReqsSignal: WritableSignal<IPeopleReq[] | undefined> = signal(undefined);
+  peopleTypesSignal: WritableSignal<IPeopleType[] | undefined> = signal(undefined);
+  resourceTypesSignal: WritableSignal<IResourceType[] | undefined> = signal(undefined);
 
   constructor(private httpService: HttpService) {}
 

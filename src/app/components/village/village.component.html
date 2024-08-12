@@ -167,19 +167,23 @@
       />
     </div>
 
+    <!-- walls -->
+    <div style="z-index: 6">
+      <pr-buildings
+        name="walls"
+        [building]="getBuilding('walls')"
+        image="empty"
+        [imageSize]="40 * backFactor"
+        [left]="110 * backFactor + 'px'"
+        [bottom]="120 * backFactor + 'px'"
+        (onClick)="openDialog($event, 'walls')"
+      />
+    </div>
+
     <!-- houses -->
     <!-- <div style="z-index: 3">
       <pr-buildings image="house2" imageSize="9vw" left="56%" top="42%" />
-    </div>
-    <div style="z-index: 3">
-      <pr-buildings image="house1" imageSize="9.2vw" left="35%" top="40%" />
-    </div>
-    <div style="z-index: 2">
-      <pr-buildings image="house1" imageSize="9.2vw" left="42%" top="37.5%" />
-    </div>
-    <div style="z-index: 1">
-      <pr-buildings image="house1" imageSize="9.2vw" left="33%" top="31.3%" />
-    </div> -->
+    </div>-->
 
     <!-- main background -->
     <img #back src="assets/village/background.jpg" />
@@ -210,5 +214,11 @@
   </section>
 
   <!-- building dialog  -->
-  <pr-building-dialog [(visible)]="dialogVisible" [building]="dialogBuilding" [buildingName]="dialogBuildingName" />
+  <pr-building-dialog
+    [(visible)]="dialogVisible"
+    [building]="dialogBuilding"
+    [buildingName]="dialogBuildingName"
+    [people]="dialogPeople"
+    [unemployedId]="dialogUnemployedId"
+  />
 </div>
