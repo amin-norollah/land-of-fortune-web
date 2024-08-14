@@ -5,21 +5,34 @@ import { IResponse } from '../models/response.model';
 import { ICreateTrade, IResource, IResponseTrade } from '../models/resource.model';
 import { ConfigService } from './config.service';
 import { IResourceType } from '../models/config.model';
+import { ICoin } from '../models/coin.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ResourceService {
   private readonly cacheExpirationInMinutes = 30;
+  private coinCache?: ICoin;
   private resourceCache?: IResource[];
-  private lastFetchTimestamp?: number;
-  coinSignal: WritableSignal<IResource | undefined> = signal(undefined);
+  private lastCoinFetchTimestamp?: number;
+  private lastResourceFetchTimestamp?: number;
+  coinSignal: WritableSignal<ICoin | undefined> = signal(undefined);
   woodSignal: WritableSignal<IResource | undefined> = signal(undefined);
   ironSignal: WritableSignal<IResource | undefined> = signal(undefined);
   stoneSignal: WritableSignal<IResource | undefined> = signal(undefined);
   foodSignal: WritableSignal<IResource | undefined> = signal(undefined);
 
   constructor(private httpService: HttpService, private configService: ConfigService) {}
+
+  /**
+   * Invalidate the cache
+   */
+  invalidateCache(): void {
+    this.coinCache = undefined;
+    this.lastCoinFetchTimestamp = undefined;
+    this.resourceCache = undefined;
+    this.lastResourceFetchTimestamp = undefined;
+  }
 
   /**
    *
@@ -41,12 +54,28 @@ export class ResourceService {
    */
   getResources(): Observable<IResource[]> {
     //check if the cache is valid
-    if (this.resourceCache && this.lastFetchTimestamp && this.isCacheValid()) {
+    if (this.resourceCache && this.lastResourceFetchTimestamp && this.isCacheValid('resources')) {
       return of(this.resourceCache);
     }
 
     //fetch the kiosk info from the backend
     return this.fetchResource().pipe(
+      shareReplay(1) //cache the response for the next subscribers
+    );
+  }
+
+  /**
+   *
+   * @returns
+   */
+  getCoins(): Observable<ICoin> {
+    //check if the cache is valid
+    if (this.coinCache && this.lastCoinFetchTimestamp && this.isCacheValid('coin')) {
+      return of(this.coinCache);
+    }
+
+    //fetch the kiosk info from the backend
+    return this.fetchCoin().pipe(
       shareReplay(1) //cache the response for the next subscribers
     );
   }
@@ -61,20 +90,17 @@ export class ResourceService {
         if (!response.data) {
           return false;
         }
-        let coin = this.resourceCache?.find((resource) => resource.resourceTypesName === 'coin');
         let target = this.resourceCache?.find((resource) => resource.id === response.data?.target.id);
 
         //assign data and generate signal
-        if (coin) {
-          coin = response.data.coin;
-          this.coinSignal.set(coin);
+        if (response.data.coin) {
+          this.coinCache = response.data.coin;
+          this.lastCoinFetchTimestamp = Date.now();
+          this.coinSignal.set(response.data.coin);
         }
         if (target) {
           target = response.data.target;
           switch (target.resourceTypesName) {
-            case 'coin':
-              this.coinSignal.set(target);
-              break;
             case 'wood':
               this.woodSignal.set(target);
               break;
@@ -105,22 +131,17 @@ export class ResourceService {
    */
   claimCoins(): Observable<boolean> {
     return this.httpService.post('resource/coin/claim', undefined).pipe(
-      map((response: IResponse<IResource>) => {
+      map((response: IResponse<ICoin>) => {
         if (!response.data) {
           return false;
         }
-        let coin = this.resourceCache?.find(
-          (resource) => resource.resourceTypesName === response.data?.resourceTypesName
-        );
-        if (coin) coin = response.data;
-
-        //generate signal
+        this.coinCache = response.data;
+        this.lastCoinFetchTimestamp = Date.now();
         this.coinSignal.set(response.data);
-
         return true;
       }),
       catchError((error) => {
-        console.error('Error creating trade:', error);
+        console.error('Error claim coins:', error);
         return of(false);
       })
     );
@@ -130,14 +151,11 @@ export class ResourceService {
     return this.httpService.get('resource').pipe(
       map((response: IResponse<IResource[]>) => {
         this.resourceCache = response.data;
-        this.lastFetchTimestamp = Date.now();
+        this.lastResourceFetchTimestamp = Date.now();
 
         //signals
         response.data!.forEach((updatedResource) => {
           switch (updatedResource.resourceTypesName) {
-            case 'coin':
-              this.coinSignal.set(updatedResource);
-              break;
             case 'wood':
               this.woodSignal.set(updatedResource);
               break;
@@ -159,8 +177,26 @@ export class ResourceService {
     );
   }
 
-  private isCacheValid(): boolean {
-    const cacheExpirationTimestamp = this.lastFetchTimestamp! + this.cacheExpirationInMinutes * 60 * 1000;
+  private fetchCoin(): Observable<ICoin> {
+    return this.httpService.get('resource/coin').pipe(
+      map((response: IResponse<ICoin>) => {
+        this.coinCache = response.data;
+        this.lastCoinFetchTimestamp = Date.now();
+        this.coinSignal.set(response.data);
+
+        return this.coinCache!;
+      })
+    );
+  }
+
+  private isCacheValid(type: 'coin' | 'resources'): boolean {
+    let cacheExpirationTimestamp: number;
+    if (type === 'coin') {
+      cacheExpirationTimestamp = this.lastCoinFetchTimestamp! + this.cacheExpirationInMinutes * 60 * 1000;
+    } else {
+      cacheExpirationTimestamp = this.lastResourceFetchTimestamp! + this.cacheExpirationInMinutes * 60 * 1000;
+    }
+
     return cacheExpirationTimestamp > Date.now();
   }
 }

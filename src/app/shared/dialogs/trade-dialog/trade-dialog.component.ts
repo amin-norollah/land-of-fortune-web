@@ -11,6 +11,7 @@ import { GeneralService } from '../../services/general.service';
 import { DividerModule } from 'primeng/divider';
 import { GreenButtonComponent } from '../../components/green-button/green-button.component';
 import { RedButtonComponent } from '../../components/red-button/red-button.component';
+import { ICoin } from '../../models/coin.model';
 
 export interface ITrade {
   valid: boolean;
@@ -85,7 +86,7 @@ export class TradeDialogComponent {
     },
   };
 
-  coinSignal?: IResource;
+  coinSignal?: ICoin;
   woodSignal?: IResource;
   ironSignal?: IResource;
   stoneSignal?: IResource;

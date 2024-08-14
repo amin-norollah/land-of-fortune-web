@@ -24,11 +24,11 @@ export class BaseDialogComponent {
   }
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() onShow = new EventEmitter<void>();
+  @Output() onHide = new EventEmitter<void>();
 
   @Input() height: string = '80%';
   @Input() closable: boolean = true;
   @Input() image: string = '';
-
 
   backgroundColor: string = '#6c2874';
   backgroundImage: string = 'radial-gradient(circle farthest-corner at 15% 30%, #6c2874 0%, #132b35 100%)';
@@ -39,7 +39,8 @@ export class BaseDialogComponent {
     this.onShow.emit();
   }
 
-  onHide() {
+  onHidden() {
     this.visibleChange.emit(false);
+    this.onHide.emit();
   }
 }

@@ -107,6 +107,7 @@ export class ConfigService {
             return {
               id: data.id,
               value: data.val,
+              type: data.typ,
               peopleTypesId: data.pTId,
               resourceTypesId: data.rTId,
             } as IPeopleReq;
@@ -123,6 +124,7 @@ export class ConfigService {
             return {
               id: data.id,
               value: data.va,
+              type: data.typ,
               buildingTypesId: data.bTId,
               resourceTypesId: data.rTId,
               peopleTypesId: data.pTId,
@@ -132,6 +134,7 @@ export class ConfigService {
             return {
               id: data.id,
               value: data.va,
+              type: data.typ,
               buildingTypesId: data.bTId,
               resourceTypesId: data.rTId,
               peopleTypesId: data.pTId,

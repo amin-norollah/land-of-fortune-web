@@ -107,6 +107,7 @@ export class LoginComponent {
       this.configService.getConfigs(),
       this.userService.getUserConfig(),
       this.resourceService.getResources(),
+      this.resourceService.getCoins(),
       this.waitObservable,
     ]).subscribe(() => {
       this.router.navigate(['main/overview']);

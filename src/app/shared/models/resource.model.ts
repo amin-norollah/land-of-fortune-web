@@ -1,4 +1,6 @@
-export type ResourceFixTypes = 'coin' | 'wood' | 'stone' | 'iron' | 'food';
+import { ICoin } from './coin.model';
+
+export type ResourceFixTypes = 'wood' | 'stone' | 'iron' | 'food';
 
 export interface IResource {
   id: number;
@@ -20,6 +22,6 @@ export interface ICreateTrade {
 }
 
 export interface IResponseTrade {
-  coin: IResource;
+  coin: ICoin;
   target: IResource;
 }

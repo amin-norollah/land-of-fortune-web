@@ -8,6 +8,7 @@ import { forkJoin, tap } from 'rxjs';
 import { IResource, ResourceFixTypes } from '../../shared/models/resource.model';
 import { GeneralService } from '../../shared/services/general.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { ICoin } from '../../shared/models/coin.model';
 @Component({
   selector: 'pr-header',
   standalone: true,
@@ -34,7 +35,7 @@ export class HeaderComponent {
     'grandmaster',
   ];
 
-  coin?: IResource;
+  coin?: ICoin;
   wood?: IResource;
   iron?: IResource;
   stone?: IResource;
@@ -70,12 +71,11 @@ export class HeaderComponent {
   }
 
   initialData() {
-    forkJoin([this.resourceService.getResources(), this.userService.getUserConfig()])
+    forkJoin([this.resourceService.getResources(), this.resourceService.getCoins(), this.userService.getUserConfig()])
       .pipe(
-        tap(([resources, config]) => {
+        tap(([resources, coin, config]) => {
           this.level = config.config.level;
           this.slogan = this.getUserLevelPrefix(config.config.level);
-          // this.resources = resources;
         })
       )
       .subscribe();
@@ -86,7 +86,7 @@ export class HeaderComponent {
     return prefix;
   }
 
-  getResourceProduction(resourceName: ResourceFixTypes): string {
+  getResourceProduction(resourceName: ResourceFixTypes | 'coin'): string {
     let rate = 0;
     switch (resourceName) {
       case 'coin':

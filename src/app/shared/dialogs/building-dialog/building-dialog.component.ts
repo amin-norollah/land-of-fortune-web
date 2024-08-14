@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, Output, effect } from '@angular/core';
 import { BaseDialogComponent } from '../base-dialog/base-dialog.component';
-import { IUpdateUserConfig } from '../../models/user.model';
 import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,15 +12,15 @@ import { GreenButtonComponent } from '../../components/green-button/green-button
 import { BuildingFixTypes, IBuildingsWithUpdateRequests } from '../../models/building.model';
 import { TranslateModule } from '@ngx-translate/core';
 import { KnobModule } from 'primeng/knob';
-import { IVillageWithBuildingAndPeople } from '../../models/village.model';
 import { VillageService } from '../../services/village.service';
 import { ConfigService } from '../../services/config.service';
-import { IBuildingGift, IBuildingReq, IBuildingType, IResourceType } from '../../models/config.model';
+import { ConfigFixTypes, IBuildingGift, IBuildingReq, IBuildingType, IResourceType } from '../../models/config.model';
 import { IPeople } from '../../models/people.model';
+import { ICoin } from '../../models/coin.model';
 
 export interface IUpgradeReq {
   valid: boolean;
-  value: number;
+  value?: number;
 }
 
 @Component({
@@ -85,7 +84,7 @@ export class BuildingDialogComponent {
   upgradeValid: boolean = false;
   giftValid: boolean = false;
 
-  coinSignal?: IResource;
+  coinSignal?: ICoin;
   woodSignal?: IResource;
   ironSignal?: IResource;
   stoneSignal?: IResource;
@@ -125,40 +124,41 @@ export class BuildingDialogComponent {
   } = {
     coin: {
       valid: false,
-      value: 0,
     },
     wood: {
       valid: false,
-      value: 0,
     },
     stone: {
       valid: false,
-      value: 0,
     },
     iron: {
       valid: false,
-      value: 0,
     },
     food: {
       valid: false,
-      value: 0,
     },
     time: 0,
     people: {
       valid: false,
-      value: 0,
     },
   };
   upgradeGift: {
-    coin: number;
-    wood: number;
-    stone: number;
-    iron: number;
-    food: number;
-    people: number;
-    defense: number;
-    traps: number;
-  } = { coin: 0, wood: 0, stone: 0, iron: 0, food: 0, people: 0, defense: 0, traps: 0 };
+    coin?: number;
+    wood?: number;
+    stone?: number;
+    iron?: number;
+    food?: number;
+    people?: number;
+    defense?: number;
+    traps?: number;
+    maxPeople?: number;
+    maxResource?: {
+      wood: number;
+      stone: number;
+      iron: number;
+      food: number;
+    };
+  } = {};
 
   constructor(
     protected generalService: GeneralService,
@@ -182,7 +182,7 @@ export class BuildingDialogComponent {
   }
 
   ngOnDestroy(): void {
-    if (this.progressInterval) clearInterval(this.progressInterval);
+    this.onHide();
   }
 
   /**
@@ -207,7 +207,6 @@ export class BuildingDialogComponent {
     this.inSufficientError = false;
 
     //check valid upgrade
-    console.log(this.building);
     if (!this.building.buildingUpdate) {
       this.checkValidUpgrade();
       this.updateBenefits();
@@ -227,20 +226,28 @@ export class BuildingDialogComponent {
         remaining = 0;
       } else {
         this.mode = 'waiting';
-        this.progressInterval = setInterval(() => {
-          remaining -= 1;
-          this.progress.percent = Math.floor((1 - remaining / all) * 100);
-          this.progress.time = remaining;
-
-          if (remaining <= 0) {
-            this.mode = 'claim';
-            remaining = 0;
-            this.giftValid = true;
-            clearInterval(this.progressInterval);
-          }
-        }, 1000);
+        this.progressIntervalFunction(remaining, all);
       }
     }
+  }
+
+  onHide() {
+    if (this.progressInterval) clearInterval(this.progressInterval);
+  }
+
+  private progressIntervalFunction(remaining: number, all: number) {
+    remaining -= 1;
+    this.progress.percent = Math.floor((1 - remaining / all) * 1000) / 10;
+    this.progress.time = remaining;
+
+    if (remaining <= 0) {
+      remaining = 0;
+      this.mode = 'claim';
+      this.giftValid = true;
+    } else
+      this.progressInterval = setTimeout(() => {
+        this.progressIntervalFunction(remaining, all);
+      }, 1000);
   }
 
   /**
@@ -252,24 +259,30 @@ export class BuildingDialogComponent {
     if (currentLevel === 0) return;
 
     //coin
-    this.upgradeReq.coin.value = this.calculateResourceRequirement('coin', currentLevel);
-    this.upgradeReq.coin.valid = (this.coinSignal && this.upgradeReq.coin.value <= this.coinSignal.amount) || false;
+    this.upgradeReq.coin.value = this.calculateCoinRequirement(currentLevel);
+    this.upgradeReq.coin.valid =
+      (this.coinSignal && this.upgradeReq.coin.value && this.upgradeReq.coin.value <= this.coinSignal.amount) || false;
 
     //wood
     this.upgradeReq.wood.value = this.calculateResourceRequirement('wood', currentLevel);
-    this.upgradeReq.wood.valid = (this.woodSignal && this.upgradeReq.wood.value <= this.woodSignal.amount) || false;
+    this.upgradeReq.wood.valid =
+      (this.woodSignal && this.upgradeReq.wood.value && this.upgradeReq.wood.value <= this.woodSignal.amount) || false;
 
     //stone
     this.upgradeReq.stone.value = this.calculateResourceRequirement('stone', currentLevel);
-    this.upgradeReq.stone.valid = (this.stoneSignal && this.upgradeReq.stone.value <= this.stoneSignal.amount) || false;
+    this.upgradeReq.stone.valid =
+      (this.stoneSignal && this.upgradeReq.stone.value && this.upgradeReq.stone.value <= this.stoneSignal.amount) ||
+      false;
 
     //iron
     this.upgradeReq.iron.value = this.calculateResourceRequirement('iron', currentLevel);
-    this.upgradeReq.iron.valid = (this.ironSignal && this.upgradeReq.iron.value <= this.ironSignal.amount) || false;
+    this.upgradeReq.iron.valid =
+      (this.ironSignal && this.upgradeReq.iron.value && this.upgradeReq.iron.value <= this.ironSignal.amount) || false;
 
     //food
     this.upgradeReq.food.value = this.calculateResourceRequirement('food', currentLevel);
-    this.upgradeReq.food.valid = (this.foodSignal && this.upgradeReq.food.value <= this.foodSignal.amount) || false;
+    this.upgradeReq.food.valid =
+      (this.foodSignal && this.upgradeReq.food.value && this.upgradeReq.food.value <= this.foodSignal.amount) || false;
 
     //time
     this.upgradeReq.time = this.calculateTimeRequirement(currentLevel);
@@ -279,7 +292,8 @@ export class BuildingDialogComponent {
 
     //people
     this.upgradeReq.people.value = this.calculatePeopleRequirement(currentLevel);
-    this.upgradeReq.people.valid = (unemployed && this.upgradeReq.people.value <= unemployed.amount) || false;
+    this.upgradeReq.people.valid =
+      (unemployed && this.upgradeReq.people.value && this.upgradeReq.people.value <= unemployed.amount) || false;
 
     //check if need to have error
     this.inSufficientError =
@@ -301,14 +315,16 @@ export class BuildingDialogComponent {
     if (currentLevel === 0) return;
 
     this.upgradeGift = {
-      coin: this.calculateResourceGift('coin', currentLevel),
+      coin: this.calculateCoinGift(currentLevel) || undefined,
       wood: this.calculateResourceGift('wood', currentLevel),
       stone: this.calculateResourceGift('stone', currentLevel),
       iron: this.calculateResourceGift('iron', currentLevel),
       food: this.calculateResourceGift('food', currentLevel),
       people: this.calculatePeopleGift(currentLevel),
-      defense: this.calculateOtherGift('defense', this.buildingType.name, currentLevel),
-      traps: this.calculateOtherGift('traps', this.buildingType.name, currentLevel),
+      defense: this.calculateOtherGift('defense', currentLevel),
+      traps: this.calculateOtherGift('traps', currentLevel),
+      maxPeople: this.calculateOtherGift('maxPeople', currentLevel),
+      maxResource: this.calculateMaxResourceGift(currentLevel),
     };
   }
 
@@ -328,15 +344,30 @@ export class BuildingDialogComponent {
     this.villageService.claimBuildingGifts(this.building.villageId, this.building.id).subscribe(() => {
       this.visible = false;
     });
+
+    //invalidate cache and get new data for resources and villages
+    this.resourceService.invalidateCache();
+    this.resourceService.getResources().subscribe(() => {});
+    this.resourceService.getCoins().subscribe(() => {});
+    this.villageService.invalidateCache();
+    this.villageService.getVillages().subscribe(() => {});
   }
 
   ////////////////////////////////////////////////////
   ////////////////////////////////////////////////////
   ////////////////////////////////////////////////////
+  // requirements
+  private calculateCoinRequirement(currentLevel: number) {
+    const resourceRequirement = this.buildingReq?.find((req) => req.type === 'coin');
+    return this.getReqValue(resourceRequirement?.value, currentLevel, this.buildingType.factor);
+  }
+
   private calculateResourceRequirement(resourceName: ResourceFixTypes, currentLevel: number) {
     const resourceType = this.resourceTypesSignal?.find((type) => type.name === resourceName);
-    const resourceRequirement = this.buildingReq?.find((req) => req.resourceTypesId === resourceType?.id);
-    return this.getReqValue(resourceRequirement?.value || 0, currentLevel, this.buildingType.factor);
+    const resourceRequirement = this.buildingReq?.find(
+      (req) => req.type === 'resource' && req.resourceTypesId === resourceType?.id
+    );
+    return this.getReqValue(resourceRequirement?.value, currentLevel, this.buildingType.factor);
   }
 
   private calculateTimeRequirement(currentLevel: number) {
@@ -344,31 +375,77 @@ export class BuildingDialogComponent {
   }
 
   private calculatePeopleRequirement(currentLevel: number) {
-    const peopleRequirement = this.buildingReq?.find((req) => req.peopleTypesId !== null);
-    return this.getReqValue(peopleRequirement?.value || 0, currentLevel, this.buildingType.factor);
+    const peopleRequirement = this.buildingReq?.find((req) => req.type === 'people' && req.peopleTypesId !== null);
+    return this.getReqValue(peopleRequirement?.value, currentLevel, this.buildingType.factor);
+  }
+
+  ////////////////////////////////////////////////////
+  ////////////////////////////////////////////////////
+  ////////////////////////////////////////////////////
+  // gifts
+  private calculateCoinGift(currentLevel: number) {
+    const resourceGifts = this.buildingGift?.find((req) => req.type === 'coin');
+    return this.getReqValue(resourceGifts?.value, currentLevel, this.buildingType.factor);
   }
 
   private calculateResourceGift(resourceName: ResourceFixTypes, currentLevel: number) {
     const resourceType = this.resourceTypesSignal?.find((type) => type.name === resourceName);
-    const resourceGifts = this.buildingGift?.find((req) => req.resourceTypesId === resourceType?.id);
-    return this.getReqValue(resourceGifts?.value || 0, currentLevel, this.buildingType.factor);
+    const resourceGifts = this.buildingGift?.find(
+      (req) => req.type === 'resource' && req.resourceTypesId === resourceType?.id
+    );
+    return this.getReqValue(resourceGifts?.value, currentLevel, this.buildingType.factor);
   }
 
   private calculatePeopleGift(currentLevel: number) {
-    const peopleGifts = this.buildingGift?.find((req) => req.peopleTypesId !== null && req.peopleTypesId !== undefined);
-    return this.getReqValue(peopleGifts?.value || 0, currentLevel, this.buildingType.factor);
+    const peopleGifts = this.buildingGift?.find((req) => req.type === 'people');
+    return this.getReqValue(peopleGifts?.value, currentLevel, this.buildingType.factor);
   }
 
-  private calculateOtherGift(gift: string, type: string, currentLevel: number) {
-    const defense = gift === 'defense' && (type === 'walls' || type === 'fortress');
-    const traps = gift === 'traps' && type === 'prison';
-    if (!defense && !traps) return 0;
+  private calculateMaxResourceGift(currentLevel: number): {
+    wood: number;
+    stone: number;
+    iron: number;
+    food: number;
+  } {
+    let output = {
+      wood: 0,
+      stone: 0,
+      iron: 0,
+      food: 0,
+    };
+    const maxGifts = this.buildingGift?.filter((req) => req.type === 'maxResource');
 
-    const otherGifts = this.buildingGift?.find((req) => !req.peopleTypesId && !req.resourceTypesId);
-    return this.getReqValue(otherGifts?.value || 0, currentLevel, this.buildingType.factor);
+    maxGifts?.forEach((gift) => {
+      const resourceType = this.resourceTypesSignal?.find((type) => type.id === gift.resourceTypesId);
+
+      switch (resourceType?.name) {
+        case 'wood':
+          output.wood = this.getReqValue(gift.value, currentLevel, this.buildingType.factor) || 0;
+          break;
+        case 'stone':
+          output.stone = this.getReqValue(gift.value, currentLevel, this.buildingType.factor) || 0;
+          break;
+        case 'iron':
+          output.iron = this.getReqValue(gift.value, currentLevel, this.buildingType.factor) || 0;
+          break;
+        case 'food':
+          output.food = this.getReqValue(gift.value, currentLevel, this.buildingType.factor) || 0;
+          break;
+      }
+    });
+    return output;
   }
 
-  private getReqValue(value: number, level: number, factor: number) {
+  private calculateOtherGift(type: ConfigFixTypes, currentLevel: number) {
+    const otherGifts = this.buildingGift?.find((req) => req.type === type);
+    return this.getReqValue(otherGifts?.value, currentLevel, this.buildingType.factor);
+  }
+
+  ////////////////////////////////////////////////////
+  ////////////////////////////////////////////////////
+  ////////////////////////////////////////////////////
+  private getReqValue(value: number | undefined, level: number, factor: number) {
+    if (!value) return undefined;
     return value + value * factor * (level - 1);
   }
 }

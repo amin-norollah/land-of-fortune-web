@@ -16,9 +16,9 @@ import { TranslateModule } from '@ngx-translate/core';
 export class UserProfileComponent {
   // data?: IUserConfigResponse;
 
-  userSignal: IUSerData | null = null;
-  scoresSignal: IUserScores | null = null;
-  configSignal: IUserConfig | null = null;
+  userSignal?: IUSerData;
+  scoresSignal?: IUserScores;
+  configSignal?: IUserConfig;
 
   constructor(private userService: UserService, private storage: StorageMap) {
     //signals

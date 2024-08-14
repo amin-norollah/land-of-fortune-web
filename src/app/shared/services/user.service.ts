@@ -17,17 +17,25 @@ export interface IUserConfigResponse {
 })
 export class UserService {
   private readonly cacheExpirationInMinutes = 30;
-  private userConfigCache: IUserConfigResponse | null = null;
-  private lastFetchTimestamp: number | null = null;
-  scoresSignal: WritableSignal<IUserScores | null> = signal(null);
-  configSignal: WritableSignal<IUserConfig | null> = signal(null);
-  userSignal: WritableSignal<IUSerData | null> = signal(null);
+  private userConfigCache?: IUserConfigResponse;
+  private lastFetchTimestamp?: number;
+  scoresSignal: WritableSignal<IUserScores | undefined> = signal(undefined);
+  configSignal: WritableSignal<IUserConfig | undefined> = signal(undefined);
+  userSignal: WritableSignal<IUSerData | undefined> = signal(undefined);
 
   constructor(
     private httpService: HttpService,
     private jwtService: JwtService,
     private translateService: TranslateService
   ) {}
+
+  /**
+   * Invalidate the cache
+   */
+  invalidateCache(): void {
+    this.userConfigCache = undefined;
+    this.lastFetchTimestamp = undefined;
+  }
 
   /**
    * Logs the user in and returns the login token.

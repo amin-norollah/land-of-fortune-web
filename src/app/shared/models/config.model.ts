@@ -1,3 +1,14 @@
+export type ConfigFixTypes =
+  | 'coin'
+  | 'resource'
+  | 'people'
+  | 'building'
+  | 'defense'
+  | 'traps'
+  | 'happiness'
+  | 'maxPeople'
+  | 'maxResource';
+
 export interface IConfigData {
   userPrefix: string[];
   resourceTypes: IResourceType[];
@@ -27,6 +38,7 @@ export interface IPeopleType {
 export interface IPeopleReq {
   id: number;
   value: number;
+  type: ConfigFixTypes;
   peopleTypesId: number;
   resourceTypesId: number;
 }
@@ -41,6 +53,7 @@ export interface IBuildingType {
 export interface IBuildingGift {
   id: number;
   value: number;
+  type: ConfigFixTypes;
   buildingTypesId: number;
   resourceTypesId?: number;
   peopleTypesId?: number;
@@ -49,6 +62,7 @@ export interface IBuildingGift {
 export interface IBuildingReq {
   id: number;
   value: number;
+  type: ConfigFixTypes;
   buildingTypesId: number;
   resourceTypesId?: number;
   peopleTypesId?: number;
@@ -79,6 +93,7 @@ export interface IResponsePeopleTypes {
 export interface IResponsePeopleReqs {
   id: number;
   val: number;
+  typ: ConfigFixTypes;
   pTId: number;
   rTId: number;
 }
@@ -93,6 +108,7 @@ export interface IResponseBuildingTypes {
 export interface IResponseBuildingGifts {
   id: number;
   va: number;
+  typ: ConfigFixTypes;
   bTId: number;
   rTId?: number;
   pTId?: number;
@@ -101,6 +117,7 @@ export interface IResponseBuildingGifts {
 export interface IResponseBuildingReqs {
   id: number;
   va: number;
+  typ: ConfigFixTypes;
   bTId: number;
   rTId?: number;
   pTId?: number;

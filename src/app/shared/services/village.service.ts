@@ -9,6 +9,7 @@ import {
   IVillageAttacks,
   IVillageWithBuildingAndPeople,
 } from '../models/village.model';
+import { IBuildingUpdate } from '../models/building.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,10 +17,18 @@ import {
 export class VillageService {
   private readonly cacheExpirationInMinutes = 30;
   private villageCache?: IVillageWithBuildingAndPeople[];
-  private lastFetchTimestamp: number | null = null;
+  private lastFetchTimestamp?: number;
   villageSignal: WritableSignal<IVillageWithBuildingAndPeople[] | undefined> = signal(undefined);
 
   constructor(private httpService: HttpService, private configService: ConfigService) {}
+
+  /**
+   * Invalidate the cache
+   */
+  invalidateCache(): void {
+    this.villageCache = undefined;
+    this.lastFetchTimestamp = undefined;
+  }
 
   /**
    *
@@ -118,8 +127,11 @@ export class VillageService {
    */
   upgradeBuilding(vilId: number, buildingId: number): Observable<boolean> {
     return this.httpService.post('buildings', { vilId, buildingId }).pipe(
-      map((_) => {
-        this.villageCache = undefined; //invalid cache
+      map((response: IResponse<IBuildingUpdate>) => {
+        //update village data with new building update
+        const building = this.villageCache?.find((x) => x.id === vilId)?.buildings.find((x) => x.id === buildingId);
+        if (building) building.buildingUpdate = response.data;
+
         return true;
       }),
       catchError((error) => {
@@ -153,7 +165,9 @@ export class VillageService {
 
         //signals
         this.villageSignal.set(undefined); //to reset
-        this.villageSignal.set(response.data);
+        setTimeout(() => {
+          this.villageSignal.set(response.data);
+        }, 0);
 
         return response.data!;
       })
