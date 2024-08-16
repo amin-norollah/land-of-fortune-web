@@ -79,12 +79,14 @@
         "fortress": "Your Fortress is a heavily fortified structure that can withstand enemy attacks. Upgrade the Fortress to bolster your defensive capabilities.",
         "prison": "The Prison holds captured enemy soldiers and spies. Expand the Prison to detain more prisoners of war.",
         "walls": "Your city's defensive Walls protect against invading forces. Strengthen the Walls to make your settlement more difficult to breach.",
+        "mine": "The Mine extracts valuable stone and iron ore, a crucial resource for crafting weapons and armor. Upgrade the Mine to increase your iron production and strengthen your army.",
 
         "error": "Insufficient resources for this upgrade.",
         "claim": "Claim Gifts",
         "benefits": "Benefits",
         "requirements": "Requirements",
-        "in-progress": "Upgrade in Progress"
+        "in-progress": "Upgrade in Progress",
+        "upgrade": "Upgrade to Level"
       }
     },
     "map": {
@@ -158,8 +160,9 @@
     "blacksmith": "Blacksmith",
     "embassy": "Embassy",
     "bakery": "Bakery",
-    "fortress": "fortress",
+    "fortress": "Fortress",
     "prison": "Prison",
+    "mine": "Mine",
     "walls": "Walls"
   },
   "people-types": {

@@ -6,8 +6,8 @@
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  // margin: 0;
+  // padding: 0;
 }
 
 html,
@@ -43,6 +43,7 @@ body {
   font-size: 0.85 * $font-size-base;
   line-height: $line-height-base;
   color: $text-color;
+  margin: 0;
 
   // background-image: radial-gradient(circle farthest-corner at 15% 30%, #7b3581 0%, #0d2936 70%, #000000 100%);
 }
@@ -54,11 +55,12 @@ body {
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5 {
   font-family: $font-family-title;
   font-weight: 500;
   line-height: $line-height-base;
-  margin-bottom: 0;
+  margin: 0;
   color: $text-color;
   text-shadow: $shadow-text;
 }
@@ -76,7 +78,9 @@ h3 {
 }
 
 h4,
+h5,
 p {
+  margin: 0;
   font-size: 0.9 * $font-size-base;
 }
 
@@ -148,6 +152,11 @@ p-dropdown {
   }
 }
 
+//error message
+.error-message {
+  color: $text-error !important;
+}
+
 .animated-element {
   animation: moveUp 0.75s ease-in-out;
 }
@@ -162,7 +171,6 @@ p-dropdown {
     opacity: 0;
   }
 }
-
 
 /////////////////////////////////////////////
 //Medias

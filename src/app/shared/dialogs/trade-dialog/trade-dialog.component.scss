@@ -82,13 +82,13 @@
   &--control {
     display: flex;
     gap: 0.5rem;
-    margin-top: 3rem;
+    margin-top: 4rem;
   }
 }
 
 /* small mobile */
 @media (max-height: 680px) {
   .pr-trade-dialog--control {
-    margin-top: 0.6rem;
+    margin-top: 1.6rem;
   }
 }

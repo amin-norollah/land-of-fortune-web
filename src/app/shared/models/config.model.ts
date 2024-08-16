@@ -9,6 +9,18 @@ export type ConfigFixTypes =
   | 'maxPeople'
   | 'maxResource';
 
+export type PeopleFixTypes =
+  | 'unemployed'
+  | 'worker'
+  | 'settler'
+  | 'scout'
+  | 'archer'
+  | 'swordsman'
+  | 'axe-man'
+  | 'heavy axe-man'
+  | 'cavalry'
+  | 'heavy cavalry';
+
 export interface IConfigData {
   userPrefix: string[];
   resourceTypes: IResourceType[];
@@ -26,7 +38,7 @@ export interface IResourceType {
 
 export interface IPeopleType {
   id: number;
-  name: string;
+  name: PeopleFixTypes;
   type: boolean;
   attack: number;
   defense: number;
@@ -46,7 +58,6 @@ export interface IPeopleReq {
 export interface IBuildingType {
   id: number;
   name: string;
-  factor: number;
   time: number;
 }
 
@@ -101,7 +112,6 @@ export interface IResponsePeopleReqs {
 export interface IResponseBuildingTypes {
   id: number;
   na: string;
-  fa: number;
   ti: number;
 }
 

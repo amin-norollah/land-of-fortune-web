@@ -1,0 +1,72 @@
+@import '../../../../../assets/scss/variables';
+
+.pr-building-upgrade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+
+  &-sections {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  &-inprogress {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 2rem;
+  }
+
+  &-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    width: 100%;
+
+    &-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.25rem 1rem 0.25rem;
+      margin: 0.25rem 0;
+      width: 100%;
+      border-radius: $border-radius;
+      box-shadow:
+        #32325d40 0px 2px 5px -1px,
+        #0000004d 0px 1px 3px -1px;
+
+      min-width: 7rem;
+    }
+
+    > span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.2rem;
+
+      & > img {
+        width: 1.2rem;
+      }
+    }
+  }
+}
+
+/* small mobile */
+@media (max-height: 680px) {
+  .pr-building-upgrade {
+    gap: 0.3rem;
+    margin-top: 0;
+
+    & h4 {
+      font-size: 0.7 * $font-size-base;
+    }
+
+    & p {
+      font-size: 0.6 * $font-size-base;
+    }
+  }
+}

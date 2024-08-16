@@ -1,0 +1,107 @@
+<main class="pr-building-main-tab">
+  <div class="pr-building-main-tab-features-container" [style.background]="'#ffffff3a'">
+    @if (dSrv.building.level > 0) {
+      <h4>Current performance</h4>
+      <div class="pr-building-main-tab-features">
+        @if (dSrv.currentFeatures.coin) {
+          <span>
+            <img src="assets/icons/h-coin.png" />
+            <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.coin) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.wood) {
+          <span>
+            <img src="assets/icons/h-wood.png" />
+            <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.wood, 0) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.stone) {
+          <span>
+            <img src="assets/icons/h-stone.png" />
+            <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.stone, 0) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.iron) {
+          <span>
+            <img src="assets/icons/h-iron.png" />
+            <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.iron, 0) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.food) {
+          <span>
+            <img src="assets/icons/h-food.png" />
+            <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.food, 0) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.people) {
+          <span>
+            <img [src]="peopleView.img" />
+            <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.people, 0) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.defense) {
+          <!-- defense -->
+          <span>
+            <p>Enhanced the village's defense:</p>
+            <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.defense, 0) }}</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.traps) {
+          <!-- traps -->
+          <span>
+            <p>Num. of Traps:</p>
+            <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.traps, 0) }}</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.maxPeople) {
+          <!-- max people -->
+          <span>
+            <p>Max people:</p>
+            <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxPeople, 0) }}</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.maxResource?.wood) {
+          <!-- Max wood storage -->
+          <span>
+            <img src="assets/icons/re-storage.png" />
+            <p>Max wood storage:</p>
+            <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.wood, 0) }}</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.maxResource?.iron) {
+          <!-- Max iron storage -->
+          <span>
+            <img src="assets/icons/re-storage.png" />
+            <p>Max iron storage:</p>
+            <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.iron, 0) }}</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.maxResource?.stone) {
+          <!-- Max stone storage -->
+          <span>
+            <img src="assets/icons/re-storage.png" />
+            <p>Max stone storage:</p>
+            <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.stone, 0) }}</p>
+          </span>
+        }
+
+        @if (dSrv.currentFeatures.maxResource?.food) {
+          <!-- Max food storage -->
+          <span>
+            <img src="assets/icons/re-storage.png" />
+            <p>Max food storage:</p>
+            <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.food, 0) }}</p>
+          </span>
+        }
+      </div>
+    } @else {
+      <p class="no-upgrade">To unlock even more amazing features, you can upgrade this building to a higher level!</p>
+    }
+  </div>
+</main>

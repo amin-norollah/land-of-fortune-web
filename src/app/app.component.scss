@@ -107,6 +107,29 @@
       color: rgba(255, 255, 255, 0.38) !important;
     }
   }
+
+  //tab view
+  .p-tabview .p-tabview-nav {
+    background: transparent;
+
+    & li .p-tabview-nav-link {
+      background: transparent;
+      padding: 0.25rem 1.25rem;
+      color: $text-color-3;
+      font-size: 0.8 * $font-size-base;
+      font-weight: bold;
+    }
+  }
+  ::ng-deep .p-tabview .p-tabview-panels {
+    background: transparent !important;
+    padding: 0.25rem 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  ::ng-deep .p-divider.p-divider-horizontal {
+    margin: 0.25rem 0;
+  }
 }
 
 ::ng-deep .p-tabmenu-nav {

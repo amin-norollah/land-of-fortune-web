@@ -20,7 +20,10 @@ export class VillageService {
   private lastFetchTimestamp?: number;
   villageSignal: WritableSignal<IVillageWithBuildingAndPeople[] | undefined> = signal(undefined);
 
-  constructor(private httpService: HttpService, private configService: ConfigService) {}
+  constructor(
+    private httpService: HttpService,
+    private configService: ConfigService
+  ) {}
 
   /**
    * Invalidate the cache
@@ -160,16 +163,16 @@ export class VillageService {
   private fetchVillages(): Observable<IVillageWithBuildingAndPeople[]> {
     return this.httpService.get('villages').pipe(
       map((response: IResponse<IVillageWithBuildingAndPeople[]>) => {
-        this.villageCache = response.data;
+        this.villageCache = response.data?.sort((a, b) => a.id - b.id);
         this.lastFetchTimestamp = Date.now();
 
         //signals
         this.villageSignal.set(undefined); //to reset
         setTimeout(() => {
-          this.villageSignal.set(response.data);
+          this.villageSignal.set(this.villageCache);
         }, 0);
 
-        return response.data!;
+        return this.villageCache!;
       })
     );
   }

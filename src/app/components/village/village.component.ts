@@ -22,11 +22,19 @@ import { IPeople } from '../../shared/models/people.model';
   animations: [fadeAnimation],
 })
 export class VillageComponent {
-  dialogVisible: boolean = false;
-  dialogBuilding: IBuildingsWithUpdateRequests | null = null;
-  dialogBuildingName: BuildingFixTypes = 'bakery';
-  dialogPeople: IPeople[] = [];
-  dialogUnemployedId: number = 0;
+  isLoading: boolean = true;
+
+  dialog: {
+    visible: boolean;
+    building: IBuildingsWithUpdateRequests | null;
+    buildingName: BuildingFixTypes;
+    people: IPeople[];
+  } = {
+    visible: false,
+    building: null,
+    buildingName: 'bakery',
+    people: [],
+  };
 
   //signals
   buildingTypesSignal?: IBuildingType[];
@@ -39,10 +47,13 @@ export class VillageComponent {
   numPeople: number = 0;
   numWarriors: number = 0;
 
-  @ViewChild('back', { static: true }) backImage!: ElementRef<HTMLImageElement>;
+  @ViewChild('back', { static: false }) backImage!: ElementRef<HTMLImageElement>;
   backFactor: number = 1;
 
-  constructor(private configService: ConfigService, private villageService: VillageService) {
+  constructor(
+    private configService: ConfigService,
+    private villageService: VillageService
+  ) {
     //signals
     effect(() => {
       this.buildingTypesSignal = this.configService.buildingTypesSignal();
@@ -65,12 +76,15 @@ export class VillageComponent {
             }, 0)
           );
         }, 0);
+
+        this.isLoading = false;
+
+        //change the position of images in the correct place
+        setTimeout(() => {
+          this.getBackgroundSize();
+        }, 0);
       }
     });
-  }
-
-  ngOnInit(): void {
-    this.getBackgroundSize();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -99,10 +113,12 @@ export class VillageComponent {
   }
 
   openDialog(building: IBuildingsWithUpdateRequests, buildingType: BuildingFixTypes) {
-    this.dialogVisible = true;
-    this.dialogBuilding = building;
-    this.dialogBuildingName = buildingType;
-    this.dialogPeople = this.selectedVillage?.people || [];
-    this.dialogUnemployedId = this.peopleTypesSignal?.find((x) => x.name === 'unemployed')?.id || 0;
+    this.dialog.building = building;
+    this.dialog.buildingName = buildingType;
+    this.dialog.people = this.selectedVillage?.people || [];
+
+    setTimeout(() => {
+      this.dialog.visible = true;
+    }, 0);
   }
 }

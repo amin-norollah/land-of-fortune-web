@@ -116,7 +116,6 @@ export class ConfigService {
             return {
               id: data.id,
               name: data.na,
-              factor: data.fa,
               time: data.ti,
             } as IBuildingType;
           }),

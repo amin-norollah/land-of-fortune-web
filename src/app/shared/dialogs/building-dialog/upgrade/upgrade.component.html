@@ -1,0 +1,212 @@
+<main class="pr-building-upgrade">
+  <!------------------------------------->
+  <!-- if building is in progress mode -->
+  <!------------------------------------->
+  @if (dSrv.mode === 'waiting' || dSrv.mode === 'claim') {
+    <div class="pr-building-upgrade-inprogress">
+      <p-knob [ngModel]="dSrv.progress.percent" valueTemplate="{value}%" />
+      <p>{{ generalService.secondsToTimeFormat(dSrv.progress.time) }}</p>
+      <small>{{ 'page.village.buildings.in-progress' | translate }}</small>
+    </div>
+  } @else {
+    <!----------------------------------->
+    <!----------------------------------->
+    <!-- Upgrade Benefits -->
+    <div class="pr-building-upgrade-sections">
+      <div class="pr-building-upgrade-main-container" [style.background]="'#8ae0003a'">
+        <h4>
+          {{ 'general.level' | translate }} {{ dSrv.building.level + 1 }}
+          {{ 'page.village.buildings.benefits' | translate }}
+        </h4>
+
+        <div class="pr-building-upgrade-main">
+          @if (dSrv.upgradeGift.coin) {
+            <span>
+              <img src="assets/icons/h-coin.png" />
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.coin) }}</p>
+              <p>({{ 'general.per-hour' | translate }})</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.wood) {
+            <span>
+              <img src="assets/icons/h-wood.png" />
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.wood, 0) }}</p>
+              <p>({{ 'general.per-hour' | translate }})</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.stone) {
+            <span>
+              <img src="assets/icons/h-stone.png" />
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.stone, 0) }}</p>
+              <p>({{ 'general.per-hour' | translate }})</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.iron) {
+            <span>
+              <img src="assets/icons/h-iron.png" />
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.iron, 0) }}</p>
+              <p>({{ 'general.per-hour' | translate }})</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.food) {
+            <span>
+              <img src="assets/icons/h-food.png" />
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.food, 0) }}</p>
+              <p>({{ 'general.per-hour' | translate }})</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.people) {
+            <span>
+              <img [src]="this.dSrv.getPeopleImg('gift').img" />
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.people, 0) }}</p>
+              <p>({{ 'general.per-hour' | translate }})</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.defense) {
+            <!-- defense -->
+            <span>
+              <p>Village Defense:</p>
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.defense, 0) }}</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.traps) {
+            <!-- traps -->
+            <span>
+              <p>Num. of Traps:</p>
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.traps, 0) }}</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.maxPeople) {
+            <!-- max people -->
+            <span>
+              <p>Max people:</p>
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxPeople, 0) }}</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.maxResource?.wood) {
+            <!-- Max wood storage -->
+            <span>
+              <img src="assets/icons/re-storage.png" />
+              <p>Max wood storage:</p>
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.wood, 0) }}</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.maxResource?.stone) {
+            <!-- Max stone storage -->
+            <span>
+              <img src="assets/icons/re-storage.png" />
+              <p>Max stone storage:</p>
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.stone, 0) }}</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.maxResource?.iron) {
+            <!-- Max iron storage -->
+            <span>
+              <img src="assets/icons/re-storage.png" />
+              <p>Max iron storage:</p>
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.iron, 0) }}</p>
+            </span>
+          }
+          @if (dSrv.upgradeGift.maxResource?.food) {
+            <!-- Max food storage -->
+            <span>
+              <img src="assets/icons/re-storage.png" />
+              <p>Max food storage:</p>
+              <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.food, 0) }}</p>
+            </span>
+          }
+        </div>
+      </div>
+
+      <!-- Upgrade Requirements -->
+      <div class="pr-building-upgrade-main-container" [style.background]="'#e000003a'">
+        <h4>
+          {{ 'general.level' | translate }}
+          {{ dSrv.building.level + 1 }} {{ 'page.village.buildings.requirements' | translate }}
+        </h4>
+        <div class="pr-building-upgrade-main">
+          @if (dSrv.upgradeReq.coin.value) {
+            <span>
+              <img src="assets/icons/h-coin.png" />
+              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.coin.valid }">
+                {{ generalService.formatProductionRate(dSrv.upgradeReq.coin.value, 0) }}
+              </p>
+            </span>
+          }
+          @if (dSrv.upgradeReq.wood.value) {
+            <span>
+              <img src="assets/icons/h-wood.png" />
+              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.wood.valid }">
+                {{ generalService.formatProductionRate(dSrv.upgradeReq.wood.value, 0) }}
+              </p>
+            </span>
+          }
+          @if (dSrv.upgradeReq.stone.value) {
+            <span>
+              <img src="assets/icons/h-stone.png" />
+              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.stone.valid }">
+                {{ generalService.formatProductionRate(dSrv.upgradeReq.stone.value, 0) }}
+              </p>
+            </span>
+          }
+          @if (dSrv.upgradeReq.iron.value) {
+            <span>
+              <img src="assets/icons/h-iron.png" />
+              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.iron.valid }">
+                {{ generalService.formatProductionRate(dSrv.upgradeReq.iron.value, 0) }}
+              </p>
+            </span>
+          }
+          @if (dSrv.upgradeReq.food.value) {
+            <span>
+              <img src="assets/icons/h-food.png" />
+              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.food.valid }">
+                {{ generalService.formatProductionRate(dSrv.upgradeReq.food.value, 0) }}
+              </p>
+            </span>
+          }
+          @if (dSrv.upgradeReq.people.value) {
+            <span>
+              <img [src]="this.dSrv.getPeopleImg('req').img" />
+              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.people.valid }">
+                {{ generalService.formatProductionRate(dSrv.upgradeReq.people.value, 0) }}
+              </p>
+              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.people.valid }">
+                {{ this.dSrv.getPeopleImg('req').name }}
+              </p>
+            </span>
+          }
+          <span>
+            <img src="assets/icons/h-time.png" />
+            <p>{{ generalService.secondsToTimeFormat(dSrv.upgradeReq.time) }}</p>
+          </span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- error -->
+  @if (dSrv.inSufficientError) {
+    <p class="error-message">{{ 'page.village.buildings.error' | translate }}</p>
+  }
+
+  <!-- control -->
+  <div class="pr-builing-dialog--control">
+    <pr-dialog-button label="Close" (onClicked)="onClockClicked.emit()" />
+    @if (dSrv.building?.buildingUpdate) {
+      <pr-green-button
+        [label]="'page.village.buildings.claim' | translate"
+        (onClicked)="claimGift()"
+        [loading]="isLoading"
+        [disabled]="!dSrv.giftValid"
+      />
+    } @else {
+      <pr-green-button
+        [label]="'general.upgrade' | translate"
+        (onClicked)="sendUpgrade()"
+        [loading]="isLoading"
+        [disabled]="!dSrv.upgradeValid"
+      />
+    }
+  </div>
+</main>
