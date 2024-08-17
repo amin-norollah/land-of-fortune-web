@@ -20,6 +20,7 @@ import { MenuItem } from 'primeng/api';
 import { TabViewModule } from 'primeng/tabview';
 import { MainTabComponent } from './main-tab/main.component';
 import { BuildingDialogService } from './building-dialog.service';
+import { ManageBarracksComponent } from './manage-barracks/manage-barracks.component';
 
 export interface IUpgradeReq {
   valid: boolean;
@@ -40,25 +41,13 @@ export interface IUpgradeReq {
     SpinnerComponent,
     TabMenuModule,
     TabViewModule,
+    ManageBarracksComponent,
   ],
   templateUrl: './building-dialog.component.html',
   styleUrl: './building-dialog.component.scss',
 })
 export class BuildingDialogComponent {
   isLoading: boolean = true;
-
-  //tab sections
-  activeTab: MenuItem;
-  tabs: MenuItem[] = [
-    {
-      id: 'main',
-      label: 'Main',
-    },
-    {
-      id: 'upgrade',
-      label: 'Upgrade',
-    },
-  ];
 
   //visibility and inputs
   private _visible = false;
@@ -100,22 +89,13 @@ export class BuildingDialogComponent {
     private dSrv: BuildingDialogService,
     private resourceService: ResourceService,
     private villageService: VillageService
-  ) {
-    this.activeTab = this.tabs[0];
-  }
+  ) {}
 
   /**
    *
    */
   ngOnDestroy(): void {
     this.onHide();
-  }
-
-  /**
-   *
-   */
-  onActiveTabChange(event: any) {
-    this.activeTab = event;
   }
 
   /**

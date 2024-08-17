@@ -97,7 +97,7 @@ export class UserService {
       return of(this.userConfigCache);
     }
 
-    //fetch the kiosk info from the backend
+    //fetch the data from the backend
     return this.fetchUserConfig().pipe(
       shareReplay(1) //cache the response for the next subscribers
     );

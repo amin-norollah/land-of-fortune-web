@@ -40,21 +40,6 @@ export class UpgradeComponent {
   @Output() onUpgradeClaim = new EventEmitter<void>();
   @Output() onClockClicked = new EventEmitter<void>();
 
-  // // for handling the html part
-  // peopleView: {
-  //   gift: { name: PeopleFixTypes | undefined; img: string };
-  //   request: { name: PeopleFixTypes | undefined; img: string };
-  // } = {
-  //   gift: {
-  //     name: 'unemployed',
-  //     img: '',
-  //   },
-  //   request: {
-  //     name: 'unemployed',
-  //     img: '',
-  //   },
-  // };
-
   constructor(
     protected generalService: GeneralService,
     protected dSrv: BuildingDialogService,

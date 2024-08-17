@@ -193,7 +193,7 @@
   <!-- control -->
   <div class="pr-builing-dialog--control">
     <pr-dialog-button label="Close" (onClicked)="onClockClicked.emit()" />
-    @if (dSrv.building?.buildingUpdate) {
+    @if (dSrv.building.buildingUpdate) {
       <pr-green-button
         [label]="'page.village.buildings.claim' | translate"
         (onClicked)="claimGift()"

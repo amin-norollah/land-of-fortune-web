@@ -1,0 +1,15 @@
+<main class="pr-building-barracks-tab">
+  @if (people.length === 0) {
+    <pr-spinner></pr-spinner>
+  }
+
+  <!-- generate for each people -->
+  @for (person of people; track $index) {
+    <pr-manage-barracks-item
+      [person]="person"
+      [peopleType]="getPersonType(person.peopleTypesId)"
+      [peopleReqs]="getPersonReqs(person.peopleTypesId)"
+      [resourceTypes]="resourceTypes"
+    ></pr-manage-barracks-item>
+  }
+</main>

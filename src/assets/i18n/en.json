@@ -66,7 +66,7 @@
       "people": "People",
       "warriors": "Warriors",
       "total": "Total",
-      "blocked": "Blocked",
+      "blocked": "In Battle",
       "buildings": {
         "palace": "The center of your empire, the Palace serves as the seat of your power. Upgrade it to unlock advancements for your civilization.",
         "farm": "Farms produce the food that sustains your population. Expand and upgrade your farms to grow your empire's food supply.",
@@ -86,7 +86,19 @@
         "benefits": "Benefits",
         "requirements": "Requirements",
         "in-progress": "Upgrade in Progress",
-        "upgrade": "Upgrade to Level"
+        "upgrade": "Upgrade to Level",
+
+        "manage-barracks": {
+          "command": "At Your Command",
+          "battle": "In Battle",
+          "training": "Training",
+          "train": "Train",
+          "attack": "Attack",
+          "defense": "Defense",
+          "speed": "Speed",
+          "level": "Barracks Level",
+          "error": "Something went wrong with your request."
+        }
       }
     },
     "map": {
@@ -171,10 +183,52 @@
     "settler": "Settler",
     "scout": "Scout",
     "swordsman": "Swordsman",
-    "axe-man": "Axe-man",
-    "heavy-axe-man": "Heavy Axe-man",
+    "axeman": "Axe-man",
+    "spearman": "Spearman",
     "archer": "Archer",
     "cavalry": "Cavalry",
-    "heavy-cavalry": "Heavy Cavalry"
+    "heavy cavalry": "Heavy Cavalry",
+    "other": {
+      "settler": {
+        "description": "The foundation of your civilization. Settlers establish new villages and expand your territory.",
+        "strengths": "Essential for expansion.",
+        "weaknesses": "Weak in combat, easily defeated by enemy units."
+      },
+      "scout": {
+        "description": "Fast and agile, ideal for scouting enemy territory and gathering information.",
+        "strengths": "High speed, can move quickly across the map.",
+        "weaknesses": "Low attack and defense, vulnerable to enemy units."
+      },
+      "archer": {
+        "description": "Ranged units that can attack from a distance, ideal for harassing enemies and defending against infantry.",
+        "strengths": "Good range, can attack from a distance.",
+        "weaknesses": "Low defense, vulnerable to melee attacks."
+      },
+      "swordsman": {
+        "description": "Strong and versatile infantry units, effective in both attack and defense.",
+        "strengths": "Good balance of attack and defense.",
+        "weaknesses": "Slow, vulnerable to ranged attacks."
+      },
+      "axeman": {
+        "description": "Powerful melee units with high attack, ideal for breaking through enemy defenses.",
+        "strengths": "High attack, good for breaking through enemy lines.",
+        "weaknesses": "Vulnerable to ranged attacks."
+      },
+      "spearman": {
+        "description": "Cheap and numerous, good for early game defense and offense.",
+        "strengths": "Good for defending against cavalry.",
+        "weaknesses": "Low attack, vulnerable to stronger infantry units."
+      },
+      "cavalry": {
+        "description": "Fast and mobile units, ideal for flanking and harassing enemies.",
+        "strengths": "High speed, good for flanking and attacking weaker units.",
+        "weaknesses": "Vulnerable to the spearman unit."
+      },
+      "heavy cavalry": {
+        "description": "Strong and powerful cavalry units, ideal for leading charges and breaking through enemy lines.",
+        "strengths": "High attack and defense, good for leading charges.",
+        "weaknesses": "Expensive to train, vulnerable to the spearman unit."
+      }
+    }
   }
 }

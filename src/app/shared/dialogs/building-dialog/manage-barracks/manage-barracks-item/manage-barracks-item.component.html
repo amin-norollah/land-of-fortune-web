@@ -1,0 +1,124 @@
+<div class="pr-barracks-item">
+  <!-- info -->
+  <div class="item-info">
+    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" />
+    <div>
+      <!-- general information -->
+      <p-divider align="center">
+        <h4>{{ 'people-types.' + peopleType?.name | translate }}</h4>
+      </p-divider>
+      <div class="item-info-general">
+        <p>{{ person.amount }} {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
+        <p>{{ person.block }} {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
+        <p>
+          {{ person.queue ? person.queue.num : 0 }}
+          {{ 'page.village.buildings.manage-barracks.training' | translate }}
+          {{ remainingTrainingTime > 0 ? generalService.secondsToTimeFormat(remainingTrainingTime || 0) : '' }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <p-accordion>
+    <!-- characteristics -->
+    <p-accordionTab header="Unit Characteristics">
+      <p style="text-align: justify">
+        {{ 'people-types.other.' + peopleType?.name + '.description' | translate }}
+      </p>
+      <div class="item-info-req" style="margin-top: 7px">
+        <span>
+          <img src="assets/icons/score-attack.png" />
+          <p>{{ 'page.village.buildings.manage-barracks.attack' | translate }}:</p>
+          <p>{{ peopleType?.attack }}</p>
+        </span>
+        <span>
+          <img src="assets/icons/score-defense.png" />
+          <p>{{ 'page.village.buildings.manage-barracks.defense' | translate }}:</p>
+          <p>{{ peopleType?.defense }}</p>
+        </span>
+        <span>
+          <img src="assets/icons/speed.png" />
+          <p>{{ 'page.village.buildings.manage-barracks.speed' | translate }}:</p>
+          <p>{{ peopleType?.speed }}</p>
+        </span>
+      </div>
+      <p class="char-pros">{{ 'people-types.other.' + peopleType?.name + '.strengths' | translate }}</p>
+      <p class="char-cons">{{ 'people-types.other.' + peopleType?.name + '.weaknesses' | translate }}</p>
+    </p-accordionTab>
+
+    <!-- requirements -->
+    <p-accordionTab header="Training Requirements">
+      <div class="item-info-req">
+        <span>
+          <img src="assets/icons/h-coin.png" />
+          <p>{{ getPersonReq('coin')?.value }}</p>
+        </span>
+        @if (getPersonReq('resource', 'wood')) {
+          <span>
+            <img src="assets/icons/h-wood.png" />
+            <p>{{ getPersonReq('resource', 'wood')?.value }}</p>
+          </span>
+        }
+        @if (getPersonReq('resource', 'stone')) {
+          <span>
+            <img src="assets/icons/h-stone.png" />
+            <p>{{ getPersonReq('resource', 'stone')?.value }}</p>
+          </span>
+        }
+        @if (getPersonReq('resource', 'iron')) {
+          <span>
+            <img src="assets/icons/h-iron.png" />
+            <p>{{ getPersonReq('resource', 'iron')?.value }}</p>
+          </span>
+        }
+        @if (getPersonReq('resource', 'food')) {
+          <span>
+            <img src="assets/icons/h-food.png" />
+            <p>{{ getPersonReq('resource', 'food')?.value }}</p>
+          </span>
+        }
+        <span>
+          <img src="assets/icons/wo-people.png" />
+          <p>1</p>
+        </span>
+        <span>
+          <img src="assets/icons/h-food-hour.png" />
+          <p>-1</p>
+        </span>
+        <span>
+          <img src="assets/icons/h-time.png" />
+          <p>{{ generalService.secondsToTimeFormat(peopleType?.time || 0) }}</p>
+        </span>
+        @if (getPersonReq('building')) {
+          <span>
+            <p>{{ 'page.village.buildings.manage-barracks.level' | translate }}:</p>
+            <p>{{ getPersonReq('building')?.value }}</p>
+          </span>
+        }
+      </div>
+    </p-accordionTab>
+  </p-accordion>
+
+  <!-- control -->
+  <div class="item-control">
+    @if (error) {
+      <p class="error-message">{{ 'page.village.buildings.manage-barracks.error' | translate }}</p>
+    }
+
+    <div>
+      <pr-dialog-button
+        [disabled]="num === 0 || disableControl"
+        label="-"
+        (onClicked)="num = num > 0 ? num - 1 : num"
+      />
+      <p-inputNumber [disabled]="disableControl" inputId="minmax" [min]="0" [max]="maxNum" [(ngModel)]="num" />
+
+      <pr-dialog-button [disabled]="num >= maxNum || disableControl" label="+" (onClicked)="num = num + 1" />
+      <pr-green-button
+        [disabled]="disableTrain || disableControl"
+        [label]="'page.village.buildings.manage-barracks.train' | translate"
+        (onClicked)="sendRequest()"
+      />
+    </div>
+  </div>
+</div>

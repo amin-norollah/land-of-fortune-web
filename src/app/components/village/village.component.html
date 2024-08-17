@@ -10,11 +10,11 @@
           <div id="container">
             <span>
               <small>{{ 'page.village.total' | translate }}</small>
-              <h4>{{ numPeople }}</h4>
+              <h4>{{ stat.people }}/{{ stat.max }}</h4>
             </span>
             <span>
               <small>{{ 'general.per-hour' | translate }}</small>
-              <h4>+{{ numPeople }}</h4>
+              <h4>+{{ stat.rate }}</h4>
             </span>
           </div>
         </div>
@@ -26,11 +26,11 @@
           <div id="container">
             <span>
               <small>{{ 'page.village.total' | translate }}</small>
-              <h4>{{ numWarriors }}</h4>
+              <h4>{{ stat.warriors }}</h4>
             </span>
             <span>
               <small>{{ 'page.village.blocked' | translate }}</small>
-              <h4>{{ numWarriors }}</h4>
+              <h4>{{ stat.block }}</h4>
             </span>
           </div>
         </div>
@@ -210,6 +210,7 @@
         [(ngModel)]="selectedVillage"
         placeholder="Select a village"
         appendTo="body"
+        (ngModelChange)="setStat()"
       >
         <ng-template pTemplate="selectedItem">
           @if (selectedVillage) {

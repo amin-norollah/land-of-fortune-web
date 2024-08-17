@@ -11,6 +11,7 @@ import { ButtonModule } from 'primeng/button';
 export class DialogButtonComponent {
   @Input() label: string = '';
   @Input() loading: boolean = false;
+  @Input() disabled: boolean = false;
 
   @Output() onClicked = new EventEmitter<void>();
 

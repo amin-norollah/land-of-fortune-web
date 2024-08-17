@@ -114,7 +114,7 @@
 
     & li .p-tabview-nav-link {
       background: transparent;
-      padding: 0.25rem 1.25rem;
+      padding: 0.25rem 0.75rem;
       color: $text-color-3;
       font-size: 0.8 * $font-size-base;
       font-weight: bold;
@@ -129,6 +129,23 @@
 
   ::ng-deep .p-divider.p-divider-horizontal {
     margin: 0.25rem 0;
+  }
+
+  ::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
+    padding: 0.25rem 0.8rem;
+    background: #f8ddbd;
+  }
+
+  ::ng-deep .p-accordion .p-accordion-content {
+    padding: 0.3rem 0.8rem;
+    background: #f8ddbd;
+  }
+
+  ::ng-deep .p-accordion-header-text {
+    line-height: 1;
+    font-size: 0.7 * $font-size-base;
+    color: $text-color-3;
+    font-weight: bold;
   }
 }
 

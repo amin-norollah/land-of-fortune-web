@@ -22,7 +22,10 @@ export class ResourceService {
   stoneSignal: WritableSignal<IResource | undefined> = signal(undefined);
   foodSignal: WritableSignal<IResource | undefined> = signal(undefined);
 
-  constructor(private httpService: HttpService, private configService: ConfigService) {}
+  constructor(
+    private httpService: HttpService,
+    private configService: ConfigService
+  ) {}
 
   /**
    * Invalidate the cache
@@ -58,7 +61,7 @@ export class ResourceService {
       return of(this.resourceCache);
     }
 
-    //fetch the kiosk info from the backend
+    //fetch the data from the backend
     return this.fetchResource().pipe(
       shareReplay(1) //cache the response for the next subscribers
     );
@@ -74,7 +77,7 @@ export class ResourceService {
       return of(this.coinCache);
     }
 
-    //fetch the kiosk info from the backend
+    //fetch the data from the backend
     return this.fetchCoin().pipe(
       shareReplay(1) //cache the response for the next subscribers
     );

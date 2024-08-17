@@ -79,7 +79,7 @@ export class ConfigService {
       return of(this.configCache);
     }
 
-    //fetch the kiosk info from the backend
+    //fetch the data from the backend
     return this.fetchConfig().pipe(
       shareReplay(1) //cache the response for the next subscribers
     );

@@ -10,6 +10,7 @@ import {
   IVillageWithBuildingAndPeople,
 } from '../models/village.model';
 import { IBuildingUpdate } from '../models/building.model';
+import { IPeople } from '../models/people.model';
 
 @Injectable({
   providedIn: 'root',
@@ -57,7 +58,7 @@ export class VillageService {
       return of(this.villageCache);
     }
 
-    //fetch the kiosk info from the backend
+    //fetch the data from the backend
     return this.fetchVillages().pipe(
       shareReplay(1) //cache the response for the next subscribers
     );

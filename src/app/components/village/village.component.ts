@@ -8,7 +8,6 @@ import { DropdownModule } from 'primeng/dropdown';
 import { FormsModule } from '@angular/forms';
 import { ConfigService } from '../../shared/services/config.service';
 import { IBuildingType, IPeopleType } from '../../shared/models/config.model';
-import { LetDirective } from '../../shared/directives/ngLet.directive';
 import { TranslateModule } from '@ngx-translate/core';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { IPeople } from '../../shared/models/people.model';
@@ -16,7 +15,7 @@ import { IPeople } from '../../shared/models/people.model';
 @Component({
   selector: 'pr-village',
   standalone: true,
-  imports: [FormsModule, TranslateModule, BuildingsComponent, BuildingDialogComponent, DropdownModule, LetDirective],
+  imports: [FormsModule, TranslateModule, BuildingsComponent, BuildingDialogComponent, DropdownModule],
   templateUrl: './village.component.html',
   styleUrl: './village.component.scss',
   animations: [fadeAnimation],
@@ -43,9 +42,23 @@ export class VillageComponent {
 
   selectedVillage?: IVillageWithBuildingAndPeople;
 
-  numVillages: number = 1;
-  numPeople: number = 0;
-  numWarriors: number = 0;
+  stat: {
+    people: number;
+    warriors: number;
+    rate: number;
+    max: number;
+    block: number;
+  } = {
+    people: 0,
+    warriors: 0,
+    rate: 0,
+    max: 0,
+    block: 0,
+  };
+
+  // numVillages: number = 1;
+  // numPeople: number = 0;
+  // numWarriors: number = 0;
 
   @ViewChild('back', { static: false }) backImage!: ElementRef<HTMLImageElement>;
   backFactor: number = 1;
@@ -63,22 +76,9 @@ export class VillageComponent {
 
       //general info
       if (this.villageSignal) {
-        this.numVillages = this.villageSignal.length;
-        this.numPeople = this.villageSignal.reduce((total, village) => {
-          return total + village.people.reduce((personTotal, person) => personTotal + person.amount, 0);
-        }, 0);
-        this.numWarriors = this.villageSignal.reduce((total, village) => {
-          return (
-            total +
-            village.people.reduce((personTotal, person) => {
-              const type = this.peopleTypesSignal?.find((x) => x.id === person.peopleTypesId);
-              return type?.type ? personTotal + person.amount : 0;
-            }, 0)
-          );
-        }, 0);
-
         this.isLoading = false;
-
+        //set state after fetching data from signals
+        this.setStat();
         //change the position of images in the correct place
         setTimeout(() => {
           this.getBackgroundSize();
@@ -90,6 +90,25 @@ export class VillageComponent {
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     this.getBackgroundSize();
+  }
+
+  setStat() {
+    if (!this.selectedVillage) {
+      return;
+    }
+
+    this.stat.people = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.amount, 0);
+    this.stat.max = this.selectedVillage.maxPeople;
+    this.stat.rate = this.selectedVillage.peopleRate;
+
+    //calculate warriors
+    this.stat.warriors = this.selectedVillage.people.reduce((personTotal, person) => {
+      const type = this.peopleTypesSignal?.find((x) => x.id === person.peopleTypesId);
+      return type?.type ? personTotal + person.amount : personTotal;
+    }, 0);
+
+    //calculate in battles
+    this.stat.block = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.block, 0);
   }
 
   getBackgroundSize() {

@@ -7,6 +7,8 @@ export interface IVillageWithBuildingAndPeople {
   level: number;
   defense: number;
   traps: number;
+  peopleRate: number;
+  maxPeople: number;
   coordinate: string;
   createdAt: Date;
   usersId: string;
