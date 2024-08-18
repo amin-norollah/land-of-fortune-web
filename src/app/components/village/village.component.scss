@@ -22,7 +22,7 @@
       padding: 0.25rem;
       background-color: $highlight-color-transparent;
       border-radius: $border-radius;
-      border: 1px solid #ffffff00;
+      box-shadow: $shadow-card;
 
       position: relative;
 
@@ -64,8 +64,8 @@
         justify-content: flex-end;
 
         position: absolute;
-        top: 7px;
-        right: 7px;
+        top: 0.75rem;
+        right: 0.75rem;
       }
     }
   }
@@ -123,6 +123,11 @@
           height: 1.3rem;
           width: 1.3rem;
           text-align: center;
+        }
+
+        & > img {
+          width: 1rem;
+          height: 1rem;
         }
       }
     }

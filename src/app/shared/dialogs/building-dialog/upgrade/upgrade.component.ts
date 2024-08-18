@@ -1,11 +1,10 @@
 import { CommonModule, TitleCasePipe } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { DividerModule } from 'primeng/divider';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { KnobModule } from 'primeng/knob';
-import { DialogButtonComponent } from '../../../components/dialog-button/dialog-button.component';
 import { GreenButtonComponent } from '../../../components/green-button/green-button.component';
 import { BaseDialogComponent } from '../../base-dialog/base-dialog.component';
 import { PeopleFixTypes } from '../../../models/config.model';
@@ -23,7 +22,6 @@ import { BuildingDialogService } from '../building-dialog.service';
     TitleCasePipe,
     TranslateModule,
     BaseDialogComponent,
-    DialogButtonComponent,
     GreenButtonComponent,
     InputNumberModule,
     DividerModule,

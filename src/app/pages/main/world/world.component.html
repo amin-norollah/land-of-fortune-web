@@ -1,32 +1,36 @@
-@if(isLoading){
+@if (isLoading) {
+  <pr-spinner />
+} @else {
+  @if (targetCoordinate !== null) {
+    <section class="pr-world" [@fadeAnimation]>
+      <!-- main part -->
+      <div class="pr-world--main">
+        @switch (mode) {
+          @case ('map') {
+            <pr-map-element [userCoordinate]="targetCoordinate" />
+          }
+          @case ('village') {
+            <pr-village />
+          }
+          @case ('battle') {}
+        }
+      </div>
 
-<pr-spinner />
-
-}@else{ @if(targetCoordinate!==null){
-<section class="pr-world" [@fadeAnimation]>
-  <!-- main part -->
-  <div class="pr-world--main">
-    @if(mode === 'map'){
-    <pr-map-element [userCoordinate]="targetCoordinate" />
-    }@else {
-    <pr-village />
-    }
-  </div>
-
-  <!-- mode change (village and map) -->
-  <div class="pr-world--mode">
-    <div [ngClass]="{ active: mode === 'village' }" (click)="changeMode($event, 'village')">
-      <img src="assets/icons/wo-home.png" />
-      <h3>Village</h3>
-    </div>
-    <div [ngClass]="{ active: mode === 'map' }" (click)="changeMode($event, 'map')">
-      <img src="assets/icons/wo-map.png" />
-      <h3>Map</h3>
-    </div>
-    <div [ngClass]="{ active: mode === 'alliance' }" (click)="changeMode($event, 'alliance')">
-      <img src="assets/icons/wo-alliance.png" />
-      <h3>Alliance</h3>
-    </div>
-  </div>
-</section>
-} }
+      <!-- mode change (village and map) -->
+      <div class="pr-world--mode">
+        <div [ngClass]="{ active: mode === 'village' }" (click)="changeMode($event, 'village')">
+          <img src="assets/icons/wo-home.png" />
+          <h3>Village</h3>
+        </div>
+        <div [ngClass]="{ active: mode === 'map' }" (click)="changeMode($event, 'map')">
+          <img src="assets/icons/wo-map.png" />
+          <h3>Map</h3>
+        </div>
+        <div [ngClass]="{ active: mode === 'battle' }" (click)="changeMode($event, 'battle')">
+          <img src="assets/icons/wo-alliance.png" />
+          <h3>Battle</h3>
+        </div>
+      </div>
+    </section>
+  }
+}

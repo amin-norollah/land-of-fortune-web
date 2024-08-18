@@ -11,7 +11,7 @@ import { forkJoin, tap } from 'rxjs';
 import { ConfigService } from '../../../shared/services/config.service';
 import { TranslateModule } from '@ngx-translate/core';
 
-export type WorldMode = 'village' | 'map' | 'report' | 'alliance';
+export type WorldMode = 'village' | 'map' | 'battle' | 'alliance';
 
 @Component({
   selector: 'pr-world',

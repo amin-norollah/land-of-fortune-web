@@ -1,4 +1,4 @@
-<pr-base-dialog [(visible)]="visible" [image]="imageSrc" height="85%" (onShow)="onShow()" (onHide)="onHide()">
+<pr-base-dialog [(visible)]="visible" [image]="imageSrc" height="92%" (onShow)="onShow()" (onHide)="onHide()">
   <div class="pr-builing-dialog">
     <h3>
       {{ 'building-types.' + buildingName | translate }} {{ 'general.level' | translate }}
@@ -11,16 +11,21 @@
         <pr-spinner></pr-spinner>
       } @else {
         <p-tabView>
-          <p-tabPanel header="Benefits">
+          <p-tabPanel [header]="'page.village.buildings.menu.benefits' | translate">
             <pr-building-main-Tab />
           </p-tabPanel>
           <!-- barracks management tab  -->
           @if (buildingName === 'barracks') {
-            <p-tabPanel header="Manage">
+            <p-tabPanel [header]="'page.village.buildings.menu.recruit' | translate">
               <pr-manage-barracks [barracksBuilding]="building" />
             </p-tabPanel>
-            <p-tabPanel header="Dismiss">
+            <p-tabPanel [header]="'page.village.buildings.menu.dismiss' | translate">
               <pr-dismiss-barracks [barracksBuilding]="building" />
+            </p-tabPanel>
+          } @else if (buildingName === 'palace' && capital) {
+            <!-- palace management tab -->
+            <p-tabPanel [header]="'page.village.buildings.menu.recruit' | translate" [disabled]="building.level === 0">
+              <pr-manage-palace [vilId]="building.villageId"></pr-manage-palace>
             </p-tabPanel>
           }
           <p-tabPanel [header]="getUpgradeTitle()">
@@ -34,5 +39,7 @@
         </p-tabView>
       }
     </div>
+
+    <!-- <pr-dialog-button label="Close" (onClicked)="onHide()" /> -->
   </div>
 </pr-base-dialog>

@@ -78,6 +78,10 @@
     color: $text-color-3;
   }
 
+  ::ng-deep .p-button {
+    min-width: 3vw;
+  }
+
   ::ng-deep .p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
     background-color: #644900;
   }
@@ -178,4 +182,8 @@
 ::ng-deep .p-divider .p-divider-content {
   background-color: #f1c998;
   padding: 0.5rem;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+  padding: 0;
 }

@@ -17,6 +17,8 @@ import { MainTabComponent } from './main-tab/main.component';
 import { BuildingDialogService } from './building-dialog.service';
 import { ManageBarracksComponent } from './barracks/manage-barracks/manage-barracks.component';
 import { DismissBarracksComponent } from './barracks/dismiss-barracks/dismiss-barracks.component';
+import { ManagePalaceComponent } from './palace/manage-palace/manage-palace.component';
+import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
 
 export interface IUpgradeReq {
   valid: boolean;
@@ -31,6 +33,7 @@ export interface IUpgradeReq {
     FormsModule,
     TitleCasePipe,
     TranslateModule,
+    DialogButtonComponent,
     BaseDialogComponent,
     UpgradeComponent,
     MainTabComponent,
@@ -39,6 +42,7 @@ export interface IUpgradeReq {
     TabViewModule,
     ManageBarracksComponent,
     DismissBarracksComponent,
+    ManagePalaceComponent,
   ],
   templateUrl: './building-dialog.component.html',
   styleUrl: './building-dialog.component.scss',
@@ -58,6 +62,7 @@ export class BuildingDialogComponent {
     this.visibleChange.emit(value);
   }
 
+  @Input() capital: boolean = false; //is village capital
   @Input() buildingName: BuildingFixTypes = 'bakery';
   private _building: IBuildingsWithUpdateRequests = {
     id: 0,
@@ -133,6 +138,6 @@ export class BuildingDialogComponent {
    *
    */
   getUpgradeTitle(): string {
-    return this.translateService.instant('page.village.buildings.upgrade') + ' ' + (this.building.level + 1);
+    return this.translateService.instant('page.village.buildings.menu.upgrade') + ' ' + (this.building.level + 1);
   }
 }

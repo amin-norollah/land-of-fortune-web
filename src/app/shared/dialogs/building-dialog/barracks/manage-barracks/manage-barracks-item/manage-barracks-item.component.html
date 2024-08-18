@@ -115,7 +115,7 @@
 
       <pr-dialog-button [disabled]="num >= maxNum || disableControl" label="+" (onClicked)="num = num + 1" />
       <pr-green-button
-        [disabled]="disableTrain || disableControl"
+        [disabled]="disableTrain || disableControl || num <= 0"
         [label]="'page.village.buildings.manage-barracks.train' | translate"
         (onClicked)="sendRequest()"
       />

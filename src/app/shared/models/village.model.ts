@@ -4,6 +4,7 @@ import { IPeople } from './people.model';
 export interface IVillageWithBuildingAndPeople {
   id: number;
   title: string;
+  capital: boolean;
   level: number;
   defense: number;
   traps: number;

@@ -82,12 +82,18 @@
         "walls": "Your city's defensive Walls protect against invading forces. Strengthen the Walls to make your settlement more difficult to breach.",
         "mine": "The Mine extracts valuable stone and iron ore, a crucial resource for crafting weapons and armor. Upgrade the Mine to increase your iron production and strengthen your army.",
 
+        "menu": {
+          "benefits": "Benefits",
+          "recruit": "Recruit",
+          "dismiss": "Dismiss",
+          "upgrade": "Upgrade to Level"
+        },
+
         "error": "Insufficient resources for this upgrade.",
         "claim": "Claim Gifts",
         "benefits": "Benefits",
         "requirements": "Requirements",
         "in-progress": "Upgrade in Progress",
-        "upgrade": "Upgrade to Level",
 
         "manage-barracks": {
           "command": "at your command",
@@ -104,6 +110,15 @@
           "dismiss": "Dismiss",
           "warning": "Once you dismiss a unit, you cannot get it back.",
           "message": "Need to free up your population or switch unit types? Use the dismiss option. Remember, this action is permanent."
+        },
+        "manage-palace": {
+          "command": "at your command (use it in map section)",
+          "training": "training",
+          "error": {
+            "server": "Something went wrong with your request",
+            "exist": "You can only train one settler at a time.",
+            "resource": "Don't have enough resources to train this unit."
+          }
         }
       }
     },

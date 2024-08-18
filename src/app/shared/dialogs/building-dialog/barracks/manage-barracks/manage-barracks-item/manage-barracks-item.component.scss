@@ -53,8 +53,9 @@
     }
 
     ::ng-deep .p-divider {
-      width: 150px;
+      width: 80%;
       height: 20px;
+      margin-bottom: 0.75rem;
 
       .p-divider-content {
         background-color: #f4d5af;

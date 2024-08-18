@@ -115,12 +115,7 @@ export class PeopleService {
    *
    * @returns
    */
-  addNewSettler(body: {
-    villageId: number;
-    peopleId: number;
-    peopleTypeId: number;
-    num: number;
-  }): Observable<IPeopleQueue | undefined> {
+  addNewSettler(body: { villageId: number; peopleId: number }): Observable<IPeopleQueue | undefined> {
     return this.httpService.post('people/settler', body).pipe(
       map((response: IResponse<IPeopleQueue>) => {
         const target = this.peopleCache?.find((x) => x.id === body.peopleId);

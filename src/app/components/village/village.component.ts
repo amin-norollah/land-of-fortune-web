@@ -27,11 +27,13 @@ export class VillageComponent {
 
   dialog: {
     visible: boolean;
+    capital: boolean;
     building: IBuildingsWithUpdateRequests | null;
     buildingName: BuildingFixTypes;
     people: IPeople[];
   } = {
     visible: false,
+    capital: false,
     building: null,
     buildingName: 'bakery',
     people: [],
@@ -138,6 +140,7 @@ export class VillageComponent {
   }
 
   openDialog(building: IBuildingsWithUpdateRequests, buildingType: BuildingFixTypes) {
+    this.dialog.capital = this.selectedVillage?.capital || false;
     this.dialog.building = building;
     this.dialog.buildingName = buildingType;
     this.dialog.people = this.selectedVillage?.people || [];

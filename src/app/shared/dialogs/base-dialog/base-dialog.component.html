@@ -3,7 +3,7 @@
   [(visible)]="visible"
   position="bottom"
   [dismissableMask]="true"
-  [style]="{ width: '90%', 'max-width': '500px', height: height, 'max-height': '900px', 'margin-bottom': '1rem' }"
+  [style]="{ width: '90%', 'max-width': '500px', height: height, 'max-height': '1100px', 'margin-bottom': '1rem' }"
   [closable]="closable"
   (onHide)="onHidden()"
   (onShow)="onShown()"
@@ -16,9 +16,9 @@
       <img *ngIf="closable" class="pr-dialog--close" src="assets/icons/close.svg" (click)="onHidden()" />
 
       <!-- background image  -->
-      @if(image !==''){
-      <pr-img-border [image]="image" />
-      <!-- <div class="pr-dialog--image">
+      @if (image !== '') {
+        <pr-img-border [image]="image" />
+        <!-- <div class="pr-dialog--image">
         <img [src]="image" />
         <div></div>
       </div> -->

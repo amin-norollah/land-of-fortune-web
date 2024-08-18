@@ -173,6 +173,21 @@ p-dropdown {
 }
 
 /////////////////////////////////////////////
+//Scrollbar Styles for All Browsers
+/////////////////////////////////////////////
+/* Basic Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 0.3rem;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: $highlight-color-transparent-3;
+  border-radius: 10px;
+}
+
+/////////////////////////////////////////////
 //Medias
 /////////////////////////////////////////////
 /* Desktop detection */

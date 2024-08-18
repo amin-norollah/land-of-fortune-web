@@ -32,7 +32,7 @@
 
       <pr-dialog-button [disabled]="num >= maxNum || disableControl" label="+" (onClicked)="num = num + 1" />
       <pr-red-button
-        [disabled]="disableControl"
+        [disabled]="disableControl || num <= 0"
         [label]="'page.village.buildings.dismiss-barracks.dismiss' | translate"
         (onClicked)="sendRequest()"
       />

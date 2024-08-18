@@ -54,6 +54,27 @@
       }
     }
   }
+
+  &-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    & > div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    ::ng-deep .pr-dialog-button .p-button {
+      padding: 0.5rem 1rem !important;
+    }
+
+    ::ng-deep .p-inputtext {
+      background-color: #f4d5af;
+    }
+  }
 }
 
 /* small mobile */

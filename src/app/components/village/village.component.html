@@ -224,6 +224,9 @@
             <div class="pr-village-indoor-selector-item">
               <p>{{ selectedVillage.level }}</p>
               <p>{{ selectedVillage.title }}</p>
+              @if (selectedVillage.capital) {
+                <img src="assets/icons/star.svg" />
+              }
             </div>
           }
         </ng-template>
@@ -231,6 +234,9 @@
           <div class="pr-village-indoor-selector-item">
             <p>{{ village.level }}</p>
             <p>{{ village.title }}</p>
+            @if (village.capital) {
+              <img src="assets/icons/star.svg" />
+            }
           </div>
         </ng-template>
       </p-dropdown>
@@ -240,6 +246,7 @@
     @if (dialog.visible) {
       <pr-building-dialog
         [(visible)]="dialog.visible"
+        [capital]="dialog.capital"
         [building]="dialog.building"
         [buildingName]="dialog.buildingName"
         [people]="dialog.people"
