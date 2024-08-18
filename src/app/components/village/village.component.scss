@@ -24,6 +24,8 @@
       border-radius: $border-radius;
       border: 1px solid #ffffff00;
 
+      position: relative;
+
       & > div {
         display: flex;
         justify-content: space-evenly;
@@ -55,6 +57,15 @@
             }
           }
         }
+      }
+
+      .reload-button {
+        display: flex;
+        justify-content: flex-end;
+
+        position: absolute;
+        top: 7px;
+        right: 7px;
       }
     }
   }

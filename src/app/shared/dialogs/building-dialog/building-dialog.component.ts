@@ -1,26 +1,22 @@
-import { Component, EventEmitter, Input, Output, effect } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { BaseDialogComponent } from '../base-dialog/base-dialog.component';
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IResource } from '../../models/resource.model';
 import { ResourceService } from '../../services/resource.service';
 import { GeneralService } from '../../services/general.service';
 import { BuildingFixTypes, IBuildingsWithUpdateRequests } from '../../models/building.model';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { VillageService } from '../../services/village.service';
-import { ConfigService } from '../../services/config.service';
-import { IBuildingGift, IBuildingReq, IBuildingType, IPeopleType, IResourceType } from '../../models/config.model';
 import { IPeople } from '../../models/people.model';
-import { ICoin } from '../../models/coin.model';
 import { UpgradeComponent } from './upgrade/upgrade.component';
 import { SpinnerComponent } from '../../../components/spinner/spinner.component';
 
 import { TabMenuModule } from 'primeng/tabmenu';
-import { MenuItem } from 'primeng/api';
 import { TabViewModule } from 'primeng/tabview';
 import { MainTabComponent } from './main-tab/main.component';
 import { BuildingDialogService } from './building-dialog.service';
-import { ManageBarracksComponent } from './manage-barracks/manage-barracks.component';
+import { ManageBarracksComponent } from './barracks/manage-barracks/manage-barracks.component';
+import { DismissBarracksComponent } from './barracks/dismiss-barracks/dismiss-barracks.component';
 
 export interface IUpgradeReq {
   valid: boolean;
@@ -42,6 +38,7 @@ export interface IUpgradeReq {
     TabMenuModule,
     TabViewModule,
     ManageBarracksComponent,
+    DismissBarracksComponent,
   ],
   templateUrl: './building-dialog.component.html',
   styleUrl: './building-dialog.component.scss',

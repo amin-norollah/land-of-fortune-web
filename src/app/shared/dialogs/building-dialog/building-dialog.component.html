@@ -19,6 +19,9 @@
             <p-tabPanel header="Manage">
               <pr-manage-barracks [barracksBuilding]="building" />
             </p-tabPanel>
+            <p-tabPanel header="Dismiss">
+              <pr-dismiss-barracks [barracksBuilding]="building" />
+            </p-tabPanel>
           }
           <p-tabPanel [header]="getUpgradeTitle()">
             <!-- building upgrade -->

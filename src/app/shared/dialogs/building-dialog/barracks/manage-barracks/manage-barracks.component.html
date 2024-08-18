@@ -6,6 +6,7 @@
   <!-- generate for each people -->
   @for (person of people; track $index) {
     <pr-manage-barracks-item
+      [barracksLevel]="barracksBuilding?.level || 0"
       [person]="person"
       [peopleType]="getPersonType(person.peopleTypesId)"
       [peopleReqs]="getPersonReqs(person.peopleTypesId)"

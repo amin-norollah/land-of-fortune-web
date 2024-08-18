@@ -11,11 +11,13 @@ import { IBuildingType, IPeopleType } from '../../shared/models/config.model';
 import { TranslateModule } from '@ngx-translate/core';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { IPeople } from '../../shared/models/people.model';
+import { CommonModule } from '@angular/common';
+import { forkJoin, timer } from 'rxjs';
 
 @Component({
   selector: 'pr-village',
   standalone: true,
-  imports: [FormsModule, TranslateModule, BuildingsComponent, BuildingDialogComponent, DropdownModule],
+  imports: [CommonModule, FormsModule, TranslateModule, BuildingsComponent, BuildingDialogComponent, DropdownModule],
   templateUrl: './village.component.html',
   styleUrl: './village.component.scss',
   animations: [fadeAnimation],
@@ -45,20 +47,21 @@ export class VillageComponent {
   stat: {
     people: number;
     warriors: number;
+    unemployed: number;
     rate: number;
     max: number;
     block: number;
   } = {
     people: 0,
     warriors: 0,
+    unemployed: 0,
     rate: 0,
     max: 0,
     block: 0,
   };
 
-  // numVillages: number = 1;
-  // numPeople: number = 0;
-  // numWarriors: number = 0;
+  //reload people
+  isReloadPeople: boolean = false;
 
   @ViewChild('back', { static: false }) backImage!: ElementRef<HTMLImageElement>;
   backFactor: number = 1;
@@ -97,7 +100,10 @@ export class VillageComponent {
       return;
     }
 
+    const unemployedType = this.peopleTypesSignal?.find((x) => x.name === 'unemployed');
+
     this.stat.people = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.amount, 0);
+    this.stat.unemployed = this.selectedVillage.people.find((x) => x.peopleTypesId === unemployedType?.id)?.amount || 0;
     this.stat.max = this.selectedVillage.maxPeople;
     this.stat.rate = this.selectedVillage.peopleRate;
 
@@ -139,5 +145,14 @@ export class VillageComponent {
     setTimeout(() => {
       this.dialog.visible = true;
     }, 0);
+  }
+
+  reloadPeople() {
+    if (this.isReloadPeople) return;
+    this.isReloadPeople = true;
+
+    forkJoin([this.villageService.getVillages(false), timer(4000)]).subscribe(() => {
+      this.isReloadPeople = false;
+    });
   }
 }

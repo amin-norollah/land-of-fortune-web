@@ -52,7 +52,7 @@ export class PeopleService {
    *
    * @returns
    */
-  addNewPeople(body: {
+  addNewUnits(body: {
     villageId: number;
     peopleId: number;
     peopleTypeId: number;
@@ -81,12 +81,8 @@ export class PeopleService {
   dismiss(body: { villageId: number; peopleId: number; num: number }): Observable<boolean> {
     return this.httpService.post('people/dismiss', body).pipe(
       map((_) => {
-        //invalid people service cache
-        this.invalidateCache();
-
-        //invalid village cache
-        this.villageService.invalidateCache();
-
+        const target = this.peopleCache?.find((x) => x.id === body.peopleId);
+        if (target) target.amount -= body.num;
         return true;
       }),
       catchError((error) => {

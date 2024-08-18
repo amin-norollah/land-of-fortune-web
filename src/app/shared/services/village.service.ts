@@ -16,7 +16,7 @@ import { IPeople } from '../models/people.model';
   providedIn: 'root',
 })
 export class VillageService {
-  private readonly cacheExpirationInMinutes = 30;
+  private readonly cacheExpirationInMinutes = 10;
   private villageCache?: IVillageWithBuildingAndPeople[];
   private lastFetchTimestamp?: number;
   villageSignal: WritableSignal<IVillageWithBuildingAndPeople[] | undefined> = signal(undefined);
@@ -52,9 +52,9 @@ export class VillageService {
    *
    * @returns
    */
-  getVillages(): Observable<IVillageWithBuildingAndPeople[]> {
+  getVillages(firstCache: boolean = true): Observable<IVillageWithBuildingAndPeople[]> {
     //check if the cache is valid
-    if (this.villageCache && this.lastFetchTimestamp && this.isCacheValid()) {
+    if (firstCache && this.villageCache && this.lastFetchTimestamp && this.isCacheValid()) {
       return of(this.villageCache);
     }
 
@@ -181,5 +181,19 @@ export class VillageService {
   private isCacheValid(): boolean {
     const cacheExpirationTimestamp = this.lastFetchTimestamp! + this.cacheExpirationInMinutes * 60 * 1000;
     return cacheExpirationTimestamp > Date.now();
+  }
+
+  /**
+   *
+   */
+  changePeopleInVillage(vilId: number, peopleTypeId: number, action: 'add' | 'sub', num: number) {
+    const person = this.villageCache?.find((x) => x.id === vilId)?.people.find((x) => x.peopleTypesId === peopleTypeId);
+    if (person) {
+      person.amount = action === 'add' ? person.amount + num : person.amount - num;
+    }
+    this.villageSignal.set(undefined);
+    setTimeout(() => {
+      this.villageSignal.set(this.villageCache);
+    }, 0);
   }
 }

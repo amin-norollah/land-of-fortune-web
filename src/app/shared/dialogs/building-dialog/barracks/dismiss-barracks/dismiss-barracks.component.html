@@ -1,0 +1,19 @@
+<main class="pr-building-dismiss-tab">
+  <div class="pr-building-dismiss-tab-container">
+    <p>
+      {{ 'page.village.buildings.dismiss-barracks.message' | translate }}
+    </p>
+  </div>
+
+  @if (people.length === 0) {
+    <pr-spinner></pr-spinner>
+  }
+
+  <!-- generate for each people -->
+  @for (person of people; track $index) {
+    <pr-dismiss-barracks-item
+      [person]="person"
+      [peopleType]="getPersonType(person.peopleTypesId)"
+    ></pr-dismiss-barracks-item>
+  }
+</main>

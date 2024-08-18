@@ -8,10 +8,10 @@
         <h4>{{ 'people-types.' + peopleType?.name | translate }}</h4>
       </p-divider>
       <div class="item-info-general">
-        <p>{{ person.amount }} {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
-        <p>{{ person.block }} {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
+        <p>{{ person.amount }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
+        <p>{{ person.block }} ~ {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
         <p>
-          {{ person.queue ? person.queue.num : 0 }}
+          {{ person.queue ? calcNumTraining() : 0 }} ~
           {{ 'page.village.buildings.manage-barracks.training' | translate }}
           {{ remainingTrainingTime > 0 ? generalService.secondsToTimeFormat(remainingTrainingTime || 0) : '' }}
         </p>

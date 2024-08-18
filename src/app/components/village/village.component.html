@@ -16,6 +16,10 @@
               <small>{{ 'general.per-hour' | translate }}</small>
               <h4>+{{ stat.rate }}</h4>
             </span>
+            <span>
+              <small>{{ 'page.village.unemployed' | translate }}</small>
+              <h4>{{ stat.unemployed }}</h4>
+            </span>
           </div>
         </div>
       </div>
@@ -34,6 +38,9 @@
             </span>
           </div>
         </div>
+        <div class="reload-button" (click)="reloadPeople()">
+          <i class="pi pi-sync" [ngClass]="{ 'pi-spin': isReloadPeople }" style="font-size: 0.75rem"></i>
+        </div>
       </div>
     </section>
 
@@ -45,9 +52,9 @@
           name="Bakery"
           [building]="getBuilding('bakery')"
           image="bakery"
-          [imageSize]="47 * backFactor"
+          [imageSize]="40 * backFactor"
           [left]="119 * backFactor + 'px'"
-          [top]="83 * backFactor + 'px'"
+          [top]="90 * backFactor + 'px'"
           (onClick)="openDialog($event, 'bakery')"
         />
       </div>
@@ -59,8 +66,8 @@
           [building]="getBuilding('fortress')"
           image="fortress"
           [imageSize]="65 * backFactor"
-          [left]="60 * backFactor + 'px'"
-          [top]="111 * backFactor + 'px'"
+          [left]="63 * backFactor + 'px'"
+          [top]="103 * backFactor + 'px'"
           (onClick)="openDialog($event, 'fortress')"
         />
       </div>
@@ -84,9 +91,9 @@
           name="Barracks"
           [building]="getBuilding('barracks')"
           image="barracks"
-          [imageSize]="88 * backFactor"
-          [left]="53 * backFactor + 'px'"
-          [top]="203 * backFactor + 'px'"
+          [imageSize]="82 * backFactor"
+          [left]="51 * backFactor + 'px'"
+          [top]="218 * backFactor + 'px'"
           (onClick)="openDialog($event, 'barracks')"
         />
       </div>
@@ -97,9 +104,9 @@
           name="Prison"
           [building]="getBuilding('prison')"
           image="prison"
-          [imageSize]="80 * backFactor"
-          [left]="141 * backFactor + 'px'"
-          [bottom]="143 * backFactor + 'px'"
+          [imageSize]="65 * backFactor"
+          [left]="158 * backFactor + 'px'"
+          [bottom]="138 * backFactor + 'px'"
           (onClick)="openDialog($event, 'prison')"
         />
       </div>

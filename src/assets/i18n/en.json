@@ -66,6 +66,7 @@
       "people": "People",
       "warriors": "Warriors",
       "total": "Total",
+      "unemployed": "Unemployed",
       "blocked": "In Battle",
       "buildings": {
         "palace": "The center of your empire, the Palace serves as the seat of your power. Upgrade it to unlock advancements for your civilization.",
@@ -89,15 +90,20 @@
         "upgrade": "Upgrade to Level",
 
         "manage-barracks": {
-          "command": "At Your Command",
-          "battle": "In Battle",
-          "training": "Training",
+          "command": "at your command",
+          "battle": "in battle",
+          "training": "training",
           "train": "Train",
           "attack": "Attack",
           "defense": "Defense",
           "speed": "Speed",
           "level": "Barracks Level",
           "error": "Something went wrong with your request."
+        },
+        "dismiss-barracks": {
+          "dismiss": "Dismiss",
+          "warning": "Once you dismiss a unit, you cannot get it back.",
+          "message": "Need to free up your population or switch unit types? Use the dismiss option. Remember, this action is permanent."
         }
       }
     },

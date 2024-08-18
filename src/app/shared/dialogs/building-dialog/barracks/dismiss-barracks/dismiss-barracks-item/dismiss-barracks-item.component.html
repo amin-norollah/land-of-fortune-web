@@ -1,0 +1,41 @@
+<div class="pr-barracks-item">
+  <!-- info -->
+  <div class="item-info">
+    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" />
+    <div>
+      <!-- general information -->
+      <p-divider align="center">
+        <h4>{{ 'people-types.' + peopleType?.name | translate }}</h4>
+      </p-divider>
+      <div class="item-info-general">
+        <p>{{ person.amount }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
+        <p>{{ person.block }} ~ {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="item-warning">{{ 'page.village.buildings.dismiss-barracks.warning' | translate }}</p>
+
+  <!-- control -->
+  <div class="item-control">
+    @if (error) {
+      <p class="error-message">{{ 'page.village.buildings.manage-barracks.error' | translate }}</p>
+    }
+
+    <div>
+      <pr-dialog-button
+        [disabled]="num === 0 || disableControl"
+        label="-"
+        (onClicked)="num = num > 0 ? num - 1 : num"
+      />
+      <p-inputNumber [disabled]="disableControl" inputId="minmax" [min]="0" [max]="maxNum" [(ngModel)]="num" />
+
+      <pr-dialog-button [disabled]="num >= maxNum || disableControl" label="+" (onClicked)="num = num + 1" />
+      <pr-red-button
+        [disabled]="disableControl"
+        [label]="'page.village.buildings.dismiss-barracks.dismiss' | translate"
+        (onClicked)="sendRequest()"
+      />
+    </div>
+  </div>
+</div>

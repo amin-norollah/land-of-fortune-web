@@ -30,7 +30,6 @@ export interface IPeopleWithQueues {
 }
 
 export interface IPeopleQueue {
-  endAt: Date;
-  updatedAt: Date;
   num: number;
+  createdAt: Date;
 }
