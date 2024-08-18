@@ -163,18 +163,38 @@
         />
       </div>
 
-      <!-- palace -->
+      <!-- palace capital -->
+
       <div style="z-index: 5">
         <pr-buildings
           name="Palace"
           [building]="getBuilding('palace')"
           image="palace"
-          [imageSize]="120 * backFactor"
-          [right]="104 * backFactor + 'px'"
-          [top]="155 * backFactor + 'px'"
+          [imageSize]="95 * backFactor"
+          [right]="111 * backFactor + 'px'"
+          [top]="151 * backFactor + 'px'"
           (onClick)="openDialog($event, 'palace')"
         />
       </div>
+
+      @if (selectedVillage?.capital) {
+        <div style="z-index: 3">
+          <pr-buildings
+            image="palace_west"
+            [imageSize]="25 * backFactor"
+            [left]="115 * backFactor + 'px'"
+            [top]="179 * backFactor + 'px'"
+          />
+        </div>
+        <div style="z-index: 6">
+          <pr-buildings
+            image="palace_east"
+            [imageSize]="46 * backFactor"
+            [right]="113 * backFactor + 'px'"
+            [bottom]="208 * backFactor + 'px'"
+          />
+        </div>
+      }
 
       <!-- walls -->
       <div style="z-index: 6">
