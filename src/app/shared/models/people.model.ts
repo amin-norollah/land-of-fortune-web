@@ -26,7 +26,7 @@ export interface IPeopleWithQueues {
   updatedAt: Date;
   peopleTypesId: number;
   villageId: number;
-  queue: IPeopleQueue;
+  queue?: IPeopleQueue;
 }
 
 export interface IPeopleQueue {

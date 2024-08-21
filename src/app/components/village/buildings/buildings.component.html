@@ -1,4 +1,11 @@
-<span class="pr-building" [style.top]="top" [style.right]="right" [style.left]="left" [style.bottom]="bottom">
+<span
+  class="pr-building"
+  [style.top]="top"
+  [style.right]="right"
+  [style.left]="left"
+  [style.bottom]="bottom"
+  [style.zIndex]="zIndex"
+>
   @if(name){
   <div class="pr-building-info">
     <p>{{ building?.level || 0 }}</p>

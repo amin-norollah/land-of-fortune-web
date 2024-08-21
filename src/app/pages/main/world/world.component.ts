@@ -23,7 +23,7 @@ export type WorldMode = 'village' | 'map' | 'battle' | 'alliance';
 })
 export class WorldComponent {
   isLoading: boolean = true;
-  mode: WorldMode = 'village';
+  mode: WorldMode = 'map'; //todo:
 
   targetCoordinate: IMapCoordinate | null = null;
 

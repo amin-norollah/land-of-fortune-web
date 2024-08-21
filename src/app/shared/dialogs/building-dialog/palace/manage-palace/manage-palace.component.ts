@@ -138,6 +138,8 @@ export class ManagePalaceComponent {
   }
 
   calcRemainTrainingTime() {
+    if (!this.settler || !this.settler.queue) return;
+
     const created = new Date(this.settler!.queue.createdAt).getTime() / 1000;
     const elapsed = created + (this.settlerType?.time || 0) * this.settler!.queue.num;
     const elapsedSeconds = Math.floor(Math.abs(Date.now() / 1000 - elapsed));

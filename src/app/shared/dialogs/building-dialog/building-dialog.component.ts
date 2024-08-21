@@ -82,7 +82,11 @@ export class BuildingDialogComponent {
   @Output() visibleChange = new EventEmitter<boolean>();
 
   get imageSrc(): string {
-    return `assets/dialogs/buildings/${this.buildingName}${this.building.level === 0 ? '0' : ''}.jpg`;
+    if (this.buildingName === 'palace') {
+      return `assets/dialogs/buildings/palace${this.capital ? '-capital' : ''}${this.building.level === 0 ? '0' : ''}.jpg`;
+    } else {
+      return `assets/dialogs/buildings/${this.buildingName}${this.building.level === 0 ? '0' : ''}.jpg`;
+    }
   }
 
   constructor(

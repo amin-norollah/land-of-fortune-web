@@ -1,17 +1,18 @@
 import { Component, HostListener, Input, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BlockComponent } from './block/block.component';
-import { IMapCoordinate, IMapBlock } from '../../shared/models/map.model';
+import { IMapCoordinate, IMapBlock, IMapItem } from '../../shared/models/map.model';
 import { MapCalcService } from '../../shared/services/map-calc.service';
 import { MapService } from '../../shared/services/map.service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { InternalErrorMessageComponent } from '../internal-error-message/internal-error-message.component';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
+import { MapBlockCanvasComponent } from './block-canvas/block-canvas.component';
 
 @Component({
   selector: 'pr-map-element',
   standalone: true,
-  imports: [CommonModule, BlockComponent, SpinnerComponent, InternalErrorMessageComponent],
+  imports: [CommonModule, BlockComponent, SpinnerComponent, InternalErrorMessageComponent, MapBlockCanvasComponent],
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -37,7 +38,19 @@ export class MapElementComponent {
   isLoading = true;
   isError = false;
 
-  constructor(private mapService: MapService, private calcService: MapCalcService) {}
+  //selected hex item
+  selectedItem: {
+    blockCoordinate: IMapCoordinate;
+    itemCoordinate: IMapCoordinate;
+  } = {
+    blockCoordinate: { x: 0, y: 0 },
+    itemCoordinate: { x: -1, y: -1 },
+  };
+
+  constructor(
+    private mapService: MapService,
+    private calcService: MapCalcService
+  ) {}
 
   ngOnInit() {
     this.isError = false;
@@ -93,6 +106,8 @@ export class MapElementComponent {
   loadNewBlocks(direction: 'top' | 'bottom' | 'right' | 'left') {
     if (this.isNewRequestSent) return;
     this.isNewRequestSent = true;
+
+    // return;
 
     //find related last blocks
     const lastTopRight = this.lastBlock('lastTopRight');
@@ -234,6 +249,7 @@ export class MapElementComponent {
   }
 
   private updatePositions(clientX: number, clientY: number) {
+    //drag and drop
     if (this.isDragging) {
       this.dx = clientX - this.lastX;
       this.dy = clientY - this.lastY;
@@ -261,19 +277,19 @@ export class MapElementComponent {
     this.outsideTimer = setTimeout(() => {
       let left = this.blocks.every((block) => {
         if (!block.position) return false;
-        return clientX < block.position.x;
+        return clientX < block.position.x + 200;
       });
       let right = this.blocks.every((block) => {
         if (!block.position) return false;
-        return clientX > block.position.x + 174;
+        return clientX > block.position.x + 400;
       });
       let top = this.blocks.every((block) => {
         if (!block.position) return false;
-        return clientY < block.position.y;
+        return clientY < block.position.y + 300;
       });
       let bottom = this.blocks.every((block) => {
         if (!block.position) return false;
-        return clientY > block.position.y + 200;
+        return clientY > block.position.y + 300;
       });
 
       //to load new data after detect overflow
@@ -292,5 +308,17 @@ export class MapElementComponent {
       //reset for next detection
       this.outsideTimer = null;
     }, 100);
+  }
+
+  /**
+   *
+   */
+  hexagonClicked(blockCoordinate: IMapCoordinate, item: IMapItem) {
+    this.selectedItem = {
+      blockCoordinate: blockCoordinate,
+      itemCoordinate: item.coordinate,
+    };
+
+    //TODO: handle event
   }
 }

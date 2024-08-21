@@ -2,23 +2,34 @@ import { IResource } from './resource.model';
 
 export type MapItemType = 'land' | 'mountain' | 'forest' | 'sea' | 'village';
 export type MapItemCode =
-  | 'fa1'
-  | 'fa2'
-  | 'fa3'
-  | 'fa4'
-  | 'fa5'
+  | 'fo1'
+  | 'fo2'
+  | 'fo3'
+  | 'fo4'
+  | 'fo5'
+  | 'fo6'
+  | 'fo7'
+  | 'fo8'
+  | 'fo9'
+  | 'fo10'
+  | 'fo11'
   | 'la'
   | 'mo1'
   | 'mo2'
   | 'mo3'
-  | 'se0'
+  | 'mo4'
+  | 'mo5'
+  | 'mo6'
+  | 'mo7'
   | 'se1'
   | 'se2'
   | 'se3'
-  | 'se4'
-  | 'se5'
-  | 'se6'
-  | 'vi';
+  | 'vi1'
+  | 'vi2'
+  | 'ci1'
+  | 'ci2'
+  | 'ci3'
+  | 'ci4';
 
 export interface IMapBlock {
   id: number;

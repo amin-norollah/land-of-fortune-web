@@ -8,14 +8,18 @@
   height: 100%;
   border-radius: $border-radius;
 
-  & > pr-block {
-    position: absolute;
-    display: grid;
-    grid-template-columns: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
-    grid-template-rows: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
-    width: 216px;
-    height: 250px;
+  // & > pr-block {
+  //   position: absolute;
+  //   display: grid;
+  //   grid-template-columns: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
+  //   grid-template-rows: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
+  //   width: 349px;
+  //   height: 408px;
 
-    // z-index: $z-index-0;
+  //   // z-index: $z-index-0;
+  // }
+
+  & > pr-block-canvas {
+    position: absolute;
   }
 }

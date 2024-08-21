@@ -22,10 +22,7 @@ export class ResourceService {
   stoneSignal: WritableSignal<IResource | undefined> = signal(undefined);
   foodSignal: WritableSignal<IResource | undefined> = signal(undefined);
 
-  constructor(
-    private httpService: HttpService,
-    private configService: ConfigService
-  ) {}
+  constructor(private httpService: HttpService, private configService: ConfigService) {}
 
   /**
    * Invalidate the cache
@@ -55,9 +52,9 @@ export class ResourceService {
    *
    * @returns
    */
-  getResources(): Observable<IResource[]> {
+  getResources(firstCache: boolean = true): Observable<IResource[]> {
     //check if the cache is valid
-    if (this.resourceCache && this.lastResourceFetchTimestamp && this.isCacheValid('resources')) {
+    if (firstCache && this.resourceCache && this.lastResourceFetchTimestamp && this.isCacheValid('resources')) {
       return of(this.resourceCache);
     }
 
@@ -71,9 +68,9 @@ export class ResourceService {
    *
    * @returns
    */
-  getCoins(): Observable<ICoin> {
+  getCoins(firstCache: boolean = true): Observable<ICoin> {
     //check if the cache is valid
-    if (this.coinCache && this.lastCoinFetchTimestamp && this.isCacheValid('coin')) {
+    if (firstCache && this.coinCache && this.lastCoinFetchTimestamp && this.isCacheValid('coin')) {
       return of(this.coinCache);
     }
 

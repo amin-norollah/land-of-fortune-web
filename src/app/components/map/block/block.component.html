@@ -1,7 +1,8 @@
 @for (item of block.items; track item; let i = $index) {
-<pr-hexagon [image]="item.code" [extra]="item.extra" (click)="hexClicked(item)"></pr-hexagon>
-} @if(test){
-<p style="position: absolute; background: white; font-weight: bold; top: 88px; left: 77px">
-  x:{{ block.coordinate.x }} y:{{ block.coordinate.y }}
-</p>
+  <pr-hexagon [image]="item.code" [extra]="item.extra" (click)="hexClicked(item)"></pr-hexagon>
+}
+@if (test) {
+  <p style="position: absolute; background: white; font-weight: bold; top: 160px; left: 155px">
+    x:{{ block.coordinate.x }} y:{{ block.coordinate.y }}
+  </p>
 }

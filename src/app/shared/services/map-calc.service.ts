@@ -12,6 +12,11 @@ export class MapCalcService {
 
   centerWindow: IMapCoordinate = { x: 0, y: 0 };
 
+  private readonly size = {
+    width: 720,
+    height: 371,
+  };
+
   constructor() {}
 
   calculatePageSize(event?: any) {
@@ -20,13 +25,18 @@ export class MapCalcService {
 
     this.centerWindow = { x: Math.floor(width / 2), y: Math.floor(height / 2) };
 
-    this.numRows = Math.ceil(width / 218 + 1); //block width
-    this.numColumns = Math.ceil(height / 252 + 1); //block height
+    this.numRows = Math.ceil(width / this.size.width + 1); //block width
+    this.numColumns = Math.ceil(height / this.size.height + 1); //block height
+
+    // console.log(this.numRows, this.numColumns);
 
     //use for adding new blocks
     this.isMobile = event?.target.innerWidth ?? window.innerWidth <= 768;
   }
 
+  /**
+   *
+   */
   getCoordinate4InitialBlocks(center: IMapCoordinate) {
     const request: IMapCoordinate[] = [];
 
@@ -42,14 +52,20 @@ export class MapCalcService {
     return request;
   }
 
+  /**
+   *
+   */
   calcInitialPosition(coordinate: IMapCoordinate, center: IMapCoordinate) {
     const tmp = {
-      x: (coordinate.x - center.x) * 214 + this.centerWindow.x,
-      y: (coordinate.y - center.y) * 248 + this.centerWindow.y,
+      x: (coordinate.x - center.x) * this.size.width + this.centerWindow.x - this.size.width / 2,
+      y: (coordinate.y - center.y) * this.size.height + this.centerWindow.y - this.size.height / 2,
     };
     return tmp;
   }
 
+  /**
+   *
+   */
   getCoordinate4NewBlocks(
     direction: 'top' | 'bottom' | 'right' | 'left',
     center: IMapCoordinate,
@@ -99,30 +115,30 @@ export class MapCalcService {
     let tmp: IMapCoordinate;
     if (direction === 'top') {
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y,
+        x: (coordinate.x - last.coordinate.x) * this.size.width + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * this.size.height + last.position!.y,
       };
       // tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
       // if (this.isMobile) tmp.y = tmp.y + 33;
     } else if (direction === 'bottom') {
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y,
+        x: (coordinate.x - last.coordinate.x) * this.size.width + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * this.size.height + last.position!.y,
       };
       // tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
       // if (this.isMobile) tmp.y = tmp.y + 33;
     } else if (direction === 'right') {
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y,
+        x: (coordinate.x - last.coordinate.x) * this.size.width + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * this.size.height + last.position!.y,
       };
       // tmp.y = coordinate.x % 2 === 0 ? tmp.y - 33 : tmp.y;
       // if (this.isMobile) tmp.y = tmp.y + 33;
     } else {
       //left
       tmp = {
-        x: (coordinate.x - last.coordinate.x) * 214 + last.position!.x,
-        y: (coordinate.y - last.coordinate.y) * 248 + last.position!.y + 33,
+        x: (coordinate.x - last.coordinate.x) * this.size.width + last.position!.x,
+        y: (coordinate.y - last.coordinate.y) * this.size.height + last.position!.y + 33,
       };
       tmp.y = tmp.y - 33;
     }

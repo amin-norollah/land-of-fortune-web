@@ -1,9 +1,9 @@
-<div  [@fadeAnimation]>
-  @if(isLoading){
+<div [@fadeAnimation]>
+  @if (isLoading) {
     <pr-spinner />
-    }@else if(isError) {
+  } @else if (isError) {
     <pr-internal-error-message title="map"></pr-internal-error-message>
-    }@else {
+  } @else {
     <main
       class="pr-map"
       (window:mousedown)="onMouseDown($event)"
@@ -14,10 +14,14 @@
       (window:touchend)="onTouchEnd($event)"
     >
       @for (block of blocks; track block) {
-      <pr-block [block]="block" [style.left.px]="block.position?.x" [style.top.px]="block.position?.y"></pr-block>
+        <pr-block-canvas
+          [block]="block"
+          [style.left.px]="block.position?.x"
+          [style.top.px]="block.position?.y"
+          [selectedItem]="selectedItem"
+          (hexagonClicked)="hexagonClicked(block.coordinate, $event)"
+        ></pr-block-canvas>
       }
     </main>
-    
-    }
-    
+  }
 </div>

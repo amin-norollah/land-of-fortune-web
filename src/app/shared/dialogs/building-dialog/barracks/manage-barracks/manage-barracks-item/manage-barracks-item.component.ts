@@ -126,6 +126,8 @@ export class ManageBarracksItemComponent {
   }
 
   calcRemainTrainingTime() {
+    if (!this.person.queue) return;
+
     const created = new Date(this.person.queue.createdAt).getTime() / 1000;
     const elapsed = created + (this.peopleType?.time || 0) * this.person.queue.num;
     const elapsedSeconds = Math.floor(Math.abs(Date.now() / 1000 - elapsed));
@@ -142,6 +144,8 @@ export class ManageBarracksItemComponent {
   }
 
   calcNumTraining() {
+    if (!this.person.queue) return 0;
+
     const elapsedSeconds = Math.floor(Math.abs(Date.now() - new Date(this.person.queue.createdAt).getTime()) / 1000);
     const addedValue = Math.min(Math.floor(elapsedSeconds / (this.peopleType?.time || 1)), this.person.queue.num);
 

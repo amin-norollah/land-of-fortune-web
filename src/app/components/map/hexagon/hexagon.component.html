@@ -1,10 +1,10 @@
+<!-- selectable -->
 <div class="hex-touch" (dblclick)="oneClick($event)"></div>
-<img
-  [ngStyle]="{ transform: 'rotate(' + rotate * 60 + 'deg)' }"
-  [src]="'assets/textures/' + image + '.png'"
-  width="50"
-  height="50"
-/>
+
+<!-- image -->
+<img [ngStyle]="{ transform: 'rotate(' + rotate * 60 + 'deg)' }" [src]="'assets/textures/' + image + '.png'" />
+
+<!-- info for villages -->
 @if(village.exist){
 <div class="hex-label">
   <small id="badge">{{ village.level }}</small>
