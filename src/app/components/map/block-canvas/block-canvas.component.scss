@@ -1,3 +1,8 @@
 #mapCanvas {
   border: 1px solid #ccc;
 }
+
+.map-selected-tile {
+  position: absolute;
+  margin-top: -2px;
+}

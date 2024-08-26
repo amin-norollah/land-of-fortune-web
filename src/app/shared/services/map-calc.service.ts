@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { IMapBlock, IMapCoordinate, IMapDirection } from '../models/map.model';
+import { IMapBlocks, IMapCoordinate } from '../models/map.model';
 
 @Injectable({
   providedIn: 'root',
@@ -13,8 +13,8 @@ export class MapCalcService {
   centerWindow: IMapCoordinate = { x: 0, y: 0 };
 
   private readonly size = {
-    width: 720,
-    height: 371,
+    width: 719,
+    height: 413,
   };
 
   constructor() {}
@@ -56,9 +56,10 @@ export class MapCalcService {
    *
    */
   calcInitialPosition(coordinate: IMapCoordinate, center: IMapCoordinate) {
+    const initialMargin = { x: 75, y: 180 };
     const tmp = {
-      x: (coordinate.x - center.x) * this.size.width + this.centerWindow.x - this.size.width / 2,
-      y: (coordinate.y - center.y) * this.size.height + this.centerWindow.y - this.size.height / 2,
+      x: (coordinate.x - center.x) * this.size.width + this.centerWindow.x - this.size.width / 2 - initialMargin.x,
+      y: (coordinate.y - center.y) * this.size.height + this.centerWindow.y - this.size.height / 2 - initialMargin.y,
     };
     return tmp;
   }
@@ -69,8 +70,8 @@ export class MapCalcService {
   getCoordinate4NewBlocks(
     direction: 'top' | 'bottom' | 'right' | 'left',
     center: IMapCoordinate,
-    lastTopRight: IMapBlock,
-    lastBottomLeft: IMapBlock
+    lastTopRight: IMapBlocks,
+    lastBottomLeft: IMapBlocks
   ) {
     let request: IMapCoordinate[] = [];
 
@@ -111,7 +112,7 @@ export class MapCalcService {
     return request;
   }
 
-  calcNewPosition(direction: 'top' | 'bottom' | 'right' | 'left', coordinate: IMapCoordinate, last: IMapBlock) {
+  calcNewPosition(direction: 'top' | 'bottom' | 'right' | 'left', coordinate: IMapCoordinate, last: IMapBlocks) {
     let tmp: IMapCoordinate;
     if (direction === 'top') {
       tmp = {

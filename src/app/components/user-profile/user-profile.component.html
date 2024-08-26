@@ -1,6 +1,6 @@
 <div class="pr-user-profile">
   <!-- profile skin image -->
-  <img class="pr-user-profile--skin" [src]="'assets/avatars/' + configSignal?.image" />
+  <img class="pr-user-profile--skin" [src]="'assets/avatars/' + configSignal?.image + '.png'" />
 
   <div class="pr-user-profile--info">
     <!-- username -->
@@ -18,20 +18,20 @@
 
       <span class="pr-user-profile--info-score">
         <small>{{ 'page.overview.overall' | translate }}</small>
-        <h4>{{ getTotal() | number : '1.1-1' }} %</h4>
+        <h4>{{ getTotal() | number: '1.1-1' }} %</h4>
         <img src="assets/icons/score-overall.png" />
       </span>
 
       <span class="pr-user-profile--info-score">
         <small>{{ 'page.overview.attack' | translate }}</small>
-        <h4>{{ scoresSignal?.attack | number : '1.1-1' }}%</h4>
+        <h4>{{ scoresSignal?.attack || 0 | number: '1.1-1' }}%</h4>
         <img src="assets/icons/score-attack.png" />
       </span>
 
       <span class="pr-user-profile--info-score">
         <small>{{ 'page.overview.defense' | translate }}</small>
         <img src="assets/icons/score-defense.png" />
-        <h4>{{ scoresSignal?.defense | number : '1.1-1' }}%</h4>
+        <h4>{{ scoresSignal?.defense || 0 | number: '1.1-1' }}%</h4>
       </span>
     </div>
   </div>

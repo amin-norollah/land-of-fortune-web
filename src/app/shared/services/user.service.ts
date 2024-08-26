@@ -81,8 +81,7 @@ export class UserService {
   createUserConfig(config: IUpdateUserConfig): Observable<void> {
     return this.httpService.post('users/config', config).pipe(
       map((response) => {
-        this.userConfigCache = response.data;
-        this.lastFetchTimestamp = Date.now();
+        this.storeData(response.data);
       })
     );
   }
@@ -106,19 +105,22 @@ export class UserService {
   private fetchUserConfig(): Observable<IUserConfigResponse> {
     return this.httpService.get('users/config').pipe(
       map((response) => {
-        this.userConfigCache = response.data;
-        this.scoresSignal.set(response.data.scores);
-        this.configSignal.set(response.data.config);
-        this.userSignal.set(response.data.user);
-        this.lastFetchTimestamp = Date.now();
-
-        //change language
-        localStorage.setItem('def_lang', response.data.config.lang);
-        this.translateService.use(response.data.config.lang);
-
+        this.storeData(response.data);
         return response.data;
       })
     );
+  }
+
+  private storeData(data: any) {
+    this.userConfigCache = data;
+    this.scoresSignal.set(data.scores);
+    this.configSignal.set(data.config);
+    this.userSignal.set(data.user);
+    this.lastFetchTimestamp = Date.now();
+
+    //change language
+    localStorage.setItem('def_lang', data.config.lang);
+    this.translateService.use(data.config.lang);
   }
 
   private isCacheValid(): boolean {

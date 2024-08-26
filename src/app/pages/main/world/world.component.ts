@@ -26,6 +26,7 @@ export class WorldComponent {
   mode: WorldMode = 'map'; //todo:
 
   targetCoordinate: IMapCoordinate | null = null;
+  targetMapId: number = 1;
 
   constructor(
     private userService: UserService,
@@ -40,9 +41,13 @@ export class WorldComponent {
     forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
       .pipe(
         tap(([villages, user]) => {
-          //TODO: map location
-          const temp = user.user.coordinate.split(',');
-          this.targetCoordinate = { x: +temp[0], y: +temp[1] };
+          //find capital and use its data for map
+          const capital = villages.find((x) => x.capital);
+          if (capital) {
+            const temp = capital.coordinate.split(',');
+            this.targetCoordinate = { x: +temp[0], y: +temp[1] };
+            this.targetMapId = capital.mapId;
+          }
 
           this.isLoading = false;
         })

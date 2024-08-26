@@ -3,6 +3,9 @@ import { IPeople } from './people.model';
 
 export interface IVillageWithBuildingAndPeople {
   id: number;
+  mapId: number;
+  coordinate: string;
+  tileId: number;
   title: string;
   capital: boolean;
   level: number;
@@ -10,7 +13,6 @@ export interface IVillageWithBuildingAndPeople {
   traps: number;
   peopleRate: number;
   maxPeople: number;
-  coordinate: string;
   createdAt: Date;
   usersId: string;
   buildings: IBuildingsWithUpdateRequests[];

@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+message MapExtraVillageData {
+  int32 id = 1;
+  bool capital = 2;
+  int32 level = 3;
+  string title = 4;
+}
+
+message MapExtraResourceData {
+  int32 typeId = 1;
+  float rate = 2;
+}
+
+message MapExtraConquerData {
+  int32 userConfigId = 1;
+  string color = 2;
+}
+
+message MapExtraData {
+  MapExtraVillageData village = 1;
+  repeated MapExtraResourceData resource = 2;
+  MapExtraConquerData conquer = 3;
+}
+
+message MapTiles {
+  int32 id = 1;
+  string code = 2;
+  MapExtraData extra = 3;
+}
+
+message MapBlockTiles {
+  repeated MapTiles tiles = 1;
+}

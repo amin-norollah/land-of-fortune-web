@@ -19,9 +19,11 @@
           [style.left.px]="block.position?.x"
           [style.top.px]="block.position?.y"
           [selectedItem]="selectedItem"
-          (hexagonClicked)="hexagonClicked(block.coordinate, $event)"
+          (hexagonClicked)="hexagonClicked(block, $event)"
         ></pr-block-canvas>
       }
     </main>
   }
+
+  <pr-map-dialog [(visible)]="dialog.visible"></pr-map-dialog>
 </div>

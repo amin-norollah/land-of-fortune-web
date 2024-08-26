@@ -1,0 +1,13 @@
+<pr-base-dialog [(visible)]="visible" height="92%" (onShow)="onShow()" (onHide)="onHide()">
+  <div class="pr-map-dialog">
+    <!-- title and description -->
+    <h3>
+      {{ 'building-types.' | translate }} {{ 'general.level' | translate }}
+      {{ 0 }}
+    </h3>
+    <small style="margin-bottom: 8px">{{ 'page.village.buildings.' | translate }}</small>
+
+    <!-- main section -->
+    <div class="pr-builing-dialog--main"></div>
+  </div>
+</pr-base-dialog>

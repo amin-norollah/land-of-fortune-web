@@ -10,7 +10,6 @@ import {
   IVillageWithBuildingAndPeople,
 } from '../models/village.model';
 import { IBuildingUpdate } from '../models/building.model';
-import { IPeople } from '../models/people.model';
 
 @Injectable({
   providedIn: 'root',

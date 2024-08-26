@@ -1,18 +1,18 @@
 import { Component, HostListener, Input, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BlockComponent } from './block/block.component';
-import { IMapCoordinate, IMapBlock, IMapItem } from '../../shared/models/map.model';
+import { IMapBlocks, IMapCoordinate, IMapTiles } from '../../shared/models/map.model';
 import { MapCalcService } from '../../shared/services/map-calc.service';
 import { MapService } from '../../shared/services/map.service';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { InternalErrorMessageComponent } from '../internal-error-message/internal-error-message.component';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { MapBlockCanvasComponent } from './block-canvas/block-canvas.component';
+import { MapDialogComponent } from '../../shared/dialogs/map-dialog/map-dialog.component';
 
 @Component({
   selector: 'pr-map-element',
   standalone: true,
-  imports: [CommonModule, BlockComponent, SpinnerComponent, InternalErrorMessageComponent, MapBlockCanvasComponent],
+  imports: [CommonModule, MapDialogComponent, SpinnerComponent, InternalErrorMessageComponent, MapBlockCanvasComponent],
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -20,9 +20,11 @@ import { MapBlockCanvasComponent } from './block-canvas/block-canvas.component';
 })
 export class MapElementComponent {
   @Input()
+  userMap: number = 1;
+  @Input()
   userCoordinate: IMapCoordinate = { x: 0, y: 0 };
 
-  blocks: IMapBlock[] = [];
+  blocks: IMapBlocks[] = [];
 
   //mouse events
   isDragging = false;
@@ -41,10 +43,18 @@ export class MapElementComponent {
   //selected hex item
   selectedItem: {
     blockCoordinate: IMapCoordinate;
-    itemCoordinate: IMapCoordinate;
+    itemId: number;
   } = {
     blockCoordinate: { x: 0, y: 0 },
-    itemCoordinate: { x: -1, y: -1 },
+    itemId: 0,
+  };
+  dialog: {
+    visible: boolean;
+    mapId?: number;
+    block?: IMapBlocks;
+    tile?: IMapTiles;
+  } = {
+    visible: false,
   };
 
   constructor(
@@ -84,20 +94,22 @@ export class MapElementComponent {
   // Initialize
   /////////////////////////////////////////////////////////
   initialBlocks() {
-    this.mapService.getBlocks(this.calcService.getCoordinate4InitialBlocks(this.userCoordinate)).subscribe({
-      next: (blocks) => {
-        blocks.forEach((block) => {
-          block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
-        });
-        this.blocks = blocks;
+    this.mapService
+      .getBlocks(this.userMap, this.calcService.getCoordinate4InitialBlocks(this.userCoordinate))
+      .subscribe({
+        next: (blocks) => {
+          blocks.forEach((block) => {
+            block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
+          });
+          this.blocks = blocks;
 
-        this.isLoading = false;
-      },
-      error: (error) => {
-        this.isError = true;
-        this.isLoading = false;
-      },
-    });
+          this.isLoading = false;
+        },
+        error: (error) => {
+          this.isError = true;
+          this.isLoading = false;
+        },
+      });
   }
 
   /////////////////////////////////////////////////////////
@@ -123,7 +135,7 @@ export class MapElementComponent {
 
     //for top blocks
     if (direction === 'top' && requests.length > 0)
-      this.mapService.getBlocks(requests).subscribe((blocks) => {
+      this.mapService.getBlocks(this.userMap, requests).subscribe((blocks) => {
         const lastTopRight = this.lastBlock('lastTopRight');
         const lastBottomLeft = this.lastBlock('lastBottomLeft');
 
@@ -141,7 +153,7 @@ export class MapElementComponent {
 
     //for bottom blocks
     if (direction === 'bottom' && requests.length > 0)
-      this.mapService.getBlocks(requests).subscribe((blocks) => {
+      this.mapService.getBlocks(this.userMap, requests).subscribe((blocks) => {
         const lastBottomRight = this.lastBlock('lastBottomRight');
         const lastTopLeft = this.lastBlock('lastTopLeft');
 
@@ -158,7 +170,7 @@ export class MapElementComponent {
 
     //for right blocks
     if (direction === 'right' && requests.length > 0)
-      this.mapService.getBlocks(requests).subscribe((blocks) => {
+      this.mapService.getBlocks(this.userMap, requests).subscribe((blocks) => {
         const lastTopRight = this.lastBlock('lastTopRight');
         const lastBottomLeft = this.lastBlock('lastBottomLeft');
 
@@ -176,7 +188,7 @@ export class MapElementComponent {
 
     //for left blocks
     if (direction === 'left' && requests.length > 0)
-      this.mapService.getBlocks(requests).subscribe((blocks) => {
+      this.mapService.getBlocks(this.userMap, requests).subscribe((blocks) => {
         const lastTopRight = this.lastBlock('lastTopRight');
         const lastTopLeft = this.lastBlock('lastTopLeft');
 
@@ -313,12 +325,18 @@ export class MapElementComponent {
   /**
    *
    */
-  hexagonClicked(blockCoordinate: IMapCoordinate, item: IMapItem) {
+  hexagonClicked(block: IMapBlocks, item: IMapTiles) {
     this.selectedItem = {
-      blockCoordinate: blockCoordinate,
-      itemCoordinate: item.coordinate,
+      blockCoordinate: block.coordinate,
+      itemId: item.id || 0,
     };
 
-    //TODO: handle event
+    //open map dialog
+    this.dialog = {
+      visible: true,
+      mapId: block.mapId,
+      block: block,
+      tile: item,
+    };
   }
 }
