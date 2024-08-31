@@ -8,17 +8,27 @@ import { InternalErrorMessageComponent } from '../internal-error-message/interna
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { MapBlockCanvasComponent } from './block-canvas/block-canvas.component';
 import { MapDialogComponent } from '../../shared/dialogs/map-dialog/map-dialog.component';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'pr-map-element',
   standalone: true,
-  imports: [CommonModule, MapDialogComponent, SpinnerComponent, InternalErrorMessageComponent, MapBlockCanvasComponent],
+  imports: [
+    CommonModule,
+    ButtonModule,
+    MapDialogComponent,
+    SpinnerComponent,
+    InternalErrorMessageComponent,
+    MapBlockCanvasComponent,
+  ],
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',
   encapsulation: ViewEncapsulation.None,
   animations: [fadeAnimation],
 })
 export class MapElementComponent {
+  readonly slowDownFactor = 0.45;
+
   @Input()
   userMap: number = 1;
   @Input()
@@ -56,6 +66,10 @@ export class MapElementComponent {
   } = {
     visible: false,
   };
+
+  //zoom section
+  scaleFactor = 1;
+  scaleRatio = 1;
 
   constructor(
     private mapService: MapService,
@@ -268,13 +282,13 @@ export class MapElementComponent {
 
       this.blocks.forEach((block) => {
         if (block.position) {
-          block.position.x += this.dx * 0.3;
-          block.position.y += this.dy * 0.3;
+          block.position.x += this.dx * this.slowDownFactor;
+          block.position.y += this.dy * this.slowDownFactor;
         }
       });
 
-      this.lastX = clientX - this.dx * 0.3;
-      this.lastY = clientY - this.dy * 0.3;
+      this.lastX = clientX - this.dx * this.slowDownFactor;
+      this.lastY = clientY - this.dy * this.slowDownFactor;
     }
   }
 
@@ -331,12 +345,35 @@ export class MapElementComponent {
       itemId: item.id || 0,
     };
 
-    //open map dialog
-    this.dialog = {
-      visible: true,
-      mapId: block.mapId,
-      block: block,
-      tile: item,
-    };
+    setTimeout(() => {
+      //open map dialog
+      this.dialog = {
+        visible: true,
+        mapId: block.mapId,
+        block: block,
+        tile: item,
+      };
+    }, 200);
+  }
+
+  /**
+   *
+   */
+  zoomIn() {
+    this.scaleFactor += 0.25;
+  }
+
+  /**
+   *
+   */
+  zoomOut() {
+    this.scaleFactor -= 0.25;
+  }
+
+  /**
+   * to rerender, it is simply just fetch blocks again
+   */
+  onRerender() {
+    this.initialBlocks();
   }
 }

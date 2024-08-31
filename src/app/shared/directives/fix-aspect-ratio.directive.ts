@@ -26,6 +26,7 @@ export class FixAspectRatioDirective implements AfterViewInit {
     const width = this.el.nativeElement.offsetWidth;
     const height = this.el.nativeElement.offsetHeight;
     const aspectRatio = width / height;
+    localStorage.setItem('aspectRatio', aspectRatio.toFixed(2));
 
     if (aspectRatio >= this.MOBILE_ASPECT_RATIO && width > 500) {
       this.el.nativeElement.style.aspectRatio = `0.6`;

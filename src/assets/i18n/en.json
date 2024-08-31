@@ -126,6 +126,43 @@
       "error": {
         "title": "Oops, Map Trouble!",
         "message": "The map page isn't working right now. Could you please check your internet and try again later? I'm sure it'll be up and running soon!"
+      },
+      "dialogs": {
+        "titles": {
+          "village": "Your Village",
+          "battle-village": "Attack Rival Village",
+          "battle-land": "Claim Rival Land",
+          "no-territory": "Claim Land",
+          "not-developed": "Enhance Holding",
+          "desert": "Arid Landscapes",
+          "forestry": "Woodland Management",
+          "mining": "Mineral Extraction",
+          "agriculture": "Crop and Livestock Cultivation",
+          "fishing": "Marine Harvesting",
+          "fortress": "Defensive Structures"
+        },
+        "description": {
+          "village": "The village under your leadership has grown and prospered. The villagers have worked tirelessly to cultivate the land, build sturdy structures, and establish a vibrant community. As the leader, you take great pride in the achievements of your people and are determined to ensure their continued well-being and growth.",
+          "battle-village": "Your scouts have discovered a neighboring village with abundant resources. Gather your warriors and launch a precision strike to seize their stockpiles before they can respond.",
+          "battle-land": "Reports indicate there are unclaimed regions ripe for the taking. Assemble your boldest warriors and march forth to plant your flag and bring these lands under your control. However, be aware that these unclaimed lands may be surrounded by formidable fortresses, so you should attack with maximum strength to overcome any resistance.",
+          "no-territory": "Your people have flourished under your leadership, and the time has come to stake a claim on new lands. Gather your most seasoned explorers and prepare to expand the borders of your domain.",
+          "not-developed": " The lands you have claimed are rich with potential, but you sense they are not being utilized to their full advantage. Review your resources and devise a plan to squeeze every last drop of profit from your existing holdings.",
+          "desert": "Arid deserts hold untapped reserves of precious metals and minerals that could bolster your wealth.",
+          "forestry": "Dense forests conceal a wealth of timber and wildlife resources to support your growing population.",
+          "mining": "Mountain ranges promise bountiful veins of valuable ores and stones to fuel your industrial might.",
+          "agriculture": "Fertile valleys and plains offer the opportunity for bountiful crop yields to feed your people.",
+          "fishing": "Coastal regions teeming with schools of fish can provide a reliable food source for your domain.",
+          "fortress": "Strategically located strongholds can help secure your expanding territory and deter potential rivals."
+        },
+        "icons": {
+          "forestry": "Forestry",
+          "mining": "Mining",
+          "agriculture": "Agriculture",
+          "fishing": "Fishing",
+          "fortress": "Fortress",
+          "settler": "New Village",
+          "claim": "Claim"
+        }
       }
     }
   },

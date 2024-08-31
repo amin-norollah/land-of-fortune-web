@@ -46,15 +46,16 @@ export class MineComponent {
     resourceType: 'food',
   };
 
-  constructor(protected generalService: GeneralService, private resourceService: ResourceService) {
+  constructor(
+    protected generalService: GeneralService,
+    private resourceService: ResourceService
+  ) {
     //signals
     effect(() => {
       this.wood = this.resourceService.woodSignal();
       this.iron = this.resourceService.ironSignal();
       this.stone = this.resourceService.stoneSignal();
       this.food = this.resourceService.foodSignal();
-
-      console.log(this.food);
 
       this.woodProduction = this.calcValue('wood');
       this.ironProduction = this.calcValue('iron');

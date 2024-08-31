@@ -102,6 +102,16 @@ export class UserService {
     );
   }
 
+  /**
+   * used to update coin from map dialog
+   */
+  internalSetNewUserConfig(config: IUserConfig) {
+    if (this.userConfigCache) {
+      this.userConfigCache.config = config;
+      this.configSignal.set(config);
+    }
+  }
+
   private fetchUserConfig(): Observable<IUserConfigResponse> {
     return this.httpService.get('users/config').pipe(
       map((response) => {

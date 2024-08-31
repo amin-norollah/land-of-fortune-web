@@ -7,19 +7,29 @@
   width: 100%;
   height: 100%;
   border-radius: $border-radius;
-
-  // & > pr-block {
-  //   position: absolute;
-  //   display: grid;
-  //   grid-template-columns: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
-  //   grid-template-rows: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
-  //   width: 349px;
-  //   height: 408px;
-
-  //   // z-index: $z-index-0;
-  // }
+  transition: scale 0.5s;
 
   & > pr-block-canvas {
     position: absolute;
+  }
+
+  &--zoom {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: $z-index-2;
+
+    & img {
+      width: 1.75rem;
+      padding: 0.25rem;
+    }
+
+    &-button {
+      background-color: rgba(0, 0, 0, 0.75);
+    }
   }
 }

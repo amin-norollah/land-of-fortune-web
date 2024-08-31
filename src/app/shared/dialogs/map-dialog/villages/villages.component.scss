@@ -1,0 +1,21 @@
+@import '../../../../../assets/scss/variables';
+
+.pr-map-villages-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3rem;
+  height: 100%;
+
+  & > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  & p {
+    text-align: justify;
+    margin-bottom: 0.5rem;
+  }
+}

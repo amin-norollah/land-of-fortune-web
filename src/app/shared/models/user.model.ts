@@ -24,6 +24,9 @@ export interface IUserConfig {
   image: string;
   level: number;
   lang: string;
+  color: string;
+  happiness: number;
+  conquered: number;
   usersId: string;
 }
 

@@ -1,4 +1,4 @@
-export type MapItemType = 'land' | 'desert' | 'mountain' | 'forest' | 'sea' | 'village';
+export type MapItemType = 'none' | 'land' | 'desert' | 'mountain' | 'forest' | 'sea' | 'village' | 'city';
 export enum MapTileCode {
   NONE = 'no',
   DESERT = 'de',
@@ -32,10 +32,17 @@ export enum MapTileCode {
   CITY3 = 'ci3',
   CITY4 = 'ci4',
 }
+export type MapConquerTypes = 'none' | 'forestry' | 'mining' | 'agriculture' | 'fishing' | 'fortress' | 'village';
 
 export interface IMapCoordinate {
   x: number;
   y: number;
+}
+
+export interface IMapNeighborsBlocks {
+  targetBlock: IMapBlocks;
+  neighborsBlocks: IMapBlocks[];
+  addresses: { block: IMapCoordinate; tileId: number }[];
 }
 
 export interface IMapBlocks {
@@ -43,6 +50,10 @@ export interface IMapBlocks {
   coordinate: IMapCoordinate;
   tiles: IMapTiles[];
   position?: { x: number; y: number }; // for map-calc
+}
+
+export interface IInputMapBlocks extends Omit<IMapBlocks, 'coordinate'> {
+  coordinate: string;
 }
 
 export interface IMapBlockTiles {
@@ -69,10 +80,17 @@ export interface IMapExtraResourceData {
 
 export interface IMapExtraConquerData {
   userConfigId: number;
+  type: string;
   color: string;
 }
 
+export interface IMapExtraPropertiesData {
+  type: string;
+  value: number;
+}
+
 export interface IMapExtraData {
+  properties?: IMapExtraPropertiesData[];
   village?: IMapExtraVillageData;
   resource?: IMapExtraResourceData[];
   conquer?: IMapExtraConquerData;
@@ -81,4 +99,14 @@ export interface IMapExtraData {
 export interface IMapBlockCompressed {
   c: string;
   t: number[];
+}
+
+export interface IMapTileUpgradeQueues {
+  id: number;
+  mapId: number;
+  coordinate: string;
+  tileId: number;
+  userId: string;
+  type: string;
+  finishAt: Date;
 }

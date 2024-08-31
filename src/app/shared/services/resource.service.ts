@@ -22,7 +22,10 @@ export class ResourceService {
   stoneSignal: WritableSignal<IResource | undefined> = signal(undefined);
   foodSignal: WritableSignal<IResource | undefined> = signal(undefined);
 
-  constructor(private httpService: HttpService, private configService: ConfigService) {}
+  constructor(
+    private httpService: HttpService,
+    private configService: ConfigService
+  ) {}
 
   /**
    * Invalidate the cache
@@ -123,6 +126,15 @@ export class ResourceService {
         return of(false);
       })
     );
+  }
+
+  /**
+   * used to update coin from map dialog
+   */
+  internalSetNewCoin(coin: ICoin) {
+    this.coinCache = coin;
+    this.coinSignal.set(coin);
+    this.lastCoinFetchTimestamp = Date.now();
   }
 
   /**

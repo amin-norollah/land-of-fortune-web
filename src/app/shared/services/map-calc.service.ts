@@ -25,13 +25,15 @@ export class MapCalcService {
 
     this.centerWindow = { x: Math.floor(width / 2), y: Math.floor(height / 2) };
 
-    this.numRows = Math.ceil(width / this.size.width + 1); //block width
+    this.numRows = Math.ceil(width / this.size.width + 2); //block width
     this.numColumns = Math.ceil(height / this.size.height + 1); //block height
 
     // console.log(this.numRows, this.numColumns);
 
     //use for adding new blocks
     this.isMobile = event?.target.innerWidth ?? window.innerWidth <= 768;
+
+    // return { rows: this.numRows, cols: this.numColumns };
   }
 
   /**

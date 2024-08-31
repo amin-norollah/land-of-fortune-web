@@ -1,9 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpService } from './http.service';
-import { IMapBlockCompressed, IMapBlocks, IMapCoordinate } from '../models/map.model';
-import { Observable, map, of } from 'rxjs';
+import {
+  IInputMapBlocks,
+  IMapBlockCompressed,
+  IMapBlocks,
+  IMapCoordinate,
+  IMapTileUpgradeQueues,
+  MapConquerTypes,
+} from '../models/map.model';
+import { Observable, catchError, map, of, shareReplay } from 'rxjs';
 import { MapProtobufService } from './protobuf/map-protobuf.service';
 import { IResponse } from '../models/response.model';
+import { ICoin } from '../models/coin.model';
+import { ResourceService } from './resource.service';
+import { IUserConfig } from '../models/user.model';
+import { UserService } from './user.service';
 
 @Injectable({
   providedIn: 'root',
@@ -12,10 +23,14 @@ export class MapService {
   private readonly cacheExpirationInMinutes = 30;
   private blocksCache: IMapBlocks[] = [];
   private lastBlocksFetchTimestamp?: number;
+  private queuesCache: IMapTileUpgradeQueues[] = [];
+  private lastQueuesFetchTimestamp?: number;
 
   constructor(
     private httpService: HttpService,
-    private mapProtobufService: MapProtobufService
+    private mapProtobufService: MapProtobufService,
+    private resourceService: ResourceService,
+    private userService: UserService
   ) {}
 
   /**
@@ -24,6 +39,8 @@ export class MapService {
   invalidateCache(): void {
     this.blocksCache = [];
     this.lastBlocksFetchTimestamp = undefined;
+    this.queuesCache = [];
+    this.lastQueuesFetchTimestamp = undefined;
   }
 
   /**
@@ -52,6 +69,88 @@ export class MapService {
         })
       );
     }
+  }
+
+  /**
+   *
+   */
+  conquerNewLand(data: { mapId: number; blockCo: string; tileId: number }) {
+    return this.httpService.post('maps/conquer', data).pipe(
+      map((response: IResponse<{ coin: ICoin; block: IInputMapBlocks; userConfig: IUserConfig }>) => {
+        //update target block
+        const newBlock = {
+          ...response.data!.block,
+          coordinate: this.convertStringToMapCoordinate(response.data!.block.coordinate),
+        };
+
+        let target = this.blocksCache.find(
+          (x) => x.coordinate.x === newBlock.coordinate.x && x.coordinate.y === newBlock.coordinate.y
+        );
+
+        if (target) {
+          this.blocksCache = this.blocksCache.filter(
+            (x) => x.coordinate.x !== newBlock.coordinate.x || x.coordinate.y !== newBlock.coordinate.y
+          );
+        }
+        this.blocksCache.push(newBlock);
+
+        //update coin in resource service with new amount
+        this.resourceService.internalSetNewCoin(response.data!.coin);
+
+        //update user config in user service
+        this.userService.internalSetNewUserConfig(response.data!.userConfig);
+
+        return true;
+      }),
+      catchError((error) => {
+        console.error('Error develop new tile:', error);
+        return of(false);
+      })
+    );
+  }
+
+  /**
+   * to update map blocks with upgrades and get all other queues
+   * after this api needs to fetch map blocks again
+   */
+  getAndUpdateMapTileQueues() {
+    //check if the cache is valid
+    if (this.queuesCache && this.lastQueuesFetchTimestamp && this.isQueueCacheValid()) {
+      return of(this.queuesCache);
+    }
+
+    //fetch the data from the backend
+    return this.fetchMapTileUpgrades().pipe(shareReplay(1));
+  }
+
+  /**
+   *
+   */
+  developLand(data: { mapId: number; blockCo: string; tileId: number; type: MapConquerTypes }) {
+    return this.httpService.put('maps/develop', data).pipe(
+      map((response: IResponse<IMapTileUpgradeQueues | null>) => {
+        if (response.data) {
+          //receive new queue and add to queueCache
+          this.queuesCache.push(response.data);
+        } else {
+          //update target block with none in its conquer tile
+          const coo = this.convertStringToMapCoordinate(data.blockCo);
+          let target = this.blocksCache.find((x) => x.coordinate.x === coo.x && x.coordinate.y === coo.y);
+
+          if (target) {
+            const tile = target.tiles.find((x) => x.id === data.tileId);
+            if (tile && tile.extra && tile.extra.conquer) {
+              tile.extra.conquer.type = 'none';
+            }
+          }
+        }
+        return true;
+      }),
+      catchError((error) => {
+        console.error('Error develop tile:', error);
+        return of(false);
+      })
+    );
   }
 
   /**
@@ -103,6 +202,23 @@ export class MapService {
   }
 
   /**
+   * Fetches the map tile queues
+   *
+   */
+  private fetchMapTileUpgrades(): Observable<IMapTileUpgradeQueues[]> {
+    return this.httpService.get('maps/check-develop').pipe(
+      map((response: IResponse<IMapTileUpgradeQueues[]>) => {
+        this.queuesCache = response.data || [];
+        return this.queuesCache;
+      }),
+      catchError((error) => {
+        console.error('Error map tile queue:', error);
+        return of([]);
+      })
+    );
+  }
+
+  /**
    * Updates the cache with the newly fetched map blocks and resets the cache expiration timer.
    *
    */
@@ -119,6 +235,12 @@ export class MapService {
     if (!this.lastBlocksFetchTimestamp) return false;
 
     const cacheExpirationTimestamp = this.lastBlocksFetchTimestamp + this.cacheExpirationInMinutes * 60 * 1000;
+    return cacheExpirationTimestamp > Date.now();
+  }
+  private isQueueCacheValid(): boolean {
+    if (!this.lastQueuesFetchTimestamp) return false;
+
+    const cacheExpirationTimestamp = this.lastQueuesFetchTimestamp + this.cacheExpirationInMinutes * 60 * 1000;
     return cacheExpirationTimestamp > Date.now();
   }
 
@@ -138,5 +260,10 @@ export class MapService {
         tiles: this.mapProtobufService.decode(block.t),
       } as IMapBlocks;
     });
+  }
+
+  private convertStringToMapCoordinate(coo: string) {
+    const tmp = coo.split(',');
+    return { x: +tmp[0], y: +tmp[1] } as IMapCoordinate;
   }
 }

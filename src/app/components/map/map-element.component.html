@@ -6,6 +6,7 @@
   } @else {
     <main
       class="pr-map"
+      [style.scale]="scaleFactor"
       (window:mousedown)="onMouseDown($event)"
       (window:mousemove)="onMouseMove($event)"
       (window:mouseup)="onMouseUp($event)"
@@ -19,11 +20,28 @@
           [style.left.px]="block.position?.x"
           [style.top.px]="block.position?.y"
           [selectedItem]="selectedItem"
+          [scaleFactor]="scaleFactor"
           (hexagonClicked)="hexagonClicked(block, $event)"
         ></pr-block-canvas>
       }
     </main>
+
+    <div class="pr-map--zoom">
+      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomIn()" [disabled]="scaleFactor >= 1.5">
+        <img src="assets/icons/zoom-in.svg" />
+      </p-button>
+      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.5">
+        <img src="assets/icons/zoom-out.svg" />
+      </p-button>
+    </div>
   }
 
-  <pr-map-dialog [(visible)]="dialog.visible"></pr-map-dialog>
+  <!-- map dialog -->
+  <pr-map-dialog
+    [(visible)]="dialog.visible"
+    [mapId]="dialog.mapId"
+    [block]="dialog.block"
+    [tile]="dialog.tile"
+    (rerender)="onRerender()"
+  ></pr-map-dialog>
 </div>

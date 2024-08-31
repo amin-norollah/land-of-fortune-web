@@ -10,6 +10,7 @@ import { IMapBlocks, IMapCoordinate, IMapTiles } from '../../../shared/models/ma
 })
 export class MapBlockCanvasComponent {
   private readonly tileSize = { width: 120, height: 100 };
+  private readonly tilesNeedGradient = ['mo', 'vi', 'ci'];
   @ViewChild('mapCanvas', { static: true }) canvasRef?: ElementRef<HTMLCanvasElement>;
   private context: CanvasRenderingContext2D | null = null;
 
@@ -55,6 +56,7 @@ export class MapBlockCanvasComponent {
       }
     });
   }
+  @Input() scaleFactor: number = 1;
   @Output() hexagonClicked = new EventEmitter<IMapTiles>();
 
   private isFilterAdded: boolean = false;
@@ -111,13 +113,14 @@ export class MapBlockCanvasComponent {
         y: y + 13,
         width: this.tileSize.width - 8,
         height: this.tileSize.height - 19,
-        color: item.extra?.conquer.color + '70', //adding 70 for opacity
+        color: item.extra?.conquer.color + '90', //adding 70 for opacity
+        isGradient: this.tilesNeedGradient.includes(item.code.substring(0, 2)),
       });
     }
 
     //set village name
     if (item.extra?.village) {
-      this.drawRoundedRectangle(
+      this.drawVillageName(
         this.context,
         {
           x: x + 5,
@@ -162,12 +165,12 @@ export class MapBlockCanvasComponent {
     //event type
     const touchType = event instanceof TouchEvent;
     if (event instanceof MouseEvent) {
-      _x = event.clientX - rect.left;
-      _y = event.clientY - rect.top;
+      _x = (event.clientX - rect.left) / this.scaleFactor;
+      _y = (event.clientY - rect.top) / this.scaleFactor;
     } else if (event instanceof TouchEvent) {
       const touch = event.touches[0];
-      _x = touch.clientX - rect.left;
-      _y = touch.clientY - rect.top;
+      _x = (touch.clientX - rect.left) / this.scaleFactor;
+      _y = (touch.clientY - rect.top) / this.scaleFactor;
     } else {
       return;
     }
@@ -189,7 +192,7 @@ export class MapBlockCanvasComponent {
   /**
    * draw rect with village title and level
    */
-  private drawRoundedRectangle(
+  private drawVillageName(
     ctx: CanvasRenderingContext2D,
     rec: {
       x: number;
@@ -220,7 +223,7 @@ export class MapBlockCanvasComponent {
     // Add text
     if (text) {
       //village level
-      ctx.font = `12px Arial`;
+      ctx.font = `bold 12px 'Roboto', sans-serif, Helvetica`;
       ctx.fillStyle = '#000';
       const textWidth1 = ctx.measureText(text.level).width;
       const textX1 = rec.x + 10 - textWidth1 / 2;
@@ -228,10 +231,10 @@ export class MapBlockCanvasComponent {
       ctx.fillText(text.level, textX1, textY1);
 
       //village title
-      ctx.font = `12px Arial`;
+      ctx.font = `bold 12px 'Roboto', sans-serif, Helvetica`;
       ctx.fillStyle = '#000';
       const textWidth2 = ctx.measureText(text.title).width;
-      const textX2 = rec.x + rec.width / 2 + 10 - textWidth2 / 2;
+      const textX2 = rec.x + rec.width / 2 + 8 - textWidth2 / 2;
       const textY2 = rec.y + rec.height / 2 + 4;
       ctx.fillText(text.title, textX2, textY2);
     }
@@ -248,29 +251,36 @@ export class MapBlockCanvasComponent {
       width: number;
       height: number;
       color: string;
+      isGradient: boolean;
     }
   ) {
-    ctx.fillStyle = rec.color;
+    if (rec.isGradient) {
+      const gradient = ctx.createLinearGradient(rec.x, rec.y, rec.x, rec.y + rec.height);
+
+      gradient.addColorStop(0, '#00000000');
+      gradient.addColorStop(0.25, '#00000000');
+      gradient.addColorStop(0.35, rec.color);
+      gradient.addColorStop(1, rec.color);
+
+      ctx.fillStyle = gradient;
+    } else ctx.fillStyle = rec.color;
     ctx.beginPath();
 
-    // External hexagon path (outer border)
+    //external hexagon path (outer border)
     ctx.moveTo(rec.x + rec.width / 2, rec.y); // Move to top center
     ctx.lineTo(rec.x, rec.y + rec.height * 0.25); // Top left
     ctx.lineTo(rec.x, rec.y + rec.height * 0.75); // Bottom left
     ctx.lineTo(rec.x + rec.width / 2, rec.y + rec.height); // Bottom center
     ctx.lineTo(rec.x + rec.width, rec.y + rec.height * 0.75); // Bottom right
     ctx.lineTo(rec.x + rec.width, rec.y + rec.height * 0.25); // Top right
-    ctx.closePath(); // Close the path for the outer hexagon
+    ctx.closePath(); //close the path for the outer hexagon
 
-    // ctx.fill(); // Fill the hexagon with the specified color
-
-    // Internal hexagon path (inner border)
-    const innerXOffset = 6;
-    const innerYOffset = 6;
+    //internal hexagon path (inner border)
+    const innerXOffset = 4;
+    const innerYOffset = 4;
     const innerWidth = rec.width - 2 * innerXOffset;
     const innerHeight = rec.height - 2 * innerYOffset;
 
-    // ctx.beginPath();
     ctx.moveTo(rec.x + rec.width / 2, rec.y + innerYOffset); // Move to top center
     ctx.lineTo(rec.x + innerXOffset + innerWidth / 2, rec.y + innerYOffset); // Top right
     ctx.lineTo(rec.x + innerXOffset + innerWidth, rec.y + innerYOffset + innerHeight * 0.25); // Top right
@@ -278,8 +288,8 @@ export class MapBlockCanvasComponent {
     ctx.lineTo(rec.x + innerXOffset + innerWidth / 2, rec.y + innerYOffset + innerHeight); // Bottom center
     ctx.lineTo(rec.x + innerXOffset, rec.y + innerYOffset + innerHeight * 0.75); // Bottom left
     ctx.lineTo(rec.x + innerXOffset, rec.y + innerYOffset + innerHeight * 0.25); // Top left
-    ctx.closePath(); // Close the path for the inner hexagon
+    ctx.closePath(); //close the path for the inner hexagon
 
-    ctx.fill(); // Fill the inner hexagon with the specified color
+    ctx.fill(); //fill the inner hexagon with the specified color
   }
 }

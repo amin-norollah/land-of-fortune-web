@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80px" height="80px" 
+viewBox="0 0 80 80"
+>
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .str1 {stroke:white;stroke-width:8;stroke-miterlimit:2.61313}
+    .str0 {stroke:white;stroke-width:8;stroke-miterlimit:2.61313}
+    .fil0 {fill:none}
+    .fil1 {fill:white}
+   ]]>
+  </style>
+ </defs>
+ <g>
+  <circle class="fil0 str0" cx="33.9" cy="33.9" r="29.9"/>
+  <line class="fil0 str1" x1="55.823" y1="54.231" x2="76" y2= "74.409" />
+  <rect class="fil1" transform="matrix(2.64845E-14 -1 1 2.64845E-14 19.3994 37.8995)" width="8" height="29"/>
+ </g>
+</svg>

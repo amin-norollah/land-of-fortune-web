@@ -1,0 +1,25 @@
+<span class="map-options" [ngClass]="{ 'map-options--disabled': disabled || loading }" [style.width]="width + 'px'">
+  <img [src]="'assets/dialogs/map/icons/' + icon + '.jpg'" [style.width]="width - 10 + 'px'" (click)="onClicked()" />
+  <h4>{{ title }}</h4>
+
+  @if (loading) {
+    <p class="map-options--wait" [style.top]="width / 2 - 10 + 'px'">Wait...</p>
+  }
+
+  @if (price) {
+    <span>
+      <img src="assets/icons/h-coin.png" />
+      <small>{{ price }}</small>
+    </span>
+    @if (disabled && error !== '') {
+      <small class="error-message">{{ error }}</small>
+    }
+  }
+
+  @if (time) {
+    <span>
+      <img src="assets/icons/h-time.png" />
+      <small>{{ time }}</small>
+    </span>
+  }
+</span>
