@@ -34,48 +34,48 @@
       <!-- requirements -->
       <p-accordionTab header="Training Requirements">
         <div class="settler-info-req">
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-coin.png" />
             <p>{{ (getPersonReq('coin')?.value || 0) * userLevel }}</p>
           </span>
           @if (getPersonReq('resource', 'wood')) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-wood.png" />
               <p>{{ (getPersonReq('resource', 'wood')?.value || 0) * userLevel }}</p>
             </span>
           }
           @if (getPersonReq('resource', 'stone')) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-stone.png" />
               <p>{{ (getPersonReq('resource', 'stone')?.value || 0) * userLevel }}</p>
             </span>
           }
           @if (getPersonReq('resource', 'iron')) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-iron.png" />
               <p>{{ (getPersonReq('resource', 'iron')?.value || 0) * userLevel }}</p>
             </span>
           }
           @if (getPersonReq('resource', 'food')) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-food.png" />
               <p>{{ (getPersonReq('resource', 'food')?.value || 0) * userLevel }}</p>
             </span>
           }
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/wo-people.png" />
             <p>1</p>
           </span>
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-food-hour.png" />
             <p>-1</p>
           </span>
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-time.png" />
             <p>{{ generalService.secondsToTimeFormat((settlerType?.time || 0) * userLevel) }}</p>
           </span>
           @if (getPersonReq('building')) {
-            <span>
+            <span class="resource-item">
               <p>{{ 'page.village.buildings.manage-barracks.level' | translate }}:</p>
               <p>{{ getPersonReq('building')?.value }}</p>
             </span>

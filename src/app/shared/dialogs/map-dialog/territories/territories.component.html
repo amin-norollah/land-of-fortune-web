@@ -47,6 +47,7 @@
               [width]="85"
               [title]="'page.map.dialogs.icons.fishing' | translate"
               price="1500"
+              [time]="generalService.secondsToTimeFormat(10800)"
               [disabled]="!isClaimable"
               [loading]="isLoading"
             />
@@ -59,6 +60,7 @@
               [width]="85"
               [title]="'page.map.dialogs.icons.agriculture' | translate"
               price="1500"
+              [time]="generalService.secondsToTimeFormat(10800)"
               [disabled]="!isClaimable"
               [loading]="isLoading"
             />
@@ -71,6 +73,7 @@
               [width]="85"
               [title]="'page.map.dialogs.icons.forestry' | translate"
               price="1500"
+              [time]="generalService.secondsToTimeFormat(10800)"
               [disabled]="!isClaimable"
               [loading]="isLoading"
             />
@@ -83,6 +86,7 @@
               [width]="85"
               [title]="'page.map.dialogs.icons.mining' | translate"
               price="1500"
+              [time]="generalService.secondsToTimeFormat(10800)"
               [disabled]="!isClaimable"
               [loading]="isLoading"
             />
@@ -94,8 +98,8 @@
               icon="fortress"
               [width]="85"
               [title]="'page.map.dialogs.icons.fortress' | translate"
-              price="2500"
-              [time]="generalService.secondsToTimeFormat(3600)"
+              price="1500"
+              [time]="generalService.secondsToTimeFormat(10800)"
               [disabled]="!isClaimable"
               [loading]="isLoading"
             />
@@ -110,7 +114,8 @@
         <h4>Available Resources</h4>
         <section class="resources-items">
           @for (item of availableResources; track $index) {
-            <span>
+            <!-- resource-item class is global -->
+            <span class="resource-item">
               <img [src]="'assets/icons/h-' + item.name + '.png'" />
               <small>+{{ item.value }}</small>
             </span>

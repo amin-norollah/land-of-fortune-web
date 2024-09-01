@@ -42,17 +42,6 @@
 
       min-width: 7rem;
     }
-
-    > span {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.2rem;
-
-      & > img {
-        width: 1.2rem;
-      }
-    }
   }
 
   &-control {

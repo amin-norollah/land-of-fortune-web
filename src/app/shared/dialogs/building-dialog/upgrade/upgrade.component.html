@@ -21,42 +21,42 @@
 
         <div class="pr-building-upgrade-main">
           @if (dSrv.upgradeGift.coin) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-coin.png" />
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.coin) }}</p>
               <p>({{ 'general.per-hour' | translate }})</p>
             </span>
           }
           @if (dSrv.upgradeGift.wood) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-wood.png" />
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.wood, 0) }}</p>
               <p>({{ 'general.per-hour' | translate }})</p>
             </span>
           }
           @if (dSrv.upgradeGift.stone) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-stone.png" />
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.stone, 0) }}</p>
               <p>({{ 'general.per-hour' | translate }})</p>
             </span>
           }
           @if (dSrv.upgradeGift.iron) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-iron.png" />
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.iron, 0) }}</p>
               <p>({{ 'general.per-hour' | translate }})</p>
             </span>
           }
           @if (dSrv.upgradeGift.food) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-food.png" />
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.food, 0) }}</p>
               <p>({{ 'general.per-hour' | translate }})</p>
             </span>
           }
           @if (dSrv.upgradeGift.people) {
-            <span>
+            <span class="resource-item">
               <img [src]="this.dSrv.getPeopleImg('gift').img" />
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.people, 0) }}</p>
               <p>({{ 'general.per-hour' | translate }})</p>
@@ -64,28 +64,28 @@
           }
           @if (dSrv.upgradeGift.defense) {
             <!-- defense -->
-            <span>
+            <span class="resource-item">
               <p>Village Defense:</p>
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.defense, 0) }}</p>
             </span>
           }
           @if (dSrv.upgradeGift.traps) {
             <!-- traps -->
-            <span>
+            <span class="resource-item">
               <p>Num. of Traps:</p>
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.traps, 0) }}</p>
             </span>
           }
           @if (dSrv.upgradeGift.maxPeople) {
             <!-- max people -->
-            <span>
+            <span class="resource-item">
               <p>Max people:</p>
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxPeople, 0) }}</p>
             </span>
           }
           @if (dSrv.upgradeGift.maxResource?.wood) {
             <!-- Max wood storage -->
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/re-storage.png" />
               <p>Max wood storage:</p>
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.wood, 0) }}</p>
@@ -93,7 +93,7 @@
           }
           @if (dSrv.upgradeGift.maxResource?.stone) {
             <!-- Max stone storage -->
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/re-storage.png" />
               <p>Max stone storage:</p>
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.stone, 0) }}</p>
@@ -101,7 +101,7 @@
           }
           @if (dSrv.upgradeGift.maxResource?.iron) {
             <!-- Max iron storage -->
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/re-storage.png" />
               <p>Max iron storage:</p>
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.iron, 0) }}</p>
@@ -109,7 +109,7 @@
           }
           @if (dSrv.upgradeGift.maxResource?.food) {
             <!-- Max food storage -->
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/re-storage.png" />
               <p>Max food storage:</p>
               <p>+{{ generalService.formatProductionRate(dSrv.upgradeGift.maxResource!.food, 0) }}</p>
@@ -126,7 +126,7 @@
         </h4>
         <div class="pr-building-upgrade-main">
           @if (dSrv.upgradeReq.coin.value) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-coin.png" />
               <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.coin.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.coin.value, 0) }}
@@ -134,7 +134,7 @@
             </span>
           }
           @if (dSrv.upgradeReq.wood.value) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-wood.png" />
               <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.wood.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.wood.value, 0) }}
@@ -142,7 +142,7 @@
             </span>
           }
           @if (dSrv.upgradeReq.stone.value) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-stone.png" />
               <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.stone.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.stone.value, 0) }}
@@ -150,7 +150,7 @@
             </span>
           }
           @if (dSrv.upgradeReq.iron.value) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-iron.png" />
               <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.iron.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.iron.value, 0) }}
@@ -158,7 +158,7 @@
             </span>
           }
           @if (dSrv.upgradeReq.food.value) {
-            <span>
+            <span class="resource-item">
               <img src="assets/icons/h-food.png" />
               <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.food.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.food.value, 0) }}
@@ -166,7 +166,7 @@
             </span>
           }
           @if (dSrv.upgradeReq.people.value) {
-            <span>
+            <span class="resource-item">
               <img [src]="this.dSrv.getPeopleImg('req').img" />
               <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.people.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.people.value, 0) }}
@@ -176,7 +176,7 @@
               </p>
             </span>
           }
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-time.png" />
             <p>{{ generalService.secondsToTimeFormat(dSrv.upgradeReq.time) }}</p>
           </span>

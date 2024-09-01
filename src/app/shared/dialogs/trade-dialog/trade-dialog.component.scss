@@ -8,11 +8,11 @@
   // gap: 1.3rem;
   // height: 100%;
 
-  & > span {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+  // & > span {
+  //   display: flex;
+  //   flex-direction: column;
+  //   align-items: center;
+  // }
 
   & p {
     text-align: justify;
@@ -61,12 +61,12 @@
         margin-bottom: 0.3rem;
       }
 
-      & > span {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-      }
+      // & > span {
+      //   display: flex;
+      //   align-items: center;
+      //   justify-content: center;
+      //   gap: 5px;
+      // }
 
       .red {
         color: red;

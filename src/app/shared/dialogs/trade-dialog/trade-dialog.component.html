@@ -25,12 +25,12 @@
       <h4>Current Resources</h4>
     </p-divider>
     <div class="pr-trade-dialog--current">
-      <span>
-        <img src="assets/icons/h-coin.png" height="20px" />
+      <span class="resource-item">
+        <img src="assets/icons/h-coin.png" />
         <small>{{ generalService.formatProductionRate(coinSignal?.amount || 0) }}</small>
       </span>
-      <span>
-        <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" height="20px" />
+      <span class="resource-item">
+        <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" />
         <small
           >{{ generalService.formatProductionRate(targetResource?.amount || 0) }}/
           {{ generalService.formatProductionRate(targetResource?.maximum || 0) }}</small
@@ -43,18 +43,18 @@
       <h4>Price</h4>
     </p-divider>
     <div class="pr-trade-dialog--price">
-      @if(trade.prices.initial!==trade.prices.end){
-      <small>
-        {{ resourceType | titlecase }} price per unit: {{ mode === 'buy' ? 'increased' : 'decreased' }} from
-        {{ generalService.formatNumber(trade.prices.initial, 2, 3) }} to
-        {{ generalService.formatNumber(trade.prices.end, 2, 3) }} coins
-      </small>
-      <small>{{ resourceType | titlecase }} commission per unit: 0.02 coin</small>
-      }@else {
-      <small
-        >{{ resourceType | titlecase }} price per unit:
-        {{ generalService.formatNumber(trade.prices.initial, 2, 3) }}</small
-      >
+      @if (trade.prices.initial !== trade.prices.end) {
+        <small>
+          {{ resourceType | titlecase }} price per unit: {{ mode === 'buy' ? 'increased' : 'decreased' }} from
+          {{ generalService.formatNumber(trade.prices.initial, 2, 3) }} to
+          {{ generalService.formatNumber(trade.prices.end, 2, 3) }} coins
+        </small>
+        <small>{{ resourceType | titlecase }} commission per unit: 0.02 coin</small>
+      } @else {
+        <small
+          >{{ resourceType | titlecase }} price per unit:
+          {{ generalService.formatNumber(trade.prices.initial, 2, 3) }}</small
+        >
       }
     </div>
 
@@ -64,81 +64,83 @@
     </p-divider>
 
     <!-- for buying -->
-    @if(mode==='buy'){
-    <div class="pr-trade-dialog--estimate">
-      <img src="assets/icons/down.png" width="30px" />
-      <div>
-        <h4>Requires:</h4>
-        <span>
-          <img src="assets/icons/h-coin.png" height="20px" />
-          <small [ngClass]="{ red: !trade.coin.valid }">{{
-            generalService.formatProductionRate(trade.coin.value)
-          }}</small>
-        </span>
+    @if (mode === 'buy') {
+      <div class="pr-trade-dialog--estimate">
+        <img src="assets/icons/down.png" width="30px" />
+        <div>
+          <h4>Requires:</h4>
+          <span class="resource-item">
+            <img src="assets/icons/h-coin.png" />
+            <small [ngClass]="{ red: !trade.coin.valid }">{{
+              generalService.formatProductionRate(trade.coin.value)
+            }}</small>
+          </span>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <h4>Receives:</h4>
+          <span class="resource-item">
+            <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" />
+            @if (trade.target.value > 0) {
+              <small
+                >{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(trade.target.value) }} ±
+                {{ generalService.formatProductionRate(trade.target.value / 100, 0) }}</small
+              >
+            } @else {
+              <small>{{ resourceType | titlecase }}: 0</small>
+            }
+          </span>
+        </div>
+        <img src="assets/icons/up.png" width="30px" />
       </div>
-      <div class="divider"></div>
-      <div>
-        <h4>Receives:</h4>
-        <span>
-          <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" height="20px" />
-          @if(trade.target.value>0){
-          <small
-            >{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(trade.target.value) }} ±
-            {{ generalService.formatProductionRate(trade.target.value / 100, 0) }}</small
-          >
-          }@else {
-          <small>{{ resourceType | titlecase }}: 0</small>
-          }
-        </span>
-      </div>
-      <img src="assets/icons/up.png" width="30px" />
-    </div>
     } @else {
-    <!-- for selling -->
-    <div class="pr-trade-dialog--estimate">
-      <img src="assets/icons/down.png" width="30px" />
-      <div>
-        <h4>Requires:</h4>
-        <span>
-          <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" height="20px" />
-          @if(trade.target.value>0){
-          <small>{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(trade.target.value) }}</small>
-          }@else {
-          <small>{{ resourceType | titlecase }}: 0</small>
-          }
-        </span>
+      <!-- for selling -->
+      <div class="pr-trade-dialog--estimate">
+        <img src="assets/icons/down.png" width="30px" />
+        <div>
+          <h4>Requires:</h4>
+          <span class="resource-item">
+            <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" />
+            @if (trade.target.value > 0) {
+              <small
+                >{{ resourceType | titlecase }}: {{ generalService.formatProductionRate(trade.target.value) }}</small
+              >
+            } @else {
+              <small>{{ resourceType | titlecase }}: 0</small>
+            }
+          </span>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <h4>Receives:</h4>
+          <span class="resource-item">
+            <img src="assets/icons/h-coin.png" />
+            <small [ngClass]="{ red: !trade.coin.valid }">{{
+              generalService.formatProductionRate(trade.coin.value)
+            }}</small>
+          </span>
+        </div>
+        <img src="assets/icons/up.png" width="30px" />
       </div>
-      <div class="divider"></div>
-      <div>
-        <h4>Receives:</h4>
-        <span>
-          <img src="assets/icons/h-coin.png" height="20px" />
-          <small [ngClass]="{ red: !trade.coin.valid }">{{
-            generalService.formatProductionRate(trade.coin.value)
-          }}</small>
-        </span>
-      </div>
-      <img src="assets/icons/up.png" width="30px" />
-    </div>
     }
 
     <!-- control -->
     <div class="pr-trade-dialog--control">
       <pr-dialog-button label="Close" (onClicked)="visible = false" />
-      @if(mode==='buy'){
-      <pr-green-button
-        [label]="mode | titlecase"
-        (onClicked)="sendTrade()"
-        [loading]="isLoading"
-        [disabled]="!trade.valid"
-      />
-      }@else {
-      <pr-red-button
-        [label]="mode | titlecase"
-        (onClicked)="sendTrade()"
-        [loading]="isLoading"
-        [disabled]="!trade.valid"
-      />
+      @if (mode === 'buy') {
+        <pr-green-button
+          [label]="mode | titlecase"
+          (onClicked)="sendTrade()"
+          [loading]="isLoading"
+          [disabled]="!trade.valid"
+        />
+      } @else {
+        <pr-red-button
+          [label]="mode | titlecase"
+          (onClicked)="sendTrade()"
+          [loading]="isLoading"
+          [disabled]="!trade.valid"
+        />
       }
     </div>
   </div>

@@ -4,42 +4,42 @@
       <h4>Current performance</h4>
       <div class="pr-building-main-tab-features">
         @if (dSrv.currentFeatures.coin) {
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-coin.png" />
             <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.coin) }}</p>
             <p>({{ 'general.per-hour' | translate }})</p>
           </span>
         }
         @if (dSrv.currentFeatures.wood) {
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-wood.png" />
             <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.wood, 0) }}</p>
             <p>({{ 'general.per-hour' | translate }})</p>
           </span>
         }
         @if (dSrv.currentFeatures.stone) {
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-stone.png" />
             <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.stone, 0) }}</p>
             <p>({{ 'general.per-hour' | translate }})</p>
           </span>
         }
         @if (dSrv.currentFeatures.iron) {
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-iron.png" />
             <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.iron, 0) }}</p>
             <p>({{ 'general.per-hour' | translate }})</p>
           </span>
         }
         @if (dSrv.currentFeatures.food) {
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/h-food.png" />
             <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.food, 0) }}</p>
             <p>({{ 'general.per-hour' | translate }})</p>
           </span>
         }
         @if (dSrv.currentFeatures.people) {
-          <span>
+          <span class="resource-item">
             <img [src]="peopleView.img" />
             <p>+{{ generalService.formatProductionRate(dSrv.currentFeatures.people, 0) }}</p>
             <p>({{ 'general.per-hour' | translate }})</p>
@@ -47,28 +47,28 @@
         }
         @if (dSrv.currentFeatures.defense) {
           <!-- defense -->
-          <span>
+          <span class="resource-item">
             <p>Enhanced the village's defense:</p>
             <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.defense, 0) }}</p>
           </span>
         }
         @if (dSrv.currentFeatures.traps) {
           <!-- traps -->
-          <span>
+          <span class="resource-item">
             <p>Num. of Traps:</p>
             <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.traps, 0) }}</p>
           </span>
         }
         @if (dSrv.currentFeatures.maxPeople) {
           <!-- max people -->
-          <span>
+          <span class="resource-item">
             <p>Max people:</p>
             <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxPeople, 0) }}</p>
           </span>
         }
         @if (dSrv.currentFeatures.maxResource?.wood) {
           <!-- Max wood storage -->
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>Max wood storage:</p>
             <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.wood, 0) }}</p>
@@ -76,7 +76,7 @@
         }
         @if (dSrv.currentFeatures.maxResource?.iron) {
           <!-- Max iron storage -->
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>Max iron storage:</p>
             <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.iron, 0) }}</p>
@@ -84,7 +84,7 @@
         }
         @if (dSrv.currentFeatures.maxResource?.stone) {
           <!-- Max stone storage -->
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>Max stone storage:</p>
             <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.stone, 0) }}</p>
@@ -93,7 +93,7 @@
 
         @if (dSrv.currentFeatures.maxResource?.food) {
           <!-- Max food storage -->
-          <span>
+          <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>Max food storage:</p>
             <p>{{ generalService.formatProductionRate(dSrv.currentFeatures.maxResource!.food, 0) }}</p>

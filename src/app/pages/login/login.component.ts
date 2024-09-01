@@ -6,7 +6,7 @@ import { SignupDialogComponent } from '../../shared/dialogs/signup-dialog/signup
 import { IUpdateUserConfig } from '../../shared/models/user.model';
 import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
-import { Observable, forkJoin } from 'rxjs';
+import { Observable, forkJoin, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 
@@ -24,15 +24,6 @@ export class LoginComponent {
   } = {
     visible: false,
   };
-
-  waitObservable = new Observable((observer) => {
-    const timer = setTimeout(() => {
-      observer.next();
-      observer.complete();
-    }, 3500);
-
-    return () => clearTimeout(timer);
-  });
 
   errorMessage = '';
 
@@ -108,8 +99,9 @@ export class LoginComponent {
       this.userService.getUserConfig(),
       this.resourceService.getResources(),
       this.resourceService.getCoins(),
-      this.waitObservable,
+      timer(3500),
     ]).subscribe(() => {
+      console.log('ssss');
       this.router.navigate(['main/overview']);
     });
   }
