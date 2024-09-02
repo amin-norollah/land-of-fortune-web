@@ -6,13 +6,14 @@ import {
   IBuildingReq,
   IBuildingType,
   IConfigData,
+  IMapTileUpgradeBenefits,
   IPeopleReq,
   IPeopleType,
   IResourceType,
   IResponseConfigData,
 } from '../models/config.model';
 import { IResponse } from '../models/response.model';
-import { IResource } from '../models/resource.model';
+import { MapTileUpgradeTypes } from '../models/map.model';
 
 export type ConfigTypes =
   | 'userPrefix'
@@ -37,6 +38,7 @@ export class ConfigService {
   peopleReqsSignal: WritableSignal<IPeopleReq[] | undefined> = signal(undefined);
   peopleTypesSignal: WritableSignal<IPeopleType[] | undefined> = signal(undefined);
   resourceTypesSignal: WritableSignal<IResourceType[] | undefined> = signal(undefined);
+  mapTileBenefitsSignal: WritableSignal<IMapTileUpgradeBenefits[] | undefined> = signal(undefined);
 
   constructor(private httpService: HttpService) {}
 
@@ -139,6 +141,16 @@ export class ConfigService {
               peopleTypesId: data.pTId,
             } as IBuildingReq;
           }),
+          mapTileBenefits: response.data!.mapTileBenefits.map((data) => {
+            return {
+              id: data.id,
+              name: data.na as MapTileUpgradeTypes,
+              factor: data.fa,
+              min: data.mi,
+              price: data.pr,
+              time: data.ti,
+            } as IMapTileUpgradeBenefits;
+          }),
         };
         this.lastFetchTimestamp = Date.now();
 
@@ -149,6 +161,7 @@ export class ConfigService {
         this.peopleTypesSignal.set(this.configCache.peopleTypes);
         this.peopleReqsSignal.set(this.configCache.peopleReqs);
         this.resourceTypesSignal.set(this.configCache.resourceTypes);
+        this.mapTileBenefitsSignal.set(this.configCache.mapTileBenefits);
 
         return this.configCache;
       })

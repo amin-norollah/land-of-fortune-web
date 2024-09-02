@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
 import {
   IInputMapBlocks,
@@ -25,6 +25,8 @@ export class MapService {
   private lastBlocksFetchTimestamp?: number;
   private queuesCache: IMapTileUpgradeQueues[] = [];
   private lastQueuesFetchTimestamp?: number;
+
+  mapReloadSignal: WritableSignal<boolean> = signal(false);
 
   constructor(
     private httpService: HttpService,
@@ -207,8 +209,12 @@ export class MapService {
    */
   private fetchMapTileUpgrades(): Observable<IMapTileUpgradeQueues[]> {
     return this.httpService.get('maps/check-develop').pipe(
-      map((response: IResponse<IMapTileUpgradeQueues[]>) => {
-        this.queuesCache = response.data || [];
+      map((response: IResponse<{ reload: boolean; queues: IMapTileUpgradeQueues[] }>) => {
+        this.queuesCache = response.data!.queues;
+
+        //if reload received, we should reload map page using signal
+        this.mapReloadSignal.set(response.data!.reload);
+
         return this.queuesCache;
       }),
       catchError((error) => {

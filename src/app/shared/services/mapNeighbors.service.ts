@@ -44,7 +44,6 @@ export class MapNeighborsService {
       return tmp.tiles.find((tile) => tile.id === address.tileId)!;
     });
 
-    console.log(otherTiles);
     return { targetTile, otherTiles };
   }
 

@@ -1,13 +1,22 @@
 import { Injectable } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { StorageMap } from '@ngx-pwa/local-storage';
-import { Observable, catchError, forkJoin, map, of } from 'rxjs';
+import { Observable, Subject, catchError, forkJoin, map, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class JwtService {
-  constructor(private jwtHelper: JwtHelperService, private storage: StorageMap) {}
+  /** used in auth inspector */
+  //flag to track if refresh token request has already been sent
+  public isRefreshTokenRequestSent: boolean = false;
+  //subject to queue up requests while refresh token is being processed
+  public refreshTokenSubject = new Subject<string | null>();
+
+  constructor(
+    private jwtHelper: JwtHelperService,
+    private storage: StorageMap
+  ) {}
 
   //check if the user is authenticated
   isAuthenticated(): Observable<boolean> {
