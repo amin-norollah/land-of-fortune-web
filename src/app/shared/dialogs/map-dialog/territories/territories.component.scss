@@ -48,5 +48,11 @@
         gap: 10px;
       }
     }
+
+    .inprogress {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
   }
 }

@@ -1,3 +1,5 @@
+import { MapTileUpgradeTypes } from './map.model';
+
 export type ConfigFixTypes =
   | 'coin'
   | 'resource'
@@ -29,6 +31,7 @@ export interface IConfigData {
   buildingTypes: IBuildingType[];
   buildingGifts: IBuildingGift[];
   buildingReqs: IBuildingReq[];
+  mapTileBenefits: IMapTileUpgradeBenefits[];
 }
 
 export interface IResourceType {
@@ -79,6 +82,15 @@ export interface IBuildingReq {
   peopleTypesId?: number;
 }
 
+export interface IMapTileUpgradeBenefits {
+  id: number;
+  name: MapTileUpgradeTypes;
+  factor: number;
+  min: number;
+  price: number;
+  time: number;
+}
+
 //RESPONSES
 export interface IResponseConfigData {
   userPrefix: string[];
@@ -88,6 +100,7 @@ export interface IResponseConfigData {
   buildingTypes: IResponseBuildingTypes[];
   buildingGifts: IResponseBuildingGifts[];
   buildingReqs: IResponseBuildingReqs[];
+  mapTileBenefits: IResponseMapTileUpgradeBenefits[];
 }
 
 export interface IResponsePeopleTypes {
@@ -131,4 +144,13 @@ export interface IResponseBuildingReqs {
   bTId: number;
   rTId?: number;
   pTId?: number;
+}
+
+export interface IResponseMapTileUpgradeBenefits {
+  id: number;
+  na: string;
+  fa: number;
+  mi: number;
+  pr: number;
+  ti: number;
 }
