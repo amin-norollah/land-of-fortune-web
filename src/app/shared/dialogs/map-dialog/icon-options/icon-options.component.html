@@ -11,9 +11,6 @@
       <img src="assets/icons/h-coin.png" />
       <small>{{ price }}</small>
     </span>
-    @if (disabled && error !== '') {
-      <small class="error-message">{{ error }}</small>
-    }
   }
 
   @if (time) {
@@ -21,5 +18,9 @@
       <img src="assets/icons/h-time.png" />
       <small>{{ time }}</small>
     </span>
+  }
+
+  @if (price && disabled && error !== '') {
+    <small class="error-message">{{ error }}</small>
   }
 </span>

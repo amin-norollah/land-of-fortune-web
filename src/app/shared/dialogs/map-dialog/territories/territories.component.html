@@ -9,119 +9,136 @@
 
   <!-- main section -->
 
-  <div class="pr-map-territories-dialog--main">
-    <!-- options -->
-    @switch (landState) {
-      @case ('no-territory') {
-        <!-- no territory: claim the land -->
-        <div class="options">
-          <pr-map-dialog-options
-            icon="claim"
-            [width]="100"
-            [title]="'page.map.dialogs.icons.claim' | translate"
-            [price]="generalService.formatProductionRate(mapDialogService.calculateNewLandPrice(), 2)"
-            [disabled]="!conquerable || !isClaimable"
-            [error]="conquerable ? 'Not enough coins' : 'Outside your borders'"
-            [loading]="isLoading"
-            (clicked)="conquerNewLand()"
-          />
+  <div class="pr-map-territories-dialog--main" [@fadeAnimation]>
+    @if (!isLoading) {
+      <!-- if queue exist, then just show timer -->
+      @if (queue) {
+        <div class="inprogress">
+          <p-knob [ngModel]="progress.percent" valueTemplate="{value}%" />
+          <p>{{ generalService.secondsToTimeFormat(progress.time) }}</p>
+          <small>{{ 'page.village.buildings.in-progress' | translate }}</small>
+        </div>
+      } @else {
+        <!-- options -->
+        @switch (landState) {
+          @case ('no-territory') {
+            <!-- no territory: claim the land -->
+            <div class="options">
+              <pr-map-dialog-options
+                icon="claim"
+                [width]="100"
+                [title]="'page.map.dialogs.icons.claim' | translate"
+                [price]="generalService.formatProductionRate(mapDialogService.calculateNewLandPrice(), 2)"
+                [disabled]="!conquerable || !isClaimable"
+                [error]="conquerable ? 'Not enough coins' : 'Outside your borders'"
+                [loading]="wait4API"
+                (clicked)="conquerNewLand()"
+              />
+            </div>
+          }
+          @case ('not-developed') {
+            <div class="options">
+              <!-- settler -->
+              @if (tile?.code?.substring(0, 2) !== 'se' && tile?.code?.substring(0, 2) !== 'mo') {
+                <pr-map-dialog-options
+                  icon="settler"
+                  [width]="85"
+                  [title]="'page.map.dialogs.icons.settler' | translate"
+                  [disabled]="!isSettlerAvailable"
+                  [loading]="wait4API"
+                  (clicked)="createNewVillage()"
+                />
+              }
+
+              <!-- fishing -->
+              @if (tile?.code?.substring(0, 2) === 'se') {
+                <pr-map-dialog-options
+                  icon="fishing"
+                  [width]="85"
+                  [title]="'page.map.dialogs.icons.fishing' | translate"
+                  price="1500"
+                  time="3 hours"
+                  [disabled]="!ableToDevelop"
+                  [loading]="wait4API"
+                  (clicked)="developLand('fishing')"
+                />
+              }
+
+              <!-- agriculture -->
+              @if (tile?.code?.substring(0, 2) === 'la') {
+                <pr-map-dialog-options
+                  icon="agriculture"
+                  [width]="85"
+                  [title]="'page.map.dialogs.icons.agriculture' | translate"
+                  price="1500"
+                  time="3 hours"
+                  [disabled]="!ableToDevelop"
+                  [loading]="wait4API"
+                  (clicked)="developLand('agriculture')"
+                />
+              }
+
+              <!-- forestry -->
+              @if (tile?.code?.substring(0, 2) === 'fo') {
+                <pr-map-dialog-options
+                  icon="forestry"
+                  [width]="85"
+                  [title]="'page.map.dialogs.icons.forestry' | translate"
+                  price="1500"
+                  time="3 hours"
+                  [disabled]="!ableToDevelop"
+                  [loading]="wait4API"
+                  (clicked)="developLand('forestry')"
+                />
+              }
+
+              <!-- mining -->
+              @if (tile?.code?.substring(0, 2) === 'mo') {
+                <pr-map-dialog-options
+                  icon="mining"
+                  [width]="85"
+                  [title]="'page.map.dialogs.icons.mining' | translate"
+                  price="1500"
+                  time="3 hours"
+                  [disabled]="!ableToDevelop"
+                  [loading]="wait4API"
+                  (clicked)="developLand('mining')"
+                />
+              }
+
+              <!-- fortress -->
+              @if (tile?.code?.substring(0, 2) !== 'se' && tile?.code?.substring(0, 2) !== 'mo') {
+                <pr-map-dialog-options
+                  icon="fortress"
+                  [width]="85"
+                  [title]="'page.map.dialogs.icons.fortress' | translate"
+                  price="1500"
+                  time="3 hours"
+                  [disabled]="!ableToDevelop"
+                  [loading]="wait4API"
+                  (clicked)="developLand('fortress')"
+                />
+              }
+            </div>
+          }
+        }
+      }
+
+      <!-- available resources -->
+      @if (availableResources.length > 0) {
+        <div class="resources" [style.background]="'#f4d5af'">
+          <h4>Available Resources</h4>
+          <section class="resources-items">
+            @for (item of availableResources; track $index) {
+              <!-- resource-item class is global -->
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-' + item.name + '.png'" />
+                <small>+{{ item.value }}</small>
+              </span>
+            }
+          </section>
         </div>
       }
-      @case ('not-developed') {
-        <div class="options">
-          <!-- settler -->
-          @if (tile?.code?.substring(0, 2) !== 'se' && tile?.code?.substring(0, 2) !== 'mo') {
-            <pr-map-dialog-options
-              icon="settler"
-              [width]="85"
-              [title]="'page.map.dialogs.icons.settler' | translate"
-              [disabled]="!isSettlerAvailable"
-              [loading]="isLoading"
-            />
-          }
-
-          <!-- fishing -->
-          @if (tile?.code?.substring(0, 2) === 'se') {
-            <pr-map-dialog-options
-              icon="fishing"
-              [width]="85"
-              [title]="'page.map.dialogs.icons.fishing' | translate"
-              price="1500"
-              [time]="generalService.secondsToTimeFormat(10800)"
-              [disabled]="!isClaimable"
-              [loading]="isLoading"
-            />
-          }
-
-          <!-- agriculture -->
-          @if (tile?.code?.substring(0, 2) === 'la') {
-            <pr-map-dialog-options
-              icon="agriculture"
-              [width]="85"
-              [title]="'page.map.dialogs.icons.agriculture' | translate"
-              price="1500"
-              [time]="generalService.secondsToTimeFormat(10800)"
-              [disabled]="!isClaimable"
-              [loading]="isLoading"
-            />
-          }
-
-          <!-- forestry -->
-          @if (tile?.code?.substring(0, 2) === 'fo') {
-            <pr-map-dialog-options
-              icon="forestry"
-              [width]="85"
-              [title]="'page.map.dialogs.icons.forestry' | translate"
-              price="1500"
-              [time]="generalService.secondsToTimeFormat(10800)"
-              [disabled]="!isClaimable"
-              [loading]="isLoading"
-            />
-          }
-
-          <!-- mining -->
-          @if (tile?.code?.substring(0, 2) === 'mo') {
-            <pr-map-dialog-options
-              icon="mining"
-              [width]="85"
-              [title]="'page.map.dialogs.icons.mining' | translate"
-              price="1500"
-              [time]="generalService.secondsToTimeFormat(10800)"
-              [disabled]="!isClaimable"
-              [loading]="isLoading"
-            />
-          }
-
-          <!-- fortress -->
-          @if (tile?.code?.substring(0, 2) !== 'se' && tile?.code?.substring(0, 2) !== 'mo') {
-            <pr-map-dialog-options
-              icon="fortress"
-              [width]="85"
-              [title]="'page.map.dialogs.icons.fortress' | translate"
-              price="1500"
-              [time]="generalService.secondsToTimeFormat(10800)"
-              [disabled]="!isClaimable"
-              [loading]="isLoading"
-            />
-          }
-        </div>
-      }
-    }
-
-    <!-- available resources -->
-    @if (availableResources.length > 0) {
-      <div class="resources" [style.background]="'#f4d5af'">
-        <h4>Available Resources</h4>
-        <section class="resources-items">
-          @for (item of availableResources; track $index) {
-            <!-- resource-item class is global -->
-            <span class="resource-item">
-              <img [src]="'assets/icons/h-' + item.name + '.png'" />
-              <small>+{{ item.value }}</small>
-            </span>
-          }
-        </section>
-      </div>
     }
   </div>
 </div>

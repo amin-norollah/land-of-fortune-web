@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, ViewEncapsulation } from '@angular/core';
+import { Component, HostListener, Input, ViewEncapsulation, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IMapBlocks, IMapCoordinate, IMapTiles } from '../../shared/models/map.model';
 import { MapCalcService } from '../../shared/services/map-calc.service';
@@ -9,6 +9,7 @@ import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { MapBlockCanvasComponent } from './block-canvas/block-canvas.component';
 import { MapDialogComponent } from '../../shared/dialogs/map-dialog/map-dialog.component';
 import { ButtonModule } from 'primeng/button';
+import { CanvasService } from '../../shared/services/canvas.service';
 
 @Component({
   selector: 'pr-map-element',
@@ -68,23 +69,43 @@ export class MapElementComponent {
   };
 
   //zoom section
-  scaleFactor = 1;
+  scaleFactor = 0.75;
   scaleRatio = 1;
+
+  //signals
+  mapReloadSignal?: boolean;
 
   constructor(
     private mapService: MapService,
-    private calcService: MapCalcService
-  ) {}
+    private calcService: MapCalcService,
+    private canvasService: CanvasService
+  ) {
+    //effects
+    effect(() => {
+      this.mapReloadSignal = this.mapService.mapReloadSignal() || false;
+
+      //perform map initialize without cache again when the signal fires
+      if (this.mapReloadSignal) {
+        this.initialBlocks(false);
+      }
+    });
+  }
 
   ngOnInit() {
     this.isError = false;
     this.isLoading = true;
 
-    //TODO: the proper time to fetch data
-    setTimeout(() => {
-      this.calcService.calculatePageSize();
-      this.initialBlocks();
-    }, 100);
+    //prefetch tile images and then initial map
+    this.canvasService.preFetchImages().subscribe({
+      next: () => {
+        this.calcService.calculatePageSize();
+        this.initialBlocks();
+      },
+      error: () => {
+        this.isLoading = false;
+        this.isError = true;
+      },
+    });
   }
 
   /////////////////////////////////////////////////////////
@@ -107,23 +128,27 @@ export class MapElementComponent {
   /////////////////////////////////////////////////////////
   // Initialize
   /////////////////////////////////////////////////////////
-  initialBlocks() {
-    this.mapService
-      .getBlocks(this.userMap, this.calcService.getCoordinate4InitialBlocks(this.userCoordinate))
-      .subscribe({
-        next: (blocks) => {
-          blocks.forEach((block) => {
-            block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
-          });
-          this.blocks = blocks;
+  initialBlocks(useCache: boolean = true) {
+    //first get queue and update user tiles
+    this.mapService.getAndUpdateMapTileQueues().subscribe(() => {
+      //get required block data to show
+      this.mapService
+        .getBlocks(this.userMap, this.calcService.getCoordinate4InitialBlocks(this.userCoordinate), useCache)
+        .subscribe({
+          next: (blocks) => {
+            blocks.forEach((block) => {
+              block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
+            });
+            this.blocks = blocks;
 
-          this.isLoading = false;
-        },
-        error: (error) => {
-          this.isError = true;
-          this.isLoading = false;
-        },
-      });
+            this.isLoading = false;
+          },
+          error: (error) => {
+            this.isError = true;
+            this.isLoading = false;
+          },
+        });
+    });
   }
 
   /////////////////////////////////////////////////////////
@@ -360,14 +385,14 @@ export class MapElementComponent {
    *
    */
   zoomIn() {
-    this.scaleFactor += 0.25;
+    this.scaleFactor += 0.125;
   }
 
   /**
    *
    */
   zoomOut() {
-    this.scaleFactor -= 0.25;
+    this.scaleFactor -= 0.125;
   }
 
   /**

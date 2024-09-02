@@ -1,4 +1,4 @@
-<div [@fadeAnimation]>
+<div [@fadeAnimation] style="height: 100%">
   @if (isLoading) {
     <pr-spinner />
   } @else if (isError) {
@@ -27,7 +27,7 @@
     </main>
 
     <div class="pr-map--zoom">
-      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomIn()" [disabled]="scaleFactor >= 1.5">
+      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomIn()" [disabled]="scaleFactor >= 1">
         <img src="assets/icons/zoom-in.svg" />
       </p-button>
       <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.5">
