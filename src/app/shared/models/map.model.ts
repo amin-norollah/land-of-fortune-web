@@ -34,7 +34,7 @@ export enum MapTileCode {
 }
 export type MapConquerTypes = 'none' | 'forestry' | 'mining' | 'agriculture' | 'fishing' | 'fortress' | 'village';
 
-export type MapTileUpgradeTypes = 'forestry' | 'mining' | 'agriculture' | 'fishing' | 'fortress';
+export type MapTileUpgradeTypes = 'forestry' | 'mining' | 'agriculture' | 'fishing' | 'fortress' | 'strong-fortress';
 
 export interface IMapCoordinate {
   x: number;
