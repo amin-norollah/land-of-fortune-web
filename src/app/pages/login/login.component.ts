@@ -6,9 +6,10 @@ import { SignupDialogComponent } from '../../shared/dialogs/signup-dialog/signup
 import { IUpdateUserConfig } from '../../shared/models/user.model';
 import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
-import { Observable, forkJoin, timer } from 'rxjs';
+import { Observable, forkJoin, switchMap, tap, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
+import { JwtService } from '../../shared/services/jwt.service';
 
 @Component({
   selector: 'pr-login',
@@ -33,7 +34,8 @@ export class LoginComponent {
     private router: Router,
     private userService: UserService,
     private configService: ConfigService,
-    private resourceService: ResourceService
+    private resourceService: ResourceService,
+    private jwtService: JwtService
   ) {}
 
   ngAfterViewInit(): void {
@@ -41,7 +43,7 @@ export class LoginComponent {
 
     let telObj;
     if (isDevMode()) {
-      telObj = true
+      telObj = false
         ? {
             query_id: 'AAF48K1OAgAAAHjwrU5Agk4X',
             user: {
@@ -89,8 +91,22 @@ export class LoginComponent {
     });
   }
 
+  /**
+   * if new user create account, then renew its token
+   */
   onSetUserConfig(config: IUpdateUserConfig) {
-    this.userService.createUserConfig(config).subscribe(() => this.getAllRequiredData());
+    this.userService
+      .createUserConfig(config)
+      .pipe(
+        switchMap(() => this.jwtService.getRefreshToken()),
+        switchMap((refreshToken: string | null) =>
+          this.userService.refreshToken(refreshToken).pipe(
+            switchMap((accessToken: string) => this.jwtService.setToken(accessToken, refreshToken!)),
+            tap(() => this.getAllRequiredData())
+          )
+        )
+      )
+      .subscribe();
   }
 
   private getAllRequiredData() {

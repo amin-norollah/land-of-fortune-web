@@ -46,6 +46,7 @@ export class MapBlockCanvasComponent {
     const selected = this._selectedItem.blockCoordinate === this.block.coordinate;
     this.selectedTileActivated = selected;
 
+    console.log(this.block.tiles);
     this.block.tiles.forEach((item, row) => {
       if (this._selectedItem.blockCoordinate === this.block.coordinate && this._selectedItem.itemId === item.id) {
         const column = Math.floor(row / 6);
@@ -110,7 +111,10 @@ export class MapBlockCanvasComponent {
           case 'forestry':
           case 'mining':
           case 'fishing':
-          case 'fortress':
+          case 'outpost_1':
+          case 'outpost_2':
+          case 'outpost_3':
+          case 'outpost_4':
             image = `/assets/textures/${item.code}.png`;
             overlay = `/assets/textures/${item.extra.conquer.type}.png`;
             break;

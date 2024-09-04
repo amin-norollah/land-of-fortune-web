@@ -2,11 +2,10 @@
 
 .pr-map {
   position: relative;
-  background-image: url('/assets/textures/clouds.jpg');
-  background-repeat: repeat;
+  // background-image: url('/assets/textures/clouds.jpg');
+  // background-repeat: repeat;
   width: 100%;
   height: 100%;
-  border-radius: $border-radius;
   transition: scale 0.5s;
 
   & > pr-block-canvas {
