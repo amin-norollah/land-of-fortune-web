@@ -4,5 +4,5 @@ export interface ICoin {
   rate: number;
   extra: number;
   updatedAt: Date;
-  usersId: string;
+  usersConfigId: number;
 }

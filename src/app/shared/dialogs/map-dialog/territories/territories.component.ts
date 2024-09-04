@@ -24,17 +24,13 @@ export class TerritoriesComponent {
   @Input() tile?: IMapTiles;
 
   @Input() landState?:
+    | MapConquerTypes
     | 'village'
     | 'battle-village'
     | 'battle-land'
     | 'no-territory'
     | 'not-developed'
-    | 'desert'
-    | 'forestry'
-    | 'mining'
-    | 'agriculture'
-    | 'fishing'
-    | 'fortress';
+    | 'desert' = 'no-territory';
 
   @Output() close = new EventEmitter<void>();
 
@@ -167,7 +163,9 @@ export class TerritoriesComponent {
 
     if (remaining <= 0) {
       remaining = 0;
-      this.close.emit();
+      setTimeout(() => {
+        this.close.emit();
+      }, 500);
     } else {
       this.progressIntervalFunction(remaining, all);
     }
@@ -180,7 +178,9 @@ export class TerritoriesComponent {
 
     if (remaining <= 0) {
       remaining = 0;
-      this.close.emit();
+      setTimeout(() => {
+        this.close.emit();
+      }, 500);
     } else
       this.progressInterval = setTimeout(() => {
         this.progressIntervalFunction(remaining, all);

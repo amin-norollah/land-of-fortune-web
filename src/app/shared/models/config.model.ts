@@ -1,4 +1,4 @@
-import { MapTileUpgradeTypes } from './map.model';
+import { MapConquerTypes } from './map.model';
 
 export type ConfigFixTypes =
   | 'coin'
@@ -84,7 +84,7 @@ export interface IBuildingReq {
 
 export interface IMapTileUpgradeBenefits {
   id: number;
-  name: MapTileUpgradeTypes;
+  name: MapConquerTypes;
   factor: number;
   min: number;
   price: number;
