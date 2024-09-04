@@ -32,9 +32,18 @@ export enum MapTileCode {
   CITY3 = 'ci3',
   CITY4 = 'ci4',
 }
-export type MapConquerTypes = 'none' | 'forestry' | 'mining' | 'agriculture' | 'fishing' | 'fortress' | 'village';
 
-export type MapTileUpgradeTypes = 'forestry' | 'mining' | 'agriculture' | 'fishing' | 'fortress' | 'strong-fortress';
+export type MapConquerTypes =
+  | 'none'
+  | 'forestry'
+  | 'mining'
+  | 'agriculture'
+  | 'fishing'
+  | 'outpost_1'
+  | 'outpost_2'
+  | 'outpost_3'
+  | 'outpost_4'
+  | 'village';
 
 export interface IMapCoordinate {
   x: number;
@@ -108,7 +117,7 @@ export interface IMapTileUpgradeQueues {
   mapId: number;
   coordinate: string;
   tileId: number;
-  userId: string;
+  usersConfigId: number;
   type: string;
   finishAt: Date;
 }
