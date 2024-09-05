@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { StepperModule } from 'primeng/stepper';
 import { DividerModule } from 'primeng/divider';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { IMapBlocks, IMapTiles, MapItemType } from '../../models/map.model';
+import { IMapBlocks, IMapTiles, MapConquerTypes, MapItemType } from '../../models/map.model';
 import { TerritoriesComponent } from './territories/territories.component';
 import { VillageService } from '../../services/village.service';
 import { IVillageWithBuildingAndPeople } from '../../models/village.model';
@@ -44,17 +44,13 @@ export class MapDialogComponent {
   mode: 'battle' | 'village' | 'territory' | 'none' = 'none';
   image: string = '';
   landState:
+    | MapConquerTypes
     | 'village'
     | 'battle-village'
     | 'battle-land'
     | 'no-territory'
     | 'not-developed'
-    | 'desert'
-    | 'forestry'
-    | 'mining'
-    | 'agriculture'
-    | 'fishing'
-    | 'fortress' = 'no-territory';
+    | 'desert' = 'no-territory';
 
   //signals
   userConfig?: IUserConfig;
@@ -76,7 +72,7 @@ export class MapDialogComponent {
     //assign image if it is conquered
     if (this.tile?.extra?.conquer && !this.tile.extra.village) {
       const rivalLand = this.tile?.extra?.conquer.userConfigId !== this.userConfig?.id;
-      switch (this.tile?.extra?.conquer.type) {
+      switch (this.tile?.extra?.conquer.type as MapConquerTypes) {
         //when it is your territory but you are not using it well
         case 'none':
           const tileType = this.getTileType(this.tile.code);
@@ -101,9 +97,15 @@ export class MapDialogComponent {
         case 'mining':
         case 'agriculture':
         case 'fishing':
-        case 'fortress':
           this.image = `assets/dialogs/map/${this.tile?.extra?.conquer.type}.jpg`;
-          this.landState = rivalLand ? 'battle-land' : this.tile?.extra?.conquer.type;
+          this.landState = rivalLand ? 'battle-land' : (this.tile?.extra?.conquer.type as MapConquerTypes);
+          break;
+        case 'outpost_1':
+        case 'outpost_2':
+        case 'outpost_3':
+        case 'outpost_4':
+          this.image = `assets/dialogs/map/outpost.jpg`;
+          this.landState = rivalLand ? 'battle-land' : (this.tile?.extra?.conquer.type as MapConquerTypes);
           break;
         default:
           this.image = 'assets/dialogs/map/other.jpg';

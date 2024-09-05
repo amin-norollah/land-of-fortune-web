@@ -9,7 +9,7 @@ export interface IResource {
   maximum: number;
   price: number;
   updatedAt: Date;
-  usersId: string;
+  usersConfigId: number;
   resourceTypesId: number;
   resourceTypesName: string;
 }

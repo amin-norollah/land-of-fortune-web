@@ -14,7 +14,7 @@ export interface IVillageWithBuildingAndPeople {
   peopleRate: number;
   maxPeople: number;
   createdAt: Date;
-  usersId: string;
+  usersConfigId: number;
   buildings: IBuildingsWithUpdateRequests[];
   people: IPeople[];
 }

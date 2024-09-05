@@ -13,7 +13,7 @@ import {
   IResponseConfigData,
 } from '../models/config.model';
 import { IResponse } from '../models/response.model';
-import { MapTileUpgradeTypes } from '../models/map.model';
+import { MapConquerTypes } from '../models/map.model';
 
 export type ConfigTypes =
   | 'userPrefix'
@@ -144,7 +144,7 @@ export class ConfigService {
           mapTileBenefits: response.data!.mapTileBenefits.map((data) => {
             return {
               id: data.id,
-              name: data.na as MapTileUpgradeTypes,
+              name: data.na as MapConquerTypes,
               factor: data.fa,
               min: data.mi,
               price: data.pr,
