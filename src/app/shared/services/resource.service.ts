@@ -1,10 +1,9 @@
 import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
-import { BehaviorSubject, Observable, catchError, forkJoin, map, of, shareReplay } from 'rxjs';
+import { Observable, catchError, map, of, shareReplay } from 'rxjs';
 import { IResponse } from '../models/response.model';
 import { ICreateTrade, IResource, IResponseTrade } from '../models/resource.model';
 import { ConfigService } from './config.service';
-import { IResourceType } from '../models/config.model';
 import { ICoin } from '../models/coin.model';
 
 @Injectable({

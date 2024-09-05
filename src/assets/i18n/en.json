@@ -139,7 +139,10 @@
           "mining": "Mineral Extraction",
           "agriculture": "Crop and Livestock Cultivation",
           "fishing": "Marine Harvesting",
-          "fortress": "Defensive Structures"
+          "outpost_1": "Standard Outpost",
+          "outpost_2": "Strategic Bastion",
+          "outpost_3": "Watchtower Base",
+          "outpost_4": "Impenetrable Stronghold"
         },
         "description": {
           "village": "The village under your leadership has grown and prospered. The villagers have worked tirelessly to cultivate the land, build sturdy structures, and establish a vibrant community. As the leader, you take great pride in the achievements of your people and are determined to ensure their continued well-being and growth.",
@@ -152,16 +155,20 @@
           "mining": "Mountain ranges promise bountiful veins of valuable ores and stones to fuel your industrial might.",
           "agriculture": "Fertile valleys and plains offer the opportunity for bountiful crop yields to feed your people.",
           "fishing": "Coastal regions teeming with schools of fish can provide a reliable food source for your domain.",
-          "fortress": "Strategically located strongholds can help secure your expanding territory and deter potential rivals."
+          "outpost_1": "A basic outpost that provides minimal defense for your territory. Consider upgrading to strengthen your position against potential threats.",
+          "outpost_2": "A well-placed bastion that enhances your defense capabilities. Upgrade this outpost to further fortify your defenses and deter enemies.",
+          "outpost_3": "Equipped with lookout towers, this base offers improved surveillance and defense. Upgrade for enhanced protection and early warning against attacks.",
+          "outpost_4": "A formidable stronghold designed to withstand significant assaults. This outpost is at its maximum level and requires no further upgrades."
         },
         "icons": {
           "forestry": "Forestry",
           "mining": "Mining",
           "agriculture": "Agriculture",
           "fishing": "Fishing",
-          "fortress": "Fortress",
+          "outpost": "Outpost",
           "settler": "New Village",
-          "claim": "Claim"
+          "claim": "Claim",
+          "level-up": "Level Up"
         }
       }
     }

@@ -99,6 +99,9 @@ export class MapService {
         //update coin in resource service with new amount
         this.resourceService.internalSetNewCoin(response.data!.coin);
 
+        //send signal to fetch new resources
+        this.resourceService.getResources(false).subscribe(() => {});
+
         //update user config in user service
         this.userService.internalSetNewUserConfig(response.data!.userConfig);
 
@@ -214,6 +217,11 @@ export class MapService {
 
         //if reload received, we should reload map page using signal
         this.mapReloadSignal.set(response.data!.reload);
+
+        //send signal to fetch new resources
+        if (response.data!.reload) {
+          this.resourceService.getResources(false).subscribe(() => {});
+        }
 
         return this.queuesCache;
       }),

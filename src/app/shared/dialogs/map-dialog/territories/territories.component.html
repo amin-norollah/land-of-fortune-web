@@ -3,7 +3,7 @@
   <h3>
     {{ 'page.map.dialogs.titles.' + landState | translate }}
   </h3>
-  <small style="margin-bottom: 8px">
+  <small style="margin-bottom: 8px; text-align: justify">
     {{ 'page.map.dialogs.description.' + landState | translate }}
   </small>
 
@@ -106,17 +106,34 @@
                 />
               }
 
-              <!-- fortress -->
+              <!-- outpost -->
               @if (tile?.code?.substring(0, 2) !== 'se' && tile?.code?.substring(0, 2) !== 'mo') {
                 <pr-map-dialog-options
-                  icon="fortress"
+                  icon="outpost"
                   [width]="85"
-                  [title]="'page.map.dialogs.icons.fortress' | translate"
+                  [title]="'page.map.dialogs.icons.outpost' | translate"
                   price="1500"
                   time="3 hours"
                   [disabled]="!ableToDevelop"
                   [loading]="wait4API"
-                  (clicked)="developLand('fortress')"
+                  (clicked)="developLand('outpost_1')"
+                />
+              }
+            </div>
+          }
+          @case ('outpost_1') {
+            <div class="options">
+              <!-- outpost -->
+              @if (tile?.code?.substring(0, 2) !== 'se' && tile?.code?.substring(0, 2) !== 'mo') {
+                <pr-map-dialog-options
+                  icon="outpost-plus"
+                  [width]="85"
+                  [title]="'page.map.dialogs.icons.level-up' | translate"
+                  price="1500"
+                  time="3 hours"
+                  [disabled]="!ableToDevelop"
+                  [loading]="wait4API"
+                  (clicked)="developLand('outpost_2')"
                 />
               }
             </div>
