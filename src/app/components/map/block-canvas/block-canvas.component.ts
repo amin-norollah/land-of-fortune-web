@@ -44,19 +44,19 @@ export class MapBlockCanvasComponent {
     this._selectedItem = value;
     //rerender if previously changed, otherwise do not render
     const selected = this._selectedItem.blockCoordinate === this.block.coordinate;
-    this.selectedTileActivated = selected;
+    // this.selectedTileActivated = selected;
 
-    console.log(this.block.tiles);
-    this.block.tiles.forEach((item, row) => {
-      if (this._selectedItem.blockCoordinate === this.block.coordinate && this._selectedItem.itemId === item.id) {
-        const column = Math.floor(row / 6);
-        const extra = column % 2 === 0 ? 60 : 0; //extra move to connect
-        this.selectedTilePosition = {
-          left: (row % 6) * 120 + extra,
-          top: column * 69,
-        };
-      }
-    });
+    // this.block.tiles.forEach((item, row) => {
+    //   if (this._selectedItem.blockCoordinate === this.block.coordinate && this._selectedItem.itemId === item.id) {
+    //     const column = Math.floor(row / 6);
+    //     const extra = column % 2 === 0 ? 60 : 0; //extra move to connect
+    //     this.selectedTilePosition = {
+    //       left: (row % 6) * 120 + extra,
+    //       top: column * 69,
+    //     };
+    //   }
+    // });
+    if (selected) console.log(this.block.tiles);
   }
   @Input() scaleFactor: number = 1;
   @Output() hexagonClicked = new EventEmitter<IMapTiles>();

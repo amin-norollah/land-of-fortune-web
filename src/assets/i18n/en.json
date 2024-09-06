@@ -160,6 +160,10 @@
           "outpost_3": "Equipped with lookout towers, this base offers improved surveillance and defense. Upgrade for enhanced protection and early warning against attacks.",
           "outpost_4": "A formidable stronghold designed to withstand significant assaults. This outpost is at its maximum level and requires no further upgrades."
         },
+        "resource": {
+          "no-territory": "Available Resources",
+          "territory": "Assigned Resources"
+        },
         "icons": {
           "forestry": "Forestry",
           "mining": "Mining",
@@ -169,6 +173,11 @@
           "settler": "New Village",
           "claim": "Claim",
           "level-up": "Level Up"
+        },
+        "settler": {
+          "title": "New Village Name",
+          "cancel": "Cancel",
+          "create": "Create"
         }
       }
     }

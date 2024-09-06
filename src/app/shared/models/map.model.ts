@@ -96,6 +96,7 @@ export interface IMapExtraConquerData {
 }
 
 export interface IMapExtraPropertiesData {
+  userConfigId: number;
   type: string;
   value: number;
 }

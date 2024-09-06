@@ -6,9 +6,9 @@ import { UserService } from '../../services/user.service';
 import { IVillageWithBuildingAndPeople } from '../../models/village.model';
 import { VillageService } from '../../services/village.service';
 import { ConfigService } from '../../services/config.service';
-import { IPeopleType, IResourceType } from '../../models/config.model';
+import { IMapTileUpgradeBenefits, IPeopleType, IResourceType } from '../../models/config.model';
 import { MapNeighborsService } from '../../services/mapNeighbors.service';
-import { IMapCoordinate, IMapExtraData, IMapNeighborsBlocks, IMapTiles } from '../../models/map.model';
+import { IMapCoordinate, IMapExtraData, IMapNeighborsBlocks, IMapTiles, MapConquerTypes } from '../../models/map.model';
 import { Observable, map } from 'rxjs';
 
 @Injectable({
@@ -16,7 +16,6 @@ import { Observable, map } from 'rxjs';
 })
 export class MapDialogService {
   readonly tilePrice = 1000;
-  readonly developPrice = 1500;
 
   //signals
   peopleTypesSignal?: IPeopleType[];
@@ -24,6 +23,7 @@ export class MapDialogService {
   userConfigSignal?: IUserConfig;
   coinSignal?: ICoin;
   villagesSignal?: IVillageWithBuildingAndPeople[];
+  mapBenefits: IMapTileUpgradeBenefits[] = [];
 
   constructor(
     private configService: ConfigService,
@@ -39,6 +39,7 @@ export class MapDialogService {
       this.coinSignal = this.resourceService.coinSignal();
       this.userConfigSignal = this.userService.configSignal();
       this.villagesSignal = this.vilService.villageSignal();
+      this.mapBenefits = this.configService.mapTileBenefitsSignal();
     });
   }
 
@@ -56,6 +57,10 @@ export class MapDialogService {
     );
   }
 
+  getUpgradeBenefits(type: MapConquerTypes) {
+    return this.mapBenefits.find((x) => x.name === type);
+  }
+
   /**
    *
    */
@@ -67,8 +72,9 @@ export class MapDialogService {
   /**
    *
    */
-  hasEnoughCoinForDevelop() {
-    return this.developPrice <= (this.coinSignal?.amount || 0);
+  hasEnoughCoinForDevelop(type: MapConquerTypes) {
+    const developPrice = this.getUpgradeBenefits(type)?.price || 0;
+    return developPrice <= (this.coinSignal?.amount || 0);
   }
 
   /**
@@ -93,6 +99,8 @@ export class MapDialogService {
       return [];
     }
 
+    const develop = extra.conquer?.type ? this.getUpgradeBenefits(extra.conquer.type as MapConquerTypes) : undefined;
+
     //get resources type
     const output: any[] = [];
     for (const resource of extra.resource) {
@@ -100,7 +108,7 @@ export class MapDialogService {
       if (type) {
         output.push({
           name: type.name,
-          value: resource.rate,
+          value: resource.rate * (develop?.factor || 1),
         });
       }
     }

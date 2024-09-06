@@ -1,0 +1,26 @@
+<p-dialog
+  [modal]="true"
+  [(visible)]="visible"
+  position="top"
+  [dismissableMask]="true"
+  [style]="{ width: '90%', 'max-width': '500px', height: '200px', 'margin-bottom': '1rem' }"
+  (onHide)="onHidden()"
+  (onShow)="onShown()"
+  transitionOptions="300ms cubic-bezier(0, 0, 0.2, 1)"
+>
+  >
+  <ng-template pTemplate="headless">
+    <section class="pr-settler-dialog">
+      <h3>{{ 'page.map.dialogs.settler.title' | translate }}</h3>
+
+      <!-- input -->
+      <input type="text" pInputText [placeholder]="placeholder" [(ngModel)]="name" maxlength="20" />
+
+      <!-- control -->
+      <span>
+        <pr-red-button label="{{ 'page.map.dialogs.settler.cancel' | translate }}" (onClicked)="onHidden()" />
+        <pr-green-button label="{{ 'page.map.dialogs.settler.create' | translate }}" (onClicked)="onCreate()" />
+      </span>
+    </section>
+  </ng-template>
+</p-dialog>

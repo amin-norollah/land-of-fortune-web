@@ -10,6 +10,9 @@ import {
   IVillageWithBuildingAndPeople,
 } from '../models/village.model';
 import { IBuildingUpdate } from '../models/building.model';
+import { IMapCoordinate } from '../models/map.model';
+import { IUserConfig } from '../models/user.model';
+import { UserService } from './user.service';
 
 @Injectable({
   providedIn: 'root',
@@ -22,7 +25,8 @@ export class VillageService {
 
   constructor(
     private httpService: HttpService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private userService: UserService
   ) {}
 
   /**
@@ -84,6 +88,43 @@ export class VillageService {
           return of(false);
         })
       );
+  }
+
+  /**
+   *
+   */
+  useSettler(data: { title: string; mapId: number; coordinate: string; tileId: number }): Observable<boolean> {
+    return this.httpService.post('villages/new', data).pipe(
+      map((response: IResponse<IVillageWithBuildingAndPeople>) => {
+        //add village to villages
+        this.villageCache?.push(response.data!);
+        this.villageSignal.set(this.villageCache);
+
+        //update userConfig after level up
+        this.userService.getUserConfig(false).subscribe(() => {});
+
+        return true;
+      }),
+      catchError((error) => {
+        console.error('Error updating village name:', error);
+        return of(false);
+      })
+    );
+  }
+
+  /**
+   *
+   */
+  getRandomVillageName() {
+    return this.httpService.get('villages/random-name').pipe(
+      map((response: IResponse<string>) => {
+        return response.data!;
+      }),
+      catchError((error) => {
+        console.error('Error updating village name:', error);
+        return of('Village');
+      })
+    );
   }
 
   /**

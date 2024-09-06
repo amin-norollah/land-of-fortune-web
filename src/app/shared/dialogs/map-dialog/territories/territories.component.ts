@@ -9,11 +9,21 @@ import { IconOptionsComponent } from '../icon-options/icon-options.component';
 import { MapService } from '../../../services/map.service';
 import { KnobModule } from 'primeng/knob';
 import { fadeAnimation } from '../../../animations/fadeAnimation';
+import { IMapTileUpgradeBenefits } from '../../../models/config.model';
+import { SettlerDialogComponent } from '../settler-dialog/settler-dialog.component';
 
 @Component({
   selector: 'pr-map-dialog-territories',
   standalone: true,
-  imports: [CommonModule, IconOptionsComponent, FormsModule, TitleCasePipe, TranslateModule, KnobModule],
+  imports: [
+    CommonModule,
+    IconOptionsComponent,
+    FormsModule,
+    TitleCasePipe,
+    TranslateModule,
+    KnobModule,
+    SettlerDialogComponent,
+  ],
   templateUrl: './territories.component.html',
   styleUrl: './territories.component.scss',
   animations: [fadeAnimation],
@@ -38,7 +48,6 @@ export class TerritoriesComponent {
   isLoading: boolean = true;
   wait4API: boolean = false;
   isClaimable: boolean = true;
-  ableToDevelop: boolean = true;
   isSettlerAvailable: boolean = false;
 
   //get available resources from tile extra data
@@ -52,6 +61,31 @@ export class TerritoriesComponent {
   };
   progressInterval: any;
 
+  //benefits
+  ableToDevelop?: {
+    agriculture: boolean;
+    forestry: boolean;
+    mining: boolean;
+    fishing: boolean;
+    outpost_1: boolean;
+    outpost_2: boolean;
+    outpost_3: boolean;
+    outpost_4: boolean;
+  };
+  benefits?: {
+    agriculture?: IMapTileUpgradeBenefits;
+    forestry?: IMapTileUpgradeBenefits;
+    mining?: IMapTileUpgradeBenefits;
+    fishing?: IMapTileUpgradeBenefits;
+    outpost_1?: IMapTileUpgradeBenefits;
+    outpost_2?: IMapTileUpgradeBenefits;
+    outpost_3?: IMapTileUpgradeBenefits;
+    outpost_4?: IMapTileUpgradeBenefits;
+  };
+
+  //settler dialog
+  settlerDialogVisible = false;
+
   constructor(
     protected generalService: GeneralService,
     protected mapService: MapService,
@@ -61,6 +95,17 @@ export class TerritoriesComponent {
   ngAfterViewInit(): void {
     this.conquerable = true;
     this.isLoading = true;
+
+    this.benefits = {
+      agriculture: this.mapDialogService.getUpgradeBenefits('agriculture'),
+      forestry: this.mapDialogService.getUpgradeBenefits('forestry'),
+      mining: this.mapDialogService.getUpgradeBenefits('mining'),
+      fishing: this.mapDialogService.getUpgradeBenefits('fishing'),
+      outpost_1: this.mapDialogService.getUpgradeBenefits('outpost_1'),
+      outpost_2: this.mapDialogService.getUpgradeBenefits('outpost_2'),
+      outpost_3: this.mapDialogService.getUpgradeBenefits('outpost_3'),
+      outpost_4: this.mapDialogService.getUpgradeBenefits('outpost_4'),
+    };
 
     setTimeout(() => {
       //check isClaimable or not
@@ -76,11 +121,26 @@ export class TerritoriesComponent {
         this.isClaimable = this.mapDialogService.hasEnoughCoinForNewLand();
       } else {
         this.isSettlerAvailable = this.mapDialogService.isSettlerAvailable();
-        this.ableToDevelop = this.mapDialogService.hasEnoughCoinForDevelop();
+        this.ableToDevelop = {
+          agriculture: this.mapDialogService.hasEnoughCoinForDevelop('agriculture'),
+          forestry: this.mapDialogService.hasEnoughCoinForDevelop('forestry'),
+          mining: this.mapDialogService.hasEnoughCoinForDevelop('mining'),
+          fishing: this.mapDialogService.hasEnoughCoinForDevelop('fishing'),
+          outpost_1: this.mapDialogService.hasEnoughCoinForDevelop('outpost_1'),
+          outpost_2: this.mapDialogService.hasEnoughCoinForDevelop('outpost_2'),
+          outpost_3: this.mapDialogService.hasEnoughCoinForDevelop('outpost_3'),
+          outpost_4: this.mapDialogService.hasEnoughCoinForDevelop('outpost_4'),
+        };
       }
 
       //get available resources
       this.availableResources = this.mapDialogService.getAvailableResources(this.tile?.extra);
+
+      //get available defense
+      const availableDefense = this.getTileDefense();
+      if (availableDefense > 0) {
+        this.availableResources.push({ name: 'defense', value: availableDefense });
+      }
 
       //check if the tile is developing
       this.mapService.getAndUpdateMapTileQueues().subscribe((queues) => {
@@ -102,6 +162,19 @@ export class TerritoriesComponent {
 
   ngOnDestroy(): void {
     this.removeProgressInterval();
+  }
+
+  /**
+   *
+   */
+  private getTileDefense() {
+    let defense = 0;
+    if (this.tile && this.tile.extra && this.tile.extra.properties)
+      for (const property of this.tile?.extra?.properties) {
+        if (property.type === 'defense' && property.userConfigId === this.tile.extra.conquer?.userConfigId)
+          defense += property.value;
+      }
+    return defense;
   }
 
   /**
@@ -146,7 +219,9 @@ export class TerritoriesComponent {
   /**
    *
    */
-  createNewVillage() {}
+  openSettlerDialog() {
+    this.settlerDialogVisible = true;
+  }
 
   /**
    * initial progress bar

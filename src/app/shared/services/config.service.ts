@@ -38,7 +38,7 @@ export class ConfigService {
   peopleReqsSignal: WritableSignal<IPeopleReq[] | undefined> = signal(undefined);
   peopleTypesSignal: WritableSignal<IPeopleType[] | undefined> = signal(undefined);
   resourceTypesSignal: WritableSignal<IResourceType[] | undefined> = signal(undefined);
-  mapTileBenefitsSignal: WritableSignal<IMapTileUpgradeBenefits[] | undefined> = signal(undefined);
+  mapTileBenefitsSignal: WritableSignal<IMapTileUpgradeBenefits[]> = signal([]);
 
   constructor(private httpService: HttpService) {}
 

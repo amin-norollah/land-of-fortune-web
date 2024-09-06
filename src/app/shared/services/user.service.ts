@@ -90,9 +90,9 @@ export class UserService {
    *
    * @returns
    */
-  getUserConfig(): Observable<IUserConfigResponse> {
+  getUserConfig(firstCache: boolean = true): Observable<IUserConfigResponse> {
     //check if the cache is valid
-    if (this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
+    if (firstCache && this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
       return of(this.userConfigCache);
     }
 

@@ -46,7 +46,7 @@
                   [title]="'page.map.dialogs.icons.settler' | translate"
                   [disabled]="!isSettlerAvailable"
                   [loading]="wait4API"
-                  (clicked)="createNewVillage()"
+                  (clicked)="openSettlerDialog()"
                 />
               }
 
@@ -56,9 +56,9 @@
                   icon="fishing"
                   [width]="85"
                   [title]="'page.map.dialogs.icons.fishing' | translate"
-                  price="1500"
+                  [price]="benefits?.fishing?.price?.toString()"
                   time="3 hours"
-                  [disabled]="!ableToDevelop"
+                  [disabled]="!ableToDevelop?.fishing"
                   [loading]="wait4API"
                   (clicked)="developLand('fishing')"
                 />
@@ -70,9 +70,9 @@
                   icon="agriculture"
                   [width]="85"
                   [title]="'page.map.dialogs.icons.agriculture' | translate"
-                  price="1500"
+                  [price]="benefits?.agriculture?.price?.toString()"
                   time="3 hours"
-                  [disabled]="!ableToDevelop"
+                  [disabled]="!ableToDevelop?.agriculture"
                   [loading]="wait4API"
                   (clicked)="developLand('agriculture')"
                 />
@@ -84,9 +84,9 @@
                   icon="forestry"
                   [width]="85"
                   [title]="'page.map.dialogs.icons.forestry' | translate"
-                  price="1500"
+                  [price]="benefits?.forestry?.price?.toString()"
                   time="3 hours"
-                  [disabled]="!ableToDevelop"
+                  [disabled]="!ableToDevelop?.forestry"
                   [loading]="wait4API"
                   (clicked)="developLand('forestry')"
                 />
@@ -98,9 +98,9 @@
                   icon="mining"
                   [width]="85"
                   [title]="'page.map.dialogs.icons.mining' | translate"
-                  price="1500"
+                  [price]="benefits?.mining?.price?.toString()"
                   time="3 hours"
-                  [disabled]="!ableToDevelop"
+                  [disabled]="!ableToDevelop?.mining"
                   [loading]="wait4API"
                   (clicked)="developLand('mining')"
                 />
@@ -112,9 +112,9 @@
                   icon="outpost"
                   [width]="85"
                   [title]="'page.map.dialogs.icons.outpost' | translate"
-                  price="1500"
+                  [price]="benefits?.outpost_1?.price?.toString()"
                   time="3 hours"
-                  [disabled]="!ableToDevelop"
+                  [disabled]="!ableToDevelop?.outpost_1"
                   [loading]="wait4API"
                   (clicked)="developLand('outpost_1')"
                 />
@@ -123,19 +123,47 @@
           }
           @case ('outpost_1') {
             <div class="options">
-              <!-- outpost -->
-              @if (tile?.code?.substring(0, 2) !== 'se' && tile?.code?.substring(0, 2) !== 'mo') {
-                <pr-map-dialog-options
-                  icon="outpost-plus"
-                  [width]="85"
-                  [title]="'page.map.dialogs.icons.level-up' | translate"
-                  price="1500"
-                  time="3 hours"
-                  [disabled]="!ableToDevelop"
-                  [loading]="wait4API"
-                  (clicked)="developLand('outpost_2')"
-                />
-              }
+              <!-- outpost level up to 2 -->
+              <pr-map-dialog-options
+                icon="outpost-plus"
+                [width]="85"
+                [title]="'page.map.dialogs.icons.level-up' | translate"
+                [price]="benefits?.outpost_2?.price?.toString()"
+                time="3 hours"
+                [disabled]="!ableToDevelop?.outpost_2"
+                [loading]="wait4API"
+                (clicked)="developLand('outpost_2')"
+              />
+            </div>
+          }
+          @case ('outpost_2') {
+            <div class="options">
+              <!-- outpost level up to 3 -->
+              <pr-map-dialog-options
+                icon="outpost-plus"
+                [width]="85"
+                [title]="'page.map.dialogs.icons.level-up' | translate"
+                [price]="benefits?.outpost_3?.price?.toString()"
+                time="3 hours"
+                [disabled]="!ableToDevelop?.outpost_3"
+                [loading]="wait4API"
+                (clicked)="developLand('outpost_3')"
+              />
+            </div>
+          }
+          @case ('outpost_3') {
+            <div class="options">
+              <!-- outpost level up to 4 -->
+              <pr-map-dialog-options
+                icon="outpost-plus"
+                [width]="85"
+                [title]="'page.map.dialogs.icons.level-up' | translate"
+                [price]="benefits?.outpost_4?.price?.toString()"
+                time="3 hours"
+                [disabled]="!ableToDevelop?.outpost_4"
+                [loading]="wait4API"
+                (clicked)="developLand('outpost_4')"
+              />
             </div>
           }
         }
@@ -144,7 +172,11 @@
       <!-- available resources -->
       @if (availableResources.length > 0) {
         <div class="resources" [style.background]="'#f4d5af'">
-          <h4>Available Resources</h4>
+          @if (landState === 'no-territory') {
+            <h4>{{ 'page.map.dialogs.resource.no-territory' | translate }}</h4>
+          } @else {
+            <h4>{{ 'page.map.dialogs.resource.territory' | translate }}</h4>
+          }
           <section class="resources-items">
             @for (item of availableResources; track $index) {
               <!-- resource-item class is global -->
@@ -159,3 +191,11 @@
     }
   </div>
 </div>
+
+<pr-settler-dialog
+  [(visible)]="settlerDialogVisible"
+  [mapId]="mapId"
+  [coordinate]="block"
+  [tileId]="tile?.id"
+  (close)="close.emit()"
+></pr-settler-dialog>

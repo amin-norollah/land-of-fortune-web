@@ -1,12 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, Output, effect } from '@angular/core';
 import { BaseDialogComponent } from '../base-dialog/base-dialog.component';
-import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { CommonModule, TitleCasePipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { StepperModule } from 'primeng/stepper';
-import { DividerModule } from 'primeng/divider';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IMapBlocks, IMapTiles, MapConquerTypes, MapItemType } from '../../models/map.model';
 import { TerritoriesComponent } from './territories/territories.component';
 import { VillageService } from '../../services/village.service';
