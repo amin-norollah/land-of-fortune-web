@@ -1,4 +1,5 @@
 import { MapConquerTypes } from './map.model';
+import { PeopleFixTypes } from './people.model';
 
 export type ConfigFixTypes =
   | 'coin'
@@ -10,18 +11,6 @@ export type ConfigFixTypes =
   | 'happiness'
   | 'maxPeople'
   | 'maxResource';
-
-export type PeopleFixTypes =
-  | 'unemployed'
-  | 'worker'
-  | 'settler'
-  | 'scout'
-  | 'archer'
-  | 'swordsman'
-  | 'axe-man'
-  | 'heavy axe-man'
-  | 'cavalry'
-  | 'heavy cavalry';
 
 export interface IConfigData {
   userPrefix: string[];
@@ -86,7 +75,6 @@ export interface IMapTileUpgradeBenefits {
   id: number;
   name: MapConquerTypes;
   factor: number;
-  min: number;
   price: number;
   time: number;
 }
@@ -150,7 +138,6 @@ export interface IResponseMapTileUpgradeBenefits {
   id: number;
   na: string;
   fa: number;
-  mi: number;
   pr: number;
   ti: number;
 }

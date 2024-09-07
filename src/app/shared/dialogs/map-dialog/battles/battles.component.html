@@ -3,10 +3,187 @@
   <h3>
     {{ 'page.map.dialogs.titles.' + landState | translate }}
   </h3>
-  <small style="margin-bottom: 8px; text-align: justify">
-    {{ 'page.map.dialogs.description.' + landState | translate }}
-  </small>
 
   <!-- main section -->
-  <div class="pr-map-battles-dialog--main"></div>
+  <div class="pr-map-battles-dialog--main">
+    <p-stepper [linear]="true">
+      <!-- step 1  -->
+      <p-stepperPanel>
+        <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
+          <!-- description -->
+          <small class="description">Select the action you want to take against this opponent:</small>
+
+          <!-- options -->
+          @switch (landState) {
+            @case ('battle-village') {
+              <!-- battle-village -->
+              <section class="options">
+                <pr-map-dialog-options
+                  icon="raid"
+                  [width]="120"
+                  [title]="'page.map.dialogs.icons.raid' | translate"
+                  (clicked)="selectMode = 'raid'; nextCallback.emit()"
+                />
+                <!-- alliance -->
+                <pr-map-dialog-options
+                  icon="alliance"
+                  [width]="120"
+                  [title]="'page.map.dialogs.icons.alliance' | translate"
+                  (clicked)="selectMode = 'alliance'; nextCallback.emit()"
+                />
+              </section>
+            }
+            @case ('battle-land') {
+              <!-- battle-land -->
+              <section class="options">
+                <pr-map-dialog-options
+                  icon="capture"
+                  [width]="120"
+                  [title]="'page.map.dialogs.icons.capture' | translate"
+                  (clicked)="selectMode = 'capture'; nextCallback.emit()"
+                />
+                <pr-map-dialog-options
+                  icon="destroy"
+                  [width]="120"
+                  [title]="'page.map.dialogs.icons.destroy' | translate"
+                  (clicked)="selectMode = 'destroy'; nextCallback.emit()"
+                />
+              </section>
+            }
+          }
+        </ng-template>
+      </p-stepperPanel>
+
+      <!-- step 2  -->
+      <p-stepperPanel>
+        <ng-template
+          pTemplate="content"
+          let-prevCallback="prevCallback"
+          let-nextCallback="nextCallback"
+          let-index="index"
+        >
+          @switch (selectMode) {
+            @case ('alliance') {
+              <section>
+                <!-- description -->
+                <small class="description"></small>
+              </section>
+            }
+            @default {
+              <section class="army">
+                <!-- description -->
+                <small class="description">Select the village and warriors to send:</small>
+
+                <!-- select village dropdown -->
+                <p-dropdown
+                  class="army-selector"
+                  [options]="mapDialogService.villagesSignal!"
+                  [(ngModel)]="selectedVillage"
+                  placeholder="Select a village"
+                  appendTo="body"
+                  (ngModelChange)="selectVillage()"
+                >
+                  <ng-template pTemplate="selectedItem">
+                    @if (selectedVillage) {
+                      <div class="pr-map-battles-dialog--selector-item">
+                        <p>{{ selectedVillage.level }}</p>
+                        <p>{{ selectedVillage.title }}</p>
+                        @if (selectedVillage.capital) {
+                          <img src="assets/icons/star.svg" />
+                        }
+                      </div>
+                    }
+                  </ng-template>
+                  <ng-template let-village pTemplate="item">
+                    <div class="pr-map-battles-dialog--selector-item">
+                      <p>{{ village.level }}</p>
+                      <p>{{ village.title }}</p>
+                      @if (village.capital) {
+                        <img src="assets/icons/star.svg" />
+                      }
+                    </div>
+                  </ng-template>
+                </p-dropdown>
+                <!-- choose army for attack -->
+                <section class="army-types">
+                  @for (item of army; track $index) {
+                    <pr-map-dialog-army-options [data]="item" [width]="120" (clicked)="selectPeopleType($event)" />
+                  }
+                </section>
+
+                <!-- back and next buttons -->
+                <div class="control">
+                  <pr-dialog-button label="{{ 'buttons.back' | translate }}" (onClicked)="prevCallback.emit()" />
+                  <pr-dialog-button
+                    label="{{ 'buttons.next' | translate }}"
+                    [disabled]="!checkArmySelected()"
+                    (onClicked)="nextCallback.emit(); calcStats()"
+                  />
+                </div>
+              </section>
+            }
+          }
+        </ng-template>
+      </p-stepperPanel>
+
+      <!-- step 3  -->
+      <p-stepperPanel>
+        <ng-template
+          pTemplate="content"
+          let-prevCallback="prevCallback"
+          let-nextCallback="nextCallback"
+          let-index="index"
+        >
+          <section>
+            @switch (selectMode) {
+              @case ('alliance') {
+                <section>
+                  <!-- description -->
+                  <small class="description"></small>
+                </section>
+              }
+              @default {
+                <!-- statistics -->
+                <section class="attack-stats">
+                  <h4 style="margin-bottom: 1rem">{{ 'page.map.dialogs.army.stat-title' | translate }}</h4>
+                  <span>
+                    <p>{{ 'page.map.dialogs.army.stat-defense' | translate }}</p>
+                    <p>{{ attackStats?.defense }}</p>
+                  </span>
+                  <span>
+                    <p>{{ 'page.map.dialogs.army.stat-chance' | translate }}</p>
+                    <p>{{ attackStats?.chance }}%</p>
+                  </span>
+                  <span>
+                    <p>{{ 'page.map.dialogs.army.stat-ambush' | translate }}</p>
+                    <p>{{ attackStats?.lossAmbush }}%</p>
+                  </span>
+                  <span>
+                    <p>{{ 'page.map.dialogs.army.stat-battle' | translate }}</p>
+                    <p>{{ attackStats?.defense }}%</p>
+                  </span>
+                </section>
+                <!-- back and next buttons -->
+                <div class="control">
+                  <pr-dialog-button label="{{ 'buttons.back' | translate }}" (onClicked)="prevCallback.emit()" />
+                  <pr-green-button
+                    label="{{ 'buttons.attack' | translate }}"
+                    (onClicked)="sendAttackRequest('raiding')"
+                  />
+                </div>
+              }
+            }
+          </section>
+        </ng-template>
+      </p-stepperPanel>
+    </p-stepper>
+  </div>
+
+  <!-- select army amount dialog -->
+  <pr-add-army-dialog
+    [(visible)]="armyDialog.visible"
+    [available]="armyDialog.available"
+    [initialValue]="armyDialog.value"
+    (valueChange)="armyDialogChangedValue($event)"
+  />
 </div>

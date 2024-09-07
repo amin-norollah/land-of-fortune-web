@@ -13,7 +13,13 @@
       <pr-map-dialog-villages [tile]="tile" [landState]="landState" />
     }
     @case ('battle') {
-      <pr-map-dialog-battles [tile]="tile" [landState]="landState" />
+      <pr-map-dialog-battles
+        [mapId]="mapId"
+        [block]="block?.coordinate"
+        [tile]="tile"
+        [landState]="landState"
+        (close)="onHide()"
+      />
     }
   }
 </pr-base-dialog>

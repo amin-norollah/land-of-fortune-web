@@ -123,6 +123,14 @@
           }
           @case ('outpost_1') {
             <div class="options">
+              <!-- erase -->
+              <pr-map-dialog-options
+                icon="erase"
+                [width]="85"
+                [title]="'page.map.dialogs.icons.erase' | translate"
+                [loading]="wait4API"
+                (clicked)="developLand('none')"
+              />
               <!-- outpost level up to 2 -->
               <pr-map-dialog-options
                 icon="outpost-plus"
@@ -138,6 +146,14 @@
           }
           @case ('outpost_2') {
             <div class="options">
+              <!-- erase -->
+              <pr-map-dialog-options
+                icon="erase"
+                [width]="85"
+                [title]="'page.map.dialogs.icons.erase' | translate"
+                [loading]="wait4API"
+                (clicked)="developLand('none')"
+              />
               <!-- outpost level up to 3 -->
               <pr-map-dialog-options
                 icon="outpost-plus"
@@ -153,6 +169,14 @@
           }
           @case ('outpost_3') {
             <div class="options">
+              <!-- erase -->
+              <pr-map-dialog-options
+                icon="erase"
+                [width]="85"
+                [title]="'page.map.dialogs.icons.erase' | translate"
+                [loading]="wait4API"
+                (clicked)="developLand('none')"
+              />
               <!-- outpost level up to 4 -->
               <pr-map-dialog-options
                 icon="outpost-plus"
@@ -163,6 +187,18 @@
                 [disabled]="!ableToDevelop?.outpost_4"
                 [loading]="wait4API"
                 (clicked)="developLand('outpost_4')"
+              />
+            </div>
+          }
+          @default {
+            <div class="options">
+              <!-- erase -->
+              <pr-map-dialog-options
+                icon="erase"
+                [width]="85"
+                [title]="'page.map.dialogs.icons.erase' | translate"
+                [loading]="wait4API"
+                (clicked)="developLand('none')"
               />
             </div>
           }

@@ -11,7 +11,7 @@ import { CanvasService } from '../../../shared/services/canvas.service';
 })
 export class MapBlockCanvasComponent {
   private readonly tileSize = { width: 120, height: 100 };
-  private readonly tilesNeedGradient = ['mo', 'vi', 'ci'];
+  private readonly tilesNeedGradient = ['mo', 'ci'];
   @ViewChild('mapCanvas', { static: true }) canvasRef?: ElementRef<HTMLCanvasElement>;
   private context: CanvasRenderingContext2D | null = null;
 
@@ -42,20 +42,9 @@ export class MapBlockCanvasComponent {
   };
   @Input() set selectedItem(value: { blockCoordinate: IMapCoordinate; itemId: number }) {
     this._selectedItem = value;
+
     //rerender if previously changed, otherwise do not render
     const selected = this._selectedItem.blockCoordinate === this.block.coordinate;
-    // this.selectedTileActivated = selected;
-
-    // this.block.tiles.forEach((item, row) => {
-    //   if (this._selectedItem.blockCoordinate === this.block.coordinate && this._selectedItem.itemId === item.id) {
-    //     const column = Math.floor(row / 6);
-    //     const extra = column % 2 === 0 ? 60 : 0; //extra move to connect
-    //     this.selectedTilePosition = {
-    //       left: (row % 6) * 120 + extra,
-    //       top: column * 69,
-    //     };
-    //   }
-    // });
     if (selected) console.log(this.block.tiles);
   }
   @Input() scaleFactor: number = 1;
@@ -105,7 +94,11 @@ export class MapBlockCanvasComponent {
             break;
 
           case 'agriculture':
-            image = `/assets/textures/${item.extra.conquer.type}${(item.extra.resource?.length || 0) > 0 ? '' : '-no'}.png`;
+            if (item.extra.resource && item.extra.resource.length > 0 && item.extra.resource[0].rate >= 10) {
+              image = `/assets/textures/${item.extra.conquer.type}.png`;
+            } else {
+              image = `/assets/textures/${item.extra.conquer.type}-no.png`;
+            }
             break;
 
           case 'forestry':

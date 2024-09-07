@@ -9,18 +9,18 @@
             <p>{{ 'page.signup.avatar.subtitle' | translate }}</p>
             <div class="pr-signup-dialog-items">
               @for (avatar of avatars; track $index) {
-              <div class="item" (click)="selectAvatar(avatar)">
-                <img [src]="avatar.img" />
-                @if(avatar.id === selectedAvatar){
-                <div class="item-selected"><i class="pi pi-check"></i></div>
-                }
-              </div>
+                <div class="item" (click)="selectAvatar(avatar)">
+                  <img [src]="avatar.img" />
+                  @if (avatar.id === selectedAvatar) {
+                    <div class="item-selected"><i class="pi pi-check"></i></div>
+                  }
+                </div>
               }
             </div>
           </div>
           <div class="pr-signup-dialog-control">
             <pr-dialog-button
-              label="{{ 'page.signup.next' | translate }}"
+              label="{{ 'buttons.next' | translate }}"
               [loading]="buttonLoading"
               (onClicked)="nextCallback.emit()"
             /></div
@@ -61,7 +61,7 @@
           </div>
           <div class="pr-signup-dialog-control">
             <pr-dialog-button
-              label="{{ 'page.signup.next' | translate }}"
+              label="{{ 'buttons.next' | translate }}"
               [loading]="buttonLoading"
               (onClicked)="nextCallback.emit()"
             />

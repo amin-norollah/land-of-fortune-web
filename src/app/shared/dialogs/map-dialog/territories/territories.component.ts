@@ -10,7 +10,7 @@ import { MapService } from '../../../services/map.service';
 import { KnobModule } from 'primeng/knob';
 import { fadeAnimation } from '../../../animations/fadeAnimation';
 import { IMapTileUpgradeBenefits } from '../../../models/config.model';
-import { SettlerDialogComponent } from '../settler-dialog/settler-dialog.component';
+import { SettlerDialogComponent } from './settler-dialog/settler-dialog.component';
 
 @Component({
   selector: 'pr-map-dialog-territories',

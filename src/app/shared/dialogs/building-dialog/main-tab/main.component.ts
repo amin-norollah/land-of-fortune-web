@@ -1,17 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { GeneralService } from '../../../services/general.service';
-import {
-  ConfigFixTypes,
-  IBuildingGift,
-  IBuildingReq,
-  IBuildingType,
-  IResourceType,
-  PeopleFixTypes,
-} from '../../../models/config.model';
-import { ResourceFixTypes } from '../../../models/resource.model';
 import { TitleCasePipe } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { BuildingDialogService } from '../building-dialog.service';
+import { PeopleFixTypes } from '../../../models/people.model';
 
 @Component({
   selector: 'pr-building-main-Tab',

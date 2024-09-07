@@ -1,3 +1,5 @@
+import { IPeopleType } from './config.model';
+
 export type PeopleFixTypes =
   | 'unemployed'
   | 'worker'
@@ -5,7 +7,7 @@ export type PeopleFixTypes =
   | 'scout'
   | 'archer'
   | 'swordsman'
-  | 'axe-man'
+  | 'axeman'
   | 'spearman'
   | 'cavalry'
   | 'heavy cavalry';
@@ -32,4 +34,12 @@ export interface IPeopleWithQueues {
 export interface IPeopleQueue {
   num: number;
   createdAt: Date;
+}
+
+export interface IArmySelected {
+  name: PeopleFixTypes;
+  available: number;
+  selected: number;
+  disabled: boolean;
+  peopleType?: IPeopleType;
 }

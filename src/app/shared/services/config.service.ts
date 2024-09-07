@@ -146,7 +146,6 @@ export class ConfigService {
               id: data.id,
               name: data.na as MapConquerTypes,
               factor: data.fa,
-              min: data.mi,
               price: data.pr,
               time: data.ti,
             } as IMapTileUpgradeBenefits;

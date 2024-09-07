@@ -360,11 +360,11 @@ export class BuildingDialogService {
       case 'archer':
         img = 'assets/icons/p-archer.png';
         break;
-      case 'axe-man':
+      case 'axeman':
         img = 'assets/icons/p-axe-man.png';
         break;
-      case 'heavy axe-man':
-        img = 'assets/icons/p-heavy-axe-man.png';
+      case 'spearman':
+        img = 'assets/icons/p-spearman.png';
         break;
       case 'cavalry':
         img = 'assets/icons/p-cavalry.png';

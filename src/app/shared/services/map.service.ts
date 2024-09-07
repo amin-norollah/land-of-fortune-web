@@ -15,6 +15,7 @@ import { ICoin } from '../models/coin.model';
 import { ResourceService } from './resource.service';
 import { IUserConfig } from '../models/user.model';
 import { UserService } from './user.service';
+import { GeneralService } from './general.service';
 
 @Injectable({
   providedIn: 'root',
@@ -32,7 +33,8 @@ export class MapService {
     private httpService: HttpService,
     private mapProtobufService: MapProtobufService,
     private resourceService: ResourceService,
-    private userService: UserService
+    private userService: UserService,
+    private generalService: GeneralService
   ) {}
 
   /**
@@ -82,7 +84,7 @@ export class MapService {
         //update target block
         const newBlock = {
           ...response.data!.block,
-          coordinate: this.convertStringToMapCoordinate(response.data!.block.coordinate),
+          coordinate: this.generalService.convertStringToMapCoordinate(response.data!.block.coordinate),
         };
 
         let target = this.blocksCache.find(
@@ -133,21 +135,20 @@ export class MapService {
    */
   developLand(data: { mapId: number; blockCo: string; tileId: number; type: MapConquerTypes }) {
     return this.httpService.put('maps/develop', data).pipe(
-      map((response: IResponse<IMapTileUpgradeQueues | null>) => {
-        if (response.data) {
-          //receive new queue and add to queueCache
-          this.queuesCache.push(response.data);
-        } else {
-          //update target block with none in its conquer tile
-          const coo = this.convertStringToMapCoordinate(data.blockCo);
-          let target = this.blocksCache.find((x) => x.coordinate.x === coo.x && x.coordinate.y === coo.y);
+      map((response: IResponse<{ queue?: IMapTileUpgradeQueues; block?: IMapBlocks }>) => {
+        //receive new queue and add to queueCache
+        if (response.data?.queue) {
+          this.queuesCache.push(response.data.queue);
+        }
 
-          if (target) {
-            const tile = target.tiles.find((x) => x.id === data.tileId);
-            if (tile && tile.extra && tile.extra.conquer) {
-              tile.extra.conquer.type = 'none';
-            }
-          }
+        //update target block with none type in its conquer tile
+        if (response.data?.block) {
+          const coo = this.generalService.convertStringToMapCoordinate(data.blockCo);
+          this.blocksCache = this.blocksCache.filter((x) => x.coordinate.x !== coo.x || x.coordinate.y !== coo.y);
+          this.blocksCache.push(response.data.block);
+
+          //renew resources
+          this.resourceService.getResources(false).subscribe(() => {});
         }
         return true;
       }),
@@ -274,10 +275,5 @@ export class MapService {
         tiles: this.mapProtobufService.decode(block.t),
       } as IMapBlocks;
     });
-  }
-
-  private convertStringToMapCoordinate(coo: string) {
-    const tmp = coo.split(',');
-    return { x: +tmp[0], y: +tmp[1] } as IMapCoordinate;
   }
 }

@@ -11,15 +11,15 @@
   >
   <ng-template pTemplate="headless">
     <section class="pr-settler-dialog">
-      <h3>{{ 'page.map.dialogs.settler.title' | translate }}</h3>
+      <h4 style="text-align: center">{{ 'page.map.dialogs.settler.title' | translate }}</h4>
 
       <!-- input -->
       <input type="text" pInputText [placeholder]="placeholder" [(ngModel)]="name" maxlength="20" />
 
       <!-- control -->
       <span>
-        <pr-red-button label="{{ 'page.map.dialogs.settler.cancel' | translate }}" (onClicked)="onHidden()" />
-        <pr-green-button label="{{ 'page.map.dialogs.settler.create' | translate }}" (onClicked)="onCreate()" />
+        <pr-red-button label="{{ 'buttons.cancel' | translate }}" (onClicked)="onHidden()" />
+        <pr-green-button label="{{ 'buttons.create' | translate }}" (onClicked)="onCreate()" />
       </span>
     </section>
   </ng-template>

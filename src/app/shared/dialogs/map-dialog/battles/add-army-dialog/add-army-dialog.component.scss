@@ -1,6 +1,6 @@
-@import '../../../../../assets/scss/variables';
+@import '../../../../../../assets/scss/variables';
 
-.pr-settler-dialog {
+.pr-add-army-dialog {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -12,7 +12,7 @@
   background-color: #f1c998;
   position: relative;
   border-image: url('/assets/other/dialog-border.png') 40 / 40px round;
-  padding: 1.5rem;
+  padding: 1.5rem 2.5rem;
 
   & p {
     text-align: justify;
@@ -24,6 +24,10 @@
     height: 40px;
     border-radius: 20px;
     padding: 0 15px;
+  }
+
+  ::ng-deep p-slider {
+    width: 90%;
   }
 
   & > span {

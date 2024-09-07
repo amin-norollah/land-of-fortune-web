@@ -1,0 +1,14 @@
+<span class="map-army" [ngClass]="{ 'map-army--disabled': data?.disabled }" [style.width]="width + 'px'">
+  <div class="map-army--selection">
+    <small>{{ generalService.formatProductionRate(data?.selected || 0, 1) }}</small>
+    <small>{{ generalService.formatProductionRate(data?.available || 0, 1) }}</small>
+  </div>
+
+  <img
+    [src]="'assets/dialogs/map/battle-people/' + data?.name + '.jpg'"
+    [style.width]="width - 10 + 'px'"
+    (click)="onClicked()"
+  />
+
+  <h4>{{ 'people-types.' + data?.name | translate }}</h4>
+</span>

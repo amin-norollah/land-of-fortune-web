@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RedButtonComponent } from '../../../components/red-button/red-button.component';
-import { GreenButtonComponent } from '../../../components/green-button/green-button.component';
+import { RedButtonComponent } from '../../../../components/red-button/red-button.component';
+import { GreenButtonComponent } from '../../../../components/green-button/green-button.component';
 import { DialogModule } from 'primeng/dialog';
 import { TranslateModule } from '@ngx-translate/core';
-import { VillageService } from '../../../services/village.service';
-import { IMapCoordinate } from '../../../models/map.model';
+import { VillageService } from '../../../../services/village.service';
+import { IMapCoordinate } from '../../../../models/map.model';
+import { MapService } from '../../../../services/map.service';
 
 @Component({
   selector: 'pr-settler-dialog',
@@ -31,12 +32,15 @@ export class SettlerDialogComponent {
     this.visibleChange.emit(value);
   }
   @Output() visibleChange = new EventEmitter<boolean>();
-  @Output() close = new EventEmitter<void>();
+  @Output() close = new EventEmitter<boolean>();
 
   placeholder: string = '';
   name: string = '';
 
-  constructor(private vilService: VillageService) {}
+  constructor(
+    private vilService: VillageService,
+    private mapService: MapService
+  ) {}
 
   /**
    *
@@ -70,7 +74,10 @@ export class SettlerDialogComponent {
         })
         .subscribe(() => {
           this.visible = false;
-          this.close.emit();
+          this.close.emit(false);
+
+          //reload map
+          this.mapService.mapReloadSignal.set(true);
         });
   }
 }

@@ -2,16 +2,8 @@ import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
 import { Observable, catchError, map, of, shareReplay } from 'rxjs';
 import { IResponse } from '../models/response.model';
-import { ConfigService } from './config.service';
-import {
-  ICreateVillageAttack,
-  IGetVillageAttacks,
-  IVillageAttacks,
-  IVillageWithBuildingAndPeople,
-} from '../models/village.model';
+import { IVillageWithBuildingAndPeople } from '../models/village.model';
 import { IBuildingUpdate } from '../models/building.model';
-import { IMapCoordinate } from '../models/map.model';
-import { IUserConfig } from '../models/user.model';
 import { UserService } from './user.service';
 
 @Injectable({
@@ -25,7 +17,6 @@ export class VillageService {
 
   constructor(
     private httpService: HttpService,
-    private configService: ConfigService,
     private userService: UserService
   ) {}
 
@@ -123,45 +114,6 @@ export class VillageService {
       catchError((error) => {
         console.error('Error updating village name:', error);
         return of('Village');
-      })
-    );
-  }
-
-  /**
-   *
-   */
-  createAttack(attack: ICreateVillageAttack): Observable<IVillageAttacks | undefined> {
-    return this.httpService.post('villages/attack', attack).pipe(
-      map((response: IResponse<IVillageAttacks>) => response.data),
-      catchError((error) => {
-        console.error('Error creating village attack:', error);
-        return of(undefined);
-      })
-    );
-  }
-
-  /**
-   *
-   */
-  getAttacks(vilId: number): Observable<IGetVillageAttacks | undefined> {
-    return this.httpService.get(`villages/${vilId}/attack`).pipe(
-      map((response: IResponse<IGetVillageAttacks>) => response.data),
-      catchError((error) => {
-        console.error('Error get village attacks:', error);
-        return of(undefined);
-      })
-    );
-  }
-
-  /**
-   *
-   */
-  claimRewards(vilId: number, attackId: number): Observable<boolean> {
-    return this.httpService.get(`villages/${vilId}/attack/${attackId}`).pipe(
-      map((_) => true),
-      catchError((error) => {
-        console.error('Error claim village attack:', error);
-        return of(false);
       })
     );
   }

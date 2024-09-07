@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { IMapCoordinate } from '../models/map.model';
 
 @Injectable({
   providedIn: 'root',
@@ -66,5 +67,10 @@ export class GeneralService {
       .padStart(2, '0')}`;
 
     return timeFormat.trim();
+  }
+
+  convertStringToMapCoordinate(coo: string) {
+    const tmp = coo.split(',');
+    return { x: +tmp[0], y: +tmp[1] } as IMapCoordinate;
   }
 }

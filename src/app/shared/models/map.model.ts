@@ -122,3 +122,9 @@ export interface IMapTileUpgradeQueues {
   type: string;
   finishAt: Date;
 }
+
+export interface IMapAddress {
+  mapId: number;
+  blockCo: string;
+  tileId: number;
+}
