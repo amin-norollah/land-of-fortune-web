@@ -47,7 +47,7 @@ export class DismissBarracksItemComponent {
   }
 
   checkMaxNum() {
-    this.maxNum = this.person.amount;
+    this.maxNum = this.person.amount - this.person.block;
   }
 
   sendRequest() {

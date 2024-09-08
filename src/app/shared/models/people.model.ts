@@ -41,5 +41,6 @@ export interface IArmySelected {
   available: number;
   selected: number;
   disabled: boolean;
+  peopleId?: number;
   peopleType?: IPeopleType;
 }

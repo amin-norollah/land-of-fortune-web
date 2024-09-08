@@ -41,11 +41,16 @@ export class AttackService {
   createAttack(attack: ICreateAttack): Observable<boolean> {
     return this.httpService.post('attacks', attack).pipe(
       map((response: IResponse<IAttacks>) => {
-        this.attackCache!.push(response.data!);
-        this.lastAttackFetchTimestamp = Date.now();
+        if (this.attackCache) {
+          this.attackCache.push(response.data!);
+          this.lastAttackFetchTimestamp = Date.now();
 
-        //signal
-        this.attackSignal.set(this.attackCache!);
+          //signal
+          this.attackSignal.set(this.attackCache);
+        }
+
+        //update village people
+        this.vilService.getVillages(false).subscribe(() => {});
 
         return true;
       }),

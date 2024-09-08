@@ -1,0 +1,99 @@
+<main class="pr-br-item">
+  <!-- main image -->
+  @if (attack) {
+    <img class="logo" [src]="'assets/icons/battle/' + attack.type + '.png'" />
+  } @else if (battleReportDetails) {
+    <img class="logo" [src]="'assets/icons/battle/' + battleReportDetails.type + '.png'" />
+  }
+
+  <!-- for both src and des  -->
+  <div class="information">
+    <!-- ongoing attacks -->
+    @if (mode === 'ongoing') {
+      <!-- arrival time -->
+      <div class="information-time">
+        <small>Upcoming</small>
+        <h3>{{ generalService.secondsToTimeFormat(timer) }}</h3>
+      </div>
+    } @else if (history?.mode === 'src' && !history?.claim) {
+      <div class="information-claim">
+        @if (battleReportDetails?.result !== 'failed') {
+          <pr-green-button
+            [label]="'page.battle-report.items.buttons.victory' | translate"
+            (onClicked)="onClaim()"
+            [loading]="isLoading"
+          />
+        } @else {
+          <pr-red-button
+            [label]="'page.battle-report.items.buttons.failed' | translate"
+            (onClicked)="onClaim()"
+            [loading]="isLoading"
+          />
+        }
+      </div>
+    } @else {
+      <!-- show summary result -->
+      <div class="information-result">
+        @if (isSucceeded) {
+          <img src="assets/icons/succeeded.svg" width="16px" />
+        } @else {
+          <img src="assets/icons/failed.svg" width="16px" />
+        }
+        <p>{{ 'page.battle-report.items.result.' + battleReportDetails?.result | translate }}</p>
+      </div>
+    }
+
+    <!-- members and addresses  -->
+    <div class="information-members">
+      <span>
+        <img src="assets/icons/score-attack.png" width="22px" />
+        <small class="attacker">{{ members.attacker | slice: 0 : 10 }}</small>
+
+        <img src="assets/icons/goTo.svg" width="10px" />
+      </span>
+      <span>
+        <img src="assets/icons/score-defense.png" width="22px" />
+        <small class="defender">{{ members.defender | slice: 0 : 10 }}</small>
+
+        <img src="assets/icons/goTo.svg" width="10px" />
+      </span>
+    </div>
+  </div>
+
+  <!-- ongoing attack properties -->
+  <!-- if report for destination, do not load  -->
+  @if (mode === 'ongoing' && attack?.attackPeople) {
+    <p-accordion class="properties">
+      <p-accordionTab [header]="'page.battle-report.items.accordion.ongoing' | translate">
+        <div class="properties-items">
+          @for (p of attack?.attackPeople; track $index) {
+            <span class="resource-item">
+              <img [src]="'assets/icons/p-' + getPeopleName(p.people.peopleTypesId) + '.png'" />
+              <small>+{{ p.num }}</small>
+            </span>
+          }
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+  }
+
+  <!-- history properties -->
+  @if (mode === 'history') {
+    <p-accordion class="properties">
+      <!-- attacker -->
+      <p-accordionTab [header]="'page.battle-report.items.accordion.attacker' | translate">
+        <div class="properties-items"></div>
+      </p-accordionTab>
+
+      <!-- defender -->
+      <p-accordionTab [header]="'page.battle-report.items.accordion.defender' | translate">
+        <div class="properties-items"></div>
+      </p-accordionTab>
+
+      <!-- scores -->
+      <p-accordionTab [header]="'page.battle-report.items.accordion.scores' | translate">
+        <div class="properties-items"></div>
+      </p-accordionTab>
+    </p-accordion>
+  }
+</main>

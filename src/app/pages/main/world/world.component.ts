@@ -10,20 +10,28 @@ import { VillageService } from '../../../shared/services/village.service';
 import { forkJoin, tap } from 'rxjs';
 import { ConfigService } from '../../../shared/services/config.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { BattleReportComponent } from '../../../components/battle-report/battle-report.component';
 
 export type WorldMode = 'village' | 'map' | 'battle' | 'alliance';
 
 @Component({
   selector: 'pr-world',
   standalone: true,
-  imports: [CommonModule, TranslateModule, MapElementComponent, SpinnerComponent, VillageComponent],
+  imports: [
+    CommonModule,
+    TranslateModule,
+    MapElementComponent,
+    SpinnerComponent,
+    VillageComponent,
+    BattleReportComponent,
+  ],
   templateUrl: './world.component.html',
   styleUrl: './world.component.scss',
   animations: [fadeAnimation],
 })
 export class WorldComponent {
   isLoading: boolean = true;
-  mode: WorldMode = 'map'; //todo:
+  mode: WorldMode = 'battle'; //todo:
 
   targetCoordinate: IMapCoordinate | null = null;
   targetMapId: number = 1;

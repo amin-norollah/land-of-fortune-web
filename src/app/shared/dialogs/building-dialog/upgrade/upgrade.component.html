@@ -128,7 +128,7 @@
           @if (dSrv.upgradeReq.coin.value) {
             <span class="resource-item">
               <img src="assets/icons/h-coin.png" />
-              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.coin.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.coin.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.coin.value, 0) }}
               </p>
             </span>
@@ -136,7 +136,7 @@
           @if (dSrv.upgradeReq.wood.value) {
             <span class="resource-item">
               <img src="assets/icons/h-wood.png" />
-              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.wood.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.wood.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.wood.value, 0) }}
               </p>
             </span>
@@ -144,7 +144,7 @@
           @if (dSrv.upgradeReq.stone.value) {
             <span class="resource-item">
               <img src="assets/icons/h-stone.png" />
-              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.stone.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.stone.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.stone.value, 0) }}
               </p>
             </span>
@@ -152,7 +152,7 @@
           @if (dSrv.upgradeReq.iron.value) {
             <span class="resource-item">
               <img src="assets/icons/h-iron.png" />
-              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.iron.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.iron.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.iron.value, 0) }}
               </p>
             </span>
@@ -160,7 +160,7 @@
           @if (dSrv.upgradeReq.food.value) {
             <span class="resource-item">
               <img src="assets/icons/h-food.png" />
-              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.food.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.food.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.food.value, 0) }}
               </p>
             </span>
@@ -168,10 +168,10 @@
           @if (dSrv.upgradeReq.people.value) {
             <span class="resource-item">
               <img [src]="this.dSrv.getPeopleImg('req').img" />
-              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.people.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }">
                 {{ generalService.formatProductionRate(dSrv.upgradeReq.people.value, 0) }}
               </p>
-              <p [ngClass]="{ 'error-message': !dSrv.upgradeReq.people.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }">
                 {{ this.dSrv.getPeopleImg('req').name }}
               </p>
             </span>

@@ -31,11 +31,12 @@ export interface IAttacks {
   mapId: number;
   coordinate: string;
   tileId: number;
+  members: string;
   srcVillageId: number;
   destVillageId?: number;
   srcUserConfigId: number;
   desUserConfigId: number;
-  villagePeopleAttack?: IAttackPeoplesWithPeople[];
+  attackPeople?: IAttackPeoplesWithPeople[];
 }
 
 export interface IAttackPeoplesWithPeople {
@@ -43,16 +44,19 @@ export interface IAttackPeoplesWithPeople {
   num: number;
   peopleId: number;
   villageAttackId: number;
+  createdAt: Date;
   people: IPeople;
 }
 
 export interface IBattleReports {
   id: number;
+  mode: 'src' | 'des';
   claim: boolean;
   report: string;
   mapId: number;
   coordinate: string;
   tileId: number;
+  members: string;
   srcUserConfigId: number;
   desUserConfigId: number;
 }

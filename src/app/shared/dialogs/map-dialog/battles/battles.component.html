@@ -146,22 +146,34 @@
                 <!-- statistics -->
                 <section class="attack-stats">
                   <h4 style="margin-bottom: 1rem">{{ 'page.map.dialogs.army.stat-title' | translate }}</h4>
-                  <span>
-                    <p>{{ 'page.map.dialogs.army.stat-defense' | translate }}</p>
-                    <p>{{ attackStats?.defense }}</p>
-                  </span>
-                  <span>
-                    <p>{{ 'page.map.dialogs.army.stat-chance' | translate }}</p>
-                    <p>{{ attackStats?.chance }}%</p>
-                  </span>
-                  <span>
-                    <p>{{ 'page.map.dialogs.army.stat-ambush' | translate }}</p>
-                    <p>{{ attackStats?.lossAmbush }}%</p>
-                  </span>
-                  <span>
-                    <p>{{ 'page.map.dialogs.army.stat-battle' | translate }}</p>
-                    <p>{{ attackStats?.defense }}%</p>
-                  </span>
+
+                  @if (attackStats) {
+                    <span>
+                      <p>{{ 'page.map.dialogs.army.stat-time' | translate }}</p>
+                      <p>{{ generalService.secondsToTimeFormat(attackStats.time) }}</p>
+                    </span>
+                    <span>
+                      <p>{{ 'page.map.dialogs.army.stat-defense' | translate }}</p>
+                      <p>{{ attackStats.defense }}</p>
+                    </span>
+                    <span>
+                      <p>{{ 'page.map.dialogs.army.stat-chance' | translate }}</p>
+                      <p>{{ attackStats.chance }}%</p>
+                    </span>
+                    <span>
+                      <p>{{ 'page.map.dialogs.army.stat-ambush' | translate }}</p>
+                      <p>{{ attackStats.lossAmbush }}%</p>
+                    </span>
+                    <span>
+                      <p>{{ 'page.map.dialogs.army.stat-battle' | translate }}</p>
+                      <p>{{ attackStats.lossBattle }}%</p>
+                    </span>
+
+                    <small class="info-message">{{ 'page.map.dialogs.army.stat-description' | translate }}</small>
+                  }
+                  @if (errorMessage !== '') {
+                    <p class="error-message">{{ errorMessage }}</p>
+                  }
                 </section>
                 <!-- back and next buttons -->
                 <div class="control">

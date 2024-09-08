@@ -74,11 +74,12 @@ export class BattlesComponent {
   } = { visible: false, available: 0, value: 0, selectedPeople: 'scout' };
 
   //step3
-  attackStats?: { defense: number; chance: number; lossAmbush: number; lossBattle: number };
+  errorMessage: string = '';
+  attackStats?: { defense: number; chance: number; lossAmbush: number; lossBattle: number; time: number };
 
   constructor(
     protected mapDialogService: MapDialogService,
-    private generalService: GeneralService,
+    protected generalService: GeneralService,
     private attackService: AttackService
   ) {}
 
@@ -91,7 +92,8 @@ export class BattlesComponent {
       const found = this.selectedVillage?.people.find((x) => x.peopleTypesId === type?.id);
 
       if (found) {
-        item.available = found.amount;
+        item.available = found.amount - found.block;
+        item.peopleId = found.id;
       } else {
         item.available = 0;
       }
@@ -135,6 +137,7 @@ export class BattlesComponent {
    *
    */
   calcStats() {
+    this.errorMessage = '';
     if (!this.tile || !this.mapId || !this.block) return;
 
     this.attackStats = this.mapDialogService.calcBattleStates(
@@ -143,14 +146,14 @@ export class BattlesComponent {
       {
         mapId: this.selectedVillage!.mapId,
         blockCo: this.generalService.convertStringToMapCoordinate(this.selectedVillage!.coordinate),
+        tileId: this.selectedVillage!.tileId,
       },
       {
         mapId: this.mapId,
         blockCo: this.block,
+        tileId: this.tile.id!,
       }
     );
-
-    console.log(this.attackStats);
   }
 
   /**
@@ -169,7 +172,11 @@ export class BattlesComponent {
       return;
 
     const payload: ICreateAttack = {
-      agents: [],
+      agents: this.army
+        .map((x) => {
+          return { num: x.selected, peopleId: x.peopleId || 0 };
+        })
+        .filter((x) => x.num > 0 && x.peopleId > 0),
       type: type,
       src: {
         villageId: this.selectedVillage.id,
@@ -190,8 +197,13 @@ export class BattlesComponent {
         userConfigId: this.tile.extra.conquer.userConfigId,
       },
     };
-    this.attackService.createAttack(payload).subscribe(() => {
-      this.close.emit();
+    this.attackService.createAttack(payload).subscribe((result: boolean) => {
+      if (result) {
+        this.close.emit();
+      } else {
+        //show error
+        this.errorMessage = 'This attack cannot be executed!';
+      }
     });
   }
 }

@@ -7,7 +7,6 @@ export interface ILoginToken {
 }
 
 export interface IUSerData {
-  name: string;
   username: string;
   coordinate: string;
 }
@@ -21,6 +20,7 @@ export interface IUserScores {
 export interface IUserConfig {
   id: number;
   prefix: UserPrefix;
+  name: string;
   image: string;
   level: number;
   lang: string;
@@ -33,12 +33,15 @@ export interface IUserConfig {
 export interface IDecodedToken {
   sub: string;
   username: string;
+  configId: number;
+  lang: string;
   iat: number;
   exp: number;
 }
 
 export interface IUpdateUserConfig {
   prefix: UserPrefix;
+  name: string;
   image: string;
   lang: string;
 }

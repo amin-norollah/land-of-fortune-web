@@ -5,6 +5,10 @@
         "title": "Avatar",
         "subtitle": "Select an avatar:"
       },
+      "name": {
+        "title": "Your Preferred Name",
+        "subtitle": "Please enter your name:"
+      },
       "prefix": {
         "title": "Prefix",
         "subtitle": "Select a prefix for your account or use the default:"
@@ -181,12 +185,45 @@
         },
         "army": {
           "title": "Choose the number of warriors to send to battle",
+
           "stat-title": "Your army is heading to battle...",
-          "stat-defense": "Estimated Defense",
-          "stat-chance": "Win Chance",
-          "stat-ambush": "Estimated Loss from Ambush",
-          "stat-battle": "Estimated Loss in Battle"
+          "stat-description": "These stats are estimates and may change.",
+          "stat-time": "Duration",
+          "stat-defense": "Defense",
+          "stat-chance": "Probability of Winning",
+          "stat-ambush": "Losses from Ambush",
+          "stat-battle": "Losses in Battle"
         }
+      }
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "Claim",
+          "failed": "Unblock Army"
+        },
+        "result": {
+          "title": "Result",
+          "captured": "Captured",
+          "destroyed": "Destroyed",
+          "raided": "Raided",
+          "failed": "Failed"
+        },
+        "accordion": {
+          "ongoing": "Details of the Army",
+          "attacker": "Attacker's Battle Report",
+          "defender": "Defender's Battle Report",
+          "scores": "Scores"
+        }
+      },
+      "tabs": {
+        "active": "Ongoing",
+        "history-src": "Attacks",
+        "history-des": "Defense"
+      },
+      "empties": {
+        "active": "There are no active attacks to or from your villages or territories.",
+        "history": "There are no battle histories involving your villages and territories."
       }
     }
   },

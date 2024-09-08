@@ -8,9 +8,17 @@ import { VillageService } from '../../services/village.service';
 import { ConfigService } from '../../services/config.service';
 import { IMapTileUpgradeBenefits, IPeopleType, IResourceType } from '../../models/config.model';
 import { MapNeighborsService } from '../../services/mapNeighbors.service';
-import { IMapCoordinate, IMapExtraData, IMapNeighborsBlocks, IMapTiles, MapConquerTypes } from '../../models/map.model';
+import {
+  IMapAddress,
+  IMapCoordinate,
+  IMapExtraData,
+  IMapNeighborsBlocks,
+  IMapTiles,
+  MapConquerTypes,
+} from '../../models/map.model';
 import { Observable, map } from 'rxjs';
 import { IArmySelected } from '../../models/people.model';
+import { GeneralService } from '../../services/general.service';
 
 @Injectable({
   providedIn: 'root',
@@ -27,6 +35,7 @@ export class MapDialogService {
   mapBenefits: IMapTileUpgradeBenefits[] = [];
 
   constructor(
+    private generalService: GeneralService,
     private configService: ConfigService,
     private mapNeighborsService: MapNeighborsService,
     private resourceService: ResourceService,
@@ -134,10 +143,12 @@ export class MapDialogService {
     srcAddress: {
       mapId: number;
       blockCo: IMapCoordinate;
+      tileId: number;
     },
     desAddress: {
       mapId: number;
       blockCo: IMapCoordinate;
+      tileId: number;
     }
   ) {
     const villageLevel = tile.extra?.village?.level || -1;
@@ -159,9 +170,12 @@ export class MapDialogService {
     const lossAmbush = this.calcLossByAmbush(defenseStrength, srcAddress, desAddress);
 
     //calculate battle
-    const lossBattle = chance < 50 ? 100 - chance : 0;
+    const lossBattle = chance < 75 ? (100 - chance) / 2 : 0;
 
-    return { defense, chance, lossAmbush, lossBattle };
+    //calculate time
+    const time = this.calcTimePass(srcAddress, desAddress);
+
+    return { defense, chance, lossAmbush, lossBattle, time };
   }
 
   /**
@@ -172,10 +186,12 @@ export class MapDialogService {
     srcAddress: {
       mapId: number;
       blockCo: IMapCoordinate;
+      tileId: number;
     },
     desAddress: {
       mapId: number;
       blockCo: IMapCoordinate;
+      tileId: number;
     }
   ) {
     const distance = this.calcDistanceFactor(srcAddress, desAddress);
@@ -197,10 +213,12 @@ export class MapDialogService {
     srcAddress: {
       mapId: number;
       blockCo: IMapCoordinate;
+      tileId: number;
     },
     desAddress: {
       mapId: number;
       blockCo: IMapCoordinate;
+      tileId: number;
     }
   ) {
     if (srcAddress.mapId !== desAddress.mapId) {
@@ -212,5 +230,72 @@ export class MapDialogService {
     const diffMax = Math.max(diffX, diffY);
 
     return diffMax > 1 ? 0 : diffMax;
+  }
+
+  /**
+   *
+   */
+  readonly tileTimePass = 5 * 60;
+  calcTimePass(
+    src: {
+      mapId: number;
+      blockCo: IMapCoordinate;
+      tileId: number;
+    },
+    des: {
+      mapId: number;
+      blockCo: IMapCoordinate;
+      tileId: number;
+    }
+  ) {
+    let time = 0;
+    //when user attack another continent
+    if (src.mapId !== des.mapId) {
+      time = 24 * 3600;
+    }
+
+    //calculate time to pass each block
+    const srcBlockCoordinate = src.blockCo;
+    const desBlockCoordinate = des.blockCo;
+    const xDiff = Math.abs(srcBlockCoordinate.x - desBlockCoordinate.x);
+    const yDiff = Math.abs(srcBlockCoordinate.y - desBlockCoordinate.y);
+    if (xDiff > 1) time += xDiff * 6 * this.tileTimePass;
+    if (yDiff > 1) time += yDiff * 6 * this.tileTimePass;
+
+    //calculate time to pass each internal tiles
+    const srcTileCoordinate = this.getPositionFromIndex(src.tileId);
+    const desTileCoordinate = this.getPositionFromIndex(des.tileId);
+    if (xDiff > 0) {
+      const isMovingRight = srcBlockCoordinate.x - desBlockCoordinate.x > 0;
+      const newDiff = isMovingRight
+        ? srcTileCoordinate.x + (6 - desTileCoordinate.x)
+        : 6 - srcTileCoordinate.x + desTileCoordinate.x;
+      time += newDiff * this.tileTimePass;
+    } else {
+      time += Math.abs(srcTileCoordinate.x - desTileCoordinate.x) * this.tileTimePass;
+    }
+    if (yDiff > 0) {
+      const isMovingTop = srcBlockCoordinate.y - desBlockCoordinate.y > 0;
+      const newDiff = isMovingTop
+        ? srcTileCoordinate.y + (6 - desTileCoordinate.y)
+        : 6 - srcTileCoordinate.y + desTileCoordinate.y;
+      time += newDiff * this.tileTimePass;
+    } else {
+      time += Math.abs(srcTileCoordinate.y - desTileCoordinate.y) * this.tileTimePass;
+    }
+
+    return time;
+  }
+
+  /**
+   * Calculates the {x, y} position of an element in a 6x6 array.
+   * @param index The index of the element in the 1D array representation.
+   * @returns An object with the {x, y} position of the element.
+   */
+  getPositionFromIndex(index: number): IMapCoordinate {
+    const x = index % 6;
+    const y = Math.floor(index / 6);
+
+    return { x, y } as IMapCoordinate;
   }
 }

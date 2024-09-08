@@ -156,14 +156,15 @@ export class MapBlockCanvasComponent {
     }
 
     //adding conquer path
-    if (item.extra && item.extra?.conquer) {
+    if (item.extra && item.extra.conquer) {
       this.canvasService.drawConquerPolygon(this.context, {
         x: x + 4,
         y: y + 13,
         width: this.tileSize.width - 8,
         height: this.tileSize.height - 19,
         color: item.extra?.conquer.color + '90', //adding 70 for opacity
-        isGradient: this.tilesNeedGradient.includes(item.code.substring(0, 2)),
+        isGradient:
+          this.tilesNeedGradient.includes(item.code.substring(0, 2)) || item.extra.conquer.type.startsWith('outpost'),
       });
     }
 

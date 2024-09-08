@@ -8,7 +8,7 @@
         <h4>{{ 'people-types.' + peopleType?.name | translate }}</h4>
       </p-divider>
       <div class="item-info-general">
-        <p>{{ person.amount }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
+        <p>{{ person.amount - person.block }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
         <p>{{ person.block }} ~ {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
       </div>
     </div>

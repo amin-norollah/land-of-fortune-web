@@ -3,12 +3,12 @@
     <img src="assets/imgs/logo.png" />
   </div>
 
-  @if(errorMessage ===''){
-  <pr-spinner></pr-spinner>
-  }@else{
-  <div class="pr-login-error">
-    <h3>{{ errorMessage }}</h3>
-  </div>
+  @if (errorMessage === '') {
+    <pr-spinner></pr-spinner>
+  } @else {
+    <div class="pr-login-error">
+      <h3>{{ errorMessage }}</h3>
+    </div>
   }
   <div class="pr-login-social">
     <img src="assets/imgs/social-media.png" />
@@ -17,6 +17,7 @@
 
   <pr-signup-dialog
     [(visible)]="signup.visible"
+    [initialName]="signup.initialName"
     (userConfigChange)="onSetUserConfig($event)"
     height="35rem"
   ></pr-signup-dialog>

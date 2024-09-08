@@ -98,6 +98,20 @@
     border-image: url('/assets/other/img-border.png') 40 / 40px round;
   }
 
+  ::ng-deep input {
+    text-align: center;
+    font-size: $font-size-base;
+    background-color: #f4d5af;
+    border-image: url('/assets/other/img-border.png') 40 / 40px round;
+    height: 33px;
+    color: $text-color-3;
+
+    &:focus-visible {
+      outline: none;
+      background-color: #ffdeb6;
+    }
+  }
+
   ::ng-deep .p-divider {
     width: 300px;
   }
@@ -112,24 +126,24 @@
     }
   }
 
-  //tab view
-  .p-tabview .p-tabview-nav {
-    background: transparent;
+  // //tab view
+  // .p-tabview .p-tabview-nav {
+  //   background: transparent;
 
-    & li .p-tabview-nav-link {
-      background: transparent;
-      padding: 0.25rem 0.75rem;
-      color: $text-color-3;
-      font-size: 0.8 * $font-size-base;
-      font-weight: bold;
-    }
-  }
-  ::ng-deep .p-tabview .p-tabview-panels {
-    background: transparent !important;
-    padding: 0.25rem 0;
-    width: 100%;
-    height: 100%;
-  }
+  //   & li .p-tabview-nav-link {
+  //     background: transparent;
+  //     padding: 0.25rem 0.75rem;
+  //     color: $text-color-3;
+  //     font-size: 0.8 * $font-size-base;
+  //     font-weight: bold;
+  //   }
+  // }
+  // ::ng-deep .p-tabview .p-tabview-panels {
+  //   background: transparent !important;
+  //   padding: 0.25rem 0;
+  //   width: 100%;
+  //   height: 100%;
+  // }
 
   ::ng-deep .p-divider.p-divider-horizontal {
     margin: 0.25rem 0;
@@ -186,4 +200,23 @@
 
 ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item {
   padding: 0;
+}
+
+//tab view global
+::ng-deep .p-tabview .p-tabview-nav {
+  background: transparent;
+
+  & li .p-tabview-nav-link {
+    background: transparent;
+    padding: 0.25rem 0.75rem;
+    color: $text-color-3;
+    font-size: 0.8 * $font-size-base;
+    font-weight: bold;
+  }
+}
+::ng-deep .p-tabview .p-tabview-panels {
+  background: transparent !important;
+  padding: 0.25rem 0;
+  width: 100%;
+  height: 100%;
 }

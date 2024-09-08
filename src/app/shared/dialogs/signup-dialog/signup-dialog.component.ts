@@ -38,11 +38,15 @@ export class SignupDialogComponent {
     this.visibleChange.emit(value);
   }
 
+  @Input() initialName: string = '';
   @Input() height: string = '85%';
   @Input() buttonLoading: boolean = false;
   @Input() closable: boolean = false;
   @Output() visibleChange = new EventEmitter<boolean>();
   @Output() userConfigChange = new EventEmitter<IUpdateUserConfig>();
+
+  //name
+  name: string = '';
 
   //prefixes
   userPrefix: UserPrefix[] = ['king', 'queen', 'monarch', 'overlord'];
@@ -171,6 +175,21 @@ export class SignupDialogComponent {
 
   constructor(private tranService: TranslateService) {}
 
+  onShow() {
+    this.name = this.initialName;
+  }
+
+  preventSpecialCharacters(event: KeyboardEvent) {
+    const regex = /^[A-Za-z0-9 ._-]+$/; // Regex to match forbidden characters
+    const key = event.key;
+
+    // Prevent the input if the key matches the regex
+    if (!regex.test(key)) {
+      event.preventDefault();
+    }
+    console.log(regex.test(key));
+  }
+
   selectAvatar(avatar: { id: number; img: string }) {
     this.selectedAvatar = avatar.id;
   }
@@ -183,6 +202,7 @@ export class SignupDialogComponent {
     const image = this.avatars.find((x) => x.id === this.selectedAvatar)?.code || this.avatars[0].code;
     this.userConfigChange.emit({
       prefix: this.selectedPrefix,
+      name: this.name,
       image: image,
       lang: this.selectedLanguage,
     });

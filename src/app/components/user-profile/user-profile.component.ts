@@ -1,6 +1,6 @@
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { Component, effect } from '@angular/core';
-import { IUserConfigResponse, UserService } from '../../shared/services/user.service';
+import { UserService } from '../../shared/services/user.service';
 import { StorageMap } from '@ngx-pwa/local-storage';
 import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
 import { IUSerData, IUserConfig, IUserScores } from '../../shared/models/user.model';
@@ -20,7 +20,10 @@ export class UserProfileComponent {
   scoresSignal?: IUserScores;
   configSignal?: IUserConfig;
 
-  constructor(private userService: UserService, private storage: StorageMap) {
+  constructor(
+    private userService: UserService,
+    private storage: StorageMap
+  ) {
     //signals
     effect(() => {
       this.userSignal = this.userService.userSignal();

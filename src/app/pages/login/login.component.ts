@@ -6,7 +6,7 @@ import { SignupDialogComponent } from '../../shared/dialogs/signup-dialog/signup
 import { IUpdateUserConfig } from '../../shared/models/user.model';
 import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
-import { Observable, forkJoin, switchMap, tap, timer } from 'rxjs';
+import { Observable, catchError, forkJoin, of, switchMap, tap, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { JwtService } from '../../shared/services/jwt.service';
@@ -22,8 +22,10 @@ import { JwtService } from '../../shared/services/jwt.service';
 export class LoginComponent {
   signup: {
     visible: boolean;
+    initialName: string;
   } = {
     visible: false,
+    initialName: '',
   };
 
   errorMessage = '';
@@ -77,8 +79,12 @@ export class LoginComponent {
       next: (type: string) => {
         switch (type) {
           case 'new':
-            //show user data and get confirmD
+            //show user data and get confirmed
             this.signup.visible = true;
+            this.signup.initialName = telObj.user ? `${telObj.user.first_name} ${telObj.user.last_name}` : '';
+            if (this.signup.initialName === '') {
+              this.signup.initialName = telObj.user?.username || '';
+            }
             break;
           case 'exist':
             this.getAllRequiredData();
@@ -110,15 +116,32 @@ export class LoginComponent {
   }
 
   private getAllRequiredData() {
-    forkJoin([
-      this.configService.getConfigs(),
-      this.userService.getUserConfig(),
-      this.resourceService.getResources(),
-      this.resourceService.getCoins(),
-      timer(3500),
-    ]).subscribe(() => {
-      console.log('ssss');
-      this.router.navigate(['main/overview']);
+    this.userService.getUserConfig().subscribe({
+      next: () => {
+        forkJoin([
+          this.configService.getConfigs(),
+          this.resourceService.getResources(),
+          this.resourceService.getCoins(),
+          timer(3500),
+        ]).subscribe({
+          next: () => {
+            this.router.navigate(['main/overview']);
+          },
+          error: () => {
+            this.errorMessage = 'System maintenance underway. Sorry for the inconvenience.';
+          },
+        });
+      },
+      error: (error) => {
+        //user has no config
+        if (error.status === 400) {
+          this.signup.visible = true;
+        }
+        //other bugs
+        else {
+          this.errorMessage = 'System maintenance underway. Sorry for the inconvenience.';
+        }
+      },
     });
   }
 }
