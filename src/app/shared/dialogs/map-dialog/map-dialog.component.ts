@@ -66,7 +66,7 @@ export class MapDialogComponent {
     if (this.tile?.extra?.conquer && !this.tile.extra.village) {
       const rivalLand = this.tile?.extra?.conquer.userConfigId !== this.userConfig?.id;
       switch (this.tile?.extra?.conquer.type as MapConquerTypes) {
-        //when it is your territory but you are not using it well
+        //when it is user's territory but not developed
         case 'none':
           const tileType = this.getTileType(this.tile.code);
           switch (tileType) {
@@ -107,7 +107,7 @@ export class MapDialogComponent {
       }
 
       //add dialog mode
-      this.mode = 'territory';
+      this.mode = rivalLand ? 'battle' : 'territory';
     }
     //assign image if it is not conquered (attach and village modes)
     else {

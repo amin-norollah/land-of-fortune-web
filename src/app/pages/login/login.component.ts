@@ -45,7 +45,7 @@ export class LoginComponent {
 
     let telObj;
     if (isDevMode()) {
-      telObj = false
+      telObj = true
         ? {
             query_id: 'AAF48K1OAgAAAHjwrU5Agk4X',
             user: {

@@ -85,53 +85,60 @@
   <!--*****************************************-->
   <!-- history properties -->
   @if (mode === 'history') {
-    <p-accordion class="properties">
+    <p-accordion class="properties" (activeIndexChange)="activeIndexChange($event)">
       <!-- attacker -->
       <p-accordionTab [header]="'page.battle-report.items.accordion.attacker' | translate">
         <div class="properties-history-items">
           <!-- loots -->
           <div class="properties-history-item">
             <h5>Loots</h5>
-            @for (item of getLootsReport(); track $index) {
+            @if (this.battleReportDetails?.attacker?.coins||0 >0) {
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-coin.png'" />
+                <small>+{{ this.battleReportDetails?.attacker?.coins }}</small>
+              </span>
+            }
+           
+            @let loots = getLootsReport();
+            @for (item of loots; track $index) {
               <span class="resource-item">
                 <img [src]="'assets/icons/h-' + item.name + '.png'" />
                 <small>+{{ item.num }}</small>
               </span>
+            }
+            @if(loots.length===0){
+              <small style="color:#555">Empty</small>
             }
           </div>
 
           <!-- captives -->
           <div class="properties-history-item">
             <h5>Captives</h5>
+            @let captives = getCaptivesReport();
+            @for (item of captives; track $index) {
             <span class="resource-item">
-              <img [src]="'assets/icons/h-coin.png'" />
-              <small>+{{ 0 }}</small>
+              <img [src]="'assets/icons/p-' + item.name + '.png'" />
+              <small>+{{ item.num }}</small>
             </span>
-            <span class="resource-item">
-              <img [src]="'assets/icons/h-coin.png'" />
-              <small>+{{ 0 }}</small>
-            </span>
-            <span class="resource-item">
-              <img [src]="'assets/icons/h-coin.png'" />
-              <small>+{{ 0 }}</small>
-            </span>
+            }         
+            @if(captives.length===0){
+              <small style="color:#555">Empty</small>
+            }
           </div>
 
           <!-- dead -->
           <div class="properties-history-item">
             <h5>Dead</h5>
+            @let dead = getDeadReport();
+            @for (item of dead; track $index) {
             <span class="resource-item">
-              <img [src]="'assets/icons/h-coin.png'" />
-              <small>+{{ 0 }}</small>
+              <img [src]="'assets/icons/p-' + item.name + '.png'" />
+              <small>+{{ item.num }}</small>
             </span>
-            <span class="resource-item">
-              <img [src]="'assets/icons/h-coin.png'" />
-              <small>+{{ 0 }}</small>
-            </span>
-            <span class="resource-item">
-              <img [src]="'assets/icons/h-coin.png'" />
-              <small>+{{ 0 }}</small>
-            </span>
+            }         
+            @if(dead.length===0){
+              <small style="color:#555">Empty</small>
+            }
           </div>
         </div>
       </p-accordionTab>
@@ -142,36 +149,32 @@
           <div class="properties-history-items">
             <!-- captives -->
             <div class="properties-history-item">
-              <h5>Prisoners</h5>
+              <h5>Captives</h5>
+              @let prisoners = getDefenderPrisonersReport();
+              @for (item of prisoners; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/h-coin.png'" />
-                <small>+{{ 0 }}</small>
+                <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                <small>+{{ item.num }}</small>
               </span>
-              <span class="resource-item">
-                <img [src]="'assets/icons/h-coin.png'" />
-                <small>+{{ 0 }}</small>
-              </span>
-              <span class="resource-item">
-                <img [src]="'assets/icons/h-coin.png'" />
-                <small>+{{ 0 }}</small>
-              </span>
+              }         
+              @if(prisoners.length===0){
+                <small style="color:#555">Empty</small>
+              }
             </div>
-
+  
             <!-- dead -->
             <div class="properties-history-item">
               <h5>Dead</h5>
+              @let dead2 = getDefenderDeadReport();
+              @for (item of dead2; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/h-coin.png'" />
-                <small>+{{ 0 }}</small>
+                <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                <small>+{{ item.num }}</small>
               </span>
-              <span class="resource-item">
-                <img [src]="'assets/icons/h-coin.png'" />
-                <small>+{{ 0 }}</small>
-              </span>
-              <span class="resource-item">
-                <img [src]="'assets/icons/h-coin.png'" />
-                <small>+{{ 0 }}</small>
-              </span>
+              }         
+              @if(dead2.length===0){
+                <small style="color:#555">Empty</small>
+              }
             </div>
           </div>
         </div>

@@ -22,6 +22,7 @@
           mode="history"
           [history]="item"
           [peopleTypes]="peopleTypes"
+          [resourceTypes]="resourceTypes"
           (refresh)="refreshData()"
           (claim)="claim($event)"
         />
@@ -39,7 +40,13 @@
     <!-- defense battle reports -->
     <p-tabPanel [header]="'page.battle-report.tabs.history-des' | translate">
       @for (item of desHistoryReports; track $index) {
-        <pr-battle-report-item mode="history" [history]="item" [peopleTypes]="peopleTypes" (refresh)="refreshData()" />
+        <pr-battle-report-item
+          mode="history"
+          [history]="item"
+          [peopleTypes]="peopleTypes"
+          [resourceTypes]="resourceTypes"
+          (refresh)="refreshData()"
+        />
       }
       <!-- empty message -->
       @if (desHistoryReports.length === 0) {

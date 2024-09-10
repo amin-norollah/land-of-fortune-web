@@ -7,7 +7,7 @@ import { TabViewModule } from 'primeng/tabview';
 import { BattleReportItemComponent } from './battle-report-item/battle-report-item.component';
 import { AttackType, IAttacks, IBattleReports } from '../../shared/models/attack.model';
 import { ConfigService } from '../../shared/services/config.service';
-import { IPeopleType } from '../../shared/models/config.model';
+import { IPeopleType, IResourceType } from '../../shared/models/config.model';
 import { AttackService } from '../../shared/services/attack.service';
 
 @Component({
@@ -53,6 +53,7 @@ export class BattleReportComponent {
 
   //signals
   peopleTypes: IPeopleType[] = [];
+  resourceTypes: IResourceType[] = [];
   attacks: IAttacks[] = [];
   srcHistoryReports: IBattleReports[] = [];
   desHistoryReports: IBattleReports[] = [];
@@ -63,6 +64,7 @@ export class BattleReportComponent {
   ) {
     effect(() => {
       this.peopleTypes = this.configService.peopleTypesSignal() || [];
+      this.resourceTypes = this.configService.resourceTypesSignal() || [];
 
       this.attacks = this.attackService.attackSignal() || [];
       this.srcHistoryReports = this.attackService.historyReportSignal().filter((x) => x.mode === 'src') || [];

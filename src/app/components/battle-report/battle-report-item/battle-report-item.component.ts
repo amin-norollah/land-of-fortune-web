@@ -123,8 +123,17 @@ export class BattleReportItemComponent {
   /**
    *
    */
+  activeIndex?: number | number[] = -1;
+  activeIndexChange(index: number | number[]) {
+    this.activeIndex = index;
+  }
+
+  /**
+   *
+   */
   getLootsReport() {
-    if (this.mode === 'ongoing') return [];
+    //this.activeIndex for prevent rerendering
+    if (this.mode === 'ongoing' || this.activeIndex !== 0) return [];
 
     const loots: {
       name: string;
@@ -140,8 +149,81 @@ export class BattleReportItemComponent {
   /**
    *
    */
+  getCaptivesReport() {
+    //this.activeIndex for prevent rerendering
+    if (this.mode === 'ongoing' || this.activeIndex !== 0) return [];
+
+    const captives: {
+      name: string;
+      num: number;
+    }[] = [];
+    for (const item of this.battleReportDetails?.attacker.captives || []) {
+      const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
+      captives.push({ name: peopleType?.name || '', num: item.num });
+    }
+    return captives;
+  }
+
+  /**
+   *
+   */
+  getDeadReport() {
+    //this.activeIndex for prevent rerendering
+    if (this.mode === 'ongoing' || this.activeIndex !== 0) return [];
+
+    const dead: {
+      name: string;
+      num: number;
+    }[] = [];
+    for (const item of this.battleReportDetails?.attacker.dead || []) {
+      const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
+      dead.push({ name: peopleType?.name || '', num: item.num });
+    }
+    return dead;
+  }
+
+  /**
+   *
+   */
+  getDefenderPrisonersReport() {
+    //this.activeIndex for prevent rerendering
+    if (this.mode === 'ongoing' || this.activeIndex !== 1) return [];
+
+    const captives: {
+      name: string;
+      num: number;
+    }[] = [];
+    for (const item of this.battleReportDetails?.defender?.captives || []) {
+      const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
+      captives.push({ name: peopleType?.name || '', num: item.num });
+    }
+    return captives;
+  }
+
+  /**
+   *
+   */
+  getDefenderDeadReport() {
+    //this.activeIndex for prevent rerendering
+    if (this.mode === 'ongoing' || this.activeIndex !== 1) return [];
+
+    const dead: {
+      name: string;
+      num: number;
+    }[] = [];
+    for (const item of this.battleReportDetails?.defender?.dead || []) {
+      const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
+      dead.push({ name: peopleType?.name || '', num: item.num });
+    }
+    return dead;
+  }
+
+  /**
+   *
+   */
   getScoreReport() {
-    if (this.mode === 'ongoing') return '';
+    //this.activeIndex for prevent rerendering
+    if (this.mode === 'ongoing' || this.activeIndex !== 2) return '';
 
     const scoreKey = this._history?.mode === 'src' ? 'attack' : 'defense';
     const score = this.battleReportDetails?.scores[scoreKey] || 0;
