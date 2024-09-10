@@ -60,6 +60,9 @@
     </div>
   </div>
 
+  <!--*****************************************-->
+  <!--*****************************************-->
+  <!--*****************************************-->
   <!-- ongoing attack properties -->
   <!-- if report for destination, do not load  -->
   @if (mode === 'ongoing' && attack?.attackPeople) {
@@ -77,22 +80,108 @@
     </p-accordion>
   }
 
+  <!--*****************************************-->
+  <!--*****************************************-->
+  <!--*****************************************-->
   <!-- history properties -->
   @if (mode === 'history') {
     <p-accordion class="properties">
       <!-- attacker -->
       <p-accordionTab [header]="'page.battle-report.items.accordion.attacker' | translate">
-        <div class="properties-items"></div>
+        <div class="properties-history-items">
+          <!-- loots -->
+          <div class="properties-history-item">
+            <h5>Loots</h5>
+            @for (item of getLootsReport(); track $index) {
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-' + item.name + '.png'" />
+                <small>+{{ item.num }}</small>
+              </span>
+            }
+          </div>
+
+          <!-- captives -->
+          <div class="properties-history-item">
+            <h5>Captives</h5>
+            <span class="resource-item">
+              <img [src]="'assets/icons/h-coin.png'" />
+              <small>+{{ 0 }}</small>
+            </span>
+            <span class="resource-item">
+              <img [src]="'assets/icons/h-coin.png'" />
+              <small>+{{ 0 }}</small>
+            </span>
+            <span class="resource-item">
+              <img [src]="'assets/icons/h-coin.png'" />
+              <small>+{{ 0 }}</small>
+            </span>
+          </div>
+
+          <!-- dead -->
+          <div class="properties-history-item">
+            <h5>Dead</h5>
+            <span class="resource-item">
+              <img [src]="'assets/icons/h-coin.png'" />
+              <small>+{{ 0 }}</small>
+            </span>
+            <span class="resource-item">
+              <img [src]="'assets/icons/h-coin.png'" />
+              <small>+{{ 0 }}</small>
+            </span>
+            <span class="resource-item">
+              <img [src]="'assets/icons/h-coin.png'" />
+              <small>+{{ 0 }}</small>
+            </span>
+          </div>
+        </div>
       </p-accordionTab>
 
       <!-- defender -->
       <p-accordionTab [header]="'page.battle-report.items.accordion.defender' | translate">
-        <div class="properties-items"></div>
+        <div class="properties-items">
+          <div class="properties-history-items">
+            <!-- captives -->
+            <div class="properties-history-item">
+              <h5>Prisoners</h5>
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-coin.png'" />
+                <small>+{{ 0 }}</small>
+              </span>
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-coin.png'" />
+                <small>+{{ 0 }}</small>
+              </span>
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-coin.png'" />
+                <small>+{{ 0 }}</small>
+              </span>
+            </div>
+
+            <!-- dead -->
+            <div class="properties-history-item">
+              <h5>Dead</h5>
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-coin.png'" />
+                <small>+{{ 0 }}</small>
+              </span>
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-coin.png'" />
+                <small>+{{ 0 }}</small>
+              </span>
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-coin.png'" />
+                <small>+{{ 0 }}</small>
+              </span>
+            </div>
+          </div>
+        </div>
       </p-accordionTab>
 
       <!-- scores -->
       <p-accordionTab [header]="'page.battle-report.items.accordion.scores' | translate">
-        <div class="properties-items"></div>
+        <div class="properties-items">
+          <small>{{ getScoreReport() }}</small>
+        </div>
       </p-accordionTab>
     </p-accordion>
   }

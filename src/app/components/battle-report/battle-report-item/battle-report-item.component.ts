@@ -2,8 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AttackType, IAttacks, IBattleReports } from '../../../shared/models/attack.model';
 import { AccordionModule } from 'primeng/accordion';
 import { GeneralService } from '../../../shared/services/general.service';
-import { IPeopleType } from '../../../shared/models/config.model';
-import { AttackService } from '../../../shared/services/attack.service';
+import { IPeopleType, IResourceType } from '../../../shared/models/config.model';
 import { IBattleReportDetails } from '../../../shared/models/battleReport.model';
 import { GreenButtonComponent } from '../../../shared/components/green-button/green-button.component';
 import { RedButtonComponent } from '../../../shared/components/red-button/red-button.component';
@@ -22,6 +21,7 @@ export class BattleReportItemComponent {
 
   @Input() mode: 'ongoing' | 'history' = 'ongoing';
   @Input() peopleTypes: IPeopleType[] = [];
+  @Input() resourceTypes: IResourceType[] = [];
 
   private _history?: IBattleReports;
   @Input() set history(value: IBattleReports) {
@@ -79,15 +79,17 @@ export class BattleReportItemComponent {
   timer: number = 0;
   subscription: any;
 
-  constructor(
-    protected generalService: GeneralService,
-    private attackService: AttackService
-  ) {}
+  //reports
+
+  constructor(protected generalService: GeneralService) {}
 
   ngOnDestroy(): void {
     if (this.subscription) clearTimeout(this.subscription);
   }
 
+  /**
+   *
+   */
   reduceTimer() {
     if (this.timer > 0) {
       this.timer--;
@@ -100,15 +102,52 @@ export class BattleReportItemComponent {
     }
   }
 
+  /**
+   *
+   */
   getPeopleName(peopleTypeId: number): string {
     return this.peopleTypes.find((x) => x.id === peopleTypeId)?.name || 'worker';
   }
 
+  /**
+   *
+   */
   onClaim() {
     if (this._history && this.battleReportDetails)
       this.claim.emit({
         reportId: this._history.id,
         attackType: this.battleReportDetails.type as AttackType,
       });
+  }
+
+  /**
+   *
+   */
+  getLootsReport() {
+    if (this.mode === 'ongoing') return [];
+
+    const loots: {
+      name: string;
+      num: number;
+    }[] = [];
+    for (const item of this.battleReportDetails?.attacker.loots || []) {
+      const resourceType = this.resourceTypes.find((x) => x.id === item.resourceTypesId);
+      loots.push({ name: resourceType?.name || '', num: item.amount });
+    }
+    return loots;
+  }
+
+  /**
+   *
+   */
+  getScoreReport() {
+    if (this.mode === 'ongoing') return '';
+
+    const scoreKey = this._history?.mode === 'src' ? 'attack' : 'defense';
+    const score = this.battleReportDetails?.scores[scoreKey] || 0;
+
+    return score >= 0
+      ? `Your ${scoreKey} score increases by ${score.toFixed(2)}`
+      : `Your ${scoreKey} score decreases by ${score.toFixed(2)}`;
   }
 }
