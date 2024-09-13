@@ -10,6 +10,8 @@ import { InfoButtonComponent } from '../../../shared/components/info-button/info
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FriendsService } from '../../../shared/services/friends.service';
 import { GeneralService } from '../../../shared/services/general.service';
+import { UserService } from '../../../shared/services/user.service';
+import { DialogButtonComponent } from '../../../shared/components/dialog-button/dialog-button.component';
 
 @Component({
   selector: 'pr-friends',
@@ -23,13 +25,14 @@ import { GeneralService } from '../../../shared/services/general.service';
     InputTextModule,
     MessagesModule,
     DecimalPipe,
+    DialogButtonComponent,
   ],
   templateUrl: './friends.component.html',
   styleUrl: './friends.component.scss',
   animations: [fadeAnimation],
 })
 export class FriendsComponent {
-  invitationLink: string = 'https://t.me/psycho_realm?referral=ab359d91c51003bf';
+  invitationLink: string = '';
   showInvitationMsg: boolean = false;
 
   friends: IFriends[] = [];
@@ -38,11 +41,18 @@ export class FriendsComponent {
   constructor(
     protected generalService: GeneralService,
     private translateService: TranslateService,
-    private friendsService: FriendsService
+    private friendsService: FriendsService,
+    private userService: UserService
   ) {
     effect(() => {
       this.friends = this.friendsService.friendsSignal();
       this.rewards = this.friends.reduce((total, x) => total + x.rate, 0);
+
+      //create referral code
+      const userConfigId = this.userService.configSignal()?.id;
+      if (userConfigId) {
+        this.invitationLink = 'https://t.me/land_of_fortune_bot/land_of_fortune?ref=a315' + userConfigId;
+      }
     });
   }
 
@@ -60,8 +70,28 @@ export class FriendsComponent {
       });
   }
 
-  onShared() {}
-  onInvite() {}
+  onShared() {
+    if (navigator.share) {
+      navigator
+        .share({
+          title: 'Land of Fortune',
+          text: 'Join the Land of Fortune community today and start building your virtual empire!',
+          url: this.invitationLink,
+        })
+        .then(() => console.log('Successful share'))
+        .catch((error) => console.error('Error sharing:', error));
+    } else {
+      alert('Sharing not supported in your browser');
+    }
+  }
+
+  onInvite() {
+    const url = encodeURIComponent(this.invitationLink);
+    const text = encodeURIComponent('Join the Land of Fortune community today and start building your virtual empire!');
+    const telegramUrl = `https://t.me/share/url?url=${url}&text=${text}`;
+
+    window.open(telegramUrl, '_blank');
+  }
 
   getFriendsInvitationMessage(): string {
     if (this.friends.length > 0) {

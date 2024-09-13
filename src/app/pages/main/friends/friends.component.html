@@ -2,7 +2,7 @@
   <!-- total reward -->
   <h3>{{ 'page.friends.total' | translate }}</h3>
   <div class="pr-card pr-friends--rewards">
-    <h2>+{{ generalService.formatProductionRate(rewards) }}</h2>
+    <h2>{{ rewards > 0 ? '+' + generalService.formatProductionRate(rewards) : '0' }}</h2>
     <h2>{{ 'general.coin' | translate }}</h2>
     <h3 style="margin-top: 5px">{{ 'general.per-hour' | translate }}</h3>
   </div>
@@ -14,8 +14,8 @@
     <h4>{{ 'page.friends.invitation' | translate }}</h4>
     <div class="pr-friends--invite-link">
       <input type="text" pInputText [ngModel]="invitationLink" (click)="copyInviteLink()" />
-      <p-button label="{{ 'page.friends.invite' | translate }}" (onClick)="onInvite()" />
-      <p-button icon="pi pi-share-alt" (onClick)="onShared()" />
+      <img src="assets/icons/telegram.svg" width="26px" (click)="onInvite()" />
+      <img src="assets/icons/share.svg" width="26px" (click)="onShared()" />
 
       @if (showInvitationMsg) {
         <p id="msg-copied">{{ 'page.friends.copied' | translate }}</p>
