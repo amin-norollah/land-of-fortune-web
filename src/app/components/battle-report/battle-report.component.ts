@@ -9,6 +9,8 @@ import { AttackType, IAttacks, IBattleReports } from '../../shared/models/attack
 import { ConfigService } from '../../shared/services/config.service';
 import { IPeopleType, IResourceType } from '../../shared/models/config.model';
 import { AttackService } from '../../shared/services/attack.service';
+import { UserService } from '../../shared/services/user.service';
+import { IUserConfig } from '../../shared/models/user.model';
 
 @Component({
   selector: 'pr-battle-report',
@@ -52,6 +54,7 @@ export class BattleReportComponent {
   // };
 
   //signals
+  userConfig?: IUserConfig;
   peopleTypes: IPeopleType[] = [];
   resourceTypes: IResourceType[] = [];
   attacks: IAttacks[] = [];
@@ -60,17 +63,21 @@ export class BattleReportComponent {
 
   constructor(
     private configService: ConfigService,
-    private attackService: AttackService
+    private attackService: AttackService,
+    private userService: UserService
   ) {
     effect(() => {
       this.peopleTypes = this.configService.peopleTypesSignal() || [];
       this.resourceTypes = this.configService.resourceTypesSignal() || [];
 
-      this.attacks = this.attackService.attackSignal() || [];
+      this.attacks =
+        this.attackService
+          .attackSignal()
+          .sort((a, b) => new Date(a.finishedAt).getTime() - new Date(b.finishedAt).getTime()) || [];
       this.srcHistoryReports = this.attackService.historyReportSignal().filter((x) => x.mode === 'src') || [];
       this.desHistoryReports = this.attackService.historyReportSignal().filter((x) => x.mode === 'des') || [];
 
-      console.log('ds', this.attacks);
+      this.userConfig = this.userService.configSignal();
     });
   }
 

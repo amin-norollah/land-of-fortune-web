@@ -56,13 +56,16 @@ export class MapDialogService {
   /**
    *
    */
-  isNewLandClaimable(mapId: number, blockCo: IMapCoordinate, tileId: number): Observable<boolean> {
+  canClaimOrCaptureLand(mapId: number, blockCo: IMapCoordinate, tileId: number): Observable<boolean> {
     return this.mapNeighborsService.findNeighborsBlocks(mapId, blockCo, tileId).pipe(
       map((data: IMapNeighborsBlocks) => {
         const extracted = this.mapNeighborsService.extractTiles(data, tileId);
 
         //check if user has at least conquered one tile in neighbors
-        return extracted.otherTiles.some((tile) => tile.extra?.conquer?.userConfigId === this.userConfigSignal?.id);
+        if (this.userConfigSignal) {
+          return extracted.otherTiles.some((tile) => tile.extra?.conquer?.userConfigId === this.userConfigSignal?.id);
+        }
+        return false;
       })
     );
   }

@@ -93,6 +93,9 @@ export class AttackService {
   claimRewards(reportId: number, type: AttackType): Observable<boolean> {
     return this.httpService.put(`attacks/claim/${reportId}`, undefined).pipe(
       map((_) => {
+        //update coin
+        this.resourceService.getCoins(false).subscribe(() => {});
+
         //update resources
         this.resourceService.getResources(false).subscribe(() => {});
 

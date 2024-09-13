@@ -39,6 +39,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 5px;
+      margin: 0.5rem 0;
     }
 
     .army {
@@ -108,6 +109,25 @@
       justify-content: center;
       gap: 0.5rem;
       margin: 1rem 0;
+    }
+
+    .defense {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem;
+      margin: 0.5rem 0;
+      width: 100%;
+      border-radius: $border-radius;
+      box-shadow:
+        #32325d40 0px 2px 5px -1px,
+        #0000004d 0px 1px 3px -1px;
+
+      &-items {
+        display: flex;
+        gap: 10px;
+      }
     }
   }
 }

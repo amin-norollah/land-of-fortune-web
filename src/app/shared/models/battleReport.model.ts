@@ -21,6 +21,7 @@ export interface IDeadPerson {
 export interface IPeopleInvolved {
   num: number;
   peopleId: number;
+  peopleTypeId: number;
 }
 
 export interface IBattleReportDetails {

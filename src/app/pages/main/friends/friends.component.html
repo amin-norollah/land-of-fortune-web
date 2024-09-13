@@ -2,7 +2,7 @@
   <!-- total reward -->
   <h3>{{ 'page.friends.total' | translate }}</h3>
   <div class="pr-card pr-friends--rewards">
-    <h2>+333.24</h2>
+    <h2>+{{ generalService.formatProductionRate(rewards) }}</h2>
     <h2>{{ 'general.coin' | translate }}</h2>
     <h3 style="margin-top: 5px">{{ 'general.per-hour' | translate }}</h3>
   </div>
@@ -17,8 +17,8 @@
       <p-button label="{{ 'page.friends.invite' | translate }}" (onClick)="onInvite()" />
       <p-button icon="pi pi-share-alt" (onClick)="onShared()" />
 
-      @if(showInvitationMsg){
-      <p id="msg-copied">{{ 'page.friends.copied' | translate }}</p>
+      @if (showInvitationMsg) {
+        <p id="msg-copied">{{ 'page.friends.copied' | translate }}</p>
       }
     </div>
 
@@ -26,24 +26,24 @@
     <h4>{{ getFriendsInvitationMessage() }}</h4>
 
     <div class="pr-friends--invite-lst">
-      @if(friends.length >0){
-      <div class="pr-friends--invite-lst-header">
-        <div>{{ 'page.friends.level' | translate }}</div>
-        <div>{{ 'page.friends.name' | translate }}</div>
-        <div>{{ 'page.friends.reward' | translate }}</div>
-      </div>
-      @for (friend of friends; track friend){
-      <div class="pr-friends--invite-lst-item">
-        <p>{{ friend.level }}</p>
-        <p>{{ friend.name }}</p>
-        <p>+{{ friend.reward | number : '1.2-2' }} Coin</p>
-      </div>
-      } } @else{
-      <div class="pr-friends--invite-no-friends">
-        <img src="assets/imgs/no-friends.png" />
-        <p>{{ 'page.friends.no-friends' | translate }}</p>
-      </div>
-
+      @if (friends.length > 0) {
+        <div class="pr-friends--invite-lst-header">
+          <div>{{ 'page.friends.level' | translate }}</div>
+          <div>{{ 'page.friends.name' | translate }}</div>
+          <div>{{ 'page.friends.reward' | translate }}</div>
+        </div>
+        @for (friend of friends; track friend) {
+          <div class="pr-friends--invite-lst-item">
+            <p>{{ friend.level }}</p>
+            <p>{{ friend.name }}</p>
+            <p>+{{ friend.rate | number: '1.2-2' }} Coin</p>
+          </div>
+        }
+      } @else {
+        <div class="pr-friends--invite-no-friends">
+          <img src="assets/imgs/no-friends.png" />
+          <p>{{ 'page.friends.no-friends' | translate }}</p>
+        </div>
       }
     </div>
   </div>

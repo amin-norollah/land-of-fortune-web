@@ -124,7 +124,7 @@ export class VillageComponent {
       const nativeElement = this.backImage.nativeElement;
       const width = nativeElement.width;
       const height = nativeElement.height;
-      console.log(`Image size: ${width} x ${height}`);
+      // console.log(`Image size: ${width} x ${height}`);
       this.backFactor = width / 336.6;
     }
   }

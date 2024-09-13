@@ -112,10 +112,12 @@ export class TerritoriesComponent {
       if (this.landState === 'no-territory') {
         if (this.mapId && this.block && this.tile && this.tile.id) {
           this.wait4API = true;
-          this.mapDialogService.isNewLandClaimable(this.mapId, this.block, this.tile.id).subscribe((value: boolean) => {
-            this.conquerable = value;
-            this.wait4API = false;
-          });
+          this.mapDialogService
+            .canClaimOrCaptureLand(this.mapId, this.block, this.tile.id)
+            .subscribe((value: boolean) => {
+              this.conquerable = value;
+              this.wait4API = false;
+            });
         } else this.conquerable = false;
 
         this.isClaimable = this.mapDialogService.hasEnoughCoinForNewLand();

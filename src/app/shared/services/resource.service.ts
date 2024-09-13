@@ -180,7 +180,7 @@ export class ResourceService {
               this.foodSignal.set(updatedResource);
               break;
             default:
-              console.log('signal error', updatedResource);
+              console.error('signal error', updatedResource);
           }
         });
         return this.resourceCache!;

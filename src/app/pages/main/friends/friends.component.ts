@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { CommonModule, DecimalPipe } from '@angular/common';
@@ -8,6 +8,8 @@ import { IFriends } from '../../../shared/models/friends.model';
 import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 import { InfoButtonComponent } from '../../../shared/components/info-button/info-button.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { FriendsService } from '../../../shared/services/friends.service';
+import { GeneralService } from '../../../shared/services/general.service';
 
 @Component({
   selector: 'pr-friends',
@@ -30,36 +32,18 @@ export class FriendsComponent {
   invitationLink: string = 'https://t.me/psycho_realm?referral=ab359d91c51003bf';
   showInvitationMsg: boolean = false;
 
-  friends: IFriends[] = [
-    {
-      id: 'sdf',
-      name: 'amin',
-      level: 1,
-      reward: 10.3,
-    },
-    {
-      id: 'sdf',
-      name: 'ali',
-      level: 2,
-      reward: 50.01,
-    },
-    {
-      id: 'sdf',
-      name: 'mohammad hossein',
-      level: 13,
-      reward: 80.12,
-    },
-  ];
+  friends: IFriends[] = [];
+  rewards: number = 0;
 
-  constructor(private translateService: TranslateService) {
-    this.friends = [
-      ...this.friends,
-      ...this.friends,
-      ...this.friends,
-      ...this.friends,
-      ...this.friends,
-      ...this.friends,
-    ];
+  constructor(
+    protected generalService: GeneralService,
+    private translateService: TranslateService,
+    private friendsService: FriendsService
+  ) {
+    effect(() => {
+      this.friends = this.friendsService.friendsSignal();
+      this.rewards = this.friends.reduce((total, x) => total + x.rate, 0);
+    });
   }
 
   copyInviteLink() {

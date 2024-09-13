@@ -15,6 +15,7 @@ export class IconOptionsComponent {
   @Input() price?: string;
   @Input() time?: string;
   @Input() loading = false;
+  @Input() showError = false;
   @Input() error = 'Not enough coins';
   @Input() disabled = false;
 

@@ -30,6 +30,7 @@
                 [title]="'page.map.dialogs.icons.claim' | translate"
                 [price]="generalService.formatProductionRate(mapDialogService.calculateNewLandPrice(), 2)"
                 [disabled]="!conquerable || !isClaimable"
+                [showError]="!conquerable || !isClaimable"
                 [error]="conquerable ? 'Not enough coins' : 'Outside your borders'"
                 [loading]="wait4API"
                 (clicked)="conquerNewLand()"
@@ -45,6 +46,8 @@
                   [width]="85"
                   [title]="'page.map.dialogs.icons.settler' | translate"
                   [disabled]="!isSettlerAvailable"
+                  [showError]="!isSettlerAvailable"
+                  error="No Settlers"
                   [loading]="wait4API"
                   (clicked)="openSettlerDialog()"
                 />
@@ -59,6 +62,7 @@
                   [price]="benefits?.fishing?.price?.toString()"
                   time="3 hours"
                   [disabled]="!ableToDevelop?.fishing"
+                  [showError]="!ableToDevelop?.fishing"
                   [loading]="wait4API"
                   (clicked)="developLand('fishing')"
                 />
@@ -73,6 +77,7 @@
                   [price]="benefits?.agriculture?.price?.toString()"
                   time="3 hours"
                   [disabled]="!ableToDevelop?.agriculture"
+                  [showError]="!ableToDevelop?.agriculture"
                   [loading]="wait4API"
                   (clicked)="developLand('agriculture')"
                 />
@@ -87,6 +92,7 @@
                   [price]="benefits?.forestry?.price?.toString()"
                   time="3 hours"
                   [disabled]="!ableToDevelop?.forestry"
+                  [showError]="!ableToDevelop?.forestry"
                   [loading]="wait4API"
                   (clicked)="developLand('forestry')"
                 />
@@ -101,6 +107,7 @@
                   [price]="benefits?.mining?.price?.toString()"
                   time="3 hours"
                   [disabled]="!ableToDevelop?.mining"
+                  [showError]="!ableToDevelop?.mining"
                   [loading]="wait4API"
                   (clicked)="developLand('mining')"
                 />
@@ -115,6 +122,7 @@
                   [price]="benefits?.outpost_1?.price?.toString()"
                   time="3 hours"
                   [disabled]="!ableToDevelop?.outpost_1"
+                  [showError]="!ableToDevelop?.outpost_1"
                   [loading]="wait4API"
                   (clicked)="developLand('outpost_1')"
                 />
@@ -139,6 +147,7 @@
                 [price]="benefits?.outpost_2?.price?.toString()"
                 time="3 hours"
                 [disabled]="!ableToDevelop?.outpost_2"
+                [showError]="!ableToDevelop?.outpost_2"
                 [loading]="wait4API"
                 (clicked)="developLand('outpost_2')"
               />
@@ -162,6 +171,7 @@
                 [price]="benefits?.outpost_3?.price?.toString()"
                 time="3 hours"
                 [disabled]="!ableToDevelop?.outpost_3"
+                [showError]="!ableToDevelop?.outpost_3"
                 [loading]="wait4API"
                 (clicked)="developLand('outpost_3')"
               />
@@ -185,6 +195,7 @@
                 [price]="benefits?.outpost_4?.price?.toString()"
                 time="3 hours"
                 [disabled]="!ableToDevelop?.outpost_4"
+                [showError]="!ableToDevelop?.outpost_4"
                 [loading]="wait4API"
                 (clicked)="developLand('outpost_4')"
               />

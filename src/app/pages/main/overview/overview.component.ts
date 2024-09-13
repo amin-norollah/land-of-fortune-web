@@ -34,8 +34,7 @@ export class OverviewComponent {
 
   claimable: boolean = false;
 
-  constructor(private resourceService: ResourceService) {
-  }
+  constructor(private resourceService: ResourceService) {}
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -62,7 +61,6 @@ export class OverviewComponent {
       }
 
       //coin animation
-      console.log('clientX', clientX, this.centerX);
       const rotate = clientX - this.centerX > 0 ? 5 : -5;
       this.imageRotation = `rotate(${rotate}deg) scale(0.99)`;
 

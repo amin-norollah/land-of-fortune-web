@@ -20,14 +20,14 @@
               <section class="options">
                 <pr-map-dialog-options
                   icon="raid"
-                  [width]="120"
+                  [width]="110"
                   [title]="'page.map.dialogs.icons.raid' | translate"
-                  (clicked)="selectMode = 'raid'; nextCallback.emit()"
+                  (clicked)="selectMode = 'raiding'; nextCallback.emit()"
                 />
                 <!-- alliance -->
                 <pr-map-dialog-options
                   icon="alliance"
-                  [width]="120"
+                  [width]="110"
                   [title]="'page.map.dialogs.icons.alliance' | translate"
                   (clicked)="selectMode = 'alliance'; nextCallback.emit()"
                 />
@@ -38,18 +38,36 @@
               <section class="options">
                 <pr-map-dialog-options
                   icon="capture"
-                  [width]="120"
+                  [width]="110"
                   [title]="'page.map.dialogs.icons.capture' | translate"
                   (clicked)="selectMode = 'capture'; nextCallback.emit()"
+                  [disabled]="isCaptureDisabled"
+                  [showError]="isCaptureDisabled"
+                  error="Outside your borders"
                 />
                 <pr-map-dialog-options
                   icon="destroy"
-                  [width]="120"
+                  [width]="110"
                   [title]="'page.map.dialogs.icons.destroy' | translate"
                   (clicked)="selectMode = 'destroy'; nextCallback.emit()"
+                  [disabled]="isDestroyDisabled"
+                  [showError]="isDestroyDisabled"
+                  error="Not developed"
                 />
               </section>
             }
+          }
+
+          <!-- defense -->
+          @if (defense > 0) {
+            <div class="defense" [style.background]="'#f4d5af'">
+              <h4>{{ 'page.map.dialogs.army.available-defense' | translate }}</h4>
+              <!-- tile defense -->
+              <span class="resource-item">
+                <img [src]="'assets/icons/h-defense.png'" />
+                <small>+{{ defense }}</small>
+              </span>
+            </div>
           }
         </ng-template>
       </p-stepperPanel>
@@ -107,7 +125,7 @@
                 <!-- choose army for attack -->
                 <section class="army-types">
                   @for (item of army; track $index) {
-                    <pr-map-dialog-army-options [data]="item" [width]="120" (clicked)="selectPeopleType($event)" />
+                    <pr-map-dialog-army-options [data]="item" [width]="110" (clicked)="selectPeopleType($event)" />
                   }
                 </section>
 
@@ -179,8 +197,8 @@
                 <div class="control">
                   <pr-dialog-button label="{{ 'buttons.back' | translate }}" (onClicked)="prevCallback.emit()" />
                   <pr-green-button
-                    label="{{ 'buttons.attack' | translate }}"
-                    (onClicked)="sendAttackRequest('raiding')"
+                    label="{{ 'buttons.' + selectMode | translate }}"
+                    (onClicked)="sendAttackRequest(selectMode)"
                   />
                 </div>
               }

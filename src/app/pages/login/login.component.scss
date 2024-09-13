@@ -27,7 +27,7 @@
   }
 
   &-social {
-    position: fixed;
+    position: absolute;
     bottom: 2rem;
 
     display: flex;
@@ -60,7 +60,6 @@
     }
   }
 }
-
 @media (max-height: 700px) {
   .pr-login-logo {
     top: 1rem;
@@ -68,5 +67,11 @@
     > img {
       height: 16vh;
     }
+  }
+}
+
+@media (orientation: landscape) {
+  .pr-login {
+    background-image: url('/assets/imgs/login_landscape.jpg');
   }
 }

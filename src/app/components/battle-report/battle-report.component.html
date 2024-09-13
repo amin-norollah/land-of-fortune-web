@@ -3,7 +3,13 @@
     <!-- active battles -->
     <p-tabPanel [header]="'page.battle-report.tabs.active' | translate">
       @for (item of attacks; track $index) {
-        <pr-battle-report-item mode="ongoing" [attack]="item" [peopleTypes]="peopleTypes" (refresh)="refreshData()" />
+        <pr-battle-report-item
+          mode="ongoing"
+          [username]="userConfig?.name || ''"
+          [attack]="item"
+          [peopleTypes]="peopleTypes"
+          (refresh)="refreshData()"
+        />
       }
 
       <!-- empty message -->
@@ -20,6 +26,7 @@
       @for (item of srcHistoryReports; track $index) {
         <pr-battle-report-item
           mode="history"
+          [username]="userConfig?.name || ''"
           [history]="item"
           [peopleTypes]="peopleTypes"
           [resourceTypes]="resourceTypes"
@@ -42,6 +49,7 @@
       @for (item of desHistoryReports; track $index) {
         <pr-battle-report-item
           mode="history"
+          [username]="userConfig?.name || ''"
           [history]="item"
           [peopleTypes]="peopleTypes"
           [resourceTypes]="resourceTypes"

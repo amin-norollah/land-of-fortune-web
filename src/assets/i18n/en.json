@@ -50,10 +50,10 @@
     "friends": {
       "total": "Total Rewards",
       "referrals": "Referrals",
-      "invitation": "My Invitation Link",
+      "invitation": "Your Invitation Link",
       "copied": "Copied!",
       "invite": "Invite",
-      "friends": "My Friends",
+      "friends": "Your Friends",
       "level": "Level",
       "name": "Name",
       "reward": "Reward",
@@ -185,11 +185,12 @@
         },
         "army": {
           "title": "Choose the number of warriors to send to battle",
+          "available-defense": "Extra Defense",
 
           "stat-title": "Your army is heading to battle...",
-          "stat-description": "These stats are estimates and may change.",
+          "stat-description": "These data are estimates and may change.",
           "stat-time": "Duration",
-          "stat-defense": "Defense",
+          "stat-defense": "Estimated Defense",
           "stat-chance": "Probability of Winning",
           "stat-ambush": "Losses from Ambush",
           "stat-battle": "Losses in Battle"
@@ -213,7 +214,13 @@
           "ongoing": "Details of the Army",
           "attacker": "Attacker's Battle Report",
           "defender": "Defender's Battle Report",
-          "scores": "Scores"
+          "scores": "Scores",
+          "involved": "Forces",
+          "attacker-captives": "Enslaved",
+          "defender-captives": "Prisoners",
+          "loots": "Loots",
+          "dead": "Dead",
+          "empty": "Empty"
         }
       },
       "tabs": {
@@ -234,7 +241,11 @@
     "create": "Create",
     "back": "Back",
     "next": "Next",
-    "attack": "Attack"
+    "attack": "Attack",
+    "raiding": "Raid",
+    "capture": "Capture",
+    "destroy": "Destroy",
+    "alliance": "Alliance"
   },
   "comp": {
     "header": {

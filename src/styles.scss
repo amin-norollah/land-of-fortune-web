@@ -152,22 +152,28 @@ p-dropdown {
   }
 }
 
-//info message
-.info-message {
-  background-color: #0099ff2b;
-  color: $text-info !important;
-  border: 1px solid #0064a73a;
-  padding: 0.25rem 1rem;
+// Base message styles
+.message {
   border-radius: $border-radius;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.58 * $font-size-base !important;
+  margin: 0.3rem 0;
 }
 
-//error message
+// Info message
+.info-message {
+  @extend .message;
+  background-color: #b8e3ffc0;
+  color: $text-info !important;
+  border: 1px solid #0064a73a;
+}
+
+// Error message
 .error-message {
-  background-color: #ff00002b;
+  @extend .message;
+  background-color: #ffb59fc7;
   color: $text-error !important;
   border: 1px solid #a700003a;
-  padding: 0.25rem 1rem;
-  border-radius: $border-radius;
 }
 
 .error-paragraph {

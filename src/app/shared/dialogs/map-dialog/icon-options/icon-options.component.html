@@ -1,5 +1,10 @@
-<span class="map-options" [ngClass]="{ 'map-options--disabled': disabled || loading }" [style.width]="width + 'px'">
-  <img [src]="'assets/dialogs/map/icons/' + icon + '.jpg'" [style.width]="width - 10 + 'px'" (click)="onClicked()" />
+<span class="map-options" [style.width]="width + 'px'">
+  <img
+    [src]="'assets/dialogs/map/icons/' + icon + '.jpg'"
+    [style.width]="width - 10 + 'px'"
+    (click)="onClicked()"
+    [ngClass]="{ 'map-options--disabled': disabled || loading }"
+  />
   <h4>{{ title }}</h4>
 
   @if (loading) {
@@ -20,7 +25,7 @@
     </span>
   }
 
-  @if (price && disabled && error !== '') {
-    <small class="error-message">{{ error }}</small>
+  @if (showError) {
+    <small class="error-message" style="position: absolute" [style.top]="width - 40 + 'px'">{{ error }}</small>
   }
 </span>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { IMapCoordinate, IMapTiles, MapConquerTypes } from '../../../models/map.model';
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -53,7 +53,9 @@ export class BattlesComponent {
   @Output() close = new EventEmitter<void>();
 
   //step 1
-  selectMode: 'raid' | 'capture' | 'destroy' | 'alliance' = 'raid';
+  selectMode: 'raiding' | 'capture' | 'destroy' | 'alliance' = 'raiding';
+  isCaptureDisabled: boolean = true;
+  isDestroyDisabled: boolean = true;
 
   //step 2
   selectedVillage?: IVillageWithBuildingAndPeople;
@@ -77,11 +79,39 @@ export class BattlesComponent {
   errorMessage: string = '';
   attackStats?: { defense: number; chance: number; lossAmbush: number; lossBattle: number; time: number };
 
+  //tile defense
+  defense: number = 0;
+
   constructor(
+    private cdr: ChangeDetectorRef,
     protected mapDialogService: MapDialogService,
     protected generalService: GeneralService,
     private attackService: AttackService
   ) {}
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      const { mapId, block, tile } = this;
+
+      // Check if necessary properties are present
+      if (!mapId || !block || !tile?.id) {
+        this.isCaptureDisabled = true;
+        this.isDestroyDisabled = true;
+      } else {
+        this.mapDialogService.canClaimOrCaptureLand(mapId, block, tile.id).subscribe((value) => {
+          this.isCaptureDisabled = !value;
+          this.cdr.detectChanges();
+        });
+
+        this.isDestroyDisabled = this.tile?.extra?.conquer?.type === 'none';
+      }
+
+      this.defense =
+        tile?.extra?.properties
+          ?.filter((x) => x.type === 'defense' && x.userConfigId === tile.extra?.conquer?.userConfigId)
+          .reduce((acc, x) => acc + x.value, 0) || 0;
+    }, 100);
+  }
 
   /**
    *

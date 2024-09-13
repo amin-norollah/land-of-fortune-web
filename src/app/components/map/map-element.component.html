@@ -27,7 +27,13 @@
     </main>
 
     <div class="pr-map--zoom">
-      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomIn()" [disabled]="scaleFactor >= 1">
+      <p-button
+        styleClass="pr-map--zoom-button"
+        [rounded]="true"
+        [text]="true"
+        (onClick)="zoomIn()"
+        [disabled]="scaleFactor >= 1"
+      >
         <img src="assets/icons/zoom-in.svg" />
       </p-button>
       <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.5">

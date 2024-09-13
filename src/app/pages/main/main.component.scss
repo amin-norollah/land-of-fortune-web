@@ -1,15 +1,20 @@
 @import '../../../assets/scss/variables';
 
 .pr-main {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  height: 100%;
-  gap: $gap;
-  padding: 0.3rem 1.2rem;
-
   background-image: url('/assets/imgs/main.jpg');
   background-size: cover;
   background-position: bottom;
+  height: 100%;
+
+  &--container {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    max-width: 800px;
+    margin: auto;
+    gap: $gap;
+    padding: 0.3rem 1.2rem;
+  }
 
   &--header {
     display: flex;
@@ -22,5 +27,11 @@
     border-radius: $border-radius;
 
     overflow: hidden;
+  }
+}
+
+@media (orientation: landscape) {
+  .pr-main {
+    background-image: url('/assets/imgs/main_landscape.jpg');
   }
 }

@@ -79,12 +79,10 @@
     }
 
     .attacker {
-      color: #ff8d8d;
       min-width: 3rem;
       text-align: center;
     }
     .defender {
-      color: #8cff57;
       min-width: 3rem;
       text-align: center;
     }
@@ -121,7 +119,7 @@
     &-history {
       &-items {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: auto auto auto auto;
         gap: $gap;
         width: 100%;
 

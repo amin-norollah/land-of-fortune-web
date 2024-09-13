@@ -20,6 +20,7 @@ export class BattleReportItemComponent {
   protected isLoading: boolean = false;
 
   @Input() mode: 'ongoing' | 'history' = 'ongoing';
+  @Input() username: string = '';
   @Input() peopleTypes: IPeopleType[] = [];
   @Input() resourceTypes: IResourceType[] = [];
 
@@ -146,6 +147,23 @@ export class BattleReportItemComponent {
     return loots;
   }
 
+  /**
+   *
+   */
+  getInvolvedReport() {
+    //this.activeIndex for prevent rerendering
+    if (this.mode === 'ongoing' || this.activeIndex !== 0) return [];
+
+    const involved: {
+      name: string;
+      num: number;
+    }[] = [];
+    for (const item of this.battleReportDetails?.peopleInvolved || []) {
+      const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
+      involved.push({ name: peopleType?.name || '', num: item.num });
+    }
+    return involved;
+  }
   /**
    *
    */
