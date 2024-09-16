@@ -2,12 +2,15 @@
 @import 'assets/scss/mixin';
 @import 'primeng/resources/primeng.css';
 @import 'primeicons/primeicons.css';
-@import 'primeng/resources/themes/mdc-light-deeppurple/theme.css';
+@import 'primeng/resources/themes/mdc-light-indigo/theme.css';
+
+:root {
+  --primary-color: #53b53f;
+  --highlight-text-color: #3fb53f;
+}
 
 * {
   box-sizing: border-box;
-  // margin: 0;
-  // padding: 0;
 }
 
 html,
@@ -44,8 +47,6 @@ body {
   line-height: $line-height-base;
   color: $text-color;
   margin: 0;
-
-  // background-image: radial-gradient(circle farthest-corner at 15% 30%, #7b3581 0%, #0d2936 70%, #000000 100%);
 }
 
 /////////////////////////////////////////////
@@ -61,8 +62,8 @@ h5 {
   font-weight: 500;
   line-height: $line-height-base;
   margin: 0;
-  color: $text-color;
   text-shadow: $shadow-text;
+  color: $color-primary;
 }
 
 h1 {
@@ -77,17 +78,27 @@ h3 {
   font-size: 1.2 * $font-size-base;
 }
 
-h4,
-h5,
+h4 {
+  margin: 0;
+  font-size: 0.9 * $font-size-base;
+}
+
+h5 {
+  margin: 0;
+  font-size: 0.9 * $font-size-base;
+  color: $color-secondary;
+}
+
 p {
   margin: 0;
   font-size: 0.9 * $font-size-base;
+  color: $text-color;
 }
 
 // Small
 small {
   font-size: 0.58 * $font-size-base;
-  color: $text-color-2;
+  color: darken($text-color, 10%);
 }
 
 // Strong
@@ -142,22 +153,21 @@ p-dropdown {
   align-items: center;
   justify-content: center;
   padding: 0.3rem;
-  border-radius: $border-radius;
-  background-color: $highlight-color-transparent;
-  box-shadow: $shadow-card;
 
   #header {
     color: $color-primary;
     margin: 0;
   }
+
+  @include card-style();
 }
 
 // Base message styles
 .message {
-  border-radius: $border-radius;
   padding: 0.25rem 0.5rem;
-  font-size: 0.58 * $font-size-base !important;
   margin: 0.3rem 0;
+  font-size: 0.58 * $font-size-base !important;
+  border-radius: $border-radius;
 }
 
 // Info message

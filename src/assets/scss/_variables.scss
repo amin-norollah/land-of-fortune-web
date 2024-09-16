@@ -1,9 +1,11 @@
 // Color palette
-$color-primary: #fff;
-$color-secondary: #ab59d9;
+$color-primary: #dafffb;
+$color-secondary: #51d3ff;
+$color-tertiary: #64ccc5;
+$color-accent: #006962;
+
 $back-color-1: #000;
-$back-color-2: #1f1d1f;
-$back-color-3: #26282b;
+$back-color-2: #343131;
 
 $highlight-color: #26282b;
 $highlight-color-transparent: rgba(0, 0, 0, 0.9);
@@ -12,10 +14,10 @@ $highlight-color-transparent-3: #343a6373;
 $highlight-color-transparent-4: #343a6336;
 
 // Text colors
-$text-color: #d4cdc8;
-$text-color-2: #b49fe7;
-$text-color-3: #5d3c97;
-$text-color-4: #b488ff;
+$text-color: #99aabb;
+$text-color-2: $color-tertiary;
+$text-color-3: lighten($color-tertiary, 5%);
+$text-color-4: lighten($color-tertiary, 15%);
 $text-color-gold: #ffa600;
 $link-color: $color-secondary;
 $link-hover-color: lighten($color-secondary, 5%);
@@ -55,8 +57,11 @@ $translation-time: 0.25s;
 // card shadow
 // $shadow-card: inset 3px 3px 2px -2px $text-color-4, inset -3px -3px 2px -2px black;
 $shadow-card:
-  inset 0px 4px 4px -3px #b08deb,
-  inset 0px -6px 3px -2px black;
+  inset 10px 20px 30px 0 #000000b3,
+  inset -10px -20px 30px 0 black;
+// $shadow-card:
+//   inset 0px 4px 4px -3px #b08deb,
+//   inset 0px -6px 3px -2px black;
 $shadow-text: 1px 1px 1px black;
 
 //gap

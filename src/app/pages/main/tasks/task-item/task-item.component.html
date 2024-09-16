@@ -1,0 +1,23 @@
+<div class="pr-card task-item">
+  <!-- image -->
+  <img class="task-item--image" [src]="'assets/tasks/' + task?.image + '.png'" alt="task image" />
+
+  <span class="task-item--info">
+    <!-- title -->
+    <h4>{{ task?.title }}</h4>
+    <small>{{ task?.description }}</small>
+
+    <!-- reward -->
+    <span class="resource-item">
+      <img src="assets/icons/h-coin.png" />
+      <small>+{{ task?.reward }}</small>
+    </span>
+  </span>
+  <!-- start or claim -->
+  @if (!task?.userTasksId) {
+    <pr-dialog-button label="{{ 'buttons.start' | translate }}" (onClicked)="start()" />
+  }
+  @if (task?.userTasksId && !task?.claimed) {
+    <pr-green-button label="{{ 'buttons.claim' | translate }}" (onClicked)="claim()" />
+  }
+</div>

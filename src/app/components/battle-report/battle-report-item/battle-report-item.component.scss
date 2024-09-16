@@ -1,4 +1,5 @@
 @import '../../../../assets/scss/variables';
+@import '../../../../assets/scss/mixin';
 
 .pr-br-item {
   display: grid;
@@ -9,10 +10,10 @@
   align-items: center;
   gap: $gap;
   width: 100%;
-  background-color: $highlight-color-transparent-2;
-  border-radius: $border-radius;
   padding: 0.5rem 1rem;
   margin-bottom: $gap;
+
+  @include card-style();
 
   & h4 {
     color: $text-color;

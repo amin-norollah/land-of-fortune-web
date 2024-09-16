@@ -12,7 +12,7 @@
     <!-- <div class="pr-overview--coin-farm"> -->
     <pr-farming-container (claimable)="claimable = $event" />
     <pr-border-button
-      label="{{'comp.farming.claim'|translate}}"
+      label="{{ 'comp.farming.claim' | translate }}"
       image="assets/icons/h-coin.png"
       (onClicked)="claimCoins()"
       [disabled]="!claimable"

@@ -1,4 +1,5 @@
 @import '../../../assets/scss/variables';
+@import '../../../assets/scss/mixin';
 
 .pr-battle-report {
   display: flex;
@@ -15,18 +16,22 @@
 
   .empty-message {
     display: block;
-    background-color: $highlight-color-transparent-2;
-    border-radius: $border-radius;
     padding: 1rem;
     color: $text-color;
     width: 100%;
     text-align: center;
+
+    @include card-style();
   }
 
   ::ng-deep .p-tabview .p-tabview-nav {
     & li .p-tabview-nav-link {
       color: $text-color-2;
       text-shadow: 1px 1px 1px black;
+    }
+    .p-tabview-ink-bar {
+      display: none;
+      background-color: transparent;
     }
   }
 
@@ -36,6 +41,11 @@
 
   ::ng-deep .p-tabview-nav {
     justify-content: center;
+  }
+
+  ::ng-deep .p-tabview-nav-content {
+    @include card-style();
+    padding: 4px;
   }
 
   ::ng-deep .p-highlight span {

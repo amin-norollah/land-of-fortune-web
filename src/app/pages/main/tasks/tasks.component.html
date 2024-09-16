@@ -1,15 +1,36 @@
 <section class="pr-tasks" [@fadeAnimation]>
-  <div class="pr-tasks-container">
-    <!-- main tab menu -->
-    <p-tabMenu [model]="tabs" (activeItemChange)="onActiveTabChange($event)" />
-  </div>
-
-  <!-- sections -->
-  @if(activeTab.id ==='main'){
-  <div class="pr-card pr-tasks-section">aaaaaa</div>
-  }@else if (activeTab.id ==='ref') {
-  <div class="pr-card pr-tasks-section">ddddddddd</div>
-  }@else if (activeTab.id ==='special') {
-  <div class="pr-card pr-tasks-section">fffffffff</div>
-  }
+  <p-tabView>
+    <!-- Main tasks -->
+    <p-tabPanel [header]="'page.tasks.main' | translate">
+      <section class="pr-tasks--section">
+        @for (task of mainTasks; track $index) {
+          <pr-task-item [task]="task"></pr-task-item>
+        }
+      </section>
+    </p-tabPanel>
+    <!-- tutorial -->
+    <p-tabPanel [header]="'page.tasks.tutorial' | translate">
+      <section class="pr-tasks--section">
+        @for (task of tutorialTasks; track $index) {
+          <pr-task-item [task]="task"></pr-task-item>
+        }
+      </section>
+    </p-tabPanel>
+    <!-- Referrals tasks -->
+    <p-tabPanel [header]="'page.tasks.referrals' | translate">
+      <section class="pr-tasks--section">
+        @for (task of referralTasks; track $index) {
+          <pr-task-item [task]="task"></pr-task-item>
+        }
+      </section>
+    </p-tabPanel>
+    <!-- Special tasks -->
+    <p-tabPanel [header]="'page.tasks.special' | translate">
+      <section class="pr-tasks--section">
+        @for (task of socialMediaTasks; track $index) {
+          <pr-task-item [task]="task"></pr-task-item>
+        }
+      </section>
+    </p-tabPanel>
+  </p-tabView>
 </section>

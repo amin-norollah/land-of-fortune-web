@@ -1,4 +1,5 @@
 @import '../../../assets/scss/variables';
+@import '../../../assets/scss/mixin';
 
 .pr-village {
   display: flex;
@@ -13,17 +14,13 @@
     width: 100%;
 
     &-item {
+      @include card-style();
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-evenly;
       gap: calc($gap / 2);
-
       padding: 0.25rem;
-      background-color: $highlight-color-transparent;
-      border-radius: $border-radius;
-      box-shadow: $shadow-card;
-
       position: relative;
 
       & > div {
@@ -118,7 +115,8 @@
         padding: 0.4rem;
 
         :first-child {
-          background-color: $text-color-4;
+          background-color: $color-secondary;
+          color: #000;
           border-radius: 50%;
           height: 1.3rem;
           width: 1.3rem;

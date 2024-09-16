@@ -58,6 +58,12 @@
       "reward": "Reward",
       "no-friends": "No friends added yet? Copy above link and pass it along to your crew."
     },
+    "tasks": {
+      "main": "Main",
+      "referrals": "Referrals",
+      "special": "Special",
+      "tutorial": "Tutorials"
+    },
     "world": {
       "village": "Village",
       "map": "Map",
@@ -244,7 +250,9 @@
     "raiding": "Raid",
     "capture": "Capture",
     "destroy": "Destroy",
-    "alliance": "Alliance"
+    "alliance": "Alliance",
+    "start": "Start",
+    "claim": "Claim"
   },
   "comp": {
     "header": {

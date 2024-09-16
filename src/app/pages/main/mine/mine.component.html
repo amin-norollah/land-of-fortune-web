@@ -11,7 +11,9 @@
         <img src="assets/icons/re-stone.png" />
         <div>
           <small
-            >{{ 'page.resource.stone' | translate }}: +{{ generalService.formatProductionRate(stone?.rate || 1) }}</small
+            >{{ 'page.resource.stone' | translate }}: +{{
+              generalService.formatProductionRate(stone?.rate || 1)
+            }}</small
           >
           <div class="pr-mine--resource-storage">
             <h4>{{ stoneProduction }}</h4>
@@ -23,8 +25,14 @@
       </div>
 
       <div class="pr-mine--resource-card-ctrl">
-        <pr-green-button label="{{ 'page.resource.buy' | translate }}" (onClicked)="openTradingWindow('buy', 'stone')" />
-        <pr-red-button label="{{ 'page.resource.sell' | translate }}" (onClicked)="openTradingWindow('sell', 'stone')" />
+        <pr-green-button
+          label="{{ 'page.resource.buy' | translate }}"
+          (onClicked)="openTradingWindow('buy', 'stone')"
+        />
+        <pr-red-button
+          label="{{ 'page.resource.sell' | translate }}"
+          (onClicked)="openTradingWindow('sell', 'stone')"
+        />
       </div>
       <pr-info-button />
     </div>
@@ -34,7 +42,9 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-wood.png" />
         <div>
-          <small>{{ 'page.resource.wood' | translate }}: +{{ generalService.formatProductionRate(wood?.rate || 1) }}</small>
+          <small
+            >{{ 'page.resource.wood' | translate }}: +{{ generalService.formatProductionRate(wood?.rate || 1) }}</small
+          >
           <div class="pr-mine--resource-storage">
             <h4>{{ woodProduction }}</h4>
             <p>{{ 'general.of' | translate }}</p>
@@ -56,7 +66,9 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-food.png" />
         <div>
-          <small>{{ 'page.resource.food' | translate }}: +{{ generalService.formatProductionRate(food?.rate || 1) }}</small>
+          <small
+            >{{ 'page.resource.food' | translate }}: +{{ generalService.formatProductionRate(food?.rate || 1) }}</small
+          >
           <div class="pr-mine--resource-storage">
             <h4>{{ foodProduction }}</h4>
             <p>{{ 'general.of' | translate }}</p>
@@ -78,7 +90,9 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-iron.png" />
         <div>
-          <small>{{ 'page.resource.iron' | translate }}: +{{ generalService.formatProductionRate(iron?.rate || 1) }}</small>
+          <small
+            >{{ 'page.resource.iron' | translate }}: +{{ generalService.formatProductionRate(iron?.rate || 1) }}</small
+          >
           <div class="pr-mine--resource-storage">
             <h4>{{ ironProduction }}</h4>
             <p>{{ 'general.of' | translate }}</p>

@@ -1,17 +1,50 @@
-.pr-tasks {
-  display: grid;
-  grid-template-rows: 6vh 1fr;
-  height: 100%;
-  gap: 2vh;
+@import '../../../../assets/scss/variables';
+@import '../../../../assets/scss/mixin';
 
-  &-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    height: 100%;
+.pr-tasks {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: $gap;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+
+  & > * {
+    width: 100%;
   }
 
-  &-section {
-    height: 100%;
+  &--section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  ::ng-deep .p-tabview .p-tabview-nav {
+    & li .p-tabview-nav-link {
+      color: $text-color-2;
+      text-shadow: 1px 1px 1px black;
+    }
+    .p-tabview-ink-bar {
+      display: none;
+      background-color: transparent;
+    }
+  }
+
+  ::ng-deep .p-tabview-panel {
+    height: 500px;
+  }
+
+  ::ng-deep .p-tabview-nav {
+    justify-content: center;
+  }
+
+  ::ng-deep .p-tabview-nav-content {
+    @include card-style();
+    padding: 4px;
+  }
+
+  ::ng-deep .p-highlight span {
+    color: #fff !important;
   }
 }
