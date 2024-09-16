@@ -11,8 +11,10 @@ import { forkJoin, tap } from 'rxjs';
 import { ConfigService } from '../../../shared/services/config.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { BattleReportComponent } from '../../../components/battle-report/battle-report.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { WorldItemComponent } from './world-item/world-item.component';
 
-export type WorldMode = 'village' | 'map' | 'battle' | 'alliance';
+export type WorldMode = 'village' | 'map' | 'report' | 'alliance' | 'royal';
 
 @Component({
   selector: 'pr-world',
@@ -24,6 +26,7 @@ export type WorldMode = 'village' | 'map' | 'battle' | 'alliance';
     SpinnerComponent,
     VillageComponent,
     BattleReportComponent,
+    WorldItemComponent,
   ],
   templateUrl: './world.component.html',
   styleUrl: './world.component.scss',
@@ -31,7 +34,7 @@ export type WorldMode = 'village' | 'map' | 'battle' | 'alliance';
 })
 export class WorldComponent {
   isLoading: boolean = true;
-  mode: WorldMode = 'battle'; //todo:
+  mode: WorldMode = 'village';
 
   targetCoordinate: IMapCoordinate | null = null;
   targetMapId: number = 1;
@@ -39,8 +42,14 @@ export class WorldComponent {
   constructor(
     private userService: UserService,
     private villageService: VillageService,
-    private configService: ConfigService
-  ) {}
+    private configService: ConfigService,
+    private activatedRoute: ActivatedRoute,
+    private router: Router
+  ) {
+    this.activatedRoute.queryParams.subscribe((params) => {
+      this.mode = params['mode'] || 'village';
+    });
+  }
 
   ngOnInit() {
     this.targetCoordinate = null;
@@ -63,8 +72,14 @@ export class WorldComponent {
       .subscribe(() => {});
   }
 
-  changeMode(event: Event, mode: WorldMode) {
+  changeMode(mode: WorldMode) {
     this.mode = mode;
-    event.stopPropagation();
+
+    //update query parameter without reloading
+    this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams: { mode: this.mode },
+      queryParamsHandling: 'merge',
+    });
   }
 }

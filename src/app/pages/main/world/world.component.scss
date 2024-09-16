@@ -23,24 +23,27 @@
     right: 0.3rem;
     z-index: $z-index-2;
 
-    & > div {
-      display: flex;
-      align-items: center;
-      justify-content: space-evenly;
+    // & > div {
+    //   display: flex;
+    //   align-items: center;
+    //   justify-content: space-evenly;
 
-      padding: 0.25rem;
-      background-color: $highlight-color-transparent;
-      border-radius: $border-radius;
-      border: 1px solid #ffffff00;
+    //   padding: 0.25rem;
+    //   background-color: $highlight-color-transparent;
+    //   border-radius: $border-radius;
+    //   border: 1px solid #ffffff00;
 
-      & > img {
-        height: 1.5rem;
-      }
-    }
-    .active {
-      background-color: $text-color-3;
-      border-color: #ffffff57;
-    }
+    //   & > img {
+    //     height: 1.5rem;
+    //   }
+    // }
+    // .active {
+    //   background-color: $color-accent;
+    //   border-color: $color-tertiary;
+    //   box-shadow:
+    //     0 0 5px #000 inset,
+    //     0 0 3px #000;
+    // }
   }
 }
 

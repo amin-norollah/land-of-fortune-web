@@ -1,0 +1,16 @@
+@import '../../../../../assets/scss/variables';
+
+.world-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+
+  padding: 0.25rem;
+  background-color: $highlight-color-transparent;
+  border-radius: $border-radius;
+  border: 1px solid #ffffff00;
+
+  & > img {
+    height: 1.5rem;
+  }
+}

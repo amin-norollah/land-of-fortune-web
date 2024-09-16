@@ -13,7 +13,7 @@
           @case ('village') {
             <pr-village />
           }
-          @case ('battle') {
+          @case ('report') {
             <pr-battle-report style="height: 100%; overflow: auto" />
           }
         }
@@ -21,7 +21,25 @@
 
       <!-- mode change (village and map) -->
       <div class="pr-world--mode">
-        <div [ngClass]="{ active: mode === 'village' }" (click)="changeMode($event, 'village')">
+        <pr-world-item
+          icon="wo-village"
+          [title]="'page.world.village' | translate"
+          (modeChanged)="changeMode('village')"
+        />
+        <pr-world-item icon="wo-map" [title]="'page.world.map' | translate" (modeChanged)="changeMode('map')" />
+        <pr-world-item
+          icon="wo-report"
+          [title]="'page.world.report' | translate"
+          (modeChanged)="changeMode('report')"
+        />
+        <pr-world-item
+          icon="wo-alliance"
+          [title]="'page.world.alliance' | translate"
+          (modeChanged)="changeMode('alliance')"
+        />
+        <pr-world-item icon="wo-royal" [title]="'page.world.royal' | translate" (modeChanged)="changeMode('royal')" />
+
+        <!-- <div [ngClass]="{ active: mode === 'village' }" (click)="changeMode($event, 'village')">
           <img src="assets/icons/wo-home.png" />
           <h3>Village</h3>
         </div>
@@ -32,7 +50,7 @@
         <div [ngClass]="{ active: mode === 'battle' }" (click)="changeMode($event, 'battle')">
           <img src="assets/icons/wo-alliance.png" />
           <h3>Battle</h3>
-        </div>
+        </div> -->
       </div>
     </section>
   }

@@ -55,14 +55,14 @@ $z-index-5: 25;
 $translation-time: 0.25s;
 
 // card shadow
-// $shadow-card: inset 3px 3px 2px -2px $text-color-4, inset -3px -3px 2px -2px black;
 $shadow-card:
   inset 10px 20px 30px 0 #000000b3,
   inset -10px -20px 30px 0 black;
-// $shadow-card:
-//   inset 0px 4px 4px -3px #b08deb,
-//   inset 0px -6px 3px -2px black;
-$shadow-text: 1px 1px 1px black;
+$shadow-text:
+  1px 1px 1px darken($color-accent, 15%),
+  -1px -1px 1px darken($color-accent, 15%),
+  -1px 1px 1px darken($color-accent, 15%),
+  1px -1px 1px darken($color-accent, 15%);
 
 //gap
 $gap: 1vh;

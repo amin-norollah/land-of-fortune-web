@@ -67,8 +67,9 @@
     "world": {
       "village": "Village",
       "map": "Map",
-      "battle": "Report",
-      "alliance": "Alliance"
+      "report": "Report",
+      "alliance": "Alliance",
+      "royal": "Royal Family"
     },
     "village": {
       "people": "People",
