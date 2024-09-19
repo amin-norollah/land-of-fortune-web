@@ -47,6 +47,8 @@ export class VillageComponent {
   selectedVillage?: IVillageWithBuildingAndPeople;
 
   stat: {
+    attack: number;
+    defense: number;
     people: number;
     warriors: number;
     unemployed: number;
@@ -54,6 +56,8 @@ export class VillageComponent {
     max: number;
     block: number;
   } = {
+    attack: 0,
+    defense: 0,
     people: 0,
     warriors: 0,
     unemployed: 0,
@@ -117,6 +121,18 @@ export class VillageComponent {
 
     //calculate in battles
     this.stat.block = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.block, 0);
+
+    //defense and attack
+    this.stat.attack = this.selectedVillage.people.reduce((personTotal, person) => {
+      const type = this.peopleTypesSignal?.find((x) => x.id === person.peopleTypesId);
+      return personTotal + (person.amount - person.block) * (type?.attack || 0);
+    }, 0);
+
+    this.stat.defense =
+      this.selectedVillage.people.reduce((personTotal, person) => {
+        const type = this.peopleTypesSignal?.find((x) => x.id === person.peopleTypesId);
+        return personTotal + (person.amount - person.block) * (type?.defense || 0);
+      }, 0) + this.selectedVillage.defense;
   }
 
   getBackgroundSize() {

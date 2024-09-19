@@ -3,6 +3,7 @@ import { HttpService } from './http.service';
 import { Observable, catchError, map, of, shareReplay } from 'rxjs';
 import { IResponse } from '../models/response.model';
 import { ITasks, IUserTasks } from '../models/tasks.model';
+import { ResourceService } from './resource.service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +15,10 @@ export class TasksService {
 
   tasksSignal: WritableSignal<ITasks[]> = signal([]);
 
-  constructor(private httpService: HttpService) {}
+  constructor(
+    private httpService: HttpService,
+    private resourceService: ResourceService
+  ) {}
 
   /**
    *
@@ -51,13 +55,21 @@ export class TasksService {
    *
    * @returns
    */
-  claimTask(userTaskId: number): Observable<void> {
-    return this.httpService.put(`tasks/${userTaskId}`, null).pipe(
+  claimTask(taskId: number): Observable<void> {
+    return this.httpService.put(`tasks/${taskId}`, null).pipe(
       map(() => {
-        const index = this.tasksCache?.findIndex((x) => x.userTasksId === userTaskId);
+        const index = this.tasksCache?.findIndex((x) => x.id === taskId);
         if (index >= 0) {
           this.tasksCache[index].claimed = true;
+          //get new coins
+          this.resourceService.getCoins(false).subscribe(() => {});
         }
+
+        //signal
+        this.tasksSignal.set([]);
+        setTimeout(() => {
+          this.tasksSignal.set(this.tasksCache);
+        }, 0);
       })
     );
   }

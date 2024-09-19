@@ -2,8 +2,8 @@ export interface ITasks {
   id: number;
   command: TaskCommands;
   image: string;
-  title: string;
-  description: string;
+  code: string;
+  check: boolean;
   reward: number;
   link?: string;
   condition?: string;

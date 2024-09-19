@@ -58,12 +58,6 @@
       "reward": "Reward",
       "no-friends": "No friends added yet? Copy above link and pass it along to your crew."
     },
-    "tasks": {
-      "main": "Main",
-      "referrals": "Referrals",
-      "special": "Special",
-      "tutorial": "Tutorials"
-    },
     "world": {
       "village": "Village",
       "map": "Map",
@@ -74,6 +68,7 @@
     "village": {
       "people": "People",
       "warriors": "Warriors",
+      "aspects": "Aspects",
       "total": "Total",
       "unemployed": "Unemployed",
       "blocked": "In Battle",
@@ -377,5 +372,42 @@
         "weaknesses": "Expensive to train, vulnerable to the spearman unit."
       }
     }
+  },
+  "tasks": {
+    "tabs": {
+      "main": "Main",
+      "referrals": "Referrals",
+      "special": "Special",
+      "tutorial": "Tutorials"
+    },
+    "game": {
+      "resource": {
+        "title": "Collect ${1} ${2}",
+        "description": "Gather ${1} units of ${2} resource"
+      }
+    },
+    "referral": {
+      "title": "Invite ${1} Friends",
+      "description": "Invite ${1} friends to the game"
+    },
+    "tutorial": {
+      "1": {
+        "title": "Complete Tutorial",
+        "description": "Finish the in-game tutorial"
+      }
+    },
+    "social_media": {
+      "x": {
+        "title": "Join our X channel",
+        "description": "Follow our channel for more info"
+      },
+      "telegram": {
+        "title": "Join our Telegram channel",
+        "description": "Follow our channel for more info"
+      }
+    }
+  },
+  "others": {
+    "reward": "You've put in hard work and dedication, and it's paid off! Use these coins wisely to enhance your gameplay and strengthen your empire."
   }
 }

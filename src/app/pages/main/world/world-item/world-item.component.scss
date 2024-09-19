@@ -1,16 +1,28 @@
 @import '../../../../../assets/scss/variables';
 
 .world-item {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
   align-items: center;
-  justify-content: space-evenly;
 
   padding: 0.25rem;
-  background-color: $highlight-color-transparent;
   border-radius: $border-radius;
   border: 1px solid #ffffff00;
+  box-shadow:
+    0 0 5px #000 inset,
+    0 0 3px #000;
+
+  width: 2.8rem;
+  overflow: hidden;
+  transition: all 0.5s;
+
+  & h3 {
+    text-align: center;
+    font-size: 0.7 * $font-size-base;
+    text-wrap: nowrap;
+  }
 
   & > img {
-    height: 1.5rem;
+    width: 2rem;
   }
 }

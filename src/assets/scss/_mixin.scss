@@ -36,7 +36,7 @@
     position: absolute;
     inset: 0;
     border-radius: 2 * $border-radius;
-    border: 1px solid transparent;
+    border: 2px solid transparent;
     background: linear-gradient(25deg, $text-color-2, transparent, $text-color-gold) border-box;
     -webkit-mask:
       linear-gradient(#fff 0 0) padding-box,

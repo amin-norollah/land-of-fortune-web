@@ -92,7 +92,7 @@ export class ResourceService {
         if (!response.data) {
           return false;
         }
-        let target = this.resourceCache?.find((resource) => resource.id === response.data?.target.id);
+        let targetIndex = this.resourceCache?.findIndex((resource) => resource.id === response.data?.target.id);
 
         //assign data and generate signal
         if (response.data.coin) {
@@ -100,20 +100,20 @@ export class ResourceService {
           this.lastCoinFetchTimestamp = Date.now();
           this.coinSignal.set(response.data.coin);
         }
-        if (target) {
-          target = response.data.target;
-          switch (target.resourceTypesName) {
+        if (this.resourceCache && targetIndex && targetIndex >= 0) {
+          this.resourceCache[targetIndex] = response.data.target;
+          switch (this.resourceCache[targetIndex].resourceTypesName) {
             case 'wood':
-              this.woodSignal.set(target);
+              this.woodSignal.set(this.resourceCache[targetIndex]);
               break;
             case 'iron':
-              this.ironSignal.set(target);
+              this.ironSignal.set(this.resourceCache[targetIndex]);
               break;
             case 'stone':
-              this.stoneSignal.set(target);
+              this.stoneSignal.set(this.resourceCache[targetIndex]);
               break;
             case 'food':
-              this.foodSignal.set(target);
+              this.foodSignal.set(this.resourceCache[targetIndex]);
               break;
           }
         }

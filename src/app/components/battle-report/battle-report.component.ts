@@ -53,6 +53,8 @@ export class BattleReportComponent {
   //   ],
   // };
 
+  activeIndex: number = 0;
+
   //signals
   userConfig?: IUserConfig;
   peopleTypes: IPeopleType[] = [];

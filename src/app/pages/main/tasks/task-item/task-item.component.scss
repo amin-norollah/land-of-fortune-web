@@ -2,8 +2,9 @@
 
 .task-item {
   display: grid;
-  grid-template-columns: 4rem 1fr 5rem;
+  grid-template-columns: 4rem 1fr 5.5rem;
   align-items: center;
+  justify-items: center;
   gap: $gap;
   padding: 0.5rem;
 
@@ -22,6 +23,7 @@
     & > h4 {
       color: rgb(255, 255, 255);
       margin-bottom: 0.5rem;
+      font-size: 0.75 * $font-size-base;
     }
     & small {
       color: rgb(161, 161, 161);

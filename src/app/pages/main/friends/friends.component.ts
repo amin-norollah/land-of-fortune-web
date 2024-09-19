@@ -56,6 +56,10 @@ export class FriendsComponent {
     });
   }
 
+  ngOnInit(): void {
+    this.friendsService.getFriends().subscribe(() => {});
+  }
+
   copyInviteLink() {
     navigator.clipboard
       .writeText(this.invitationLink)

@@ -1,0 +1,16 @@
+<pr-base-dialog
+  [(visible)]="visible"
+  position="center"
+  height="400px"
+  [closable]="true"
+  image="assets/dialogs/reward.jpg"
+>
+  <div class="pr-reward-dialog">
+    <span>
+      <img src="assets/icons/h-coin.png" />
+      <h2>+{{ reward }}</h2>
+    </span>
+    <p>{{ 'others.reward' | translate }}</p>
+    <pr-green-button label="{{ 'buttons.close' | translate }}" (onClicked)="visible = false" />
+  </div>
+</pr-base-dialog>

@@ -31,7 +31,7 @@ export class FriendsService {
   }
 
   private fetchFriends(): Observable<IFriends[]> {
-    return this.httpService.get('configs/statics').pipe(
+    return this.httpService.get('friends').pipe(
       map((response: IResponse<IFriends[]>) => {
         this.friendsCache = response.data || [];
         this.lastFetchTimestamp = Date.now();

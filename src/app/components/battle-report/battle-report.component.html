@@ -1,68 +1,77 @@
 <div class="pr-battle-report" [@fadeAnimation]>
-  <p-tabView>
+  <p-tabView [(activeIndex)]="activeIndex">
     <!-- active battles -->
     <p-tabPanel [header]="'page.battle-report.tabs.active' | translate">
-      @for (item of attacks; track $index) {
-        <pr-battle-report-item
-          mode="ongoing"
-          [username]="userConfig?.name || ''"
-          [attack]="item"
-          [peopleTypes]="peopleTypes"
-          (refresh)="refreshData()"
-        />
-      }
+      @if (activeIndex === 0) {
+        @for (item of attacks; track $index) {
+          <pr-battle-report-item
+            [@fadeAnimation]
+            mode="ongoing"
+            [username]="userConfig?.name || ''"
+            [attack]="item"
+            [peopleTypes]="peopleTypes"
+            (refresh)="refreshData()"
+          />
+        }
 
-      <!-- empty message -->
-      @if (attacks.length === 0) {
-        <small class="empty-message">{{ 'page.battle-report.empties.active' | translate }}</small>
-      }
+        <!-- empty message -->
+        @if (attacks.length === 0) {
+          <small class="empty-message" [@fadeAnimation]>{{ 'page.battle-report.empties.active' | translate }}</small>
+        }
 
-      <!-- extra space -->
-      <div style="height: 5rem"></div>
+        <!-- extra space -->
+        <div style="height: 5rem"></div>
+      }
     </p-tabPanel>
 
     <!-- attack battle reports -->
     <p-tabPanel [header]="'page.battle-report.tabs.history-src' | translate">
-      @for (item of srcHistoryReports; track $index) {
-        <pr-battle-report-item
-          mode="history"
-          [username]="userConfig?.name || ''"
-          [history]="item"
-          [peopleTypes]="peopleTypes"
-          [resourceTypes]="resourceTypes"
-          (refresh)="refreshData()"
-          (claim)="claim($event)"
-        />
-      }
+      @if (activeIndex === 1) {
+        @for (item of srcHistoryReports; track $index) {
+          <pr-battle-report-item
+            [@fadeAnimation]
+            mode="history"
+            [username]="userConfig?.name || ''"
+            [history]="item"
+            [peopleTypes]="peopleTypes"
+            [resourceTypes]="resourceTypes"
+            (refresh)="refreshData()"
+            (claim)="claim($event)"
+          />
+        }
 
-      <!-- empty message -->
-      @if (srcHistoryReports.length === 0) {
-        <small class="empty-message">{{ 'page.battle-report.empties.history' | translate }}</small>
-      }
+        <!-- empty message -->
+        @if (srcHistoryReports.length === 0) {
+          <small class="empty-message" [@fadeAnimation]>{{ 'page.battle-report.empties.history' | translate }}</small>
+        }
 
-      <!-- extra space -->
-      <div style="height: 5rem"></div>
+        <!-- extra space -->
+        <div style="height: 5rem"></div>
+      }
     </p-tabPanel>
 
     <!-- defense battle reports -->
     <p-tabPanel [header]="'page.battle-report.tabs.history-des' | translate">
-      @for (item of desHistoryReports; track $index) {
-        <pr-battle-report-item
-          mode="history"
-          [username]="userConfig?.name || ''"
-          [history]="item"
-          [peopleTypes]="peopleTypes"
-          [resourceTypes]="resourceTypes"
-          (refresh)="refreshData()"
-        />
-      }
-      <!-- empty message -->
-      @if (desHistoryReports.length === 0) {
-        <small class="empty-message">{{ 'page.battle-report.empties.history' | translate }}</small>
-      }
+      @if (activeIndex === 2) {
+        @for (item of desHistoryReports; track $index) {
+          <pr-battle-report-item
+            [@fadeAnimation]
+            mode="history"
+            [username]="userConfig?.name || ''"
+            [history]="item"
+            [peopleTypes]="peopleTypes"
+            [resourceTypes]="resourceTypes"
+            (refresh)="refreshData()"
+          />
+        }
+        <!-- empty message -->
+        @if (desHistoryReports.length === 0) {
+          <small class="empty-message" [@fadeAnimation]>{{ 'page.battle-report.empties.history' | translate }}</small>
+        }
 
-      <!-- extra space -->
-      <div style="height: 5rem"></div>
+        <!-- extra space -->
+        <div style="height: 5rem"></div>
+      }
     </p-tabPanel>
   </p-tabView>
 </div>

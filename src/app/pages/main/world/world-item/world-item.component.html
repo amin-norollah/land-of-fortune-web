@@ -1,4 +1,12 @@
-<div class="world-item" (click)="changeMode($event)">
+<div
+  class="world-item"
+  (click)="changeMode($event)"
+  [style.width]="selected ? '7.5rem' : '2.8rem'"
+  [style.background]="selected ? '#006962' : 'rgba(0, 0, 0, 0.9)'"
+  [style.borderColor]="selected ? '#64ccc5' : '#ffffff00'"
+>
   <img [src]="'assets/icons/' + icon + '.png'" />
-  <h3>{{ title }}</h3>
+  @if (selected) {
+    <h3 [@fadeAnimation]>{{ title }}</h3>
+  }
 </div>
