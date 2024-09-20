@@ -5,12 +5,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { TabViewModule } from 'primeng/tabview';
 import { BattleReportItemComponent } from './battle-report-item/battle-report-item.component';
-import { AttackType, IAttacks, IBattleReports } from '../../shared/models/attack.model';
+import { AttackType, IAttacks, IBattleNews, IBattleReports } from '../../shared/models/attack.model';
 import { ConfigService } from '../../shared/services/config.service';
 import { IPeopleType, IResourceType } from '../../shared/models/config.model';
 import { AttackService } from '../../shared/services/attack.service';
 import { UserService } from '../../shared/services/user.service';
 import { IUserConfig } from '../../shared/models/user.model';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'pr-battle-report',
@@ -21,38 +22,6 @@ import { IUserConfig } from '../../shared/models/user.model';
   animations: [fadeAnimation],
 })
 export class BattleReportComponent {
-  // testAttack: IAttacks = {
-  //   id: 6,
-  //   finishedAt: new Date('2024-09-08T15:46:27.141Z'),
-  //   createAt: new Date('2024-09-08T15:06:27.149Z'),
-  //   type: 'raiding',
-  //   mapId: 1,
-  //   coordinate: '-1,1',
-  //   tileId: 14,
-  //   members: 'Danesh,Amin',
-  //   srcVillageId: 1,
-  //   destVillageId: 2,
-  //   srcUserConfigId: 2,
-  //   desUserConfigId: 1,
-  //   attackPeople: [
-  //     {
-  //       id: 6,
-  //       num: 1,
-  //       peopleId: 4,
-  //       villageAttackId: 6,
-  //       createdAt: new Date('2024-09-08T15:06:27.154Z'),
-  //       people: {
-  //         id: 4,
-  //         amount: 15,
-  //         block: 11,
-  //         updatedAt: new Date('2024-09-08T15:06:27.125Z'),
-  //         peopleTypesId: 4,
-  //         villageId: 1,
-  //       },
-  //     },
-  //   ],
-  // };
-
   activeIndex: number = 0;
 
   //signals
@@ -62,11 +31,13 @@ export class BattleReportComponent {
   attacks: IAttacks[] = [];
   srcHistoryReports: IBattleReports[] = [];
   desHistoryReports: IBattleReports[] = [];
+  newsReports: IBattleNews[] = [];
 
   constructor(
     private configService: ConfigService,
     private attackService: AttackService,
-    private userService: UserService
+    private userService: UserService,
+    private activatedRoute: ActivatedRoute
   ) {
     effect(() => {
       this.peopleTypes = this.configService.peopleTypesSignal() || [];
@@ -78,22 +49,28 @@ export class BattleReportComponent {
           .sort((a, b) => new Date(a.finishedAt).getTime() - new Date(b.finishedAt).getTime()) || [];
       this.srcHistoryReports = this.attackService.historyReportSignal().filter((x) => x.mode === 'src') || [];
       this.desHistoryReports = this.attackService.historyReportSignal().filter((x) => x.mode === 'des') || [];
+      this.newsReports = this.attackService.newsReportSignal() || [];
 
       this.userConfig = this.userService.configSignal();
+    });
+
+    //check route's query params
+    this.activatedRoute.queryParams.subscribe((params) => {
+      this.activeIndex = +params['index'] || 0;
     });
   }
 
   ngOnInit(): void {
-    this.attackService.getAttacks().subscribe(() => {});
-    this.attackService.getHistoryReports().subscribe(() => {});
+    this.refreshData();
   }
 
   /**
    *
    */
-  refreshData() {
-    this.attackService.getAttacks(false).subscribe(() => {});
-    this.attackService.getHistoryReports(false).subscribe(() => {});
+  refreshData(firstCache: boolean = true) {
+    this.attackService.getAttacks(firstCache).subscribe(() => {});
+    this.attackService.getHistoryReports(firstCache).subscribe(() => {});
+    this.attackService.getNewsReports(firstCache).subscribe(() => {});
   }
 
   /**
@@ -101,7 +78,7 @@ export class BattleReportComponent {
    */
   claim(event: { reportId: number; attackType: AttackType }) {
     this.attackService.claimRewards(event.reportId, event.attackType).subscribe(() => {
-      this.refreshData();
+      this.refreshData(false);
     });
   }
 }

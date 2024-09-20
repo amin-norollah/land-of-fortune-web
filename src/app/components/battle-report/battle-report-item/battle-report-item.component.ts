@@ -8,6 +8,8 @@ import { GreenButtonComponent } from '../../../shared/components/green-button/gr
 import { RedButtonComponent } from '../../../shared/components/red-button/red-button.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
+import { Router, ActivatedRoute } from '@angular/router';
+import { WorldMode } from '../../../pages/main/world/world.component';
 
 @Component({
   selector: 'pr-battle-report-item',
@@ -27,7 +29,7 @@ export class BattleReportItemComponent {
   private _history?: IBattleReports;
   @Input() set history(value: IBattleReports) {
     this._history = value;
-    this.battleReportDetails = JSON.parse(value.report);
+    this.battleReportDetails = value.report;
 
     //get members
     const str = value.members.split(',');
@@ -82,7 +84,10 @@ export class BattleReportItemComponent {
 
   //reports
 
-  constructor(protected generalService: GeneralService) {}
+  constructor(
+    private router: Router,
+    protected generalService: GeneralService
+  ) {}
 
   ngOnDestroy(): void {
     if (this.subscription) clearTimeout(this.subscription);
@@ -249,5 +254,22 @@ export class BattleReportItemComponent {
     return score >= 0
       ? `Your ${scoreKey} score increases by ${score.toFixed(2)}`
       : `Your ${scoreKey} score decreases by ${score.toFixed(2)}`;
+  }
+
+  /**
+   *
+   */
+  goToMap(type: 'attacker' | 'defender') {
+    const mode: WorldMode = 'map';
+    //update query parameter without reloading
+    this.router.navigate(['/main/world'], {
+      queryParams: {
+        mode: mode,
+        location:
+          type === 'attacker'
+            ? `${this.battleReportDetails?.srcAddress.mapId},${this.battleReportDetails?.srcAddress.blockCo},${this.battleReportDetails?.srcAddress.tileId}`
+            : `${this.battleReportDetails?.desAddress.mapId},${this.battleReportDetails?.desAddress.blockCo},${this.battleReportDetails?.desAddress.tileId}`,
+      },
+    });
   }
 }

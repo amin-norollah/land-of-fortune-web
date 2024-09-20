@@ -10,7 +10,7 @@
             [username]="userConfig?.name || ''"
             [attack]="item"
             [peopleTypes]="peopleTypes"
-            (refresh)="refreshData()"
+            (refresh)="refreshData(false)"
           />
         }
 
@@ -24,9 +24,33 @@
       }
     </p-tabPanel>
 
+    <!-- news -->
+    <p-tabPanel [header]="'page.battle-report.tabs.news' | translate">
+      @if (activeIndex === 1) {
+        @for (item of newsReports; track $index) {
+          <!-- TODO: -->
+          <!-- <pr-battle-report-item
+            [@fadeAnimation]
+            mode="ongoing"
+            [username]="userConfig?.name || ''"
+            [attack]="item"
+            [peopleTypes]="peopleTypes"
+          /> -->
+        }
+
+        <!-- empty message -->
+        @if (newsReports.length === 0) {
+          <small class="empty-message" [@fadeAnimation]>{{ 'page.battle-report.empties.news' | translate }}</small>
+        }
+
+        <!-- extra space -->
+        <div style="height: 5rem"></div>
+      }
+    </p-tabPanel>
+
     <!-- attack battle reports -->
     <p-tabPanel [header]="'page.battle-report.tabs.history-src' | translate">
-      @if (activeIndex === 1) {
+      @if (activeIndex === 2) {
         @for (item of srcHistoryReports; track $index) {
           <pr-battle-report-item
             [@fadeAnimation]
@@ -35,7 +59,7 @@
             [history]="item"
             [peopleTypes]="peopleTypes"
             [resourceTypes]="resourceTypes"
-            (refresh)="refreshData()"
+            (refresh)="refreshData(false)"
             (claim)="claim($event)"
           />
         }
@@ -52,7 +76,7 @@
 
     <!-- defense battle reports -->
     <p-tabPanel [header]="'page.battle-report.tabs.history-des' | translate">
-      @if (activeIndex === 2) {
+      @if (activeIndex === 3) {
         @for (item of desHistoryReports; track $index) {
           <pr-battle-report-item
             [@fadeAnimation]
@@ -61,7 +85,7 @@
             [history]="item"
             [peopleTypes]="peopleTypes"
             [resourceTypes]="resourceTypes"
-            (refresh)="refreshData()"
+            (refresh)="refreshData(false)"
           />
         }
         <!-- empty message -->

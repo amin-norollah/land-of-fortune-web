@@ -45,16 +45,15 @@
 
     <!-- members and addresses  -->
     <div class="information-members">
-      <span>
-        <img src="assets/icons/score-attack.png" width="22px" />
+      <span (click)="goToMap('attacker')">
+        <img src="assets/icons/score-attack.png" width="22px"/>
         <small class="attacker" [style.color]="username===members.attacker? '#8cff57':'#ff8d8d'">{{ members.attacker | slice: 0 : 10 }}</small>
-
-        <img src="assets/icons/goTo.svg" width="10px" />
+        <img src="assets/icons/goTo.svg" width="10px"/>
       </span>
-      <span>
-        <img src="assets/icons/score-defense.png" width="22px" />
-        <small class="defender"  [style.color]="username===members.defender? '#8cff57':'#ff8d8d'">{{ members.defender | slice: 0 : 10 }}</small>
 
+      <span (click)="goToMap('defender')">
+        <img src="assets/icons/score-defense.png" width="22px"/>
+        <small class="defender"  [style.color]="username===members.defender? '#8cff57':'#ff8d8d'">{{ members.defender | slice: 0 : 10 }}</small>
         <img src="assets/icons/goTo.svg" width="10px" />
       </span>
     </div>
