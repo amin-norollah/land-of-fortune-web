@@ -3,10 +3,10 @@
   <div class="pr-header--level">
     <div>
       <h4>{{ 'level-prefix.' + slogan | translate }} - {{ 'general.level' | translate }} {{ level }}</h4>
-      <i class="pi pi-bell"></i>
-      <i class="pi pi-bars"></i>
+      <i class="pi pi-bell" (click)="openNewsPage()"></i>
+      <i class="pi pi-bars" (click)="menuClick.emit()"></i>
     </div>
-    <p-progressBar [value]="50" />
+    <p-progressBar [value]="userConfig?.progress || 0" />
   </div>
   <!-- settings -->
   <div></div>

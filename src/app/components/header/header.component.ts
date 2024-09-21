@@ -1,4 +1,4 @@
-import { Component, effect } from '@angular/core';
+import { Component, EventEmitter, Output, effect } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TooltipModule } from 'primeng/tooltip';
@@ -9,6 +9,8 @@ import { IResource, ResourceFixTypes } from '../../shared/models/resource.model'
 import { GeneralService } from '../../shared/services/general.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { ICoin } from '../../shared/models/coin.model';
+import { IUserConfig } from '../../shared/models/user.model';
+import { WorldMode } from '../../pages/main/world/world.component';
 @Component({
   selector: 'pr-header',
   standalone: true,
@@ -20,6 +22,9 @@ export class HeaderComponent {
   show: boolean = true;
   level: number = 0;
   slogan: string = '';
+
+  @Output() alertClick = new EventEmitter<void>();
+  @Output() menuClick = new EventEmitter<void>();
 
   readonly levelPrefix: string[] = [
     'beginner',
@@ -35,6 +40,7 @@ export class HeaderComponent {
     'grandmaster',
   ];
 
+  userConfig?: IUserConfig;
   coin?: ICoin;
   wood?: IResource;
   iron?: IResource;
@@ -49,11 +55,17 @@ export class HeaderComponent {
   ) {
     //signals
     effect(() => {
+      this.userConfig = this.userService.configSignal();
       this.coin = this.resourceService.coinSignal();
       this.wood = this.resourceService.woodSignal();
       this.iron = this.resourceService.ironSignal();
       this.stone = this.resourceService.stoneSignal();
       this.food = this.resourceService.foodSignal();
+
+      if (this.userConfig) {
+        this.level = this.userConfig.level;
+        this.slogan = this.getUserLevelPrefix(this.userConfig.level);
+      }
     });
 
     //router events to detect navigation changes
@@ -72,12 +84,7 @@ export class HeaderComponent {
 
   initialData() {
     forkJoin([this.resourceService.getResources(), this.resourceService.getCoins(), this.userService.getUserConfig()])
-      .pipe(
-        tap(([resources, coin, config]) => {
-          this.level = config.config.level;
-          this.slogan = this.getUserLevelPrefix(config.config.level);
-        })
-      )
+      .pipe(tap(([resources, coin, config]) => {}))
       .subscribe();
   }
 
@@ -107,5 +114,14 @@ export class HeaderComponent {
     }
 
     return this.generalService.formatProductionRate(rate);
+  }
+
+  openNewsPage() {
+    const mode: WorldMode = 'report';
+
+    //update query parameter without reloading
+    this.router.navigate(['/main/world'], {
+      queryParams: { mode: mode, index: 1 },
+    });
   }
 }
