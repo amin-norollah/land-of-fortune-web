@@ -10,6 +10,8 @@ import { MapBlockCanvasComponent } from './block-canvas/block-canvas.component';
 import { MapDialogComponent } from '../../shared/dialogs/map-dialog/map-dialog.component';
 import { ButtonModule } from 'primeng/button';
 import { CanvasService } from '../../shared/services/canvas.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { WorldMode } from '../../pages/main/world/world.component';
 
 @Component({
   selector: 'pr-map-element',
@@ -35,6 +37,13 @@ export class MapElementComponent {
   @Input()
   userCoordinate: IMapCoordinate = { x: 0, y: 0 };
 
+  //from path for search
+  searchAddress?: {
+    mapId: number;
+    coordinate: IMapCoordinate;
+    tileId: number;
+  };
+
   blocks: IMapBlocks[] = [];
 
   //mouse events
@@ -52,12 +61,9 @@ export class MapElementComponent {
   isError = false;
 
   //selected hex item
-  selectedItem: {
+  selectedItem?: {
     blockCoordinate: IMapCoordinate;
     itemId: number;
-  } = {
-    blockCoordinate: { x: 0, y: 0 },
-    itemId: 0,
   };
   dialog: {
     visible: boolean;
@@ -78,7 +84,9 @@ export class MapElementComponent {
   constructor(
     private mapService: MapService,
     private calcService: MapCalcService,
-    private canvasService: CanvasService
+    private canvasService: CanvasService,
+    private activatedRoute: ActivatedRoute,
+    private router: Router
   ) {
     //effects
     effect(() => {
@@ -88,6 +96,12 @@ export class MapElementComponent {
       if (this.mapReloadSignal) {
         this.initialBlocks(false);
       }
+    });
+
+    //check route's query params
+    this.activatedRoute.queryParams.subscribe((params) => {
+      const address = params['location'] || null;
+      this.searchLocation(address);
     });
   }
 
@@ -99,7 +113,11 @@ export class MapElementComponent {
     this.canvasService.preFetchImages().subscribe({
       next: () => {
         this.calcService.calculatePageSize();
-        this.initialBlocks();
+        if (!this.searchAddress) {
+          this.initialBlocks();
+        } else {
+          this.initialBlocks(false, this.searchAddress.mapId, this.searchAddress.coordinate);
+        }
       },
       error: () => {
         this.isLoading = false;
@@ -128,20 +146,29 @@ export class MapElementComponent {
   /////////////////////////////////////////////////////////
   // Initialize
   /////////////////////////////////////////////////////////
-  initialBlocks(useCache: boolean = true) {
+  initialBlocks(useCache: boolean = true, mapId?: number, _coordinate?: IMapCoordinate) {
+    const coordinate = _coordinate ?? this.userCoordinate;
+
     //first get queue and update user tiles
     this.mapService.getAndUpdateMapTileQueues().subscribe(() => {
       //get required block data to show
       this.mapService
-        .getBlocks(this.userMap, this.calcService.getCoordinate4InitialBlocks(this.userCoordinate), useCache)
+        .getBlocks(mapId ?? this.userMap, this.calcService.getCoordinate4InitialBlocks(coordinate), useCache)
         .subscribe({
           next: (blocks) => {
             blocks.forEach((block) => {
-              block.position = this.calcService.calcInitialPosition(block.coordinate, this.userCoordinate);
+              block.position = this.calcService.calcInitialPosition(block.coordinate, coordinate);
             });
             this.blocks = blocks;
 
             this.isLoading = false;
+
+            //select tile if in the search mode
+            if (this.searchAddress)
+              this.selectedItem = {
+                blockCoordinate: this.searchAddress.coordinate,
+                itemId: this.searchAddress.tileId,
+              };
           },
           error: (error) => {
             this.isError = true;
@@ -399,6 +426,45 @@ export class MapElementComponent {
    * to rerender, it is simply just fetch blocks again
    */
   onRerender() {
+    this.initialBlocks();
+  }
+
+  /**
+   *
+   */
+
+  searchLocation(address: string) {
+    if (address) {
+      const str = address.split(',');
+      if (str.length !== 4) this.searchAddress = undefined;
+
+      this.searchAddress = {
+        mapId: +str[0],
+        coordinate: { x: +str[1], y: +str[2] } as IMapCoordinate,
+        tileId: +str[3],
+      };
+    } else {
+      this.searchAddress = undefined;
+    }
+  }
+
+  /**
+   *
+   */
+  goToUserLocation() {
+    const mode: WorldMode = 'map';
+
+    //remove location from route
+    this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams: { mode: mode, location: null },
+      queryParamsHandling: 'merge',
+    });
+
+    //remove search object
+    this.searchAddress = undefined;
+
+    //initial again
     this.initialBlocks();
   }
 }

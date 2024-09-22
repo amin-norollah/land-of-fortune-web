@@ -23,14 +23,13 @@
     z-index: $z-index-2;
 
     & img {
-      width: 1.75rem;
+      width: 1.5rem;
       padding: 0.25rem;
     }
 
     &-button {
       background-color: rgba(0, 0, 0, 0.75);
       min-width: auto;
-      width: 2rem;
     }
   }
 }

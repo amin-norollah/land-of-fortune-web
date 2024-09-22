@@ -2,7 +2,7 @@
   @if (isLoading) {
     <pr-spinner />
   } @else if (isError) {
-    <pr-internal-error-message title="map"></pr-internal-error-message>
+    <pr-internal-error-message titleKey="page.world.map"></pr-internal-error-message>
   } @else {
     <main
       class="pr-map"
@@ -34,10 +34,13 @@
         (onClick)="zoomIn()"
         [disabled]="scaleFactor >= 1"
       >
-        <img src="assets/icons/zoom-in.svg" />
+        <img src="assets/icons/zoom_in.svg" />
       </p-button>
       <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.5">
-        <img src="assets/icons/zoom-out.svg" />
+        <img src="assets/icons/zoom_out.svg" />
+      </p-button>
+      <p-button styleClass="pr-map--zoom-button" (onClick)="goToUserLocation()">
+        <img src="assets/icons/location.svg" />
       </p-button>
     </div>
   }
