@@ -40,15 +40,19 @@ export class MapBlockCanvasComponent {
     blockCoordinate: { x: 0, y: 0 },
     itemId: 0,
   };
-  @Input() set selectedItem(value: { blockCoordinate: IMapCoordinate; itemId: number }) {
+  @Input() set selectedItem(value: { blockCoordinate: IMapCoordinate; itemId: number } | undefined) {
+    if (!value) return;
+
     this._selectedItem = value;
 
     //rerender if previously changed, otherwise do not render
-    const selected = this._selectedItem.blockCoordinate === this.block.coordinate;
+    const selected =
+      this._selectedItem.blockCoordinate.x === this.block.coordinate.x &&
+      this._selectedItem.blockCoordinate.y === this.block.coordinate.y;
 
     this.selectedTileActivated = selected;
     this.block.tiles.forEach((item, row) => {
-      if (this._selectedItem.blockCoordinate === this.block.coordinate && this._selectedItem.itemId === item.id) {
+      if (selected && this._selectedItem.itemId === item.id) {
         const column = Math.floor(row / 6);
         const extra = column % 2 === 0 ? 60 : 0; //extra move to connect
         this.selectedTilePosition = {

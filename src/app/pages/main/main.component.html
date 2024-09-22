@@ -6,10 +6,13 @@
   (gestureend)="onGestureChange($event)"
 >
   <div class="pr-main--container">
-    <pr-header class="pr-main--header" />
+    <pr-header class="pr-main--header" (menuClick)="menuVisible = true" />
     <main class="pr-main--body">
       <router-outlet />
     </main>
     <pr-nav />
   </div>
+
+  <!-- menu dialog -->
+  <pr-menu-dialog class="menu-dialog" [(visible)]="menuVisible"></pr-menu-dialog>
 </section>

@@ -28,6 +28,12 @@
 
     overflow: hidden;
   }
+
+  .menu-dialog {
+    ::ng-deep .pr-dialog--body {
+      height: 100%;
+    }
+  }
 }
 
 @media (orientation: landscape) {
