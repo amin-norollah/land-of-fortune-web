@@ -13,6 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { BattleReportComponent } from '../../../components/battle-report/battle-report.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { WorldItemComponent } from './world-item/world-item.component';
+import { InternalErrorMessageComponent } from '../../../components/internal-error-message/internal-error-message.component';
 
 export type WorldMode = 'village' | 'map' | 'report' | 'alliance' | 'royal';
 
@@ -22,6 +23,7 @@ export type WorldMode = 'village' | 'map' | 'report' | 'alliance' | 'royal';
   imports: [
     CommonModule,
     TranslateModule,
+    InternalErrorMessageComponent,
     MapElementComponent,
     SpinnerComponent,
     VillageComponent,
@@ -34,6 +36,7 @@ export type WorldMode = 'village' | 'map' | 'report' | 'alliance' | 'royal';
 })
 export class WorldComponent {
   isLoading: boolean = true;
+  isError: boolean = false;
   mode: WorldMode = 'village';
 
   targetCoordinate: IMapCoordinate | null = null;
@@ -54,6 +57,7 @@ export class WorldComponent {
   ngOnInit() {
     this.targetCoordinate = null;
     this.isLoading = true;
+    this.isError = false;
 
     forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
       .pipe(
@@ -65,11 +69,17 @@ export class WorldComponent {
             this.targetCoordinate = { x: +temp[0], y: +temp[1] };
             this.targetMapId = capital.mapId;
           }
-
-          this.isLoading = false;
         })
       )
-      .subscribe(() => {});
+      .subscribe({
+        next: () => {
+          this.isLoading = false;
+        },
+        error: () => {
+          this.isLoading = false;
+          this.isError = true;
+        },
+      });
   }
 
   changeMode(mode: WorldMode) {

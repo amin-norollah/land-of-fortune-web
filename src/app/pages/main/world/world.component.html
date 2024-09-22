@@ -1,5 +1,7 @@
 @if (isLoading) {
   <pr-spinner />
+} @else if (isError) {
+  <pr-internal-error-message titleKey="page.world.world"></pr-internal-error-message>
 } @else {
   @if (targetCoordinate !== null) {
     <section class="pr-world" [@fadeAnimation]>

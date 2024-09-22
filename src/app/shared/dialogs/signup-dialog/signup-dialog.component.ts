@@ -187,7 +187,6 @@ export class SignupDialogComponent {
     if (!regex.test(key)) {
       event.preventDefault();
     }
-    console.log(regex.test(key));
   }
 
   selectAvatar(avatar: { id: number; img: string }) {

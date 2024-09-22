@@ -1,0 +1,48 @@
+<pr-base-dialog [(visible)]="visible" position="center" height="330px" (onShow)="onShow()">
+  <div class="pr-menu-dialog">
+    <h3>{{ 'menu.title' | translate }}</h3>
+    <p>{{ 'menu.description' | translate }}</p>
+
+    <!-- change prefix -->
+    <span>
+      <small>{{ 'menu.prefix' | translate }}</small>
+      <p-dropdown [options]="userPrefix" [(ngModel)]="selectedPrefix" appendTo="body" (onChange)="isModified = true">
+        <ng-template let-prefix pTemplate="item">
+          <p style="padding: 0 8px">{{ prefix }}</p>
+        </ng-template>
+      </p-dropdown>
+    </span>
+
+    <!-- change name -->
+    <span>
+      <small>{{ 'menu.name' | translate }}</small>
+      <input type="text" pInputText [(ngModel)]="name" (keypress)="preventSpecialCharacters($event)" [maxlength]="20" />
+    </span>
+
+    <!-- change language -->
+    <span>
+      <small>{{ 'menu.language' | translate }}</small>
+      <p-dropdown
+        [options]="languages"
+        [(ngModel)]="selectedLanguage"
+        optionLabel="name"
+        appendTo="body"
+        (onChange)="isModified = true"
+      >
+        <ng-template let-lang pTemplate="item">
+          <p style="padding: 0 8px">{{ lang.name }}</p>
+        </ng-template>
+      </p-dropdown>
+    </span>
+
+    <div style="display: flex; gap: 0.5rem">
+      <pr-dialog-button label="{{ 'buttons.close' | translate }}" (onClicked)="visible = false" />
+      <pr-green-button
+        label="{{ 'buttons.update' | translate }}"
+        (onClicked)="update()"
+        [disabled]="!isModified"
+        [loading]="isLoading"
+      />
+    </div>
+  </div>
+</pr-base-dialog>

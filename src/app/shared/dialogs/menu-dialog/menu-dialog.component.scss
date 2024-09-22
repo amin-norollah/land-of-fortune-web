@@ -1,0 +1,48 @@
+@import '../../../../assets/scss/variables';
+
+.pr-menu-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: space-evenly;
+
+  & > span {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+
+    & > * {
+      width: 100%;
+    }
+  }
+
+  & p {
+    text-align: justify;
+    margin-bottom: 0.5rem;
+    font-size: 0.8 * $font-size-base;
+  }
+
+  ::ng-deep .p-dropdown-trigger {
+    display: none;
+  }
+
+  ::ng-deep .p-dropdown {
+    width: 100%;
+    border: none;
+  }
+
+  ::ng-deep .p-ripple .p-element .p-dropdown-item * {
+    padding: 0 5px;
+  }
+
+  ::ng-deep input {
+    background-color: #f1c998;
+    border-image: url(/assets/other/img-border.png) 40 / 40px round;
+    font-weight: bold;
+    color: #000;
+    height: 38px;
+  }
+}
