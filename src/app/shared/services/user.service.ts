@@ -87,6 +87,26 @@ export class UserService {
   }
 
   /**
+   * Refreshes the access token using the refresh token.
+   * @param refreshToken - The refresh token.
+   * @returns An Observable that emits the new access token.
+   */
+  updateUserConfig(config: IUpdateUserConfig): Observable<void> {
+    return this.httpService.put('users/config', config).pipe(
+      map((response: IResponse<IUserConfig>) => {
+        if (this.userConfigCache && response.data) {
+          this.userConfigCache.config = response.data;
+          this.configSignal.set(response.data);
+
+          //change language
+          localStorage.setItem('def_lang', response.data.lang);
+          this.translateService.use(response.data.lang);
+        }
+      })
+    );
+  }
+
+  /**
    *
    * @returns
    */

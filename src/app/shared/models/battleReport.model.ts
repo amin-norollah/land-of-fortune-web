@@ -1,3 +1,7 @@
+import { IMapAddress } from './map.model';
+
+export type BattleResultType = 'captured' | 'destroyed' | 'raided' | 'failed';
+
 export interface IBattleScores {
   attack: number;
   defense: number;
@@ -24,24 +28,28 @@ export interface IPeopleInvolved {
   peopleTypeId: number;
 }
 
+export interface IAttacker {
+  coins: number;
+  loots: ILootItem[];
+  captives: ICapturedPerson[];
+  dead: IDeadPerson[];
+}
+
+export interface IDefender {
+  captives: ICapturedPerson[];
+  dead: IDeadPerson[];
+}
+
 export interface IBattleReportDetails {
   type: string;
   srcVillageId: number;
   desVillageId?: number;
+  srcAddress: IMapAddress;
+  desAddress: IMapAddress;
   peopleInvolved: IPeopleInvolved[];
 
   result: BattleResultType;
   scores: IBattleScores;
-  attacker: {
-    coins: number;
-    loots: ILootItem[];
-    captives: ICapturedPerson[];
-    dead: IDeadPerson[];
-  };
-  defender?: {
-    captives: ICapturedPerson[];
-    dead: IDeadPerson[];
-  };
+  attacker: IAttacker;
+  defender?: IDefender;
 }
-
-export type BattleResultType = 'captured' | 'destroyed' | 'raided' | 'failed';

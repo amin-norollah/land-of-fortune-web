@@ -59,9 +59,10 @@
       "no-friends": "No friends added yet? Copy above link and pass it along to your crew."
     },
     "world": {
-      "village": "Village",
+      "world": "World",
+      "village": "Villages",
       "map": "Map",
-      "report": "Report",
+      "report": "Reports",
       "alliance": "Alliance",
       "royal": "Royal Family"
     },
@@ -226,12 +227,22 @@
       },
       "tabs": {
         "active": "Ongoing",
+        "news": "News",
         "history-src": "Attacks",
         "history-des": "Defense"
       },
       "empties": {
         "active": "There are no active attacks to or from your villages or territories.",
+        "news": "There are no news stories from your neighbors; everything is peaceful.",
         "history": "There are no battle histories involving your villages and territories."
+      },
+      "news": {
+        "ca": "The attacker successfully seized new territory from the opponent with an attack score of ${1}.",
+        "ra-s": "The defender failed to protect their village from the raid, resulting in the loss of resources and troops with an defend score of ${1}.",
+        "ra-f": "The attacker was unsuccessful in raiding the opponent with an attack score of ${1}, suffering significant losses in battle, and many were taken prisoner.",
+        "ro-k": "A tragedy struck the royal family, leading to one member killing another. This incident has diminished the kingdom's royalty and left its villages vulnerable to attacks.",
+        "ro-s": "A new achievement has occurred within the royal family, resulting in temporarily improved defenses across all villages in the kingdom.",
+        "ro-f": "Recent unfortunate events in the royal family have left this kingdom vulnerable to attacks."
       }
     }
   },
@@ -248,7 +259,8 @@
     "destroy": "Destroy",
     "alliance": "Alliance",
     "start": "Start",
-    "claim": "Claim"
+    "claim": "Claim",
+    "update": "Update"
   },
   "comp": {
     "header": {
@@ -407,7 +419,18 @@
       }
     }
   },
+  "menu": {
+    "title": "Settings",
+    "description": "You can customize your basic information.",
+    "name": "Display Name",
+    "language": "Language",
+    "prefix": "Prefix"
+  },
   "others": {
     "reward": "You've put in hard work and dedication, and it's paid off! Use these coins wisely to enhance your gameplay and strengthen your empire."
+  },
+  "internal-errors": {
+    "title": "Oops, ${1} Trouble!",
+    "description": " The ${1} page isn't working right now. Could you please check your internet and try again later? I'm sure it'll be up and running soon!"
   }
 }

@@ -51,10 +51,10 @@ export class GeneralService {
   }
 
   secondsToTimeFormat(seconds: number): string {
-    const days = Math.floor(seconds / 86400);
-    const hours = Math.floor((seconds % 86400) / 3600);
-    const minutes = Math.floor(((seconds % 86400) % 3600) / 60);
-    const remainingSeconds = Math.floor(((seconds % 86400) % 3600) % 60);
+    const days = Math.max(Math.floor(seconds / 86400), 0);
+    const hours = Math.max(Math.floor((seconds % 86400) / 3600), 0);
+    const minutes = Math.max(Math.floor(((seconds % 86400) % 3600) / 60), 0);
+    const remainingSeconds = Math.max(Math.floor(((seconds % 86400) % 3600) % 60), 0);
 
     let timeFormat = '';
 

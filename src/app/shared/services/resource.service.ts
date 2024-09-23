@@ -100,7 +100,8 @@ export class ResourceService {
           this.lastCoinFetchTimestamp = Date.now();
           this.coinSignal.set(response.data.coin);
         }
-        if (this.resourceCache && targetIndex && targetIndex >= 0) {
+
+        if (this.resourceCache && targetIndex !== undefined && targetIndex >= 0) {
           this.resourceCache[targetIndex] = response.data.target;
           switch (this.resourceCache[targetIndex].resourceTypesName) {
             case 'wood':

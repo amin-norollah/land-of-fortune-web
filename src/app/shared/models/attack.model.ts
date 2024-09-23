@@ -1,3 +1,5 @@
+import { IBattleNewsDetails } from './battleNews';
+import { IBattleReportDetails } from './battleReport.model';
 import { IMapAddress } from './map.model';
 import { IPeople } from './people.model';
 
@@ -28,14 +30,13 @@ export interface IAttacks {
   type: AttackType;
   finishedAt: Date;
   createAt: Date;
-  mapId: number;
-  coordinate: string;
-  tileId: number;
   members: string;
   srcVillageId: number;
   destVillageId?: number;
   srcUserConfigId: number;
   desUserConfigId: number;
+  srcAddress: IMapAddress;
+  desAddress: IMapAddress;
   attackPeople?: IAttackPeoplesWithPeople[];
 }
 
@@ -48,15 +49,28 @@ export interface IAttackPeoplesWithPeople {
   people: IPeople;
 }
 
+export interface IReceivedBattleReports {
+  id: number;
+  mode: 'src' | 'des';
+  claim: boolean;
+  report: number[];
+  members: string;
+  srcUserConfigId: number;
+  desUserConfigId: number;
+}
+
 export interface IBattleReports {
   id: number;
   mode: 'src' | 'des';
   claim: boolean;
-  report: string;
-  mapId: number;
-  coordinate: string;
-  tileId: number;
+  report: IBattleReportDetails;
   members: string;
   srcUserConfigId: number;
   desUserConfigId: number;
+}
+
+export interface IBattleNews {
+  time: Date;
+  coordinate: string;
+  report: IBattleNewsDetails;
 }
