@@ -109,7 +109,10 @@ export class VillageComponent {
     const unemployedType = this.peopleTypesSignal?.find((x) => x.name === 'unemployed');
 
     this.stat.people = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.amount, 0);
-    this.stat.unemployed = this.selectedVillage.people.find((x) => x.peopleTypesId === unemployedType?.id)?.amount || 0;
+    this.stat.unemployed = Math.max(
+      this.selectedVillage.people.find((x) => x.peopleTypesId === unemployedType?.id)?.amount || 0,
+      0
+    );
     this.stat.max = this.selectedVillage.maxPeople;
     this.stat.rate = this.selectedVillage.peopleRate;
 

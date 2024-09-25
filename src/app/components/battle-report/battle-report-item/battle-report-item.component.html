@@ -46,14 +46,18 @@
     <!-- members and addresses  -->
     <div class="information-members">
       <span (click)="goToMap('attacker')">
-        <img src="assets/icons/score-attack.png" width="22px"/>
-        <small class="attacker" [style.color]="username===members.attacker? '#8cff57':'#ff8d8d'">{{ members.attacker | slice: 0 : 10 }}</small>
-        <img src="assets/icons/goTo.svg" width="10px"/>
+        <img src="assets/icons/score-attack.png" width="22px" />
+        <small class="attacker" [style.color]="username === members.attacker ? '#8cff57' : '#ff8d8d'">{{
+          members.attacker | slice: 0 : 10
+        }}</small>
+        <img src="assets/icons/goTo.svg" width="10px" />
       </span>
 
       <span (click)="goToMap('defender')">
-        <img src="assets/icons/score-defense.png" width="22px"/>
-        <small class="defender"  [style.color]="username===members.defender? '#8cff57':'#ff8d8d'">{{ members.defender | slice: 0 : 10 }}</small>
+        <img src="assets/icons/score-defense.png" width="22px" />
+        <small class="defender" [style.color]="username === members.defender ? '#8cff57' : '#ff8d8d'">{{
+          members.defender | slice: 0 : 10
+        }}</small>
         <img src="assets/icons/goTo.svg" width="10px" />
       </span>
     </div>
@@ -88,33 +92,31 @@
       <!-- attacker -->
       <p-accordionTab [header]="'page.battle-report.items.accordion.attacker' | translate">
         <div class="properties-history-items">
-                <!-- Involved -->
-                <div class="properties-history-item">
-                  <h5>{{
-                  'page.battle-report.items.accordion.involved' | translate}}</h5>
-                  @let involved = getInvolvedReport();
-                  @for (item of involved; track $index) {
-                  <span class="resource-item">
-                    <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                    <small>+{{ item.num }}</small>
-                  </span>
-                  }         
-                  @if(involved.length===0){
-                    <small style="color:#555">{{'page.battle-report.items.accordion.empty' | translate}}</small>
-                  }
-                </div>
+          <!-- Involved -->
+          <div class="properties-history-item">
+            <h5>{{ 'page.battle-report.items.accordion.involved' | translate }}</h5>
+            @let involved = getInvolvedReport();
+            @for (item of involved; track $index) {
+              <span class="resource-item">
+                <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                <small>+{{ item.num }}</small>
+              </span>
+            }
+            @if (involved.length === 0) {
+              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
+            }
+          </div>
 
           <!-- loots -->
           <div class="properties-history-item">
-            <h5>{{
-                  'page.battle-report.items.accordion.loots' | translate}}</h5>
-            @if (this.battleReportDetails?.attacker?.coins||0 >0) {
+            <h5>{{ 'page.battle-report.items.accordion.loots' | translate }}</h5>
+            @if (this.battleReportDetails?.attacker?.coins || 0 > 0) {
               <span class="resource-item">
                 <img [src]="'assets/icons/h-coin.png'" />
                 <small>+{{ this.battleReportDetails?.attacker?.coins }}</small>
               </span>
             }
-           
+
             @let loots = getLootsReport();
             @for (item of loots; track $index) {
               <span class="resource-item">
@@ -122,40 +124,38 @@
                 <small>+{{ item.num }}</small>
               </span>
             }
-            @if(loots.length===0 && this.battleReportDetails?.attacker?.coins === 0){
-              <small style="color:#555">{{'page.battle-report.items.accordion.empty' | translate}}</small>
+            @if (loots.length === 0 && this.battleReportDetails?.attacker?.coins === 0) {
+              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
           <!-- captives -->
           <div class="properties-history-item">
-            <h5>{{
-                  'page.battle-report.items.accordion.attacker-captives' | translate}}</h5>
+            <h5>{{ 'page.battle-report.items.accordion.attacker-captives' | translate }}</h5>
             @let captives = getCaptivesReport();
             @for (item of captives; track $index) {
-            <span class="resource-item">
-              <img [src]="'assets/icons/p-' + item.name + '.png'" />
-              <small>+{{ item.num }}</small>
-            </span>
-            }         
-            @if(captives.length===0){
-              <small style="color:#555">{{'page.battle-report.items.accordion.empty' | translate}}</small>
+              <span class="resource-item">
+                <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                <small>+{{ item.num }}</small>
+              </span>
+            }
+            @if (captives.length === 0) {
+              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
           <!-- dead -->
           <div class="properties-history-item">
-            <h5>{{
-                  'page.battle-report.items.accordion.dead' | translate}}</h5>
+            <h5>{{ 'page.battle-report.items.accordion.dead' | translate }}</h5>
             @let dead = getDeadReport();
             @for (item of dead; track $index) {
-            <span class="resource-item">
-              <img [src]="'assets/icons/p-' + item.name + '.png'" />
-              <small>+{{ item.num }}</small>
-            </span>
-            }         
-            @if(dead.length===0){
-              <small style="color:#555">{{'page.battle-report.items.accordion.empty' | translate}}</small>
+              <span class="resource-item">
+                <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                <small>+{{ item.num }}</small>
+              </span>
+            }
+            @if (dead.length === 0) {
+              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
         </div>
@@ -167,33 +167,31 @@
           <div class="properties-history-items">
             <!-- captives -->
             <div class="properties-history-item">
-              <h5>{{
-                  'page.battle-report.items.accordion.defender-captives' | translate}}</h5>
+              <h5>{{ 'page.battle-report.items.accordion.defender-captives' | translate }}</h5>
               @let prisoners = getDefenderPrisonersReport();
               @for (item of prisoners; track $index) {
-              <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                <small>+{{ item.num }}</small>
-              </span>
-              }         
-              @if(prisoners.length===0){
-                <small style="color:#555">{{'page.battle-report.items.accordion.empty' | translate}}</small>
+                <span class="resource-item">
+                  <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                  <small>+{{ item.num }}</small>
+                </span>
+              }
+              @if (prisoners.length === 0) {
+                <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
               }
             </div>
-  
+
             <!-- dead -->
             <div class="properties-history-item">
-              <h5>{{
-                  'page.battle-report.items.accordion.dead' | translate}}</h5>
+              <h5>{{ 'page.battle-report.items.accordion.dead' | translate }}</h5>
               @let dead2 = getDefenderDeadReport();
               @for (item of dead2; track $index) {
-              <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                <small>+{{ item.num }}</small>
-              </span>
-              }         
-              @if(dead2.length===0){
-                <small style="color:#555">{{'page.battle-report.items.accordion.empty' | translate}}</small>
+                <span class="resource-item">
+                  <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                  <small>+{{ item.num }}</small>
+                </span>
+              }
+              @if (dead2.length === 0) {
+                <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
               }
             </div>
           </div>

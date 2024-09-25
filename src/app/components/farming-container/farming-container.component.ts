@@ -21,7 +21,10 @@ export class FarmingContainerComponent {
   interval: any | null = null;
   progress: number = 0;
 
-  constructor(private gService: GeneralService, private resourceService: ResourceService) {
+  constructor(
+    private gService: GeneralService,
+    private resourceService: ResourceService
+  ) {
     //signals
     effect(() => {
       const coin = this.resourceService.coinSignal();

@@ -93,7 +93,10 @@ export class TradeDialogComponent {
   foodSignal?: IResource;
   targetResource?: IResource;
 
-  constructor(protected generalService: GeneralService, private resourceService: ResourceService) {
+  constructor(
+    protected generalService: GeneralService,
+    private resourceService: ResourceService
+  ) {
     effect(() => {
       this.coinSignal = this.resourceService.coinSignal();
       this.woodSignal = this.resourceService.woodSignal();

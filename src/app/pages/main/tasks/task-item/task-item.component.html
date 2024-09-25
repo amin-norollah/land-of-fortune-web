@@ -4,7 +4,7 @@
 
   <span class="task-item--info">
     <!-- title -->
-     @let info = getInfo();
+    @let info = getInfo();
     <h4>{{ info.title }}</h4>
     <small>{{ info.description }}</small>
 
@@ -14,22 +14,29 @@
       <small>+{{ task?.reward }}</small>
     </span>
 
-    @if (error!=='') {
-      <p class="error-message" style="    text-align: center;
-      background-color: #800000ab;
-      color: #ffa8a8 !important;
-      font-weight: normal;">{{error}}</p>
+    @if (error !== '') {
+      <p
+        class="error-message"
+        style="text-align: center; background-color: #800000ab; color: #ffa8a8 !important; font-weight: normal"
+      >
+        {{ error }}
+      </p>
     }
   </span>
   @if (task?.check) {
-  <!-- start or claim -->
-  @if (!task?.userTasksId) {
-    <pr-dialog-button label="{{ 'buttons.start' | translate }}" (onClicked)="start()" [loading]="isLoading"/>
-  }
-  @if (task?.userTasksId && !task?.claimed) {
-    <pr-green-button label="{{ 'buttons.claim' | translate }}" (onClicked)="claim()" [loading]="isLoading"/>
-  }
-  }@else {
-    <pr-green-button label="{{ 'buttons.claim' | translate }}" (onClicked)="claim()" [disabled]="!checkLocalCondition()"  [loading]="isLoading"/>
+    <!-- start or claim -->
+    @if (!task?.userTasksId) {
+      <pr-dialog-button label="{{ 'buttons.start' | translate }}" (onClicked)="start()" [loading]="isLoading" />
+    }
+    @if (task?.userTasksId && !task?.claimed) {
+      <pr-green-button label="{{ 'buttons.claim' | translate }}" (onClicked)="claim()" [loading]="isLoading" />
+    }
+  } @else {
+    <pr-green-button
+      label="{{ 'buttons.claim' | translate }}"
+      (onClicked)="claim()"
+      [disabled]="!checkLocalCondition()"
+      [loading]="isLoading"
+    />
   }
 </div>

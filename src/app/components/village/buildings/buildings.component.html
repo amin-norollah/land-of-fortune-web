@@ -6,27 +6,29 @@
   [style.bottom]="bottom"
   [style.zIndex]="zIndex"
 >
-  @if(name){
-  <div class="pr-building-info">
-    <p>{{ building?.level || 0 }}</p>
-    <h4>{{ name }}</h4>
+  @if (name) {
+    <div class="pr-building-info">
+      <p>{{ building?.level || 0 }}</p>
+      <h4>{{ name }}</h4>
 
-    @if(building?.buildingUpdate){
-    <span>
-      <img
-        [ngClass]="{ 'button-animation': checkBuildingUpdate(building!.buildingUpdate!) }"
-        [src]="checkBuildingUpdate(building!.buildingUpdate!) ? 'assets/icons/gear.svg' : 'assets/icons/checked.svg'"
-      />
-    </span>
-    }
-  </div>
+      @if (building?.buildingUpdate) {
+        <span>
+          <img
+            [ngClass]="{ 'button-animation': checkBuildingUpdate(building!.buildingUpdate!) }"
+            [src]="
+              checkBuildingUpdate(building!.buildingUpdate!) ? 'assets/icons/gear.svg' : 'assets/icons/checked.svg'
+            "
+          />
+        </span>
+      }
+    </div>
   }
   <!--  -->
-  @if(image){
-  <img
-    [style.width]="imageSize + 'px'"
-    [src]="'assets/village/' + image + '.png'"
-    (click)="name ? onClick.emit(building) : null"
-  />
+  @if (image) {
+    <img
+      [style.width]="imageSize + 'px'"
+      [src]="'assets/village/' + image + '.png'"
+      (click)="name ? onClick.emit(building) : null"
+    />
   }
 </span>

@@ -1,7 +1,7 @@
 <pr-base-dialog [(visible)]="visible" [height]="height" [closable]="closable" [image]="image">
   <div class="pr-info-dialog">
     @for (text of texts; track $index) {
-    <p>{{ text }}</p>
+      <p>{{ text }}</p>
     }
   </div>
 </pr-base-dialog>

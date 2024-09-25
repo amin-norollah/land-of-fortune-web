@@ -5,8 +5,6 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './alliance.component.html',
-  styleUrl: './alliance.component.scss'
+  styleUrl: './alliance.component.scss',
 })
-export class AllianceComponent {
-
-}
+export class AllianceComponent {}
