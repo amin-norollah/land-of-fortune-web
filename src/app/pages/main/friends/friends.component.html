@@ -13,7 +13,7 @@
     <!-- invitation link -->
     <h4>{{ 'page.friends.invitation' | translate }}</h4>
     <div class="pr-friends--invite-link">
-      <input type="text" pInputText [ngModel]="invitationLink" (click)="copyInviteLink()" />
+      <input type="text" pInputText [readOnly]="true" [ngModel]="invitationLink" (click)="copyInviteLink()" />
       <img src="assets/icons/telegram.svg" width="26px" (click)="onInvite()" />
       <img src="assets/icons/share.svg" width="26px" (click)="onShared()" />
 

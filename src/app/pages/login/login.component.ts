@@ -45,9 +45,9 @@ export class LoginComponent {
 
     let telObj;
     if (isDevMode()) {
-      telObj = false
+      telObj = true
         ? {
-            query_id: 'AAF48K1OAgAAAHjwrU5Agk4X',
+            query_id: 'AAF48K1OAgAAAHjwrU7hJQW3',
             user: {
               id: 5614989432,
               first_name: 'Amin',
@@ -56,8 +56,8 @@ export class LoginComponent {
               language_code: 'en',
               allows_write_to_pm: true,
             },
-            auth_date: '1722237858',
-            hash: '5c4d058afeef8d3b4f9d57a1a9c5fe9af2d3a780a8444c9778852607a282f283',
+            auth_date: '1728232451',
+            hash: '0fc123d0c164fb5099fd64f31ed14612cf04651eaa7971ddce0ba8110559b730',
           }
         : {
             user: {
@@ -73,7 +73,13 @@ export class LoginComponent {
             auth_date: '1722860079',
             hash: '36879b4b264e069ec2c41310944d14023b46b4fd6ed67b6fe38ff600f00451ff',
           };
-    } else telObj = this.telegramService.initDataUnsafe;
+    } else {
+      telObj = this.telegramService.initDataUnsafe;
+
+      if (!telObj) {
+        console.log('No Telegram Login', telObj);
+      }
+    }
 
     this.userService.login(telObj).subscribe({
       next: (type: string) => {
