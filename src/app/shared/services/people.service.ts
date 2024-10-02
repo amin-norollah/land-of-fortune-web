@@ -66,10 +66,6 @@ export class PeopleService {
         }
 
         return response.data;
-      }),
-      catchError((error) => {
-        console.error('Error add new people:', error);
-        return of(undefined);
       })
     );
   }

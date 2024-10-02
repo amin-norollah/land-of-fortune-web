@@ -7,8 +7,11 @@
     <span>
       <small>{{ 'menu.prefix' | translate }}</small>
       <p-dropdown [options]="userPrefix" [(ngModel)]="selectedPrefix" appendTo="body" (onChange)="isModified = true">
+        <ng-template let-prefix pTemplate="selectedItem">
+          {{ 'user-prefix.' + prefix | translate }}
+        </ng-template>
         <ng-template let-prefix pTemplate="item">
-          <p style="padding: 0 8px">{{ prefix }}</p>
+          <p style="padding: 0 8px">{{ 'user-prefix.' + prefix | translate }}</p>
         </ng-template>
       </p-dropdown>
     </span>

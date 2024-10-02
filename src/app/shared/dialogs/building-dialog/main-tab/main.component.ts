@@ -16,7 +16,7 @@ export class MainTabComponent {
   // for handling the html part
   peopleView: { name: PeopleFixTypes | undefined; img: string } = {
     name: 'unemployed',
-    img: '',
+    img: 'assets/icons/p-unemployed.png',
   };
 
   constructor(

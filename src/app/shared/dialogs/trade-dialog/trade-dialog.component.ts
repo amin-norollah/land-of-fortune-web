@@ -12,6 +12,7 @@ import { DividerModule } from 'primeng/divider';
 import { GreenButtonComponent } from '../../components/green-button/green-button.component';
 import { RedButtonComponent } from '../../components/red-button/red-button.component';
 import { ICoin } from '../../models/coin.model';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 export interface ITrade {
   valid: boolean;
@@ -43,6 +44,7 @@ export interface ITrade {
     RedButtonComponent,
     InputNumberModule,
     DividerModule,
+    TranslateModule,
   ],
   templateUrl: './trade-dialog.component.html',
   styleUrl: './trade-dialog.component.scss',
@@ -95,7 +97,8 @@ export class TradeDialogComponent {
 
   constructor(
     protected generalService: GeneralService,
-    private resourceService: ResourceService
+    private resourceService: ResourceService,
+    private translateService: TranslateService
   ) {
     effect(() => {
       this.coinSignal = this.resourceService.coinSignal();
@@ -256,5 +259,38 @@ export class TradeDialogComponent {
         }
       });
     }
+  }
+
+  getDescriptionTranslate(mode: boolean) {
+    const descriptionKey = mode ? 'page.resource.dialog.description1' : 'page.resource.dialog.description2';
+    const output = this.translateService.instant(descriptionKey);
+    const resource = this.translateService.instant('general.' + this.resourceType);
+    return output.replace('${1}', resource);
+  }
+
+  getPriceTranslate(mode: boolean) {
+    const descriptionKey = mode ? 'page.resource.dialog.price-text1' : 'page.resource.dialog.price-text2';
+    let output = this.translateService.instant(descriptionKey);
+    const resource = this.translateService.instant('general.' + this.resourceType);
+    output = output.replace('${1}', resource);
+    if (mode) {
+      const mode =
+        this.mode === 'buy'
+          ? this.translateService.instant('page.resource.dialog.increased')
+          : this.translateService.instant('page.resource.dialog.decreased');
+      output = output.replace('${2}', mode);
+    }
+    output = output.replace('${3}', this.generalService.formatNumber(this.trade.prices.initial, 2, 3));
+    if (mode) {
+      output = output.replace('${4}', this.generalService.formatNumber(this.trade.prices.end, 2, 3));
+    }
+
+    return output;
+  }
+
+  getCommissionTranslate() {
+    const output = this.translateService.instant('page.resource.dialog.commission');
+    const resource = this.translateService.instant('general.' + this.resourceType);
+    return output.replace('${1}', resource);
   }
 }

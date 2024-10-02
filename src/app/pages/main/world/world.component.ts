@@ -15,7 +15,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WorldItemComponent } from './world-item/world-item.component';
 import { InternalErrorMessageComponent } from '../../../components/internal-error-message/internal-error-message.component';
 
-export type WorldMode = 'village' | 'map' | 'report' | 'alliance' | 'royal';
+export type WorldMode = 'village' | 'map' | 'report' | 'squad' | 'royal';
 
 @Component({
   selector: 'pr-world',

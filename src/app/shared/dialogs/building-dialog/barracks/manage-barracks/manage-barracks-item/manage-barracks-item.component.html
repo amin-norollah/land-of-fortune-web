@@ -101,8 +101,8 @@
 
   <!-- control -->
   <div class="item-control">
-    @if (error) {
-      <p class="error-message">{{ 'page.village.buildings.manage-barracks.error' | translate }}</p>
+    @if (error !== '') {
+      <p class="error-message">{{ 'page.village.buildings.manage-barracks.error.' + error | translate }}</p>
     }
 
     <div>

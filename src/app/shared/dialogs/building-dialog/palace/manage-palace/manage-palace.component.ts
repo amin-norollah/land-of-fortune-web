@@ -1,4 +1,4 @@
-import { Component, Input, effect } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, effect } from '@angular/core';
 import { IPeopleType, IPeopleReq, IResourceType, ConfigFixTypes } from '../../../../models/config.model';
 import { IPeopleQueue, IPeopleWithQueues } from '../../../../models/people.model';
 import { ConfigService } from '../../../../services/config.service';
@@ -43,7 +43,8 @@ export class ManagePalaceComponent {
     private configService: ConfigService,
     private peopleService: PeopleService,
     protected dSrv: BuildingDialogService,
-    private villageService: VillageService
+    private villageService: VillageService,
+    private cdr: ChangeDetectorRef
   ) {
     //signals
     effect(() => {
@@ -59,13 +60,12 @@ export class ManagePalaceComponent {
   ngAfterViewInit(): void {
     this.peopleService.getSettlerWithQueues(this.vilId).subscribe((settler) => {
       this.settler = settler;
-
+      //calculate remaining time for training and check valid
+      // setTimeout(() => {
       this.checkValid();
-
-      //calculate remaining time for training
-      setTimeout(() => {
-        this.calcRemainTrainingTime();
-      }, 100);
+      this.calcRemainTrainingTime();
+      this.cdr.detectChanges();
+      // }, 100);
     });
 
     this.disableControl = false;

@@ -45,7 +45,21 @@
       "food": "Food per hour",
       "iron": "Iron per hour",
       "buy": "Buy",
-      "sell": "Sell"
+      "sell": "Sell",
+      "dialog": {
+        "description1": " How many ${1} buckets would you like to buy?",
+        "description2": " Each bucket contains 250 units of ${1}.",
+        "current": "Current Resources",
+        "price": "Price",
+        "price-text1": "${1} price per unit: ${2} from ${3} to ${4} coins",
+        "price-text2": "${1} price per unit: ${3}",
+        "increased": "increased",
+        "decreased": "decreased",
+        "commission": "${1} commission per unit: 0.02 coin",
+        "estimate": "Estimate",
+        "requires": "Requires",
+        "receives": "Receives"
+      }
     },
     "friends": {
       "total": "Total Rewards",
@@ -63,7 +77,7 @@
       "village": "Villages",
       "map": "Map",
       "report": "Reports",
-      "alliance": "Alliance",
+      "squad": "Squad",
       "royal": "Royal Family"
     },
     "village": {
@@ -109,7 +123,14 @@
           "defense": "Defense",
           "speed": "Speed",
           "level": "Barracks Level",
-          "error": "Something went wrong with your request."
+          "error": {
+            "coin": "Not enough coins!",
+            "resource": "Not enough resources!",
+            "food-rate": "Not enough food rate!",
+            "barracks-level": "Not enough barracks level!",
+            "unemployed-people": "Not enough unemployed people!",
+            "server": "Something went wrong with your request."
+          }
         },
         "dismiss-barracks": {
           "dismiss": "Dismiss",

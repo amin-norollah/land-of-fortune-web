@@ -43,7 +43,7 @@ export class ManageBarracksItemComponent {
   maxNum: number = 0;
   disableTrain: boolean = false;
   disableControl: boolean = false;
-  error: boolean = false;
+  error: string = '';
 
   remainingTrainingTime: number = 0;
   remainInterval: any;
@@ -57,6 +57,18 @@ export class ManageBarracksItemComponent {
     private villageService: VillageService
   ) {}
 
+  ngAfterViewInit(): void {
+    this.vilId = this.person.villageId;
+    this.disableControl = false;
+    this.error = '';
+
+    //calculate remaining time for training and maximum num
+    setTimeout(() => {
+      this.checkMaxNum();
+      this.calcRemainTrainingTime();
+    }, 100);
+  }
+
   getPersonReq(type: ConfigFixTypes, resourceType?: ResourceFixTypes) {
     switch (type) {
       case 'resource':
@@ -67,18 +79,6 @@ export class ManageBarracksItemComponent {
       default:
         return this.peopleReqs.find((req) => req.type === type);
     }
-  }
-
-  ngAfterViewInit(): void {
-    this.checkMaxNum();
-    this.disableControl = false;
-    this.error = false;
-    this.vilId = this.person.villageId;
-
-    //calculate remaining time for training
-    setTimeout(() => {
-      this.calcRemainTrainingTime();
-    }, 100);
   }
 
   checkMaxNum() {
@@ -191,7 +191,7 @@ export class ManageBarracksItemComponent {
 
   sendRequest() {
     this.disableControl = true;
-    this.error = false;
+    this.error = '';
     this.peopleService
       .addNewUnits({
         villageId: this.vilId,
@@ -199,19 +199,24 @@ export class ManageBarracksItemComponent {
         peopleTypeId: this.person.peopleTypesId,
         num: this.num,
       })
-      .subscribe((queue: IPeopleQueue | undefined) => {
-        if (queue) {
+      .subscribe({
+        next: (queue?: IPeopleQueue) => {
           this.person.queue = queue;
           this.calcRemainTrainingTime();
           this.updateResourcesAfterAdd();
-        } else {
-          //error message
-          this.error = true;
-        }
 
-        //reset
-        this.num = 0;
-        this.disableControl = false;
+          //reset
+          this.num = 0;
+          this.disableControl = false;
+        },
+        error: (error) => {
+          console.log(error);
+          if (error.status === 500) this.error = 'server';
+          else this.error = error.error.message;
+
+          //reset
+          this.disableControl = false;
+        },
       });
   }
 }
