@@ -5,9 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:prod": "ng build --base-href /",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "prettier:fix": "prettier --write \"src/**/*.{js,ts,css,scss,html}"
+    "prettier:fix": "prettier --write \"src/**/*.{js,ts,css,scss,html}",
+    "docker:build": "docker build -t pr_frontend .",
+    "docker:run": "docker run -d -p 80:80 pr_frontend"
   },
   "private": true,
   "dependencies": {

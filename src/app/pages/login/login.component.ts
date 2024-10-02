@@ -6,7 +6,7 @@ import { SignupDialogComponent } from '../../shared/dialogs/signup-dialog/signup
 import { IUpdateUserConfig } from '../../shared/models/user.model';
 import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
-import { Observable, catchError, forkJoin, of, switchMap, tap, timer } from 'rxjs';
+import { forkJoin, switchMap, tap, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { JwtService } from '../../shared/services/jwt.service';

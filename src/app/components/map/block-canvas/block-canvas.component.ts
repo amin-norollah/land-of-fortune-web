@@ -28,6 +28,13 @@ export class MapBlockCanvasComponent {
     return this._block;
   }
   set block(value: IMapBlocks) {
+    if (!value || !value.tiles) {
+      console.error(
+        `Received block has no tiles data. coordinate: ${value?.mapId} ${value?.coordinate?.x},${value?.coordinate?.y}`
+      );
+      return;
+    }
+
     this._block = value;
     this.initial();
   }
