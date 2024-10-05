@@ -2,13 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { IResponse } from '../models/response.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class HttpService {
-  private apiUrl = 'http://localhost:3000/api/v1';
-
   constructor(private http: HttpClient) {}
 
   /**
@@ -17,7 +16,7 @@ export class HttpService {
    * @returns An Observable that emits the response data.
    */
   get(endpoint: string): Observable<IResponse<any>> {
-    const url = `${this.apiUrl}/${endpoint}`;
+    const url = `${environment.apiUrl}/${endpoint}`;
     return this.http.get<IResponse<any>>(url);
   }
 
@@ -28,7 +27,7 @@ export class HttpService {
    * @returns An Observable that emits the response data.
    */
   post(endpoint: string, data: any): Observable<IResponse<any>> {
-    const url = `${this.apiUrl}/${endpoint}`;
+    const url = `${environment.apiUrl}/${endpoint}`;
     return this.http.post<IResponse<any>>(url, data);
   }
 
@@ -39,7 +38,7 @@ export class HttpService {
    * @returns An Observable that emits the response data.
    */
   put(endpoint: string, data: any): Observable<IResponse<any>> {
-    const url = `${this.apiUrl}/${endpoint}`;
+    const url = `${environment.apiUrl}/${endpoint}`;
     return this.http.put<IResponse<any>>(url, data);
   }
 
@@ -49,7 +48,7 @@ export class HttpService {
    * @returns An Observable that emits the response data.
    */
   delete(endpoint: string): Observable<IResponse<any>> {
-    const url = `${this.apiUrl}/${endpoint}`;
+    const url = `${environment.apiUrl}/${endpoint}`;
     return this.http.delete<IResponse<any>>(url);
   }
 }

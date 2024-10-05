@@ -11,5 +11,10 @@ RUN npm run build:prod
 FROM nginx:alpine
 COPY --from=build /usr/pr_frondend/dist/psycho-realm/browser /usr/share/nginx/html
 COPY ./nginx.conf /etc/nginx/nginx.conf
-EXPOSE 80
+EXPOSE 4210
 CMD ["nginx", "-g", "daemon off;"]
+
+# Final Stage: Copy built files for external NGINX
+# FROM alpine:3.18
+# WORKDIR /usr/share/nginx/html
+# COPY --from=build /usr/pr_frondend/dist/psycho-realm/browser ./

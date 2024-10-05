@@ -1,0 +1,105 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+     - name: Set environment variable
+        run: echo "IMAGE_NAME=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+        
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+     - name: Set-up SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+     - name: Copy files to server
+        run: |
+          scp -r -o StrictHostKeyChecking=no * ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/psycho-front
+
+      - name: SSH into server and run the build process
+        run: |
+          echo "Connecting to the server and running build process..."
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'          
+
+            cd /var/www/psycho-front
+            
+            echo "--------------------------------------------"
+            echo "⚠️ Installing dependencies... ⚠️"
+            npm install
+            
+            echo "--------------------------------------------"
+            echo "⚠️ Building Docker image... ⚠️"
+            if ! npm run docker-compose:build; then
+              echo "❌ Error during Docker build. Exiting. ❌"
+              exit 1
+            fi
+
+            echo "--------------------------------------------"
+            echo "⚠️ Building the application... ⚠️"
+            npm run build:prod
+
+            echo "--------------------------------------------"
+            echo "✅ Build process completed successfully! ✅"
+          EOF
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Set environment variable
+        run: echo "IMAGE_NAME=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+        
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+     - name: Set-up SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+     - name: Copy files to server
+        run: |
+          scp -r -o StrictHostKeyChecking=no * ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/psycho-front
+
+      - name: Deploy to server
+        run: |
+          echo "Deploying application to server..."
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            cd /var/www/psycho-front
+
+            echo "--------------------------------------------"
+            echo "⚠️ Installing dependencies... ⚠️"
+            npm install
+
+            echo "--------------------------------------------"
+            echo "⚠️ Restarting Docker ⚠️"
+            docker-compose down
+
+            # Run docker-compose build, exit if it fails
+            if ! npm run docker-compose:build; then
+              echo "❌ Error during Docker build. Exiting. ❌"
+              exit 1
+            fi
+
+            # Run docker-compose up, exit if it fails
+            echo "⚠️ Starting Docker containers... ⚠️"
+            if ! npm run docker-compose:up; then
+              echo "❌ Error during Docker startup. Exiting. ❌"
+              exit 1
+            fi
+
+            echo "✅ Job completed successfully ✅"
+          EOF

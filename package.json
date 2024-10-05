@@ -4,13 +4,16 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:prod": "ng serve --configuration production",
     "build": "ng build",
-    "build:prod": "ng build --base-href /",
+    "build:prod": "ng build --configuration production --base-href /",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "prettier:fix": "prettier --write \"src/**/*.{js,ts,css,scss,html}",
     "docker:build": "docker build -t pr_frontend .",
-    "docker:run": "docker run -d -p 80:80 pr_frontend"
+    "docker-compose:build": "docker-compose build",
+    "docker-compose:up": "docker-compose -f docker-compose.yml  up -d",
+    "docker-compose:down": "docker-compose -f docker-compose.yml  down"
   },
   "private": true,
   "dependencies": {
