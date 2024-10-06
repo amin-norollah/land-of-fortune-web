@@ -1,13 +1,27 @@
+# services:
+#   pr_frontend:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile
+#     container_name: pr_frontend_container
+# ports:
+#   - '4210:4200' # Map the host port 4210 to the container port 4210
+#     # volumes:
+#     #   - ./nginx.conf:/etc/nginx/nginx.conf:ro # Bind the custom nginx.conf file
+#     restart: unless-stopped
+
+# networks:
+#   default:
+#     driver: bridge
+
 services:
   pr_frontend:
+    container_name: pr_frontend_container
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: pr_frontend_container
-    ports:
-      - '4210:4200' # Map the host port 4210 to the container port 4210
-    # volumes:
-    #   - ./nginx.conf:/etc/nginx/nginx.conf:ro # Bind the custom nginx.conf file
+    volumes:
+      - ./dist/psycho-front/browser:/usr/share/nginx/html # Bind to nginx static folder
     restart: unless-stopped
 
 networks:
