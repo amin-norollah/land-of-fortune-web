@@ -11,9 +11,8 @@
     "test": "ng test",
     "prettier:fix": "prettier --write \"src/**/*.{js,ts,css,scss,html}",
     "docker:build": "docker build -t pr_frontend .",
-    "docker-compose:build": "docker-compose build",
-    "docker-compose:up": "docker-compose up -d",
-    "docker-compose:down": "docker-compose down"
+    "docker:up": "docker run --name pr_frontend_container -d -p 4210:80 pr_frontend",
+    "docker:down": "docker stop pr_frontend_container && docker rm pr_frontend_container"
   },
   "private": true,
   "dependencies": {
