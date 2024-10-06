@@ -116,7 +116,7 @@ jobs:
             fi
 
             # Move the built assets to your server's nginx directory
-            sudo cp -r ./dist/psycho-front/browser /path/to/nginx/html/
+            sudo cp -r ./dist/psycho-front/browser /usr/share/nginx/html
 
             echo "✅ Job completed successfully ✅"
           EOF
