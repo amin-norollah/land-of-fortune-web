@@ -30,6 +30,13 @@
         },
         "or": "OR",
         "button": "Create your account"
+      },
+      "gift": {
+        "title": "Your Journey Begins Here!",
+        "description": " We're thrilled to have you join us! As a special welcome, We've provided you with settlers to help launch your journey.",
+        "gift-text": "They comes equipped with:",
+        "proceed-text": "Awaiting your orders to build the empire!",
+        "button": "⚔️ Proceed ⚔️"
       }
     },
     "overview": {

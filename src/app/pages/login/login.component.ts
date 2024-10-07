@@ -10,6 +10,7 @@ import { forkJoin, switchMap, tap, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { JwtService } from '../../shared/services/jwt.service';
+import { ImageLoaderService } from '../../shared/services/imageLoader.service';
 
 @Component({
   selector: 'pr-login',
@@ -29,6 +30,7 @@ export class LoginComponent {
   };
 
   errorMessage = '';
+  showTelegramRedirection = false;
 
   //telegram
   private readonly telegramService = inject(TelegramWebappService);
@@ -36,13 +38,12 @@ export class LoginComponent {
     private router: Router,
     private userService: UserService,
     private configService: ConfigService,
+    private imageLoaderService: ImageLoaderService,
     private resourceService: ResourceService,
     private jwtService: JwtService
   ) {}
 
   ngAfterViewInit(): void {
-    // console.log('******Telegram Web App:', this.telegramService.initDataUnsafe);
-
     let telObj;
     if (isDevMode()) {
       telObj = true
@@ -76,8 +77,9 @@ export class LoginComponent {
     } else {
       telObj = this.telegramService.initDataUnsafe;
 
-      if (!telObj) {
-        console.log('No Telegram Login', telObj);
+      if (!telObj || !telObj.user) {
+        this.showTelegramRedirection = true;
+        return;
       }
     }
 
@@ -128,7 +130,8 @@ export class LoginComponent {
           this.configService.getConfigs(),
           this.resourceService.getResources(),
           this.resourceService.getCoins(),
-          timer(3500),
+          this.imageLoaderService.preFetchImages(),
+          timer(2000),
         ]).subscribe({
           next: () => {
             this.router.navigate(['main/overview']);

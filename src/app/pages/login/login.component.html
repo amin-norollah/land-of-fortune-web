@@ -5,9 +5,23 @@
 
   @if (errorMessage === '') {
     <pr-spinner></pr-spinner>
+  } @else if (!showTelegramRedirection) {
+    <div class="pr-login-error">
+      <span>
+        <h3>{{ errorMessage }}</h3>
+      </span>
+    </div>
   } @else {
     <div class="pr-login-error">
-      <h3>{{ errorMessage }}</h3>
+      <span>
+        <h1>Redirect</h1>
+        <h5>Currently, we cannot provide access to the application without Telegram authentication.</h5>
+        <h5>To access the app, please visit the Telegram bot below and play the game there.</h5>
+        <h3>
+          <a href="https://t.me/fortune_hunters_bot/lof" target="_blank">{{ '@fortune_hunters_bot' }}</a>
+        </h3>
+        <h5>If the error occurs again, please contact us through official channels.</h5>
+      </span>
     </div>
   }
   <div class="pr-login-social">
@@ -15,10 +29,13 @@
     <img src="assets/imgs/social-media.png" />
   </div>
 
-  <pr-signup-dialog
-    [(visible)]="signup.visible"
-    [initialName]="signup.initialName"
-    (userConfigChange)="onSetUserConfig($event)"
-    height="35rem"
-  ></pr-signup-dialog>
+  <!-- signup dialog -->
+  @if (signup.visible) {
+    <pr-signup-dialog
+      [(visible)]="signup.visible"
+      [initialName]="signup.initialName"
+      (userConfigChange)="onSetUserConfig($event)"
+      height="35rem"
+    ></pr-signup-dialog>
+  }
 </main>
