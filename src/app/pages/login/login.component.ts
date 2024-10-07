@@ -76,7 +76,7 @@ export class LoginComponent {
           };
     } else {
       telObj = this.telegramService.initDataUnsafe;
-
+      console.log('telObj', telObj);
       if (!telObj || !telObj.user) {
         this.showTelegramRedirection = true;
         return;
