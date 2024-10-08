@@ -8,6 +8,7 @@ export interface ILoginToken {
 
 export interface IUSerData {
   username: string;
+  isPremium: boolean;
 }
 
 export interface IUserScores {
@@ -44,4 +45,5 @@ export interface IUpdateUserConfig {
   name?: string;
   image?: string;
   lang?: string;
+  refCode?: string;
 }

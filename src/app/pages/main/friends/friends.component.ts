@@ -53,7 +53,7 @@ export class FriendsComponent {
       const userConfigId = this.userService.configSignal()?.id;
       if (userConfigId) {
         const paramValue = (userConfigId + 18580).toString();
-        this.invitationLink = environment.telUrl + '?start=' + paramValue;
+        this.invitationLink = environment.telUrl + '?startapp=' + paramValue;
       }
     });
   }

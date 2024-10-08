@@ -32,6 +32,9 @@ export class LoginComponent {
   errorMessage = '';
   showTelegramRedirection = false;
 
+  //reference code
+  refCode?: string;
+
   //telegram
   private readonly telegramService = inject(TelegramWebappService);
   constructor(
@@ -83,6 +86,9 @@ export class LoginComponent {
       }
     }
 
+    //reference if exist
+    this.refCode = telObj.start_param;
+
     this.userService.login(telObj).subscribe({
       next: (type: string) => {
         switch (type) {
@@ -110,7 +116,7 @@ export class LoginComponent {
    */
   onSetUserConfig(config: IUpdateUserConfig) {
     this.userService
-      .createUserConfig(config)
+      .createUserConfig({ ...config, refCode: this.refCode })
       .pipe(
         switchMap(() => this.jwtService.getRefreshToken()),
         switchMap((refreshToken: string | null) =>
