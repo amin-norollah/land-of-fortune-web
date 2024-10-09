@@ -3,15 +3,15 @@
     "signup": {
       "avatar": {
         "title": "Avatar",
-        "subtitle": "Select an avatar:"
+        "subtitle": "Choose an avatar to represent you:"
       },
       "name": {
         "title": "Your Preferred Name",
-        "subtitle": "Please enter your name:"
+        "subtitle": "What name would you like us to call you?"
       },
       "prefix": {
         "title": "Prefix",
-        "subtitle": "Select a prefix for your account or use the default:"
+        "subtitle": "Choose a prefix for your account or stick with the default option:"
       },
       "language": {
         "title": "Language",

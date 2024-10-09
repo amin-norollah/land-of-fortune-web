@@ -77,7 +77,7 @@
       }
 
       &-header {
-        @include invite-table(3.5rem 1fr 5rem);
+        @include invite-table(40px 3.5rem 1fr 5rem);
         padding: 0.25rem 0.5rem 0 0.25rem;
 
         & > div:last-child {
@@ -85,7 +85,7 @@
         }
       }
       &-item {
-        @include invite-table(3.5rem 1fr 8rem);
+        @include invite-table(40px 3.5rem 1fr 8rem);
         background: $highlight-color-transparent-2;
         padding: 0.25rem 0.5rem;
 
