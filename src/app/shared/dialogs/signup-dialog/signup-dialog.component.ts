@@ -41,7 +41,6 @@ export class SignupDialogComponent {
   }
 
   @Input() initialName: string = '';
-  @Input() height: string = '85%';
   @Input() buttonLoading: boolean = false;
   @Input() closable: boolean = false;
   @Output() visibleChange = new EventEmitter<boolean>();

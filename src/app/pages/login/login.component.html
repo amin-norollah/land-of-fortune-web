@@ -1,18 +1,24 @@
-<main class="pr-login" [@fadeAnimation]>
-  <div class="pr-login-logo">
-    <img src="assets/imgs/logo.png" />
+<main class="pr-login">
+  @if (!signup.visible) {
+    <div class="pr-login-logo" [@fadeWithDelayAnimation]>
+      <img src="assets/imgs/logo.png" />
+    </div>
+  }
+
+  <div class="pr-login-background" [@fadeAnimation]>
+    <img src="assets/imgs/login.jpg" />
   </div>
 
   @if (errorMessage === '') {
-    <pr-spinner></pr-spinner>
+    <pr-spinner [@fadeWithDelayAnimation]></pr-spinner>
   } @else if (!showTelegramRedirection) {
-    <div class="pr-login-error">
+    <div class="pr-login-error" [@fadeWithDelayAnimation]>
       <span>
         <h3>{{ errorMessage }}</h3>
       </span>
     </div>
   } @else {
-    <div class="pr-login-error">
+    <div class="pr-login-error" [@fadeWithDelayAnimation]>
       <span>
         <h1>Redirect</h1>
         <h5>Currently, we cannot provide access to the application without Telegram authentication.</h5>
@@ -24,7 +30,7 @@
       </span>
     </div>
   }
-  <div class="pr-login-social">
+  <div class="pr-login-social" [@fadeWithDelayAnimation]>
     <p>More Info in Official Channels</p>
     <img src="assets/imgs/social-media.png" />
   </div>

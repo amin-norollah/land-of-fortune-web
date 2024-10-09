@@ -8,7 +8,7 @@ import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
 import { forkJoin, switchMap, tap, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
-import { fadeAnimation } from '../../shared/animations/fadeAnimation';
+import { fadeAnimation, fadeWithDelayAnimation } from '../../shared/animations/fadeAnimation';
 import { JwtService } from '../../shared/services/jwt.service';
 import { ImageLoaderService } from '../../shared/services/imageLoader.service';
 
@@ -18,7 +18,7 @@ import { ImageLoaderService } from '../../shared/services/imageLoader.service';
   imports: [SignupDialogComponent, SpinnerComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
-  animations: [fadeAnimation],
+  animations: [fadeAnimation, fadeWithDelayAnimation],
 })
 export class LoginComponent {
   signup: {
@@ -65,17 +65,18 @@ export class LoginComponent {
           }
         : {
             user: {
-              id: 77909800,
-              first_name: 'DDerafshi',
+              id: 1561499432,
+              first_name: 'New',
               last_name: '',
-              username: 'Derafshidanesh',
+              username: 'New',
               language_code: 'en',
               allows_write_to_pm: true,
             },
-            chat_instance: '-2970625864477061931',
-            chat_type: 'sender',
-            auth_date: '1722860079',
-            hash: '36879b4b264e069ec2c41310944d14023b46b4fd6ed67b6fe38ff600f00451ff',
+            chat_instance: '9323571364877512836',
+            chat_type: 'private',
+            start_param: '18581',
+            auth_date: '1728415013',
+            hash: '18353a579d4a155708dc8224a212589d82cfa391a2d3480fbad1e2a0a1fd4b23',
           };
     } else {
       telObj = this.telegramService.initDataUnsafe;

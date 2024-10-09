@@ -2,14 +2,10 @@
 
 .pr-login {
   position: relative;
-  background-image: url('/assets/imgs/login.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   height: 100%;
   width: 100%;
   margin: 0;
+  background: linear-gradient(0deg, #04131b 0%, black 10%, black 90%, #04131b 100%);
 
   &-logo {
     position: absolute;
@@ -22,13 +18,28 @@
     pointer-events: none;
 
     & > img {
-      height: auto;
+      height: 20vh;
+    }
+  }
+
+  &-background {
+    position: absolute;
+    bottom: 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+
+    & > img {
+      width: 100%;
     }
   }
 
   &-social {
     position: absolute;
-    bottom: 2rem;
+    bottom: 3rem;
 
     display: flex;
     flex-direction: column;
@@ -71,20 +82,5 @@
         color: white;
       }
     }
-  }
-}
-@media (max-height: 700px) {
-  .pr-login-logo {
-    top: 1rem;
-
-    > img {
-      height: 16vh;
-    }
-  }
-}
-
-@media (orientation: landscape) {
-  .pr-login {
-    background-image: url('/assets/imgs/login_landscape.jpg');
   }
 }
