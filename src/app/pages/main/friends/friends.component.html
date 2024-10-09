@@ -35,7 +35,7 @@
         </div>
         @for (friend of friends; track friend) {
           <div class="pr-friends--invite-lst-item">
-            <img [src]="'assets/avatars/small/' + friend.image + '.png'" [width]="30" />
+            <img [src]="'assets/avatars/small/' + friend.image + '.png'" [width]="42" />
             <p>{{ friend.level }}</p>
             <p>{{ friend.name }}</p>
             <p>+{{ friend.rate | number: '1.2-2' }} Coin</p>
