@@ -10,15 +10,11 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-stone.png" />
         <div>
-          <small
-            >{{ 'page.resource.stone' | translate }}: +{{
-              generalService.formatProductionRate(stone?.rate || 1)
-            }}</small
-          >
+          <small>{{ 'page.resource.stone' | translate }}: +{{ generalService.formatIntegers(stone?.rate) }}</small>
           <div class="pr-mine--resource-storage">
             <h4>{{ stoneProduction }}</h4>
             <p>{{ 'general.of' | translate }}</p>
-            <h4>{{ generalService.formatProductionRate(stone?.maximum || 1) }}</h4>
+            <h4>{{ generalService.formatIntegers(stone?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
@@ -34,7 +30,7 @@
           (onClicked)="openTradingWindow('buy', 'stone')"
         />
       </div>
-      <pr-info-button />
+      <pr-info-button image="resources" translateKey="trade-stone" />
     </div>
 
     <!-- Wood card -->
@@ -42,13 +38,11 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-wood.png" />
         <div>
-          <small
-            >{{ 'page.resource.wood' | translate }}: +{{ generalService.formatProductionRate(wood?.rate || 1) }}</small
-          >
+          <small>{{ 'page.resource.wood' | translate }}: +{{ generalService.formatIntegers(wood?.rate) }}</small>
           <div class="pr-mine--resource-storage">
             <h4>{{ woodProduction }}</h4>
             <p>{{ 'general.of' | translate }}</p>
-            <h4>{{ generalService.formatProductionRate(wood?.maximum || 1) }}</h4>
+            <h4>{{ generalService.formatIntegers(wood?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
@@ -58,7 +52,7 @@
         <pr-red-button label="{{ 'page.resource.sell' | translate }}" (onClicked)="openTradingWindow('sell', 'wood')" />
         <pr-green-button label="{{ 'page.resource.buy' | translate }}" (onClicked)="openTradingWindow('buy', 'wood')" />
       </div>
-      <pr-info-button />
+      <pr-info-button image="resources" translateKey="trade-wood" />
     </div>
 
     <!-- wheat card -->
@@ -66,13 +60,11 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-food.png" />
         <div>
-          <small
-            >{{ 'page.resource.food' | translate }}: +{{ generalService.formatProductionRate(food?.rate || 1) }}</small
-          >
+          <small>{{ 'page.resource.food' | translate }}: +{{ generalService.formatIntegers(food?.rate) }}</small>
           <div class="pr-mine--resource-storage">
             <h4>{{ foodProduction }}</h4>
             <p>{{ 'general.of' | translate }}</p>
-            <h4>{{ generalService.formatProductionRate(food?.maximum || 1) }}</h4>
+            <h4>{{ generalService.formatIntegers(food?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
@@ -82,7 +74,7 @@
         <pr-red-button label="{{ 'page.resource.sell' | translate }}" (onClicked)="openTradingWindow('sell', 'food')" />
         <pr-green-button label="{{ 'page.resource.buy' | translate }}" (onClicked)="openTradingWindow('buy', 'food')" />
       </div>
-      <pr-info-button />
+      <pr-info-button image="resources" translateKey="trade-food" />
     </div>
 
     <!-- iron card -->
@@ -90,13 +82,11 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-iron.png" />
         <div>
-          <small
-            >{{ 'page.resource.iron' | translate }}: +{{ generalService.formatProductionRate(iron?.rate || 1) }}</small
-          >
+          <small>{{ 'page.resource.iron' | translate }}: +{{ generalService.formatIntegers(iron?.rate) }}</small>
           <div class="pr-mine--resource-storage">
             <h4>{{ ironProduction }}</h4>
             <p>{{ 'general.of' | translate }}</p>
-            <h4>{{ generalService.formatProductionRate(iron?.maximum || 1) }}</h4>
+            <h4>{{ generalService.formatIntegers(iron?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
           </div>
         </div>
@@ -106,7 +96,7 @@
         <pr-red-button label="{{ 'page.resource.sell' | translate }}" (onClicked)="openTradingWindow('sell', 'iron')" />
         <pr-green-button label="{{ 'page.resource.buy' | translate }}" (onClicked)="openTradingWindow('buy', 'iron')" />
       </div>
-      <pr-info-button />
+      <pr-info-button image="resources" translateKey="trade-iron" />
     </div>
   </section>
 

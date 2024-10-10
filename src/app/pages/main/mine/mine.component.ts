@@ -78,7 +78,7 @@ export class MineComponent {
     switch (type) {
       case 'stone':
         if (this.stone)
-          return this.generalService.formatProductionRate(
+          return this.generalService.formatIntegers(
             this.generalService.calcResource(
               this.stone?.amount,
               this.stone?.rate,
@@ -90,7 +90,7 @@ export class MineComponent {
 
       case 'iron':
         if (this.iron)
-          return this.generalService.formatProductionRate(
+          return this.generalService.formatIntegers(
             this.generalService.calcResource(
               this.iron?.amount,
               this.iron?.rate,
@@ -102,7 +102,7 @@ export class MineComponent {
 
       case 'wood':
         if (this.wood)
-          return this.generalService.formatProductionRate(
+          return this.generalService.formatIntegers(
             this.generalService.calcResource(
               this.wood?.amount,
               this.wood?.rate,
@@ -114,7 +114,7 @@ export class MineComponent {
 
       case 'food':
         if (this.food)
-          return this.generalService.formatProductionRate(
+          return this.generalService.formatIntegers(
             this.generalService.calcResource(
               this.food?.amount,
               this.food?.rate,
