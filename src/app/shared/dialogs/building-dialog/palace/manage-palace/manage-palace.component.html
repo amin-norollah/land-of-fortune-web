@@ -6,7 +6,7 @@
       <div>
         <!-- general information -->
         <p-divider align="center">
-          <h4>{{ 'people-types.settler' | translate }}</h4>
+          <h4>{{ 'people-types.settler.name' | translate }}</h4>
         </p-divider>
         <div class="settler-info-general">
           @if (settler && settler.amount > 0) {
@@ -25,10 +25,10 @@
       <!-- characteristics -->
       <p-accordionTab header="Unit Characteristics">
         <p style="text-align: justify">
-          {{ 'people-types.other.settler.description' | translate }}
+          {{ 'people-types.settler.description' | translate }}
         </p>
-        <p class="char-pros">{{ 'people-types.other.settler.strengths' | translate }}</p>
-        <p class="char-cons">{{ 'people-types.other.settler.weaknesses' | translate }}</p>
+        <p class="char-pros">{{ 'people-types.settler.strengths' | translate }}</p>
+        <p class="char-cons">{{ 'people-types.settler.weaknesses' | translate }}</p>
       </p-accordionTab>
 
       <!-- requirements -->

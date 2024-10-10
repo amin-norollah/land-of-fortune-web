@@ -1,7 +1,14 @@
-<pr-base-dialog [(visible)]="visible" [height]="height" [closable]="closable" [image]="image">
-  <div class="pr-info-dialog">
-    @for (text of texts; track $index) {
-      <p>{{ text }}</p>
-    }
-  </div>
+<pr-base-dialog [(visible)]="visible" [height]="height" [image]="image" (onShow)="onShow()" (onHide)="onHide()">
+  @if (loaded) {
+    <div class="pr-info-dialog">
+      @if (title) {
+        <h3>{{ title }}</h3>
+      }
+      @for (text of texts; track $index) {
+        <p>{{ text }}</p>
+      }
+    </div>
+  } @else {
+    <pr-spinner />
+  }
 </pr-base-dialog>

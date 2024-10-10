@@ -5,7 +5,7 @@
     <div>
       <!-- general information -->
       <p-divider align="center">
-        <h4>{{ 'people-types.' + peopleType?.name | translate }}</h4>
+        <h4>{{ 'people-types.' + peopleType?.name + '.name' | translate }}</h4>
       </p-divider>
       <div class="item-info-general">
         <p>{{ person.amount - person.block }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>

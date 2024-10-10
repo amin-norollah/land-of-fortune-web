@@ -1,6 +1,9 @@
 @import '../../../../assets/scss/variables';
 
 .pr-info-dialog {
+  & h3 {
+    margin-bottom: 1rem;
+  }
   & p {
     text-align: justify;
     margin-bottom: 0.5rem;
