@@ -1,0 +1,59 @@
+{
+  "info": {
+    "farming": {
+      "title": "Farming Rewards",
+      "descriptions": [
+        "The farming reward shows the total number of coins you can collect as taxes from your villagers. It's important to claim your taxes regularly and transfer them to the main palace of each village for safekeeping.",
+        "Villagers can gather coins for a maximum of 12 hours; after that, they will no longer be able to collect more.",
+        "Be sure to claim your coins before this time limit is reached!"
+      ]
+    },
+    "trade-stone": {
+      "title": "Stone Storage",
+      "descriptions": [
+        "Stone is essential for training your army and upgrading buildings. You can acquire more stone by upgrading your 'mine' building and by claiming and developing new lands around your village.",
+        "Additionally, attacking other players' villages can yield more stone.",
+        "For a safer and more efficient way to obtain stone, you can trade in the resource page. There, you can buy or sell stones to acquire enough stone for your needs or gain money."
+      ]
+    },
+    "trade-iron": {
+      "title": "Iron Storage",
+      "descriptions": [
+        "Iron is crucial for training troops and constructing buildings. You can gather more iron by upgrading your 'iron mine' and by claiming and developing new lands around your village.",
+        "You can also acquire iron by launching attacks on other players' villages.",
+        "For a safer and more efficient way to obtain iron, consider trading in the resource page, where you can buy or sell iron to gain money or secure enough iron for your needs."
+      ]
+    },
+    "trade-food": {
+      "title": "Food Storage",
+      "descriptions": [
+        "Food is vital for sustaining your army and supporting your population. You can increase your food supply by upgrading your 'farm' and by claiming and developing new lands.",
+        "Another way to gather food is by raiding other players' villages.",
+        "To obtain food safely and efficiently, you can use the resource page to trade, allowing you to buy or sell food to meet your needs."
+      ]
+    },
+    "trade-wood": {
+      "title": "Wood Storage",
+      "descriptions": [
+        "Wood is important for building structures and crafting items. You can gather more wood by upgrading your 'lumber mill' and by claiming and developing new lands around your village.",
+        "Attacking other players' villages can also yield additional wood.",
+        "For a more secure method of acquiring wood, trade in the resource page, where you can buy or sell wood to gain money or gather enough wood for your projects."
+      ]
+    },
+    "friend-coins": {
+      "title": "Total Rewards",
+      "descriptions": [
+        "Invite friends to earn extra rewards. For every friend you invite, you'll receive 10% of the coins they earn per hour, and 5% of the coins they collect from their own friends.",
+        "This reward system works across multiple tiers. If your invited friends refer others, you'll continue to earn a percentage of the coins collected by all members within your referral network.",
+        "The more friends you invite, and the more active your network is, the more coins you will accumulate. Your total rewards grow exponentially as your referral chain expands."
+      ]
+    },
+    "friend-benefits": {
+      "title": "Benefits of Inviting Friends",
+      "descriptions": [
+        "Invite your friends to the game and unlock a world of rewards! Every time your invited friends engage with the game, you earn exclusive bonuses that boost your progress.",
+        "By inviting friends, you gain 10% of the coins they collect per hour, giving you a continuous stream of rewards as they play. Additionally, you'll receive 5% of the coins from any friends they refer."
+      ]
+    }
+  }
+}
