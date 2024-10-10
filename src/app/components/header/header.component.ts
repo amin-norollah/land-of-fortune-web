@@ -97,23 +97,21 @@ export class HeaderComponent {
     let rate = 0;
     switch (resourceName) {
       case 'coin':
-        rate = this.coin?.rate || 0;
-        break;
+        rate = this.coin ? this.coin.rate + this.coin.extra : 0;
+        return this.generalService.formatFloats(rate, 1);
       case 'wood':
         rate = this.wood?.rate || 0;
-        break;
+        return this.generalService.formatIntegers(rate);
       case 'iron':
         rate = this.iron?.rate || 0;
-        break;
+        return this.generalService.formatIntegers(rate);
       case 'stone':
         rate = this.stone?.rate || 0;
-        break;
+        return this.generalService.formatIntegers(rate);
       case 'food':
-        rate = this.food?.rate || 0;
-        break;
+        rate = this.food ? this.food.rate - (this.food.consumption || 0) : 0;
+        return this.generalService.formatIntegers(rate);
     }
-
-    return this.generalService.formatProductionRate(rate);
   }
 
   openNewsPage() {

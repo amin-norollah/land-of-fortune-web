@@ -12,58 +12,6 @@
     grid-template-columns: 1fr;
     gap: $gap;
     width: 100%;
-
-    &-item {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      align-items: center;
-      justify-content: space-evenly;
-      gap: calc($gap / 2);
-      position: relative;
-
-      .item-container {
-        @include card-style();
-        padding: 0.5rem 0;
-
-        & > h5 {
-          text-align: center;
-          width: 100%;
-          margin-bottom: 0.2rem;
-        }
-
-        & > div {
-          display: flex;
-          flex-direction: column;
-          gap: 0.2rem;
-
-          & > span {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            justify-content: space-around;
-            gap: 0.35rem;
-            width: 100%;
-
-            & > small:first-child {
-              text-align: end;
-            }
-
-            & > h4 {
-              font-size: 0.7 * $font-size-base;
-            }
-          }
-        }
-      }
-
-      .reload-button {
-        display: flex;
-        justify-content: flex-end;
-
-        position: absolute;
-        top: 0.55rem;
-        right: 0.55rem;
-      }
-    }
   }
 
   &-indoor {

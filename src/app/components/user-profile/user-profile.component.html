@@ -11,25 +11,25 @@
     </h4>
     <div class="pr-user-profile--info-scores">
       <span class="pr-user-profile--info-score">
-        <small>{{ 'page.overview.ranking' | translate }}</small>
+        <small>{{ 'comp.user-profile.ranking' | translate }}</small>
         <h4>#{{ getRank() }}</h4>
         <img src="assets/icons/ranking.png" />
       </span>
 
       <span class="pr-user-profile--info-score">
-        <small>{{ 'page.overview.overall' | translate }}</small>
+        <small>{{ 'comp.user-profile.overall' | translate }}</small>
         <h4>{{ getTotal() | number: '1.1-1' }} %</h4>
         <img src="assets/icons/score-overall.png" />
       </span>
 
       <span class="pr-user-profile--info-score">
-        <small>{{ 'page.overview.attack' | translate }}</small>
+        <small>{{ 'comp.user-profile.attack' | translate }}</small>
         <h4>{{ scoresSignal?.attack || 0 | number: '1.1-1' }}%</h4>
         <img src="assets/icons/score-attack.png" />
       </span>
 
       <span class="pr-user-profile--info-score">
-        <small>{{ 'page.overview.defense' | translate }}</small>
+        <small>{{ 'comp.user-profile.defense' | translate }}</small>
         <img src="assets/icons/score-defense.png" />
         <h4>{{ scoresSignal?.defense || 0 | number: '1.1-1' }}%</h4>
       </span>
