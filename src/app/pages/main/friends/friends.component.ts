@@ -12,6 +12,7 @@ import { FriendsService } from '../../../shared/services/friends.service';
 import { GeneralService } from '../../../shared/services/general.service';
 import { UserService } from '../../../shared/services/user.service';
 import { DialogButtonComponent } from '../../../shared/components/dialog-button/dialog-button.component';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'pr-friends',
@@ -51,7 +52,8 @@ export class FriendsComponent {
       //create referral code
       const userConfigId = this.userService.configSignal()?.id;
       if (userConfigId) {
-        this.invitationLink = 'https://t.me/land_of_fortune_bot/land_of_fortune?ref=a315' + userConfigId;
+        const paramValue = (userConfigId + 18580).toString();
+        this.invitationLink = environment.telUrl + '?startapp=' + paramValue;
       }
     });
   }

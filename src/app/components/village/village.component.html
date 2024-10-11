@@ -3,64 +3,9 @@
   } @else {
     <!-- general info -->
     <section class="pr-village-info">
-      <div class="pr-village-info-item">
-        <!------------------------>
-        <!-- defense and attack -->
-        <section class="item-container">
-          <h5>{{ 'page.village.aspects' | translate }}</h5>
-          <div>
-            <span>
-              <div style="display: flex; justify-content: flex-end; width: 100%">
-                <img src="assets/icons/score-attack.png" height="16px" />
-              </div>
-              <h4>{{ stat.attack }}</h4>
-            </span>
-            <span>
-              <div style="display: flex; justify-content: flex-end; width: 100%">
-                <img src="assets/icons/h-defense.png" height="16px" />
-              </div>
-              <h4>{{ stat.defense }}</h4>
-            </span>
-          </div>
-        </section>
-
-        <!-------------->
-        <!--  people  -->
-        <section class="item-container">
-          <h5>{{ 'page.village.people' | translate }}</h5>
-          <div>
-            <span>
-              <small>{{ 'page.village.total' | translate }}</small>
-              <h4>{{ stat.people }}/{{ stat.max }}</h4>
-            </span>
-            <span>
-              <small>{{ 'page.village.unemployed' | translate }}</small>
-              <h4>{{ stat.unemployed }} (+{{ stat.rate }})</h4>
-            </span>
-          </div>
-        </section>
-
-        <!-------------->
-        <!-- warriors -->
-        <section class="item-container">
-          <h5>{{ 'page.village.warriors' | translate }}</h5>
-          <div>
-            <span>
-              <small>{{ 'page.village.total' | translate }}</small>
-              <h4>{{ stat.warriors }}</h4>
-            </span>
-            <span>
-              <small>{{ 'page.village.blocked' | translate }}</small>
-              <h4>{{ stat.block }}</h4>
-            </span>
-          </div>
-        </section>
-
-        <div class="reload-button" (click)="reloadPeople()">
-          <i class="pi pi-sync" [ngClass]="{ 'pi-spin': isReloadPeople }" style="font-size: 0.75rem"></i>
-        </div>
-      </div>
+      <pr-village-aspects [reloadActive]="isReloadPeople" [selectedVillage]="selectedVillage" [peopleTypesSignal]="peopleTypesSignal" (reloadClicked)="reloadPeople()"/>
     </section>
+
     <!------------------------>
     <!-- indoor map -->
     <section class="pr-village-indoor">
@@ -419,11 +364,10 @@
       <!-- select village dropdown -->
       <p-dropdown
         class="pr-village-indoor-selector"
+        appendTo="body"
         [options]="villageSignal!"
         [(ngModel)]="selectedVillage"
         placeholder="Select a village"
-        appendTo="body"
-        (ngModelChange)="setStat()"
       >
         <ng-template pTemplate="selectedItem">
           @if (selectedVillage) {

@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { StepperModule } from 'primeng/stepper';
 import { DividerModule } from 'primeng/divider';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { fadeAnimation } from '../../animations/fadeAnimation';
 
 @Component({
   selector: 'pr-signup-dialog',
@@ -25,6 +26,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   ],
   templateUrl: './signup-dialog.component.html',
   styleUrl: './signup-dialog.component.scss',
+  animations: [fadeAnimation],
 })
 export class SignupDialogComponent {
   private _visible = false;
@@ -39,7 +41,6 @@ export class SignupDialogComponent {
   }
 
   @Input() initialName: string = '';
-  @Input() height: string = '85%';
   @Input() buttonLoading: boolean = false;
   @Input() closable: boolean = false;
   @Output() visibleChange = new EventEmitter<boolean>();
@@ -173,10 +174,13 @@ export class SignupDialogComponent {
     },
   ];
 
+  giftNotification: boolean = false;
+
   constructor(private tranService: TranslateService) {}
 
   onShow() {
     this.name = this.initialName;
+    this.giftNotification = false;
   }
 
   preventSpecialCharacters(event: KeyboardEvent) {

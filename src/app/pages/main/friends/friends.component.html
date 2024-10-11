@@ -2,9 +2,11 @@
   <!-- total reward -->
   <h3>{{ 'page.friends.total' | translate }}</h3>
   <div class="pr-card pr-friends--rewards">
-    <h2>{{ rewards > 0 ? '+' + generalService.formatProductionRate(rewards) : '0' }}</h2>
+    <h2>{{ rewards > 0 ? '+' + generalService.formatFloats(rewards) : '0' }}</h2>
     <h2>{{ 'general.coin' | translate }}</h2>
     <h3 style="margin-top: 5px">{{ 'general.per-hour' | translate }}</h3>
+
+    <pr-info-button image="friend-coins" translateKey="friend-coins" />
   </div>
 
   <!-- invitations -->
@@ -13,7 +15,7 @@
     <!-- invitation link -->
     <h4>{{ 'page.friends.invitation' | translate }}</h4>
     <div class="pr-friends--invite-link">
-      <input type="text" pInputText [ngModel]="invitationLink" (click)="copyInviteLink()" />
+      <input type="text" pInputText [readOnly]="true" [ngModel]="invitationLink" (click)="copyInviteLink()" />
       <img src="assets/icons/telegram.svg" width="26px" (click)="onInvite()" />
       <img src="assets/icons/share.svg" width="26px" (click)="onShared()" />
 
@@ -29,12 +31,15 @@
       @if (friends.length > 0) {
         <div class="pr-friends--invite-lst-header">
           <div>{{ 'page.friends.level' | translate }}</div>
+          <div></div>
           <div>{{ 'page.friends.name' | translate }}</div>
           <div>{{ 'page.friends.reward' | translate }}</div>
         </div>
         @for (friend of friends; track friend) {
           <div class="pr-friends--invite-lst-item">
             <p>{{ friend.level }}</p>
+
+            <img [src]="'assets/avatars/small/' + friend.image + '.png'" [width]="42" />
             <p>{{ friend.name }}</p>
             <p>+{{ friend.rate | number: '1.2-2' }} Coin</p>
           </div>
@@ -46,6 +51,9 @@
         </div>
       }
     </div>
+
+    <!-- info card -->
+    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
   </div>
 
   <div></div>

@@ -29,8 +29,9 @@ export class FarmingContainerComponent {
     effect(() => {
       const coin = this.resourceService.coinSignal();
       if (coin) {
-        this.factor = coin.rate / 3600;
-        this.max = coin.rate * 12;
+        const amount = coin.rate + coin.extra;
+        this.factor = amount / 3600;
+        this.max = amount * 12;
         this.value = Math.min(
           (new Date().getTime() / 1000 - new Date(coin.updatedAt).getTime() / 1000) * this.factor,
           this.max

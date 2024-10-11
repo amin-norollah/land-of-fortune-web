@@ -19,13 +19,13 @@
       <div class="information-claim">
         @if (battleReportDetails?.result !== 'failed') {
           <pr-green-button
-            [label]="'page.battle-report.items.buttons.victory' | translate"
+            [label]="'comp.battle-report.items.buttons.victory' | translate"
             (onClicked)="onClaim()"
             [loading]="isLoading"
           />
         } @else {
           <pr-red-button
-            [label]="'page.battle-report.items.buttons.failed' | translate"
+            [label]="'comp.battle-report.items.buttons.failed' | translate"
             (onClicked)="onClaim()"
             [loading]="isLoading"
           />
@@ -39,7 +39,7 @@
         } @else {
           <img src="assets/icons/failed.svg" width="16px" />
         }
-        <p>{{ 'page.battle-report.items.result.' + battleReportDetails?.result | translate }}</p>
+        <p>{{ 'comp.battle-report.items.result.' + battleReportDetails?.result | translate }}</p>
       </div>
     }
 
@@ -70,7 +70,7 @@
   <!-- if report for destination, do not load  -->
   @if (mode === 'ongoing' && attack?.attackPeople) {
     <p-accordion class="properties">
-      <p-accordionTab [header]="'page.battle-report.items.accordion.ongoing' | translate">
+      <p-accordionTab [header]="'comp.battle-report.items.accordion.ongoing' | translate">
         <div class="properties-items">
           @for (p of attack?.attackPeople; track $index) {
             <span class="resource-item">
@@ -90,11 +90,11 @@
   @if (mode === 'history') {
     <p-accordion class="properties" (activeIndexChange)="activeIndexChange($event)">
       <!-- attacker -->
-      <p-accordionTab [header]="'page.battle-report.items.accordion.attacker' | translate">
+      <p-accordionTab [header]="'comp.battle-report.items.accordion.attacker' | translate">
         <div class="properties-history-items">
           <!-- Involved -->
           <div class="properties-history-item">
-            <h5>{{ 'page.battle-report.items.accordion.involved' | translate }}</h5>
+            <h5>{{ 'comp.battle-report.items.accordion.involved' | translate }}</h5>
             @let involved = getInvolvedReport();
             @for (item of involved; track $index) {
               <span class="resource-item">
@@ -103,13 +103,13 @@
               </span>
             }
             @if (involved.length === 0) {
-              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
+              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
           <!-- loots -->
           <div class="properties-history-item">
-            <h5>{{ 'page.battle-report.items.accordion.loots' | translate }}</h5>
+            <h5>{{ 'comp.battle-report.items.accordion.loots' | translate }}</h5>
             @if (this.battleReportDetails?.attacker?.coins || 0 > 0) {
               <span class="resource-item">
                 <img [src]="'assets/icons/h-coin.png'" />
@@ -125,13 +125,13 @@
               </span>
             }
             @if (loots.length === 0 && this.battleReportDetails?.attacker?.coins === 0) {
-              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
+              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
           <!-- captives -->
           <div class="properties-history-item">
-            <h5>{{ 'page.battle-report.items.accordion.attacker-captives' | translate }}</h5>
+            <h5>{{ 'comp.battle-report.items.accordion.attacker-captives' | translate }}</h5>
             @let captives = getCaptivesReport();
             @for (item of captives; track $index) {
               <span class="resource-item">
@@ -140,13 +140,13 @@
               </span>
             }
             @if (captives.length === 0) {
-              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
+              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
           <!-- dead -->
           <div class="properties-history-item">
-            <h5>{{ 'page.battle-report.items.accordion.dead' | translate }}</h5>
+            <h5>{{ 'comp.battle-report.items.accordion.dead' | translate }}</h5>
             @let dead = getDeadReport();
             @for (item of dead; track $index) {
               <span class="resource-item">
@@ -155,19 +155,19 @@
               </span>
             }
             @if (dead.length === 0) {
-              <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
+              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
         </div>
       </p-accordionTab>
 
       <!-- defender -->
-      <p-accordionTab [header]="'page.battle-report.items.accordion.defender' | translate">
+      <p-accordionTab [header]="'comp.battle-report.items.accordion.defender' | translate">
         <div class="properties-items">
           <div class="properties-history-items">
             <!-- captives -->
             <div class="properties-history-item">
-              <h5>{{ 'page.battle-report.items.accordion.defender-captives' | translate }}</h5>
+              <h5>{{ 'comp.battle-report.items.accordion.defender-captives' | translate }}</h5>
               @let prisoners = getDefenderPrisonersReport();
               @for (item of prisoners; track $index) {
                 <span class="resource-item">
@@ -176,13 +176,13 @@
                 </span>
               }
               @if (prisoners.length === 0) {
-                <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
+                <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
               }
             </div>
 
             <!-- dead -->
             <div class="properties-history-item">
-              <h5>{{ 'page.battle-report.items.accordion.dead' | translate }}</h5>
+              <h5>{{ 'comp.battle-report.items.accordion.dead' | translate }}</h5>
               @let dead2 = getDefenderDeadReport();
               @for (item of dead2; track $index) {
                 <span class="resource-item">
@@ -191,7 +191,7 @@
                 </span>
               }
               @if (dead2.length === 0) {
-                <small style="color: #555">{{ 'page.battle-report.items.accordion.empty' | translate }}</small>
+                <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
               }
             </div>
           </div>
@@ -199,7 +199,7 @@
       </p-accordionTab>
 
       <!-- scores -->
-      <p-accordionTab [header]="'page.battle-report.items.accordion.scores' | translate">
+      <p-accordionTab [header]="'comp.battle-report.items.accordion.scores' | translate">
         <div class="properties-items">
           <small>{{ getScoreReport() }}</small>
         </div>

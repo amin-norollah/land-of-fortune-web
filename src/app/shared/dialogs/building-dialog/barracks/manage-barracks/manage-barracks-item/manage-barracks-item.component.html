@@ -5,7 +5,7 @@
     <div>
       <!-- general information -->
       <p-divider align="center">
-        <h4>{{ 'people-types.' + peopleType?.name | translate }}</h4>
+        <h4>{{ 'people-types.' + peopleType?.name + '.name' | translate }}</h4>
       </p-divider>
       <div class="item-info-general">
         <p>{{ person.amount - person.block }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
@@ -23,7 +23,7 @@
     <!-- characteristics -->
     <p-accordionTab header="Unit Characteristics">
       <p style="text-align: justify">
-        {{ 'people-types.other.' + peopleType?.name + '.description' | translate }}
+        {{ 'people-types.' + peopleType?.name + '.description' | translate }}
       </p>
       <div class="item-info-req" style="margin-top: 7px">
         <span class="resource-item">
@@ -42,8 +42,8 @@
           <p>{{ peopleType?.speed }}</p>
         </span>
       </div>
-      <p class="char-pros">{{ 'people-types.other.' + peopleType?.name + '.strengths' | translate }}</p>
-      <p class="char-cons">{{ 'people-types.other.' + peopleType?.name + '.weaknesses' | translate }}</p>
+      <p class="char-pros">{{ 'people-types.' + peopleType?.name + '.strengths' | translate }}</p>
+      <p class="char-cons">{{ 'people-types.' + peopleType?.name + '.weaknesses' | translate }}</p>
     </p-accordionTab>
 
     <!-- requirements -->

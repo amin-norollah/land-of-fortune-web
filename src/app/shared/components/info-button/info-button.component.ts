@@ -11,6 +11,10 @@ import { InfoDialogComponent } from '../../dialogs/info-dialog/info-dialog.compo
 })
 export class InfoButtonComponent {
   @Input() top: string = '0.3rem';
+  @Input() height: string = '85%';
+
+  @Input() image: string = '';
+  @Input() translateKey: string = '';
   @Output() click = new EventEmitter<void>();
 
   dialogVisible = false;

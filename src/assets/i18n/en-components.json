@@ -1,0 +1,77 @@
+{
+  "comp": {
+    "header": {
+      "wood": "Hourly wood production rate",
+      "food": "Hourly food production rate",
+      "stone": "Hourly stone production rate",
+      "iron": "Hourly iron production rate",
+      "coin": "Hourly coin production rate"
+    },
+    "navigation": {
+      "user": "User",
+      "resource": "Resource",
+      "friends": "Friends",
+      "tasks": "Tasks"
+    },
+    "balance": {
+      "title": "Total Balance"
+    },
+    "farming": {
+      "title": "Farming Reward",
+      "subtitle": "Upgrade your village to earn higher farming rewards per hour.",
+      "claim": "Claim coins"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "Claim",
+          "failed": "Unblock Army"
+        },
+        "result": {
+          "title": "Result",
+          "captured": "Captured",
+          "destroyed": "Destroyed",
+          "raided": "Raided",
+          "failed": "Failed"
+        },
+        "accordion": {
+          "ongoing": "Details of the Army",
+          "attacker": "Attacker's Battle Report",
+          "defender": "Defender's Battle Report",
+          "scores": "Scores",
+          "involved": "Forces",
+          "attacker-captives": "Enslaved",
+          "defender-captives": "Prisoners",
+          "loots": "Loots",
+          "dead": "Dead",
+          "empty": "Empty"
+        }
+      },
+      "tabs": {
+        "active": "Ongoing",
+        "news": "News",
+        "history-src": "Attacks",
+        "history-des": "Defense"
+      },
+      "empties": {
+        "active": "There are no active attacks to or from your villages or territories.",
+        "news": "There are no news stories from your neighbors; everything is peaceful.",
+        "history": "There are no battle histories involving your villages and territories."
+      },
+      "news": {
+        "ca": "The attacker successfully seized new territory from the opponent with an attack score of ${1}.",
+        "ra-s": "The defender failed to protect their village from the raid, resulting in the loss of resources and troops with an defend score of ${1}.",
+        "ra-f": "The attacker was unsuccessful in raiding the opponent with an attack score of ${1}, suffering significant losses in battle, and many were taken prisoner.",
+        "ro-k": "A tragedy struck the royal family, leading to one member killing another. This incident has diminished the kingdom's royalty and left its villages vulnerable to attacks.",
+        "ro-s": "A new achievement has occurred within the royal family, resulting in temporarily improved defenses across all villages in the kingdom.",
+        "ro-f": "Recent unfortunate events in the royal family have left this kingdom vulnerable to attacks."
+      }
+    },
+    "user-profile": {
+      "ranking": "Ranking",
+      "overall": "Overall Score",
+      "attack": "Attack Score",
+      "defense": "Defense Score"
+    }
+  }
+}

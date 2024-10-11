@@ -21,7 +21,9 @@ export class GeneralService {
     return formattedNumber;
   }
 
-  formatProductionRate(rate: number, fixPoint: number = 2): string {
+  formatFloats(rate: number | undefined, fixPoint: number = 2): string {
+    if (!rate) return '0';
+
     const formatOptions: [number, string][] = [
       [1000, ''],
       [1000000, 'K'],
@@ -31,10 +33,31 @@ export class GeneralService {
 
     for (const [divisor, suffix] of formatOptions) {
       if (rate < divisor) {
-        return `${(rate / (divisor / 1000)).toFixed(fixPoint)}${suffix}`;
+        if (rate === 0) {
+          return '0';
+        } else return `${(rate / (divisor / 1000)).toFixed(fixPoint)}${suffix}`;
       }
     }
+    return `${rate}`;
+  }
 
+  formatIntegers(rate: number | undefined, fixPoint: number = 1): string {
+    if (!rate) return '0';
+
+    const formatOptions: [number, string][] = [
+      [1000, ''],
+      [1000000, 'K'],
+      [1000000000, 'M'],
+      [1000000000000, 'B'],
+    ];
+
+    for (const [divisor, suffix] of formatOptions) {
+      if (rate < divisor) {
+        if (suffix === '') {
+          return `${rate}`;
+        } else return `${(rate / (divisor / 1000)).toFixed(fixPoint)}${suffix}`;
+      }
+    }
     return `${rate}`;
   }
 

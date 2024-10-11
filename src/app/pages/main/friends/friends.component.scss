@@ -70,6 +70,7 @@
         align-items: center;
         border-radius: $border-radius;
         margin: 5px;
+        gap: 1rem;
 
         & > div:last-child {
           text-align: end;
@@ -77,15 +78,15 @@
       }
 
       &-header {
-        @include invite-table(3.5rem 1fr 5rem);
-        padding: 0.25rem 0.5rem 0 0.25rem;
+        @include invite-table(2rem 42px 1fr auto);
+        padding: 0.25rem 0.5rem;
 
         & > div:last-child {
           text-align: end;
         }
       }
       &-item {
-        @include invite-table(3.5rem 1fr 8rem);
+        @include invite-table(2rem auto 1fr auto);
         background: $highlight-color-transparent-2;
         padding: 0.25rem 0.5rem;
 
@@ -94,8 +95,8 @@
           align-items: center;
           justify-content: center;
           border-radius: 50%;
-          height: 1.2rem;
-          width: 1.2rem;
+          height: 2rem;
+          width: 2rem;
           background-color: $color-secondary;
           color: black;
           font-weight: bold;

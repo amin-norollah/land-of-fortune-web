@@ -1,7 +1,7 @@
 <span class="map-army" [ngClass]="{ 'map-army--disabled': data?.disabled }" [style.width]="width + 'px'">
   <div class="map-army--selection">
-    <small>{{ generalService.formatProductionRate(data?.selected || 0, 1) }}</small>
-    <small>{{ generalService.formatProductionRate(data?.available || 0, 1) }}</small>
+    <small>{{ generalService.formatFloats(data?.selected || 0, 1) }}</small>
+    <small>{{ generalService.formatFloats(data?.available || 0, 1) }}</small>
   </div>
 
   <img
@@ -10,5 +10,5 @@
     (click)="onClicked()"
   />
 
-  <h4>{{ 'people-types.' + data?.name | translate }}</h4>
+  <h4>{{ 'people-types.' + data?.name + '.name' | translate }}</h4>
 </span>

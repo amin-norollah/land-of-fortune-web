@@ -8,8 +8,9 @@ import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
 import { forkJoin, switchMap, tap, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
-import { fadeAnimation } from '../../shared/animations/fadeAnimation';
+import { fadeAnimation, fadeWithDelayAnimation } from '../../shared/animations/fadeAnimation';
 import { JwtService } from '../../shared/services/jwt.service';
+import { ImageLoaderService } from '../../shared/services/imageLoader.service';
 
 @Component({
   selector: 'pr-login',
@@ -17,7 +18,7 @@ import { JwtService } from '../../shared/services/jwt.service';
   imports: [SignupDialogComponent, SpinnerComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
-  animations: [fadeAnimation],
+  animations: [fadeAnimation, fadeWithDelayAnimation],
 })
 export class LoginComponent {
   signup: {
@@ -29,6 +30,10 @@ export class LoginComponent {
   };
 
   errorMessage = '';
+  showTelegramRedirection = false;
+
+  //reference code
+  refCode?: string;
 
   //telegram
   private readonly telegramService = inject(TelegramWebappService);
@@ -36,18 +41,17 @@ export class LoginComponent {
     private router: Router,
     private userService: UserService,
     private configService: ConfigService,
+    private imageLoaderService: ImageLoaderService,
     private resourceService: ResourceService,
     private jwtService: JwtService
   ) {}
 
   ngAfterViewInit(): void {
-    // console.log('******Telegram Web App:', this.telegramService.initDataUnsafe);
-
     let telObj;
     if (isDevMode()) {
-      telObj = false
+      telObj = true
         ? {
-            query_id: 'AAF48K1OAgAAAHjwrU5Agk4X',
+            query_id: 'AAF48K1OAgAAAHjwrU7hJQW3',
             user: {
               id: 5614989432,
               first_name: 'Amin',
@@ -56,24 +60,35 @@ export class LoginComponent {
               language_code: 'en',
               allows_write_to_pm: true,
             },
-            auth_date: '1722237858',
-            hash: '5c4d058afeef8d3b4f9d57a1a9c5fe9af2d3a780a8444c9778852607a282f283',
+            auth_date: '1728232451',
+            hash: '0fc123d0c164fb5099fd64f31ed14612cf04651eaa7971ddce0ba8110559b730',
           }
         : {
             user: {
-              id: 77909800,
-              first_name: 'DDerafshi',
+              id: 1561499432,
+              first_name: 'New',
               last_name: '',
-              username: 'Derafshidanesh',
+              username: 'New',
               language_code: 'en',
               allows_write_to_pm: true,
             },
-            chat_instance: '-2970625864477061931',
-            chat_type: 'sender',
-            auth_date: '1722860079',
-            hash: '36879b4b264e069ec2c41310944d14023b46b4fd6ed67b6fe38ff600f00451ff',
+            chat_instance: '9323571364877512836',
+            chat_type: 'private',
+            start_param: '18581',
+            auth_date: '1728415013',
+            hash: '18353a579d4a155708dc8224a212589d82cfa391a2d3480fbad1e2a0a1fd4b23',
           };
-    } else telObj = this.telegramService.initDataUnsafe;
+    } else {
+      telObj = this.telegramService.initDataUnsafe;
+      console.log('telObj', telObj);
+      if (!telObj || !telObj.user) {
+        this.showTelegramRedirection = true;
+        return;
+      }
+    }
+
+    //reference if exist
+    this.refCode = telObj.start_param;
 
     this.userService.login(telObj).subscribe({
       next: (type: string) => {
@@ -102,7 +117,7 @@ export class LoginComponent {
    */
   onSetUserConfig(config: IUpdateUserConfig) {
     this.userService
-      .createUserConfig(config)
+      .createUserConfig({ ...config, refCode: this.refCode })
       .pipe(
         switchMap(() => this.jwtService.getRefreshToken()),
         switchMap((refreshToken: string | null) =>
@@ -122,7 +137,8 @@ export class LoginComponent {
           this.configService.getConfigs(),
           this.resourceService.getResources(),
           this.resourceService.getCoins(),
-          timer(3500),
+          this.imageLoaderService.preFetchImages(),
+          timer(2000),
         ]).subscribe({
           next: () => {
             this.router.navigate(['main/overview']);

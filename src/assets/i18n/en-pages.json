@@ -3,15 +3,15 @@
     "signup": {
       "avatar": {
         "title": "Avatar",
-        "subtitle": "Select an avatar:"
+        "subtitle": "Choose an avatar to represent you:"
       },
       "name": {
         "title": "Your Preferred Name",
-        "subtitle": "Please enter your name:"
+        "subtitle": "What name would you like us to call you?"
       },
       "prefix": {
         "title": "Prefix",
-        "subtitle": "Select a prefix for your account or use the default:"
+        "subtitle": "Choose a prefix for your account or stick with the default option:"
       },
       "language": {
         "title": "Language",
@@ -30,13 +30,14 @@
         },
         "or": "OR",
         "button": "Create your account"
+      },
+      "gift": {
+        "title": "Your Journey Begins Here!",
+        "description": " We're thrilled to have you join us! As a special welcome, We've provided you with settlers to help launch your journey.",
+        "gift-text": "They comes equipped with:",
+        "proceed-text": "Awaiting your orders to build the empire!",
+        "button": "⚔️ Proceed ⚔️"
       }
-    },
-    "overview": {
-      "ranking": "Ranking",
-      "overall": "Overall Score",
-      "attack": "Attack Score",
-      "defense": "Defense Score"
     },
     "resource": {
       "title": "Storage and Market",
@@ -81,10 +82,15 @@
       "royal": "Royal Family"
     },
     "village": {
-      "people": "People",
-      "warriors": "Warriors",
       "aspects": "Aspects",
+      "warriors": "Warriors",
+      "people": "People",
+      "resource": "Available Resource",
       "total": "Total",
+      "max": "Maximum",
+      "rate": "Rate",
+      "attack": "Attack Strength",
+      "defense": "Defense Strength",
       "unemployed": "Unemployed",
       "blocked": "In Battle",
       "buildings": {
@@ -113,6 +119,18 @@
         "benefits": "Benefits",
         "requirements": "Requirements",
         "in-progress": "Upgrade in Progress",
+        "not-upgraded-msg": "To unlock even more amazing features, you can upgrade this building to a higher level!",
+
+        "items": {
+          "defense": "Village Defense:",
+          "defense-enhance": "Enhanced the village's defense:",
+          "trap": "Num. of Traps:",
+          "max-people": "Max people:",
+          "max-wood": "Max wood storage:",
+          "max-stone": "Max stone storage:",
+          "max-iron": "Max iron storage:",
+          "max-food": "Max food storage:"
+        },
 
         "manage-barracks": {
           "command": "at your command",
@@ -219,239 +237,6 @@
           "stat-battle": "Losses in Battle"
         }
       }
-    },
-    "battle-report": {
-      "items": {
-        "buttons": {
-          "victory": "Claim",
-          "failed": "Unblock Army"
-        },
-        "result": {
-          "title": "Result",
-          "captured": "Captured",
-          "destroyed": "Destroyed",
-          "raided": "Raided",
-          "failed": "Failed"
-        },
-        "accordion": {
-          "ongoing": "Details of the Army",
-          "attacker": "Attacker's Battle Report",
-          "defender": "Defender's Battle Report",
-          "scores": "Scores",
-          "involved": "Forces",
-          "attacker-captives": "Enslaved",
-          "defender-captives": "Prisoners",
-          "loots": "Loots",
-          "dead": "Dead",
-          "empty": "Empty"
-        }
-      },
-      "tabs": {
-        "active": "Ongoing",
-        "news": "News",
-        "history-src": "Attacks",
-        "history-des": "Defense"
-      },
-      "empties": {
-        "active": "There are no active attacks to or from your villages or territories.",
-        "news": "There are no news stories from your neighbors; everything is peaceful.",
-        "history": "There are no battle histories involving your villages and territories."
-      },
-      "news": {
-        "ca": "The attacker successfully seized new territory from the opponent with an attack score of ${1}.",
-        "ra-s": "The defender failed to protect their village from the raid, resulting in the loss of resources and troops with an defend score of ${1}.",
-        "ra-f": "The attacker was unsuccessful in raiding the opponent with an attack score of ${1}, suffering significant losses in battle, and many were taken prisoner.",
-        "ro-k": "A tragedy struck the royal family, leading to one member killing another. This incident has diminished the kingdom's royalty and left its villages vulnerable to attacks.",
-        "ro-s": "A new achievement has occurred within the royal family, resulting in temporarily improved defenses across all villages in the kingdom.",
-        "ro-f": "Recent unfortunate events in the royal family have left this kingdom vulnerable to attacks."
-      }
     }
-  },
-  "buttons": {
-    "add": "Add",
-    "close": "Close",
-    "cancel": "Cancel",
-    "create": "Create",
-    "back": "Back",
-    "next": "Next",
-    "attack": "Attack",
-    "raiding": "Raid",
-    "capture": "Capture",
-    "destroy": "Destroy",
-    "alliance": "Alliance",
-    "start": "Start",
-    "claim": "Claim",
-    "update": "Update"
-  },
-  "comp": {
-    "header": {
-      "wood": "Hourly wood production rate",
-      "food": "Hourly food production rate",
-      "stone": "Hourly stone production rate",
-      "iron": "Hourly iron production rate",
-      "coin": "Hourly coin production rate"
-    },
-    "navigation": {
-      "user": "User",
-      "resource": "Resource",
-      "friends": "Friends",
-      "tasks": "Tasks"
-    },
-    "balance": {
-      "title": "Total Balance"
-    },
-    "farming": {
-      "title": "Farming Reward",
-      "subtitle": "Upgrade your village to earn higher farming rewards per hour.",
-      "claim": "Claim coins"
-    }
-  },
-  "general": {
-    "per-hour": "Per Hour",
-    "coin": "Coin",
-    "wood": "Wood",
-    "iron": "Iron",
-    "stone": "Stone",
-    "food": "Food",
-    "people": "People",
-    "time": "Time",
-    "level": "Level",
-    "of": "of",
-    "upgrade": "Upgrade"
-  },
-  "user-prefix": {
-    "king": "King",
-    "queen": "Queen",
-    "monarch": "Monarch",
-    "overlord": "Overlord"
-  },
-  "level-prefix": {
-    "beginner": "Beginner",
-    "novice": "Novice",
-    "adept": "Adept",
-    "proficient": "Proficient",
-    "skilled": "Skilled",
-    "expert": "Expert",
-    "master": "Master",
-    "luminary": "Luminary",
-    "authority": "Authority",
-    "eminence": "Eminence",
-    "grandmaster": "Grandmaster"
-  },
-  "building-types": {
-    "palace": "Palace",
-    "farm": "Farm",
-    "barracks": "Barracks",
-    "granary": "Granary",
-    "sawmill": "Sawmill",
-    "blacksmith": "Blacksmith",
-    "embassy": "Embassy",
-    "bakery": "Bakery",
-    "fortress": "Fortress",
-    "prison": "Prison",
-    "mine": "Mine",
-    "walls": "Walls"
-  },
-  "people-types": {
-    "unemployed": "Unemployed",
-    "worker": "Worker",
-    "settler": "Settler",
-    "scout": "Scout",
-    "swordsman": "Swordsman",
-    "axeman": "Axe-man",
-    "spearman": "Spearman",
-    "archer": "Archer",
-    "cavalry": "Cavalry",
-    "heavy cavalry": "Heavy Cavalry",
-    "other": {
-      "settler": {
-        "description": "The foundation of your civilization. Settlers establish new villages and expand your territory.",
-        "strengths": "Essential for expansion.",
-        "weaknesses": "Weak in combat, easily defeated by enemy units."
-      },
-      "scout": {
-        "description": "Fast and agile, ideal for scouting enemy territory and gathering information.",
-        "strengths": "High speed, can move quickly across the map.",
-        "weaknesses": "Low attack and defense, vulnerable to enemy units."
-      },
-      "archer": {
-        "description": "Ranged units that can attack from a distance, ideal for harassing enemies and defending against infantry.",
-        "strengths": "Good range, can attack from a distance.",
-        "weaknesses": "Low defense, vulnerable to melee attacks."
-      },
-      "swordsman": {
-        "description": "Strong and versatile infantry units, effective in both attack and defense.",
-        "strengths": "Good balance of attack and defense.",
-        "weaknesses": "Slow, vulnerable to ranged attacks."
-      },
-      "axeman": {
-        "description": "Powerful melee units with high attack, ideal for breaking through enemy defenses.",
-        "strengths": "High attack, good for breaking through enemy lines.",
-        "weaknesses": "Vulnerable to ranged attacks."
-      },
-      "spearman": {
-        "description": "Cheap and numerous, good for early game defense and offense.",
-        "strengths": "Good for defending against cavalry.",
-        "weaknesses": "Low attack, vulnerable to stronger infantry units."
-      },
-      "cavalry": {
-        "description": "Fast and mobile units, ideal for flanking and harassing enemies.",
-        "strengths": "High speed, good for flanking and attacking weaker units.",
-        "weaknesses": "Vulnerable to the spearman unit."
-      },
-      "heavy cavalry": {
-        "description": "Strong and powerful cavalry units, ideal for leading charges and breaking through enemy lines.",
-        "strengths": "High attack and defense, good for leading charges.",
-        "weaknesses": "Expensive to train, vulnerable to the spearman unit."
-      }
-    }
-  },
-  "tasks": {
-    "tabs": {
-      "main": "Main",
-      "referrals": "Referrals",
-      "special": "Special",
-      "tutorial": "Tutorials"
-    },
-    "game": {
-      "resource": {
-        "title": "Collect ${1} ${2}",
-        "description": "Gather ${1} units of ${2} resource"
-      }
-    },
-    "referral": {
-      "title": "Invite ${1} Friends",
-      "description": "Invite ${1} friends to the game"
-    },
-    "tutorial": {
-      "1": {
-        "title": "Complete Tutorial",
-        "description": "Finish the in-game tutorial"
-      }
-    },
-    "social_media": {
-      "x": {
-        "title": "Join our X channel",
-        "description": "Follow our channel for more info"
-      },
-      "telegram": {
-        "title": "Join our Telegram channel",
-        "description": "Follow our channel for more info"
-      }
-    }
-  },
-  "menu": {
-    "title": "Settings",
-    "description": "You can customize your basic information.",
-    "name": "Display Name",
-    "language": "Language",
-    "prefix": "Prefix"
-  },
-  "others": {
-    "reward": "You've put in hard work and dedication, and it's paid off! Use these coins wisely to enhance your gameplay and strengthen your empire."
-  },
-  "internal-errors": {
-    "title": "Oops, ${1} Trouble!",
-    "description": " The ${1} page isn't working right now. Could you please check your internet and try again later? I'm sure it'll be up and running soon!"
   }
 }

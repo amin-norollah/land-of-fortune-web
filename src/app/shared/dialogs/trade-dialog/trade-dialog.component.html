@@ -14,7 +14,7 @@
       <p-inputNumber inputId="minmax" [min]="1" [max]="max" [(ngModel)]="trade.buckets" (ngModelChange)="calcTrade()" />
 
       <pr-dialog-button
-        [label]="'+' + generalService.formatProductionRate(addButtonBucketSize, 0)"
+        [label]="'+' + generalService.formatIntegers(addButtonBucketSize)"
         (onClicked)="bucketClicked('normal')"
       />
       <pr-dialog-button label="Max" (onClicked)="bucketClicked('max')" />
@@ -27,13 +27,13 @@
     <div class="pr-trade-dialog--current">
       <span class="resource-item">
         <img src="assets/icons/h-coin.png" />
-        <small>{{ generalService.formatProductionRate(coinSignal?.amount || 0) }}</small>
+        <small>{{ generalService.formatFloats(coinSignal?.amount) }}</small>
       </span>
       <span class="resource-item">
         <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" />
         <small
-          >{{ generalService.formatProductionRate(targetResource?.amount || 0) }}/
-          {{ generalService.formatProductionRate(targetResource?.maximum || 0) }}</small
+          >{{ generalService.formatIntegers(targetResource?.amount) }}/
+          {{ generalService.formatIntegers(targetResource?.maximum) }}</small
         >
       </span>
     </div>
@@ -66,9 +66,7 @@
           <h4>{{ 'page.resource.dialog.requires' | translate }}:</h4>
           <span class="resource-item">
             <img src="assets/icons/h-coin.png" />
-            <small [ngClass]="{ red: !trade.coin.valid }">{{
-              generalService.formatProductionRate(trade.coin.value)
-            }}</small>
+            <small [ngClass]="{ red: !trade.coin.valid }">{{ generalService.formatFloats(trade.coin.value) }}</small>
           </span>
         </div>
         <div class="divider"></div>
@@ -78,9 +76,8 @@
             <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" />
             @if (trade.target.value > 0) {
               <small
-                >{{ 'general.' + resourceType | translate }}:
-                {{ generalService.formatProductionRate(trade.target.value) }} ±
-                {{ generalService.formatProductionRate(trade.target.value / 100, 0) }}</small
+                >{{ 'general.' + resourceType | translate }}: {{ generalService.formatIntegers(trade.target.value) }} ±
+                {{ generalService.formatIntegers(trade.target.value / 100) }}</small
               >
             } @else {
               <small>{{ 'general.' + resourceType | translate }}: 0</small>
@@ -100,7 +97,7 @@
             @if (trade.target.value > 0) {
               <small
                 >{{ 'general.' + resourceType | translate }}:
-                {{ generalService.formatProductionRate(trade.target.value) }}</small
+                {{ generalService.formatIntegers(trade.target.value) }}</small
               >
             } @else {
               <small>{{ 'general.' + resourceType | translate }}: 0</small>
@@ -112,9 +109,7 @@
           <h4>{{ 'page.resource.dialog.receives' | translate }}:</h4>
           <span class="resource-item">
             <img src="assets/icons/h-coin.png" />
-            <small [ngClass]="{ red: !trade.coin.valid }">{{
-              generalService.formatProductionRate(trade.coin.value)
-            }}</small>
+            <small [ngClass]="{ red: !trade.coin.valid }">{{ generalService.formatIntegers(trade.coin.value) }}</small>
           </span>
         </div>
         <img src="assets/icons/up.png" width="30px" />

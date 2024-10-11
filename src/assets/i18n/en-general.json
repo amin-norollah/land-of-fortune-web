@@ -1,0 +1,178 @@
+{
+  "buttons": {
+    "add": "Add",
+    "close": "Close",
+    "cancel": "Cancel",
+    "create": "Create",
+    "back": "Back",
+    "next": "Next",
+    "attack": "Attack",
+    "raiding": "Raid",
+    "capture": "Capture",
+    "destroy": "Destroy",
+    "alliance": "Alliance",
+    "start": "Start",
+    "claim": "Claim",
+    "update": "Update"
+  },
+  "general": {
+    "per-hour": "Per Hour",
+    "coin": "Coin",
+    "wood": "Wood",
+    "iron": "Iron",
+    "stone": "Stone",
+    "food": "Food",
+    "woods": "Woods",
+    "irons": "Irons",
+    "stones": "Stones",
+    "foods": "Foods",
+    "people": "People",
+    "time": "Time",
+    "level": "Level",
+    "of": "of",
+    "upgrade": "Upgrade"
+  },
+  "user-prefix": {
+    "king": "King",
+    "queen": "Queen",
+    "monarch": "Monarch",
+    "overlord": "Overlord"
+  },
+  "level-prefix": {
+    "beginner": "Beginner",
+    "novice": "Novice",
+    "adept": "Adept",
+    "proficient": "Proficient",
+    "skilled": "Skilled",
+    "expert": "Expert",
+    "master": "Master",
+    "luminary": "Luminary",
+    "authority": "Authority",
+    "eminence": "Eminence",
+    "grandmaster": "Grandmaster"
+  },
+  "building-types": {
+    "palace": "Palace",
+    "farm": "Farm",
+    "barracks": "Barracks",
+    "granary": "Granary",
+    "sawmill": "Sawmill",
+    "blacksmith": "Blacksmith",
+    "embassy": "Embassy",
+    "bakery": "Bakery",
+    "fortress": "Fortress",
+    "prison": "Prison",
+    "mine": "Mine",
+    "walls": "Walls"
+  },
+  "people-types": {
+    "unemployed": {
+      "name": "Unemployed",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "worker": {
+      "name": "Worker",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "settler": {
+      "name": "Settler",
+      "description": "The foundation of your civilization. Settlers establish new villages and expand your territory.",
+      "strengths": "Essential for expansion.",
+      "weaknesses": "Weak in combat, easily defeated by enemy units."
+    },
+    "scout": {
+      "name": "Scout",
+      "description": "Fast and agile, ideal for scouting enemy territory and gathering information.",
+      "strengths": "High speed, can move quickly across the map.",
+      "weaknesses": "Low attack and defense, vulnerable to enemy units."
+    },
+    "archer": {
+      "name": "Archer",
+      "description": "Ranged units that can attack from a distance, ideal for harassing enemies and defending against infantry.",
+      "strengths": "Good range, can attack from a distance.",
+      "weaknesses": "Low defense, vulnerable to melee attacks."
+    },
+    "swordsman": {
+      "name": "Swordsman",
+      "description": "Strong and versatile infantry units, effective in both attack and defense.",
+      "strengths": "Good balance of attack and defense.",
+      "weaknesses": "Slow, vulnerable to ranged attacks."
+    },
+    "axeman": {
+      "name": "Axeman",
+      "description": "Powerful melee units with high attack, ideal for breaking through enemy defenses.",
+      "strengths": "High attack, good for breaking through enemy lines.",
+      "weaknesses": "Vulnerable to ranged attacks."
+    },
+    "spearman": {
+      "name": "Spearman",
+      "description": "Cheap and numerous, good for early game defense and offense.",
+      "strengths": "Good for defending against cavalry.",
+      "weaknesses": "Low attack, vulnerable to stronger infantry units."
+    },
+    "cavalry": {
+      "name": "Cavalry",
+      "description": "Fast and mobile units, ideal for flanking and harassing enemies.",
+      "strengths": "High speed, good for flanking and attacking weaker units.",
+      "weaknesses": "Vulnerable to the spearman unit."
+    },
+    "heavy cavalry": {
+      "name": "Heavy Cavalry",
+      "description": "Strong and powerful cavalry units, ideal for leading charges and breaking through enemy lines.",
+      "strengths": "High attack and defense, good for leading charges.",
+      "weaknesses": "Expensive to train, vulnerable to the spearman unit."
+    }
+  },
+  "tasks": {
+    "tabs": {
+      "main": "Main",
+      "referrals": "Referrals",
+      "special": "Special",
+      "tutorial": "Tutorials"
+    },
+    "game": {
+      "resource": {
+        "title": "Collect ${1} ${2}",
+        "description": "Gather ${1} units of ${2} resource"
+      }
+    },
+    "referral": {
+      "title": "Invite ${1} Friends",
+      "description": "Invite ${1} friends to the game"
+    },
+    "tutorial": {
+      "1": {
+        "title": "Complete Tutorial",
+        "description": "Finish the in-game tutorial"
+      }
+    },
+    "social_media": {
+      "x": {
+        "title": "Join our X channel",
+        "description": "Follow our channel for more info"
+      },
+      "telegram": {
+        "title": "Join our Telegram channel",
+        "description": "Follow our channel for more info"
+      }
+    }
+  },
+  "menu": {
+    "title": "Settings",
+    "description": "You can customize your basic information.",
+    "name": "Display Name",
+    "language": "Language",
+    "prefix": "Prefix"
+  },
+  "others": {
+    "reward": "You've put in hard work and dedication, and it's paid off! Use these coins wisely to enhance your gameplay and strengthen your empire."
+  },
+  "internal-errors": {
+    "title": "Oops, ${1} Trouble!",
+    "description": " The ${1} page isn't working right now. Could you please check your internet and try again later? I'm sure it'll be up and running soon!"
+  }
+}

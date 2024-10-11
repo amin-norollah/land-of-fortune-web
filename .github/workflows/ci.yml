@@ -54,14 +54,14 @@ jobs:
             
             echo "--------------------------------------------"
             echo "⚠️ Building Docker image... ⚠️"
-            if ! sudo npm run docker-compose:build; then
+            if ! sudo npm run docker:build; then
               echo "❌ Error during Docker build. Exiting. ❌"
               exit 1
             fi
 
             echo "--------------------------------------------"
             echo "⚠️ Building the application... ⚠️"
-            npm sudo run build:prod
+            sudo npm run build:prod
 
             echo "--------------------------------------------"
             echo "✅ Build process completed successfully! ✅"
@@ -100,23 +100,20 @@ jobs:
 
             echo "--------------------------------------------"
             echo "⚠️ Restarting Docker ⚠️"
-            sudo npm run docker-compose:down
+            sudo npm run docker:down
 
-            # Run docker-compose build, exit if it fails
-            if ! sudo npm run docker-compose:build; then
+            # Run docker build, exit if it fails
+            if ! sudo npm run docker:build; then
               echo "❌ Error during Docker build. Exiting. ❌"
               exit 1
             fi
 
-            # Run docker-compose up, exit if it fails
+            # Run docker up, exit if it fails
             echo "⚠️ Starting Docker containers... ⚠️"
-            if ! sudo npm run docker-compose:up; then
+            if ! sudo npm run docker:up; then
               echo "❌ Error during Docker startup. Exiting. ❌"
               exit 1
             fi
-
-            # Move the built assets to your server's nginx directory
-            sudo cp -r ./dist/psycho-front/browser /usr/share/nginx/html
 
             echo "✅ Job completed successfully ✅"
           EOF

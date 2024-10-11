@@ -1,0 +1,133 @@
+<section class="village-aspects" (click)="expand()">
+  <h5>Village Information</h5>
+
+  <div class="village-aspects-icons">
+    <!-- reload button -->
+    <div (click)="reload($event)">
+      <i class="pi pi-sync" [ngClass]="{ 'pi-spin': reloadActive }" style="font-size: 0.75rem"></i>
+    </div>
+
+    <!-- expand button -->
+    <div>
+      <i
+        class="pi pi-angle-down"
+        [ngStyle]="{
+          'font-size': '0.75rem',
+          transform: isExpanded ? 'rotate(0deg)' : 'rotate(-90deg)',
+          transition: 'transform 0.5s',
+        }"
+      ></i>
+    </div>
+  </div>
+</section>
+
+<!------------------------>
+<!-------- Popup --------->
+<!------------------------>
+<div
+  class="village-aspects-popup"
+  [ngStyle]="{
+    height: isExpanded ? '15rem' : '0',
+  }"
+>
+  <!----------------->
+  <!--  resources  -->
+  <section class="item-container">
+    <h5>{{ 'page.village.resource' | translate }}</h5>
+    <div>
+      <span style="grid-template-columns: 1fr 1.5fr">
+        <div>
+          <img src="assets/icons/h-wood.png" height="16px" />
+        </div>
+        <h4>{{ generalService.formatIntegers(wood?.amount || 0) }} {{ 'general.woods' | translate }}</h4>
+      </span>
+      <span style="grid-template-columns: 1fr 1.5fr">
+        <div>
+          <img src="assets/icons/h-stone.png" height="16px" />
+        </div>
+        <h4>{{ generalService.formatIntegers(stone?.amount || 0) }} {{ 'general.stones' | translate }}</h4>
+      </span>
+      <span style="grid-template-columns: 1fr 1.5fr">
+        <div>
+          <img src="assets/icons/h-iron.png" height="16px" />
+        </div>
+        <h4>{{ generalService.formatIntegers(iron?.amount || 0) }} {{ 'general.irons' | translate }}</h4>
+      </span>
+      <span style="grid-template-columns: 1fr 1.5fr">
+        <div>
+          <img src="assets/icons/h-food.png" height="16px" />
+        </div>
+        <h4>{{ generalService.formatIntegers(food?.amount || 0) }} {{ 'general.foods' | translate }}</h4>
+      </span>
+    </div>
+    <!-- info card -->
+    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+  </section>
+
+  <!-------------->
+  <!--  people  -->
+  <section class="item-container">
+    <h5>{{ 'page.village.people' | translate }}</h5>
+    <div>
+      <span>
+        <small>{{ 'page.village.total' | translate }}</small>
+        <h4>{{ generalService.formatIntegers(stat.people) }}</h4>
+      </span>
+      <span>
+        <small>{{ 'page.village.rate' | translate }}</small>
+        <h4>{{ generalService.formatIntegers(stat.rate) }}</h4>
+      </span>
+      <span>
+        <small>{{ 'page.village.max' | translate }}</small>
+        <h4>{{ generalService.formatIntegers(stat.max) }}</h4>
+      </span>
+
+      <span>
+        <small>{{ 'page.village.unemployed' | translate }}</small>
+        <h4>{{ generalService.formatIntegers(stat.unemployed) }}</h4>
+      </span>
+    </div>
+    <!-- info card -->
+    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+  </section>
+
+  <!------------------------>
+  <!-- defense and attack -->
+  <section class="item-container">
+    <h5>{{ 'page.village.aspects' | translate }}</h5>
+    <div>
+      <span style="grid-template-columns: 1fr 2.5fr">
+        <div>
+          <img src="assets/icons/score-attack.png" height="16px" />
+        </div>
+        <h4>{{ generalService.formatIntegers(stat.attack) }} {{ 'page.village.attack' | translate }}</h4>
+      </span>
+      <span style="grid-template-columns: 1fr 2.5fr">
+        <div>
+          <img src="assets/icons/h-defense.png" height="16px" />
+        </div>
+        <h4>{{ generalService.formatIntegers(stat.defense) }} {{ 'page.village.defense' | translate }}</h4>
+      </span>
+    </div>
+    <!-- info card -->
+    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+  </section>
+
+  <!-------------->
+  <!-- warriors -->
+  <section class="item-container">
+    <h5>{{ 'page.village.warriors' | translate }}</h5>
+    <div>
+      <span>
+        <small>{{ 'page.village.total' | translate }}</small>
+        <h4>{{ generalService.formatIntegers(stat.warriors) }}</h4>
+      </span>
+      <span>
+        <small>{{ 'page.village.blocked' | translate }}</small>
+        <h4>{{ generalService.formatIntegers(stat.block) }}</h4>
+      </span>
+    </div>
+    <!-- info card -->
+    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+  </section>
+</div>

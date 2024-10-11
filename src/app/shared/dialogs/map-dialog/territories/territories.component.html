@@ -28,7 +28,7 @@
                 icon="claim"
                 [width]="100"
                 [title]="'page.map.dialogs.icons.claim' | translate"
-                [price]="generalService.formatProductionRate(mapDialogService.calculateNewLandPrice(), 2)"
+                [price]="generalService.formatFloats(mapDialogService.calculateNewLandPrice(), 2)"
                 [disabled]="!conquerable || !isClaimable"
                 [showError]="!conquerable || !isClaimable"
                 [error]="conquerable ? 'Not enough coins' : 'Outside your borders'"

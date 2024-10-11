@@ -8,7 +8,7 @@ import { IResponse } from '../models/response.model';
   providedIn: 'root',
 })
 export class FriendsService {
-  private readonly cacheExpirationInMinutes = 30;
+  private readonly cacheExpirationInMinutes = 5;
   private friendsCache: IFriends[] = [];
   private lastFetchTimestamp?: number;
 
