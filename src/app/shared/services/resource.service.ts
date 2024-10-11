@@ -141,20 +141,15 @@ export class ResourceService {
    *
    * @returns
    */
-  claimCoins(): Observable<boolean> {
+  claimCoins(): Observable<void> {
     return this.httpService.post('resource/coin/claim', undefined).pipe(
       map((response: IResponse<ICoin>) => {
         if (!response.data) {
-          return false;
+          return;
         }
         this.coinCache = response.data;
         this.lastCoinFetchTimestamp = Date.now();
         this.coinSignal.set(response.data);
-        return true;
-      }),
-      catchError((error) => {
-        console.error('Error claim coins:', error);
-        return of(false);
       })
     );
   }

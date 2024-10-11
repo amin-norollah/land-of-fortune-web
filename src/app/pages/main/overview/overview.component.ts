@@ -9,6 +9,7 @@ import { InfoButtonComponent } from '../../../shared/components/info-button/info
 import { ResourceService } from '../../../shared/services/resource.service';
 import { BorderButtonComponent } from '../../../shared/components/border-button/border-button.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { RewardDialogComponent } from '../../../shared/dialogs/reward-dialog/reward-dialog.component';
 
 @Component({
   selector: 'pr-overview',
@@ -22,6 +23,7 @@ import { TranslateModule } from '@ngx-translate/core';
     UserProfileComponent,
     BorderButtonComponent,
     TranslateModule,
+    RewardDialogComponent,
   ],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
@@ -33,6 +35,10 @@ export class OverviewComponent {
   imageRotation = 'rotate(0)';
 
   claimable: boolean = false;
+  rewardDialog: { visible: boolean; reward: number } = {
+    visible: false,
+    reward: 0,
+  };
 
   constructor(private resourceService: ResourceService) {}
 
@@ -93,6 +99,14 @@ export class OverviewComponent {
    *
    */
   claimCoins() {
-    this.resourceService.claimCoins().subscribe((res) => {});
+    this.resourceService.claimCoins().subscribe({
+      next: () => {
+        this.rewardDialog.reward = 0;
+        this.rewardDialog.visible = true;
+      },
+      error: () => {
+        //TODO:
+      },
+    });
   }
 }

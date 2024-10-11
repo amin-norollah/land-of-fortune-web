@@ -12,6 +12,7 @@ import { ResourceService } from '../../shared/services/resource.service';
   styleUrl: './farming-container.component.scss',
 })
 export class FarmingContainerComponent {
+  @Output() claimableAmount = new EventEmitter<number>();
   @Output() claimable = new EventEmitter<boolean>();
 
   value: number = 0;
@@ -59,5 +60,6 @@ export class FarmingContainerComponent {
     const tmp = (this.value / this.max) * 100;
     this.progress = tmp > 3 ? tmp : 3;
     this.claimable.emit(this.progress > 10);
+    this.claimableAmount.emit(this.value);
   }
 }
