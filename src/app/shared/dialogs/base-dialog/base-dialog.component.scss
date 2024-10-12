@@ -1,12 +1,13 @@
 @import '../../../../assets/scss/variables';
 
 .pr-dialog {
-  height: 100%;
+  // height: 100%;
   border-radius: $border-radius;
   background-color: #f1c998;
   position: relative;
-  border-image: url('/assets/other/dialog-border.png') 40 / 40px round;
+  border-image: url('/assets/other/dialog-border.png') 40 / 30px round;
   padding: 1.5rem;
+  min-height: 30rem;
 
   &--close {
     position: absolute;

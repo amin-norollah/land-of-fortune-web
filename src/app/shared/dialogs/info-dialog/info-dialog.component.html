@@ -1,4 +1,4 @@
-<pr-base-dialog [(visible)]="visible" [height]="height" [image]="image" (onShow)="onShow()" (onHide)="onHide()">
+<pr-base-dialog [(visible)]="visible" position="center" [image]="image" (onShow)="onShow()" (onHide)="onHide()">
   @if (loaded) {
     <div class="pr-info-dialog">
       @if (title) {

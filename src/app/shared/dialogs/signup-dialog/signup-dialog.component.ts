@@ -183,11 +183,21 @@ export class SignupDialogComponent {
     this.giftNotification = false;
   }
 
+  // preventSpecialCharacters(event: KeyboardEvent) {
+  //   const regex = /^[A-Za-z0-9 ._-]+$/; // Regex to match forbidden characters
+  //   const key = event.key;
+
+  //   // Prevent the input if the key matches the regex
+  //   if (!regex.test(key)) {
+  //     event.preventDefault();
+  //   }
+  // }
   preventSpecialCharacters(event: KeyboardEvent) {
-    const regex = /^[A-Za-z0-9 ._-]+$/; // Regex to match forbidden characters
+    // Unicode regex to allow letters, numbers, and spaces from any language, but disallow special symbols
+    const regex = /^[\p{L}\p{N}\s]+$/u; // \p{L} = any kind of letter from any language, \p{N} = any kind of digit, \s = spaces
     const key = event.key;
 
-    // Prevent the input if the key matches the regex
+    // Prevent the input if the key doesn't match the allowed characters
     if (!regex.test(key)) {
       event.preventDefault();
     }

@@ -66,10 +66,7 @@ export class UserService {
     }
 
     return this.httpService.post('auth/refresh', { refreshToken }).pipe(
-      map((response) => response.data.accessToken),
-      catchError((error) => {
-        throw error;
-      })
+      map((response) => response.data.accessToken)
     );
   }
 

@@ -26,7 +26,7 @@ export class BaseDialogComponent {
   @Output() onShow = new EventEmitter<void>();
   @Output() onHide = new EventEmitter<void>();
 
-  @Input() height: string = '80%';
+  @Input() height?: string;
   @Input() closable: boolean = true;
   @Input() image: string = '';
   @Input() position:

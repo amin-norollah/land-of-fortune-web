@@ -1,4 +1,4 @@
-<pr-base-dialog [(visible)]="visible" height="85%" [image]="image" (onShow)="onShow()" (onHide)="onHide()">
+<pr-base-dialog [(visible)]="visible" [image]="image" position="center" (onShow)="onShow()" (onHide)="onHide()">
   @switch (mode) {
     @case ('territory') {
       <pr-map-dialog-territories

@@ -2,8 +2,8 @@
 
 .pr-overview {
   display: grid;
-  grid-template-rows: 16vh 16vh 25vh 1fr;
-  gap: $gap;
+  grid-template-rows: 18vh 18vh 25vh;
+  align-content: space-around;
   height: 100%;
 
   & > h3 {
@@ -34,12 +34,5 @@
         color: white;
       }
     }
-  }
-}
-
-/* small mobile */
-@media (min-aspect-ratio: 1/2) {
-  .pr-overview {
-    grid-template-rows: 20vh 17.5vh 29vh 1fr;
   }
 }

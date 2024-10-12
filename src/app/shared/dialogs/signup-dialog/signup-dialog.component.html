@@ -1,8 +1,8 @@
 <pr-base-dialog
   [(visible)]="visible"
   [image]="giftNotification ? 'assets/dialogs/signup/gifts.jpg' : 'assets/dialogs/signup/logo.jpg'"
-  height="95%"
   [closable]="closable"
+  position="center"
   (onShow)="onShow()"
 >
   <div class="pr-signup-dialog">
@@ -171,7 +171,7 @@
             </span>
           </div>
         </div>
-        <p style="margin-bottom: 2rem;">{{ 'page.signup.gift.proceed-text' | translate }}</p>
+        <p style="margin-bottom: 2rem">{{ 'page.signup.gift.proceed-text' | translate }}</p>
         <pr-dialog-button
           label="{{ 'page.signup.gift.button' | translate }}"
           [loading]="buttonLoading"

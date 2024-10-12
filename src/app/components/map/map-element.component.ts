@@ -30,7 +30,7 @@ import { WorldMode } from '../../pages/main/world/world.component';
   animations: [fadeAnimation],
 })
 export class MapElementComponent {
-  readonly slowDownFactor = 0.45;
+  readonly slowDownFactor = 0.5;
 
   @Input()
   userMap: number = 1;
@@ -331,16 +331,17 @@ export class MapElementComponent {
     if (this.isDragging) {
       this.dx = clientX - this.lastX;
       this.dy = clientY - this.lastY;
+      const factor = this.slowDownFactor + (1 - this.scaleFactor) * 0.2;
 
       this.blocks.forEach((block) => {
         if (block.position) {
-          block.position.x += this.dx * this.slowDownFactor;
-          block.position.y += this.dy * this.slowDownFactor;
+          block.position.x += this.dx * factor;
+          block.position.y += this.dy * factor;
         }
       });
 
-      this.lastX = clientX - this.dx * this.slowDownFactor;
-      this.lastY = clientY - this.dy * this.slowDownFactor;
+      this.lastX = clientX - this.dx * factor;
+      this.lastY = clientY - this.dy * factor;
     }
   }
 

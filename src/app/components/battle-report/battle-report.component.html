@@ -3,6 +3,10 @@
     <!-- active battles -->
     <p-tabPanel [header]="'comp.battle-report.tabs.active' | translate">
       @if (activeIndex === 0) {
+        @if (isLoading) {
+          <pr-spinner />
+        }
+
         @for (item of attacks; track $index) {
           <pr-battle-report-item
             [@fadeAnimation]
@@ -15,7 +19,7 @@
         }
 
         <!-- empty message -->
-        @if (attacks.length === 0) {
+        @if (!isLoading && attacks.length === 0) {
           <small class="empty-message" [@fadeAnimation]>{{ 'comp.battle-report.empties.active' | translate }}</small>
         }
 
@@ -27,6 +31,10 @@
     <!-- news -->
     <p-tabPanel [header]="'comp.battle-report.tabs.news' | translate">
       @if (activeIndex === 1) {
+        @if (isLoading) {
+          <pr-spinner />
+        }
+
         @for (item of newsReports; track $index) {
           <!-- TODO: -->
           <!-- <pr-battle-report-item
@@ -39,7 +47,7 @@
         }
 
         <!-- empty message -->
-        @if (newsReports.length === 0) {
+        @if (!isLoading && newsReports.length === 0) {
           <small class="empty-message" [@fadeAnimation]>{{ 'comp.battle-report.empties.news' | translate }}</small>
         }
 
@@ -51,6 +59,10 @@
     <!-- attack battle reports -->
     <p-tabPanel [header]="'comp.battle-report.tabs.history-src' | translate">
       @if (activeIndex === 2) {
+        @if (isLoading) {
+          <pr-spinner />
+        }
+
         @for (item of srcHistoryReports; track $index) {
           <pr-battle-report-item
             [@fadeAnimation]
@@ -65,7 +77,7 @@
         }
 
         <!-- empty message -->
-        @if (srcHistoryReports.length === 0) {
+        @if (!isLoading && srcHistoryReports.length === 0) {
           <small class="empty-message" [@fadeAnimation]>{{ 'comp.battle-report.empties.history' | translate }}</small>
         }
 

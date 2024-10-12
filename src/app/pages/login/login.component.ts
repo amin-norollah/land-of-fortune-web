@@ -6,7 +6,7 @@ import { SignupDialogComponent } from '../../shared/dialogs/signup-dialog/signup
 import { IUpdateUserConfig } from '../../shared/models/user.model';
 import { SpinnerComponent } from '../../components/spinner/spinner.component';
 import { ConfigService } from '../../shared/services/config.service';
-import { forkJoin, switchMap, tap, timer } from 'rxjs';
+import { catchError, forkJoin, switchMap, tap, timer } from 'rxjs';
 import { ResourceService } from '../../shared/services/resource.service';
 import { fadeAnimation, fadeWithDelayAnimation } from '../../shared/animations/fadeAnimation';
 import { JwtService } from '../../shared/services/jwt.service';
@@ -123,7 +123,11 @@ export class LoginComponent {
         switchMap((refreshToken: string | null) =>
           this.userService.refreshToken(refreshToken).pipe(
             switchMap((accessToken: string) => this.jwtService.setToken(accessToken, refreshToken!)),
-            tap(() => this.getAllRequiredData())
+            tap(() => this.getAllRequiredData()),
+            catchError((error) => {
+              this.errorMessage = 'UnAuthorize access. Please try to open the application again.';
+              throw error;
+            })
           )
         )
       )

@@ -21,7 +21,6 @@ export class InfoDialogComponent {
   }
   @Input() translateKey: string = '';
 
-  @Input() height: string = '85%';
   private _visible = false;
   @Input()
   get visible(): boolean {

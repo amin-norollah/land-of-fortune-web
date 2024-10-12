@@ -12,11 +12,13 @@ import { AttackService } from '../../shared/services/attack.service';
 import { UserService } from '../../shared/services/user.service';
 import { IUserConfig } from '../../shared/models/user.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 @Component({
   selector: 'pr-battle-report',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule, TabViewModule, BattleReportItemComponent],
+  imports: [CommonModule, FormsModule, TranslateModule, TabViewModule, BattleReportItemComponent, SpinnerComponent],
   templateUrl: './battle-report.component.html',
   styleUrl: './battle-report.component.scss',
   animations: [fadeAnimation],
@@ -32,6 +34,8 @@ export class BattleReportComponent {
   srcHistoryReports: IBattleReports[] = [];
   desHistoryReports: IBattleReports[] = [];
   newsReports: IBattleNews[] = [];
+
+  isLoading: boolean = false;
 
   constructor(
     private configService: ConfigService,
@@ -68,9 +72,20 @@ export class BattleReportComponent {
    *
    */
   refreshData(firstCache: boolean = true) {
-    this.attackService.getAttacks(firstCache).subscribe(() => {});
-    this.attackService.getHistoryReports(firstCache).subscribe(() => {});
-    this.attackService.getNewsReports(firstCache).subscribe(() => {});
+    this.isLoading = true;
+    forkJoin([
+      this.attackService.getAttacks(firstCache),
+      this.attackService.getHistoryReports(firstCache),
+      this.attackService.getNewsReports(firstCache),
+    ]).subscribe({
+      next: ([attacks, historyReports, newsReports]) => {
+        this.isLoading = false;
+      },
+      error: (err) => {
+        //TODO: Handle any errors
+        this.isLoading = false;
+      },
+    });
   }
 
   /**
