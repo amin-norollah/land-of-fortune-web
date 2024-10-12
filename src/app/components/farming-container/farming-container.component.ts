@@ -1,7 +1,6 @@
-import { Component, EventEmitter, Input, Output, effect } from '@angular/core';
+import { Component, EventEmitter, Output, effect } from '@angular/core';
 import { GeneralService } from '../../shared/services/general.service';
 import { DecimalPipe } from '@angular/common';
-import { IResource } from '../../shared/models/resource.model';
 import { ResourceService } from '../../shared/services/resource.service';
 
 @Component({
@@ -12,7 +11,6 @@ import { ResourceService } from '../../shared/services/resource.service';
   styleUrl: './farming-container.component.scss',
 })
 export class FarmingContainerComponent {
-  @Output() claimableAmount = new EventEmitter<number>();
   @Output() claimable = new EventEmitter<boolean>();
 
   value: number = 0;
@@ -60,6 +58,5 @@ export class FarmingContainerComponent {
     const tmp = (this.value / this.max) * 100;
     this.progress = tmp > 3 ? tmp : 3;
     this.claimable.emit(this.progress > 10);
-    this.claimableAmount.emit(this.value);
   }
 }

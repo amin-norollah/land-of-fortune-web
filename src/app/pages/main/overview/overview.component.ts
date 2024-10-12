@@ -100,8 +100,8 @@ export class OverviewComponent {
    */
   claimCoins() {
     this.resourceService.claimCoins().subscribe({
-      next: () => {
-        this.rewardDialog.reward = 0;
+      next: (reward: number) => {
+        this.rewardDialog.reward = reward;
         this.rewardDialog.visible = true;
       },
       error: () => {

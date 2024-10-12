@@ -10,7 +10,7 @@
     <h3>{{ 'comp.farming.title' | translate }}</h3>
     <small>{{ 'comp.farming.subtitle' | translate }}</small>
     <!-- <div class="pr-overview--coin-farm"> -->
-    <pr-farming-container (claimableAmount)="rewardDialog.reward = $event" (claimable)="claimable = $event" />
+    <pr-farming-container (claimable)="claimable = $event" />
     <pr-border-button
       label="{{ 'comp.farming.claim' | translate }}"
       image="assets/icons/h-coin.png"

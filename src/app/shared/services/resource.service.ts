@@ -141,15 +141,16 @@ export class ResourceService {
    *
    * @returns
    */
-  claimCoins(): Observable<void> {
+  claimCoins(): Observable<number> {
     return this.httpService.post('resource/coin/claim', undefined).pipe(
-      map((response: IResponse<ICoin>) => {
-        if (!response.data) {
-          return;
+      map((response: IResponse<{ coin: ICoin | null; reward: number }>) => {
+        if (!response.data || !response.data.coin) {
+          return 0;
         }
-        this.coinCache = response.data;
+        this.coinCache = response.data.coin;
         this.lastCoinFetchTimestamp = Date.now();
-        this.coinSignal.set(response.data);
+        this.coinSignal.set(response.data.coin);
+        return Math.floor(response.data.reward * 1000) / 1000;
       })
     );
   }
