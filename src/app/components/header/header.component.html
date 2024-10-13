@@ -2,8 +2,14 @@
   <!-- levels -->
   <div class="pr-header--level">
     <div>
+      @let notification = notificationCount();
+
       <h4>{{ 'level-prefix.' + slogan | translate }} - {{ 'general.level' | translate }} {{ level }}</h4>
-      <i class="pi pi-bell" (click)="openNewsPage()"></i>
+      @if (notification!==0) {
+        <i class="pi pi-bell" pBadge [value]="notification" (click)="openNewsPage()"></i>
+      }@else {
+        <i class="pi pi-bell" (click)="openNewsPage()"></i>
+      }
       <i class="pi pi-bars" (click)="menuClick.emit()"></i>
     </div>
     <p-progressBar [value]="userConfig?.progress || 0" />

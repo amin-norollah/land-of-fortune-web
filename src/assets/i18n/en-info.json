@@ -54,6 +54,41 @@
         "Invite your friends to the game and unlock a world of rewards! Every time your invited friends engage with the game, you earn exclusive bonuses that boost your progress.",
         "By inviting friends, you gain 10% of the coins they collect per hour, giving you a continuous stream of rewards as they play. Additionally, you'll receive 5% of the coins from any friends they refer."
       ]
+    },
+    "village-resource": {
+      "title": "Available Resources",
+      "descriptions": [
+        "This section provides an overview of all the resources that this village can access and use for its upgrades and development.",
+        "You can increase resource storage capacity by upgrading the \"Granary\" building, and boost the production rate of specific resources by upgrading other related buildings within the village.",
+        "Also, you can attack other players to gain more resources (up to the storage limit set by the Granary). And you can expand your resource production by purchasing and developing more tiles on the map."
+      ]
+    },
+    "village-people": {
+      "title": "Village Population",
+      "descriptions": [
+        "This section provides comprehensive information about the people living in this village. It includes details such as: ",
+        "1. The total population currently residing in the village.",
+        "2. The hourly rate at which unemployed individuals are moving into the village.",
+        "3. The maximum population capacity of the village, determined by its available housing and infrastructure.",
+        "4. The number of unemployed villagers available for tasks such as upgrades, training, and other activities."
+      ]
+    },
+    "village-aspects": {
+      "title": "Village Strengths",
+      "descriptions": [
+        "This section calculates the total attack and defense strength of the village.",
+        "The attack strength indicates the maximum force this village can exert when attacking other villages or territories.",
+        "Defense strength is crucial for protecting your village from enemy attacks. It's important to continuously improve this value, as it directly affects your village's ability to defend against attackers."
+      ]
+    },
+    "village-warriors": {
+      "title": "Village Warriors",
+      "descriptions": [
+        "This section provides detailed information about the warriors currently available in the village.",
+        "It includes the total number of warriors ready for battle, and number of block units.",
+        "Warriors are essential for both defending the village and launching attacks on enemy villages or lands. Ensure they are well-trained and equipped for the best combat outcomes.",
+        "You can also manage the recruitment and training of new warriors to strengthen your village's military power."
+      ]
     }
   }
 }

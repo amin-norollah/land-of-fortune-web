@@ -107,6 +107,10 @@ export class LoginComponent {
         }
       },
       error: (error: any) => {
+        //user has no config
+        if (error.status === 400) {
+          this.signup.visible = true;
+        }
         this.errorMessage = error.error?.message || 'System maintenance underway. Sorry for the inconvenience.';
       },
     });

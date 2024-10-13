@@ -18,6 +18,18 @@
         padding: 0.3rem 0.2rem;
       }
     }
+
+    ::ng-deep .p-overlay-badge .p-badge {
+      transform: translate(56%, 0%);
+    }
+
+    ::ng-deep .p-badge {
+      background: #f44336;
+      font-size: 0.5rem;
+      min-width: 0.75rem;
+      height: 0.75rem;
+      line-height: 0.75rem;
+    }
   }
 
   &--resource {

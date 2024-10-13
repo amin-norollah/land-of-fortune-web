@@ -61,7 +61,7 @@
       </span>
     </div>
     <!-- info card -->
-    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+    <pr-info-button image="village-resource" translateKey="village-resource" />
   </section>
 
   <!-------------->
@@ -88,7 +88,7 @@
       </span>
     </div>
     <!-- info card -->
-    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+    <pr-info-button image="village-people" translateKey="village-people" />
   </section>
 
   <!------------------------>
@@ -96,21 +96,21 @@
   <section class="item-container">
     <h5>{{ 'page.village.aspects' | translate }}</h5>
     <div>
-      <span style="grid-template-columns: 1fr 2.5fr">
+      <span style="grid-template-columns: 1fr 1.5fr">
         <div>
           <img src="assets/icons/score-attack.png" height="16px" />
         </div>
-        <h4>{{ generalService.formatIntegers(stat.attack) }} {{ 'page.village.attack' | translate }}</h4>
+        <h4>{{ generalService.formatIntegers(stat.attack) }} {{ 'page.village.strength' | translate }}</h4>
       </span>
-      <span style="grid-template-columns: 1fr 2.5fr">
+      <span style="grid-template-columns: 1fr 1.5fr">
         <div>
           <img src="assets/icons/h-defense.png" height="16px" />
         </div>
-        <h4>{{ generalService.formatIntegers(stat.defense) }} {{ 'page.village.defense' | translate }}</h4>
+        <h4>{{ generalService.formatIntegers(stat.defense) }} {{ 'page.village.strength' | translate }}</h4>
       </span>
     </div>
     <!-- info card -->
-    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+    <pr-info-button image="village-aspects" translateKey="village-aspects" />
   </section>
 
   <!-------------->
@@ -128,6 +128,6 @@
       </span>
     </div>
     <!-- info card -->
-    <pr-info-button image="friend-benefits" translateKey="friend-benefits" />
+    <pr-info-button image="village-warriors" translateKey="village-warriors" />
   </section>
 </div>

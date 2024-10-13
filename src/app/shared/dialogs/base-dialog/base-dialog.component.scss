@@ -8,6 +8,8 @@
   border-image: url('/assets/other/dialog-border.png') 40 / 30px round;
   padding: 1.5rem;
   min-height: 25rem;
+  max-height: 93vh;
+  overflow: auto;
 
   &--close {
     position: absolute;

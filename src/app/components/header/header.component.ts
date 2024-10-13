@@ -11,10 +11,12 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ICoin } from '../../shared/models/coin.model';
 import { IUserConfig } from '../../shared/models/user.model';
 import { WorldMode } from '../../pages/main/world/world.component';
+import { BadgeModule } from 'primeng/badge';
+
 @Component({
   selector: 'pr-header',
   standalone: true,
-  imports: [ProgressBarModule, TooltipModule, TranslateModule],
+  imports: [ProgressBarModule, TooltipModule, TranslateModule, BadgeModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -121,5 +123,11 @@ export class HeaderComponent {
     this.router.navigate(['/main/world'], {
       queryParams: { mode: mode, index: 1 },
     });
+  }
+
+  notificationCount() {
+    if (!this.userConfig) return 0;
+
+    return this.userConfig.notificationCount < 10 ? this.userConfig.notificationCount : '+';
   }
 }

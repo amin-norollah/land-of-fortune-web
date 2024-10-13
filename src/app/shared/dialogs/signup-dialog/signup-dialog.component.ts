@@ -215,7 +215,7 @@ export class SignupDialogComponent {
     const image = this.avatars.find((x) => x.id === this.selectedAvatar)?.code || this.avatars[0].code;
     this.userConfigChange.emit({
       prefix: this.selectedPrefix,
-      name: this.name,
+      name: this.name ?? 'New User',
       image: image,
       lang: this.selectedLanguage,
     });

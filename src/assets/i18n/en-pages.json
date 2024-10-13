@@ -89,8 +89,7 @@
       "total": "Total",
       "max": "Maximum",
       "rate": "Rate",
-      "attack": "Attack Strength",
-      "defense": "Defense Strength",
+      "strength": "Strength",
       "unemployed": "Unemployed",
       "blocked": "In Battle",
       "buildings": {

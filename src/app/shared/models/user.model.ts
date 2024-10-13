@@ -6,19 +6,10 @@ export interface ILoginToken {
   refreshToken: string;
 }
 
-export interface IUSerData {
-  username: string;
-  isPremium: boolean;
-}
-
-export interface IUserScores {
-  rank: number;
-  attack: number;
-  defense: number;
-}
-
 export interface IUserConfig {
   id: number;
+  username: string;
+  isPremium: boolean;
   prefix: UserPrefix;
   name: string;
   image: string;
@@ -28,7 +19,8 @@ export interface IUserConfig {
   color: string;
   happiness: number;
   conquered: number;
-  usersId: string;
+  notificationCount: number;
+  scores: { rank: number; attack: number; defense: number };
 }
 
 export interface IDecodedToken {
