@@ -120,6 +120,22 @@ export class UserService {
   }
 
   /**
+   *
+   * @returns
+   */
+  clearNotification(): Observable<void> {
+    return this.httpService.post('users/notification/reset', null).pipe(
+      map(() => {
+        if (this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
+          this.userConfigCache.notification = { count: 0, lastCheck: new Date() };
+          this.lastFetchTimestamp = Date.now();
+          this.configSignal.set(this.userConfigCache);
+        }
+      })
+    );
+  }
+
+  /**
    * used to update coin from map dialog
    */
   internalSetNewUserConfig(config: IUserConfig) {

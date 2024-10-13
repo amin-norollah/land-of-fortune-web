@@ -19,7 +19,10 @@ export interface IUserConfig {
   color: string;
   happiness: number;
   conquered: number;
-  notificationCount: number;
+  notification: {
+    count: number;
+    lastCheck: Date;
+  };
   scores: { rank: number; attack: number; defense: number };
 }
 

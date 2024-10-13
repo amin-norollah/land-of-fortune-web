@@ -1,7 +1,16 @@
 <div class="pr-battle-report" [@fadeAnimation]>
   <p-tabView [(activeIndex)]="activeIndex">
     <!-- active battles -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.active' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 0 }">{{ 'comp.battle-report.tabs.active' | translate }}</h4>
+          @if (badge.ongoing > 0) {
+            <p-badge [value]="badge.ongoing" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 0) {
         @if (isLoading) {
           <pr-spinner />
@@ -29,7 +38,16 @@
     </p-tabPanel>
 
     <!-- news -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.news' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 1 }">{{ 'comp.battle-report.tabs.news' | translate }}</h4>
+          @if (badge.news > 0) {
+            <p-badge [value]="badge.news" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 1) {
         @if (isLoading) {
           <pr-spinner />
@@ -57,7 +75,18 @@
     </p-tabPanel>
 
     <!-- attack battle reports -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.history-src' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 2 }">
+            {{ 'comp.battle-report.tabs.history-src' | translate }}
+          </h4>
+          @if (badge.attacks > 0) {
+            <p-badge [value]="badge.attacks" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 2) {
         @if (isLoading) {
           <pr-spinner />
@@ -87,7 +116,18 @@
     </p-tabPanel>
 
     <!-- defense battle reports -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.history-des' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 3 }">
+            {{ 'comp.battle-report.tabs.history-des' | translate }}
+          </h4>
+          @if (badge.defense > 0) {
+            <p-badge [value]="badge.defense" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 3) {
         @for (item of desHistoryReports; track $index) {
           <pr-battle-report-item

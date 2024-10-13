@@ -14,11 +14,20 @@ import { IUserConfig } from '../../shared/models/user.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { SpinnerComponent } from '../spinner/spinner.component';
+import { BadgeModule } from 'primeng/badge';
 
 @Component({
   selector: 'pr-battle-report',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule, TabViewModule, BattleReportItemComponent, SpinnerComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    TranslateModule,
+    TabViewModule,
+    BattleReportItemComponent,
+    SpinnerComponent,
+    BadgeModule,
+  ],
   templateUrl: './battle-report.component.html',
   styleUrl: './battle-report.component.scss',
   animations: [fadeAnimation],
@@ -36,6 +45,19 @@ export class BattleReportComponent {
   newsReports: IBattleNews[] = [];
 
   isLoading: boolean = false;
+
+  //badge
+  badge: {
+    ongoing: number;
+    news: number;
+    attacks: number;
+    defense: number;
+  } = {
+    ongoing: 0,
+    news: 0,
+    attacks: 0,
+    defense: 0,
+  };
 
   constructor(
     private configService: ConfigService,
@@ -56,6 +78,16 @@ export class BattleReportComponent {
       this.newsReports = this.attackService.newsReportSignal() || [];
 
       this.userConfig = this.userService.configSignal();
+
+      //calculate badges
+      if (this.userConfig) {
+        this.badge = {
+          ongoing: this.attacks.filter((x) => x.createAt > this.userConfig!.notification.lastCheck).length,
+          news: this.newsReports.filter((x) => x.time > this.userConfig!.notification.lastCheck).length,
+          attacks: this.srcHistoryReports.filter((x) => x.createAt > this.userConfig!.notification.lastCheck).length,
+          defense: this.desHistoryReports.filter((x) => x.createAt > this.userConfig!.notification.lastCheck).length,
+        };
+      }
     });
 
     //check route's query params
@@ -66,6 +98,13 @@ export class BattleReportComponent {
 
   ngOnInit(): void {
     this.refreshData();
+  }
+
+  ngOnDestroy(): void {
+    //clear notification count
+    if (this.badge.ongoing > 0 || this.badge.attacks > 0 || this.badge.news > 0 || this.badge.defense > 0) {
+      this.userService.clearNotification().subscribe(() => {});
+    }
   }
 
   /**

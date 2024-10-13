@@ -128,6 +128,6 @@ export class HeaderComponent {
   notificationCount() {
     if (!this.userConfig) return 0;
 
-    return this.userConfig.notificationCount < 10 ? this.userConfig.notificationCount : '+';
+    return this.userConfig.notification.count < 10 ? this.userConfig.notification.count : '+';
   }
 }
