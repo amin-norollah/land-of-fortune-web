@@ -125,9 +125,9 @@ export class UserService {
    */
   clearNotification(): Observable<void> {
     return this.httpService.post('users/notification/reset', null).pipe(
-      map(() => {
-        if (this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
-          this.userConfigCache.notification = { count: 0, lastCheck: new Date() };
+      map((response: IResponse<Date>) => {
+        if (response.data && this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
+          this.userConfigCache.notification = { count: 0, lastCheck: new Date(response.data) };
           this.lastFetchTimestamp = Date.now();
           this.configSignal.set(this.userConfigCache);
         }

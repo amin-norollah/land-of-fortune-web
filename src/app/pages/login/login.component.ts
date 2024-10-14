@@ -1,5 +1,5 @@
 import { Component, inject, isDevMode } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TelegramWebappService } from '@zakarliuka/ng-telegram-webapp';
 import { UserService } from '../../shared/services/user.service';
 import { SignupDialogComponent } from '../../shared/dialogs/signup-dialog/signup-dialog.component';
@@ -43,41 +43,46 @@ export class LoginComponent {
     private configService: ConfigService,
     private imageLoaderService: ImageLoaderService,
     private resourceService: ResourceService,
-    private jwtService: JwtService
+    private jwtService: JwtService,
+    private route: ActivatedRoute
   ) {}
 
   ngAfterViewInit(): void {
     let telObj;
     if (isDevMode()) {
-      telObj = true
-        ? {
-            query_id: 'AAF48K1OAgAAAHjwrU7hJQW3',
-            user: {
-              id: 5614989432,
-              first_name: 'Amin',
-              last_name: '',
-              username: 'Balrug',
-              language_code: 'en',
-              allows_write_to_pm: true,
-            },
-            auth_date: '1728232451',
-            hash: '0fc123d0c164fb5099fd64f31ed14612cf04651eaa7971ddce0ba8110559b730',
-          }
-        : {
-            user: {
-              id: 1561499432,
-              first_name: 'New',
-              last_name: '',
-              username: 'New',
-              language_code: 'en',
-              allows_write_to_pm: true,
-            },
-            chat_instance: '9323571364877512836',
-            chat_type: 'private',
-            start_param: '18581',
-            auth_date: '1728415013',
-            hash: '18353a579d4a155708dc8224a212589d82cfa391a2d3480fbad1e2a0a1fd4b23',
-          };
+      const id = this.route.snapshot.queryParams['user'];
+      console.log('---> Dev Selected User:', id);
+
+      telObj =
+        id == 1
+          ? {
+              query_id: 'AAF48K1OAgAAAHjwrU7hJQW3',
+              user: {
+                id: 5614989432,
+                first_name: 'Amin',
+                last_name: '',
+                username: 'Balrug',
+                language_code: 'en',
+                allows_write_to_pm: true,
+              },
+              auth_date: '1728232451',
+              hash: '0fc123d0c164fb5099fd64f31ed14612cf04651eaa7971ddce0ba8110559b730',
+            }
+          : {
+              user: {
+                id: 1561499432,
+                first_name: 'New',
+                last_name: '',
+                username: 'New',
+                language_code: 'en',
+                allows_write_to_pm: true,
+              },
+              chat_instance: '9323571364877512836',
+              chat_type: 'private',
+              start_param: '18581',
+              auth_date: '1728415013',
+              hash: '18353a579d4a155708dc8224a212589d82cfa391a2d3480fbad1e2a0a1fd4b23',
+            };
     } else {
       telObj = this.telegramService.initDataUnsafe;
       console.log('telObj', telObj);
@@ -110,6 +115,7 @@ export class LoginComponent {
         //user has no config
         if (error.status === 400) {
           this.signup.visible = true;
+          return;
         }
         this.errorMessage = error.error?.message || 'System maintenance underway. Sorry for the inconvenience.';
       },

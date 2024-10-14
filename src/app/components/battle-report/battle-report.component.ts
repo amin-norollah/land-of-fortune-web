@@ -81,11 +81,12 @@ export class BattleReportComponent {
 
       //calculate badges
       if (this.userConfig) {
+        const lastCheck = new Date(this.userConfig!.notification.lastCheck).getTime();
         this.badge = {
-          ongoing: this.attacks.filter((x) => x.createAt > this.userConfig!.notification.lastCheck).length,
-          news: this.newsReports.filter((x) => x.time > this.userConfig!.notification.lastCheck).length,
-          attacks: this.srcHistoryReports.filter((x) => x.createAt > this.userConfig!.notification.lastCheck).length,
-          defense: this.desHistoryReports.filter((x) => x.createAt > this.userConfig!.notification.lastCheck).length,
+          ongoing: this.attacks.filter((x) => new Date(x.createAt).getTime() > lastCheck).length,
+          news: this.newsReports.filter((x) => new Date(x.time).getTime() > lastCheck).length,
+          attacks: this.srcHistoryReports.filter((x) => new Date(x.createAt).getTime() > lastCheck).length,
+          defense: this.desHistoryReports.filter((x) => new Date(x.createAt).getTime() > lastCheck).length,
         };
       }
     });
@@ -112,19 +113,19 @@ export class BattleReportComponent {
    */
   refreshData(firstCache: boolean = true) {
     this.isLoading = true;
-    forkJoin([
-      this.attackService.getAttacks(firstCache),
-      this.attackService.getHistoryReports(firstCache),
-      this.attackService.getNewsReports(firstCache),
-    ]).subscribe({
-      next: ([attacks, historyReports, newsReports]) => {
-        this.isLoading = false;
+    // if (firstCache)
+    forkJoin([this.attackService.getAttacks(firstCache), this.attackService.getNewsReports(firstCache)]).subscribe({
+      next: ([attacks, historyReports]) => {
+        this.attackService.getHistoryReports(firstCache).subscribe((historyReports) => {
+          this.isLoading = false;
+        });
       },
       error: (err) => {
         //TODO: Handle any errors
         this.isLoading = false;
       },
     });
+    // else console.log('refreshData');
   }
 
   /**

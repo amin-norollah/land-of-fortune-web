@@ -36,9 +36,18 @@ export class UserProfileComponent {
     return rank >= 10000 ? '+100,000' : rank;
   }
 
-  getTotal() {
-    if (this.configSignal && this.configSignal.scores && this.configSignal.scores.defense)
-      return (this.configSignal.scores.attack / this.configSignal.scores.defense) * 100;
-    else return 0;
+  getScore(mode: 'attack' | 'defense' | 'total') {
+    switch (mode) {
+      case 'attack':
+        return (this.configSignal?.scores?.attack || 0) * 100;
+      case 'defense':
+        return (this.configSignal?.scores?.defense || 0) * 100;
+      case 'total':
+        if (this.configSignal && this.configSignal.scores) {
+          if (this.configSignal.scores.defense)
+            return (this.configSignal.scores.attack / this.configSignal.scores.defense) * 100;
+          else return this.configSignal.scores.attack * 100;
+        } else return 0;
+    }
   }
 }

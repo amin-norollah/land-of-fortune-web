@@ -99,7 +99,7 @@
             @for (item of involved; track $index) {
               <span class="resource-item">
                 <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                <small>+{{ item.num }}</small>
+                <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
             @if (involved.length === 0) {
@@ -113,7 +113,7 @@
             @if (this.battleReportDetails?.attacker?.coins || 0 > 0) {
               <span class="resource-item">
                 <img [src]="'assets/icons/h-coin.png'" />
-                <small>+{{ this.battleReportDetails?.attacker?.coins }}</small>
+                <small>+{{ generalService.formatFloats(this.battleReportDetails?.attacker?.coins) }}</small>
               </span>
             }
 
@@ -121,7 +121,7 @@
             @for (item of loots; track $index) {
               <span class="resource-item">
                 <img [src]="'assets/icons/h-' + item.name + '.png'" />
-                <small>+{{ item.num }}</small>
+                <small>+{{ generalService.formatIntegers(item.num,3)}}</small>
               </span>
             }
             @if (loots.length === 0 && this.battleReportDetails?.attacker?.coins === 0) {
@@ -136,7 +136,7 @@
             @for (item of captives; track $index) {
               <span class="resource-item">
                 <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                <small>+{{ item.num }}</small>
+                <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
             @if (captives.length === 0) {
@@ -151,7 +151,7 @@
             @for (item of dead; track $index) {
               <span class="resource-item">
                 <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                <small>+{{ item.num }}</small>
+                <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
             @if (dead.length === 0) {
@@ -172,7 +172,7 @@
               @for (item of prisoners; track $index) {
                 <span class="resource-item">
                   <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                  <small>+{{ item.num }}</small>
+                  <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
                 </span>
               }
               @if (prisoners.length === 0) {
@@ -187,7 +187,7 @@
               @for (item of dead2; track $index) {
                 <span class="resource-item">
                   <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                  <small>+{{ item.num }}</small>
+                  <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
                 </span>
               }
               @if (dead2.length === 0) {

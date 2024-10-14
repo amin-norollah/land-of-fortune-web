@@ -8,8 +8,9 @@ import { GreenButtonComponent } from '../../../shared/components/green-button/gr
 import { RedButtonComponent } from '../../../shared/components/red-button/red-button.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { WorldMode } from '../../../pages/main/world/world.component';
+import { Subscription, interval, takeWhile } from 'rxjs';
 
 @Component({
   selector: 'pr-battle-report-item',
@@ -55,7 +56,7 @@ export class BattleReportItemComponent {
       this.reduceTimer();
     } else {
       //get new attack and report
-      this.refresh.emit();
+      this.completed.emit();
     }
 
     //get members
@@ -67,7 +68,7 @@ export class BattleReportItemComponent {
   }
 
   @Output() claim = new EventEmitter<{ reportId: number; attackType: AttackType }>();
-  @Output() refresh = new EventEmitter<void>();
+  @Output() completed = new EventEmitter<void>();
 
   //members
   members: { attacker: string; defender: string } = { attacker: '', defender: '' };
@@ -80,7 +81,7 @@ export class BattleReportItemComponent {
 
   //timer
   timer: number = 0;
-  subscription: any;
+  subscription?: Subscription;
 
   //reports
 
@@ -90,22 +91,29 @@ export class BattleReportItemComponent {
   ) {}
 
   ngOnDestroy(): void {
-    if (this.subscription) clearTimeout(this.subscription);
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 
   /**
    *
    */
-  reduceTimer() {
-    if (this.timer > 0) {
-      this.timer--;
-      this.subscription = setTimeout(() => {
-        this.reduceTimer();
-      }, 1000);
-    } else {
-      //get new attack and report
-      this.refresh.emit();
-    }
+  reduceTimer(): void {
+    this.subscription = interval(1000)
+      .pipe(takeWhile(() => this.timer > 0))
+      .subscribe(() => {
+        this.timer--;
+        if (this.timer <= 0) {
+          //emit refresh signal
+          this.completed.emit();
+
+          //destroy subscription
+          setTimeout(() => {
+            this.subscription?.unsubscribe();
+          }, 100);
+        }
+      });
   }
 
   /**
@@ -262,6 +270,7 @@ export class BattleReportItemComponent {
   goToMap(type: 'attacker' | 'defender') {
     const mode: WorldMode = 'map';
     //update query parameter without reloading
+    console.log('this.battleReportDetails', this.battleReportDetails);
     this.router.navigate(['/main/world'], {
       queryParams: {
         mode: mode,

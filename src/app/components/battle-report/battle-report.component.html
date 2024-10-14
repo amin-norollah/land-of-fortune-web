@@ -23,7 +23,7 @@
             [username]="userConfig?.name || ''"
             [attack]="item"
             [peopleTypes]="peopleTypes"
-            (refresh)="refreshData(false)"
+            (completed)="refreshData(false)"
           />
         }
 
@@ -100,7 +100,7 @@
             [history]="item"
             [peopleTypes]="peopleTypes"
             [resourceTypes]="resourceTypes"
-            (refresh)="refreshData(false)"
+            (completed)="refreshData(false)"
             (claim)="claim($event)"
           />
         }
@@ -137,7 +137,7 @@
             [history]="item"
             [peopleTypes]="peopleTypes"
             [resourceTypes]="resourceTypes"
-            (refresh)="refreshData(false)"
+            (completed)="refreshData(false)"
           />
         }
         <!-- empty message -->
