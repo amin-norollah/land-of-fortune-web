@@ -9,19 +9,16 @@
   (onShow)="onShown()"
   transitionOptions="300ms cubic-bezier(0, 0, 0.2, 1)"
 >
-  >
   <ng-template pTemplate="headless">
     <section class="pr-dialog">
+      <div class="pr-dialog--border"></div>
+
       <!-- close button -->
       <img *ngIf="closable" class="pr-dialog--close" src="assets/icons/close.svg" (click)="onHidden()" />
 
       <!-- background image  -->
       @if (image !== '') {
         <pr-img-border [image]="image" />
-        <!-- <div class="pr-dialog--image">
-        <img [src]="image" />
-        <div></div>
-      </div> -->
       }
 
       <!-- main body -->

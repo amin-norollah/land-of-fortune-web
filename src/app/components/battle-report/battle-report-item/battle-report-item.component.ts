@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { WorldMode } from '../../../pages/main/world/world.component';
 import { Subscription, interval, takeWhile } from 'rxjs';
+import { fadeWithDelayAnimation } from '../../../shared/animations/fadeAnimation';
 
 @Component({
   selector: 'pr-battle-report-item',
@@ -18,6 +19,7 @@ import { Subscription, interval, takeWhile } from 'rxjs';
   imports: [CommonModule, AccordionModule, GreenButtonComponent, RedButtonComponent, TranslateModule],
   templateUrl: './battle-report-item.component.html',
   styleUrl: './battle-report-item.component.scss',
+  animations: [fadeWithDelayAnimation],
 })
 export class BattleReportItemComponent {
   protected isLoading: boolean = false;

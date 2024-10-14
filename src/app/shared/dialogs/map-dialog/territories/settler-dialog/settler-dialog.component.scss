@@ -13,6 +13,7 @@
   position: relative;
   border-image: url('/assets/other/dialog-border.png') 40 / 30px round;
   padding: 1.5rem 2.5rem;
+  z-index: $z-index-3;
 
   & p {
     text-align: justify;

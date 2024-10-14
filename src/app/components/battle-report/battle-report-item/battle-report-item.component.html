@@ -91,7 +91,7 @@
     <p-accordion class="properties" (activeIndexChange)="activeIndexChange($event)">
       <!-- attacker -->
       <p-accordionTab [header]="'comp.battle-report.items.accordion.attacker' | translate">
-        <div class="properties-history-items">
+        <div class="properties-history-items" @fadeWithDelayAnimation>
           <!-- Involved -->
           <div class="properties-history-item">
             <h5>{{ 'comp.battle-report.items.accordion.involved' | translate }}</h5>

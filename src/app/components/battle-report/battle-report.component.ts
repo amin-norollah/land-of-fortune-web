@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { fadeAnimation } from '../../shared/animations/fadeAnimation';
+import { fadeAnimation, fadeWithDelayAnimation } from '../../shared/animations/fadeAnimation';
 import { TabViewModule } from 'primeng/tabview';
 import { BattleReportItemComponent } from './battle-report-item/battle-report-item.component';
 import { AttackType, IAttacks, IBattleNews, IBattleReports } from '../../shared/models/attack.model';

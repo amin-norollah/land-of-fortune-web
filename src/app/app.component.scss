@@ -218,10 +218,11 @@
 
 //progressbar
 ::ng-deep .p-progressbar .p-progressbar-value {
-  background: $color-tertiary;
+  background: $color-accent;
 }
 ::ng-deep .p-progressbar {
-  background: rgba($color-tertiary, 0.3);
+  background: rgba($color-accent, 0.3);
+  box-shadow: 0px 1px 1px $back-color-2;
 }
 
 //
