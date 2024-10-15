@@ -158,6 +158,10 @@
       "telegram": {
         "title": "Join our Telegram channel",
         "description": "Follow our channel for more info"
+      },
+      "youtube": {
+        "title": "Join our Youtube channel",
+        "description": "Follow our channel for more info"
       }
     }
   },

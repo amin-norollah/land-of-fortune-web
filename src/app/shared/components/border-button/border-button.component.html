@@ -1,4 +1,4 @@
-<p-button class="pr-border-button" [label]="label" [loading]="loading" (onClick)="onClick()" [disabled]="disabled">
+<p-button class="pr-border-button" [label]="label" (onClick)="onClick()" [disabled]="loading || disabled">
   @if (image) {
     <img height="28px" [src]="image" />
   }

@@ -9,6 +9,7 @@
     border-image: url(/assets/other/btn-border-green.png) 30 / 30px;
     border-image-repeat: stretch;
     transition: filter 0.1s;
+    min-height: 2.6rem;
     gap: 5px;
 
     &:active {
