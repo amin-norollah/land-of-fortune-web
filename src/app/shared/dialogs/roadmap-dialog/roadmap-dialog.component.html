@@ -1,0 +1,44 @@
+<pr-base-dialog [(visible)]="visible" position="center" (onShow)="onShow()" (onHide)="onHide()">
+  <div class="pr-roadmap-dialog">
+    @if (loaded) {
+      <!-- title -->
+      <h3>{{ title }}</h3>
+
+      <!-- main description -->
+      <p>{{ description }}</p>
+
+      <!-- timeline -->
+      <p-timeline [value]="events">
+        <ng-template pTemplate="marker" let-event>
+          <span>
+            @if (event.deadlinePassed) {
+              <i class="pi pi-check"></i>
+            } @else {
+              <i class="pi pi-spin pi-spinner"></i>
+            }
+          </span>
+        </ng-template>
+        <ng-template pTemplate="content" let-event>
+          <h4>{{ event.title }}</h4>
+          @for (des of event.descriptions; track $index) {
+            <span class="event-item">
+              @if (event.deadlinePassed) {
+                <i class="pi pi-check"></i>
+              } @else {
+                <i class="pi pi-angle-right"></i>
+              }
+              <p>
+                {{ des }}
+              </p>
+            </span>
+          }
+        </ng-template>
+        <ng-template pTemplate="opposite" let-event>
+          <small class="rotated">{{ formatDate(event.deadline) }}</small>
+        </ng-template>
+      </p-timeline>
+    } @else {
+      <pr-spinner />
+    }
+  </div>
+</pr-base-dialog>

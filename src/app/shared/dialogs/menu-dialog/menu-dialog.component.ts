@@ -7,6 +7,9 @@ import { FormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { IUserConfig, UserPrefix } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
+import { RedButtonComponent } from '../../components/red-button/red-button.component';
+import { InfoDialogComponent } from '../info-dialog/info-dialog.component';
+import { RoadmapDialogComponent } from '../roadmap-dialog/roadmap-dialog.component';
 
 @Component({
   selector: 'pr-menu-dialog',
@@ -14,10 +17,13 @@ import { UserService } from '../../services/user.service';
   imports: [
     FormsModule,
     BaseDialogComponent,
+    RoadmapDialogComponent,
     TranslateModule,
     GreenButtonComponent,
+    RedButtonComponent,
     DialogButtonComponent,
     DropdownModule,
+    InfoDialogComponent,
   ],
   templateUrl: './menu-dialog.component.html',
   styleUrl: './menu-dialog.component.scss',
@@ -101,6 +107,16 @@ export class MenuDialogComponent {
 
   //signals
   configSignal?: IUserConfig;
+
+  //links
+  roadmap: { visible: boolean; translateKey: string } = {
+    visible: false,
+    translateKey: 'road-map',
+  };
+  terms: { visible: boolean; translateKey: string } = {
+    visible: false,
+    translateKey: 'terms-of-service',
+  };
 
   constructor(
     private translateService: TranslateService,

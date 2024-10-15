@@ -1,5 +1,65 @@
 {
   "info": {
+    "terms-of-service": {
+      "title": "Terms of Service for Land of Fortune",
+      "descriptions": [
+        "By playing the game, you agree to follow the rules and guidelines set forth by the game developers and administrators to ensure a fair and enjoyable experience for all players.",
+        "You are responsible for any actions taken with your account. Misuse, cheating, or abusive behavior may result in the suspension or termination of your account.",
+        "The in-game currency and items are tied to real-world value through the TON blockchain. Please be aware of the risks involved with cryptocurrency, and manage your assets responsibly.",
+        "We reserve the right to modify these terms at any time. Any changes will be communicated to users through the game platform or official channels.",
+        "By continuing to use Land of Fortune, you acknowledge that you have read, understood, and agree to these terms."
+      ]
+    },
+    "road-map": {
+      "title": "Land of Fortune Roadmap",
+      "description": "This roadmap reflects our commitment to creating a thriving and engaging experience for Land of Fortune players. By sharing it, we aim to maintain transparency and build trust within our community.",
+      "items": [
+        {
+          "title": "Development and Initial Launch",
+          "deadline": "2024-10-01T23:59:59.000Z",
+          "descriptions": [
+            "Complete core game development, including design, mechanics, and initial features.",
+            "Conduct internal testing to ensure game stability and a smooth player experience.",
+            "Launch the beta version of *Land of Fortune* for early access players to gather feedback and identify bugs.",
+            "Roll out key game features such as empire-building, resource management, and initial in-game rewards."
+          ]
+        },
+        {
+          "title": "Partnerships and Collaborations",
+          "deadline": "2025-01-01T23:59:59.000Z",
+          "descriptions": [
+            "Forge strategic partnerships with other games or platforms to enable cross-promotions within the TON ecosystem.",
+            "Work with influencers and key community members to boost visibility and attract new players to the game."
+          ]
+        },
+        {
+          "title": "Continuous Improvement",
+          "deadline": "2025-01-01T23:59:59.000Z",
+          "descriptions": [
+            "Release regular updates featuring new content, gameplay enhancements, and fixes to maintain the game's quality.",
+            "Ensure consistent support and maintenance to address any player issues or concerns swiftly."
+          ]
+        },
+        {
+          "title": "Token Generation Event (TGE)",
+          "deadline": "2025-01-01T23:59:59.000Z",
+          "descriptions": [
+            "Hold the Token Generation Event (TGE) to introduce Land of Fortune's native cryptocurrency within the TON ecosystem.",
+            "The token will be utilized for in-game purchases, player rewards, and other game-related activities."
+          ]
+        },
+        {
+          "title": "Staking and Growth Initiatives",
+          "deadline": "2025-01-01T23:59:59.000Z",
+          "descriptions": [
+            "Implement a staking system where players can earn incentives by holding and staking the native token.",
+            "Launch reward initiatives to encourage long-term player involvement and loyalty.",
+            "Invest TGE proceeds into further game development, feature improvements, and team expansion.",
+            "Prioritize marketing efforts and form strategic partnerships to grow the player community and strengthen the game's position in the TON ecosystem."
+          ]
+        }
+      ]
+    },
     "farming": {
       "title": "Farming Rewards",
       "descriptions": [

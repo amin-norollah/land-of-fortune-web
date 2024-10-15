@@ -170,7 +170,9 @@
     "description": "You can customize your basic information.",
     "name": "Display Name",
     "language": "Language",
-    "prefix": "Prefix"
+    "prefix": "Prefix",
+    "roadmap": "Project Roadmap",
+    "terms": "Terms of Service"
   },
   "others": {
     "reward": "You've put in hard work and dedication, and it's paid off! Use these coins wisely to enhance your gameplay and strengthen your empire."

@@ -26,7 +26,7 @@ export class MapCalcService {
     this.centerWindow = { x: Math.floor(width / 2), y: Math.floor(height / 2) };
 
     this.numRows = Math.ceil(width / this.size.width + 2); //block width
-    this.numColumns = Math.ceil(height / this.size.height + 1); //block height
+    this.numColumns = Math.ceil(height / this.size.height + 2); //block height
 
     // console.log(this.numRows, this.numColumns);
 
