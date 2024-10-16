@@ -169,9 +169,9 @@ export class MapBlockCanvasComponent {
 
     // Set brightness filter for out territory only
     if (item.extra && item.extra.conquer && item.extra.conquer.userConfigId === this.userConfigId) {
-      this.context.filter = `brightness(1.2)`;
+      this.context.filter = `brightness(1.12)`;
     } else {
-      this.context.filter = `brightness(0.8)`;
+      this.context.filter = `brightness(0.9)`;
     }
     this.context.drawImage(img, x, y, this.tileSize.width, this.tileSize.height);
 
@@ -194,7 +194,7 @@ export class MapBlockCanvasComponent {
         y: y + 13,
         width: this.tileSize.width - 8,
         height: this.tileSize.height - 19,
-        color: item.extra?.conquer.color + 'a0', //adding a0 for opacity
+        color: item.extra?.conquer.color + '90', //adding 90 for opacity
         isGradient:
           this.tilesNeedGradient.includes(item.code.substring(0, 2)) || item.extra.conquer.type.startsWith('outpost'),
       });

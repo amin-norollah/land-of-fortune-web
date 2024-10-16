@@ -145,12 +145,6 @@ export class CanvasService {
       isGradient: boolean;
     }
   ) {
-    // shadow
-    ctx.shadowColor = 'rgb(0, 0, 0)';
-    ctx.shadowBlur = 3;
-    ctx.shadowOffsetX = -1;
-    ctx.shadowOffsetY = 1;
-
     // gradient
     if (rec.isGradient) {
       const gradient = ctx.createLinearGradient(rec.x, rec.y, rec.x, rec.y + rec.height);
@@ -191,8 +185,5 @@ export class CanvasService {
     ctx.closePath(); //close the path for the inner hexagon
 
     ctx.fill(); //fill the inner hexagon with the specified color
-
-    // Optionally reset the shadow properties after drawing if needed
-    ctx.shadowColor = 'transparent';
   }
 }
