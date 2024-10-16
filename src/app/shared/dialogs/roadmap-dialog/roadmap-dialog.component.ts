@@ -6,7 +6,7 @@ import { SpinnerComponent } from '../../../components/spinner/spinner.component'
 
 interface IEventItem {
   title: string;
-  deadline: Date;
+  deadline?: Date;
   deadlinePassed?: boolean;
   descriptions: string[];
 }
@@ -44,13 +44,13 @@ export class RoadmapDialogComponent {
     this.title = value.title;
     this.description = value.description;
     this.events = value.items.map((x: any) => {
-      const deadline = new Date(x.deadline);
+      const deadline = x.deadline !== '' ? new Date(x.deadline) : null;
       return {
         title: x.title,
         deadline: deadline,
-        deadlinePassed: Date.now() > deadline.getTime(),
+        deadlinePassed: deadline ? Date.now() > deadline.getTime() : false,
         descriptions: x.descriptions,
-      };
+      } as IEventItem;
     });
     this.loaded = true;
   }
@@ -61,7 +61,11 @@ export class RoadmapDialogComponent {
     this.loaded = false;
   }
 
-  formatDate(date: Date): string {
+  formatDate(date: Date | null): string {
+    if (!date) {
+      return 'Deadline Pending';
+    }
+
     const year = date.getFullYear();
     const month = date.toLocaleString('default', { month: 'short' });
     const day = String(date.getDate()).padStart(2, '0');

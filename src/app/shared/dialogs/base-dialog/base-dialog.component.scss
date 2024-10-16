@@ -8,6 +8,7 @@
   padding: 1rem;
   min-height: 25rem;
   max-height: 91vh;
+  height: 100%;
   overflow: auto;
 
   // Make the border-image container sticky
@@ -33,7 +34,7 @@
   }
 
   &--body {
-    height: 70%;
+    // height: 70%;
     padding: 0 0.4rem;
     margin-bottom: 0.75rem;
     position: relative;

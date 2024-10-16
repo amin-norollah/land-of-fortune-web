@@ -16,7 +16,7 @@
       "items": [
         {
           "title": "Development and Initial Launch",
-          "deadline": "2024-10-01T23:59:59.000Z",
+          "deadline": "2024-10-15T12:00:00.000Z",
           "descriptions": [
             "Complete core game development, including design, mechanics, and initial features.",
             "Conduct internal testing to ensure game stability and a smooth player experience.",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Partnerships and Collaborations",
-          "deadline": "2025-01-01T23:59:59.000Z",
+          "deadline": "2025-02-01T12:00:00.000Z",
           "descriptions": [
             "Forge strategic partnerships with other games or platforms to enable cross-promotions within the TON ecosystem.",
             "Work with influencers and key community members to boost visibility and attract new players to the game."
@@ -34,7 +34,7 @@
         },
         {
           "title": "Continuous Improvement",
-          "deadline": "2025-01-01T23:59:59.000Z",
+          "deadline": "2025-06-15T12:00:00.000Z",
           "descriptions": [
             "Release regular updates featuring new content, gameplay enhancements, and fixes to maintain the game's quality.",
             "Ensure consistent support and maintenance to address any player issues or concerns swiftly."
@@ -42,15 +42,15 @@
         },
         {
           "title": "Token Generation Event (TGE)",
-          "deadline": "2025-01-01T23:59:59.000Z",
+          "deadline": "",
           "descriptions": [
             "Hold the Token Generation Event (TGE) to introduce Land of Fortune's native cryptocurrency within the TON ecosystem.",
-            "The token will be utilized for in-game purchases, player rewards, and other game-related activities."
+            "The token will be used for in-game purchases, player rewards, and other game-related activities."
           ]
         },
         {
           "title": "Staking and Growth Initiatives",
-          "deadline": "2025-01-01T23:59:59.000Z",
+          "deadline": "",
           "descriptions": [
             "Implement a staking system where players can earn incentives by holding and staking the native token.",
             "Launch reward initiatives to encourage long-term player involvement and loyalty.",
