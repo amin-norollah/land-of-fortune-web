@@ -16,6 +16,7 @@
     >
       @for (block of blocks; track block) {
         <pr-block-canvas
+          [userConfigId]="userConfigId"
           [block]="block"
           [style.left.px]="block.position?.x"
           [style.top.px]="block.position?.y"

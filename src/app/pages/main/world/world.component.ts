@@ -61,7 +61,7 @@ export class WorldComponent {
 
     forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
       .pipe(
-        tap(([villages, user]) => {
+        tap(([villages, userConfig]) => {
           const capital = villages.find((village) => village.capital);
           if (capital) {
             const [x, y] = capital.coordinate.split(',').map(Number);

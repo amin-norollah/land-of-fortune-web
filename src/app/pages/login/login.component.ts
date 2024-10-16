@@ -48,44 +48,65 @@ export class LoginComponent {
   ) {}
 
   ngAfterViewInit(): void {
-    let telObj;
+    let telObj: any;
     if (isDevMode()) {
       const id = this.route.snapshot.queryParams['user'];
       console.log('---> Dev Selected User:', id);
 
-      telObj =
-        id == 1
-          ? {
-              query_id: 'AAF48K1OAgAAAHjwrU7hJQW3',
-              user: {
-                id: 5614989432,
-                first_name: 'Amin',
-                last_name: '',
-                username: 'Balrug',
-                language_code: 'en',
-                allows_write_to_pm: true,
-              },
-              auth_date: '1728232451',
-              hash: '0fc123d0c164fb5099fd64f31ed14612cf04651eaa7971ddce0ba8110559b730',
-            }
-          : {
-              user: {
-                id: 1561499432,
-                first_name: 'New',
-                last_name: '',
-                username: 'New',
-                language_code: 'en',
-                allows_write_to_pm: true,
-              },
-              chat_instance: '9323571364877512836',
-              chat_type: 'private',
-              start_param: '18581',
-              auth_date: '1728415013',
-              hash: '18353a579d4a155708dc8224a212589d82cfa391a2d3480fbad1e2a0a1fd4b23',
-            };
+      switch (id) {
+        case '1':
+          telObj = {
+            query_id: 'AAF48K1OAgAAAHjwrU7hJQW3',
+            user: {
+              id: 5614989432,
+              first_name: 'Amin',
+              last_name: '',
+              username: 'Balrug',
+              language_code: 'en',
+              allows_write_to_pm: true,
+            },
+            auth_date: '1728232451',
+            hash: '0fc123d0c164fb5099fd64f31ed14612cf04651eaa7971ddce0ba8110559b730',
+          };
+          break;
+        case '2':
+          telObj = {
+            user: {
+              id: 1561499432,
+              first_name: 'New',
+              last_name: '',
+              username: 'New',
+              language_code: 'en',
+              allows_write_to_pm: true,
+            },
+            chat_instance: '9323571364877512836',
+            chat_type: 'private',
+            start_param: '18581',
+            auth_date: '1728415013',
+            hash: '18353a579d4a155708dc8224a212589d82cfa391a2d3480fbad1e2a0a1fd4b23',
+          };
+          break;
+        case '3':
+        default:
+          telObj = {
+            user: {
+              id: 1661499000,
+              first_name: 'New 2',
+              last_name: '',
+              username: 'New 2',
+              language_code: 'en',
+              allows_write_to_pm: true,
+            },
+            chat_instance: '3323572344877512836',
+            chat_type: 'private',
+            start_param: '18581',
+            auth_date: '1728445013',
+            hash: 'c5e62e37a0124f626aef8d6604afdc4dd2d11f4b490d9b214053882589096266',
+          };
+          break;
+      }
     } else {
       telObj = this.telegramService.initDataUnsafe;
-      console.log('telObj', telObj);
       if (!telObj || !telObj.user) {
         this.showTelegramRedirection = true;
         return;

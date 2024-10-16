@@ -192,10 +192,10 @@ export class BattlesComponent {
   sendAttackRequest(type: AttackType) {
     if (
       !this.selectedVillage ||
-      !this.mapId ||
+      this.mapId == null ||
       !this.block ||
       !this.tile ||
-      !this.tile.id ||
+      this.tile.id == null ||
       !this.tile.extra ||
       !this.tile.extra.conquer
     )
