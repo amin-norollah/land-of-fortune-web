@@ -52,10 +52,10 @@ jobs:
             COMMIT_MSG="${{ env.COMMIT_MSG }}"
             echo "Commit Message: ${{ env.COMMIT_MSG }}"
             cd /var/www/
-            sudo chmod 777 version-front.json
 
             # Ensure the Node.js script can run
-            chmod +x updateVersion.js
+            sudo chmod +x updateVersion.js
+            sudo chmod 777 version-front.json
             # Install Node.js dependencies if any
             npm init -y
             npm install fs path
