@@ -37,6 +37,8 @@ export class MapElementComponent {
   userMap: number = 1;
   @Input()
   userCoordinate: IMapCoordinate = { x: 0, y: 0 };
+  @Input()
+  userTile: number = 9;
   protected userConfigId: number = 0;
 
   //from path for search
@@ -77,7 +79,7 @@ export class MapElementComponent {
   };
 
   //zoom section
-  scaleFactor = 0.75;
+  scaleFactor = 0.625;
   scaleRatio = 1;
 
   //signals
@@ -161,7 +163,7 @@ export class MapElementComponent {
         .subscribe({
           next: (blocks) => {
             blocks.forEach((block) => {
-              block.position = this.calcService.calcInitialPosition(block.coordinate, coordinate);
+              block.position = this.calcService.calcInitialPosition(block.coordinate, coordinate, this.userTile);
             });
             this.blocks = blocks;
 

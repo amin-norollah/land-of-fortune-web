@@ -41,6 +41,7 @@ export class WorldComponent {
 
   targetCoordinate: IMapCoordinate | null = null;
   targetMapId: number = 1;
+  targetTile: number = 9;
 
   constructor(
     private userService: UserService,
@@ -67,6 +68,7 @@ export class WorldComponent {
             const [x, y] = capital.coordinate.split(',').map(Number);
             this.targetCoordinate = { x, y };
             this.targetMapId = capital.mapId;
+            this.targetTile = capital.tileId;
           }
         }),
         finalize(() => {

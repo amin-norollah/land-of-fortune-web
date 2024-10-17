@@ -7,6 +7,7 @@ import { IMapBlocks, IMapCoordinate } from '../models/map.model';
 export class MapCalcService {
   isMobile = false;
 
+  readonly maximumExpand = 5;
   numRows: number = 0;
   numColumns: number = 0;
 
@@ -14,7 +15,7 @@ export class MapCalcService {
 
   private readonly size = {
     width: 719,
-    height: 413,
+    height: 407,
   };
 
   constructor() {}
@@ -25,15 +26,14 @@ export class MapCalcService {
 
     this.centerWindow = { x: Math.floor(width / 2), y: Math.floor(height / 2) };
 
-    this.numRows = Math.ceil(width / this.size.width + 2); //block width
-    this.numColumns = Math.ceil(height / this.size.height + 2); //block height
+    //
+    this.numRows = Math.min(this.maximumExpand, Math.ceil(width / this.size.width + 3)); //block width
+    this.numColumns = Math.min(this.maximumExpand, Math.ceil(height / this.size.height + 3)); //block height
 
     // console.log(this.numRows, this.numColumns);
 
     //use for adding new blocks
     this.isMobile = event?.target.innerWidth ?? window.innerWidth <= 768;
-
-    // return { rows: this.numRows, cols: this.numColumns };
   }
 
   /**
@@ -57,8 +57,9 @@ export class MapCalcService {
   /**
    *
    */
-  calcInitialPosition(coordinate: IMapCoordinate, center: IMapCoordinate) {
-    const initialMargin = { x: 75, y: 180 };
+  calcInitialPosition(coordinate: IMapCoordinate, center: IMapCoordinate, userTile: number) {
+    //try to navigate on the user's capital city
+    const initialMargin = { x: -240 + 120 * (userTile % 6), y: 180 };
     const tmp = {
       x: (coordinate.x - center.x) * this.size.width + this.centerWindow.x - this.size.width / 2 - initialMargin.x,
       y: (coordinate.y - center.y) * this.size.height + this.centerWindow.y - this.size.height / 2 - initialMargin.y,

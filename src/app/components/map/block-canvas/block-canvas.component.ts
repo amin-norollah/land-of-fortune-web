@@ -66,7 +66,7 @@ export class MapBlockCanvasComponent {
         const extra = column % 2 === 0 ? 60 : 0; //extra move to connect
         this.selectedTilePosition = {
           left: (row % 6) * 120 + extra,
-          top: column * 69,
+          top: column * 68,
         };
       }
     });
@@ -118,7 +118,7 @@ export class MapBlockCanvasComponent {
             break;
 
           case 'agriculture':
-            if (item.extra.resource && item.extra.resource.length > 0 && item.extra.resource[0].rate >= 10) {
+            if (item.extra.resource && item.extra.resource.length > 0 && item.extra.resource[0].rate >= 6) {
               image = `/assets/textures/${item.extra.conquer.type}.png`;
             } else {
               image = `/assets/textures/${item.extra.conquer.type}-no.png`;
@@ -138,7 +138,7 @@ export class MapBlockCanvasComponent {
         }
       } else image = `/assets/textures/${item.code}.png`;
 
-      this.drawHexagon(canvas, (row % 6) * 120 + extra, column * 69, image, overlay, item);
+      this.drawHexagon(canvas, (row % 6) * 120 + extra, column * 68, image, overlay, item);
     }
   }
 

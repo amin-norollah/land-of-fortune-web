@@ -5,6 +5,28 @@
   <!-- Storage and store section -->
   <h3>{{ 'page.resource.title' | translate }}</h3>
   <section class="pr-mine--resource">
+    <!-- Wood card -->
+    <div class="pr-card pr-mine--resource-card">
+      <div class="pr-mine--resource-card-info">
+        <img src="assets/icons/re-wood.png" />
+        <div>
+          <small>{{ 'page.resource.wood' | translate }}: +{{ generalService.formatIntegers(wood?.rate) }}</small>
+          <div class="pr-mine--resource-storage">
+            <h4>{{ woodProduction }}</h4>
+            <p>{{ 'general.of' | translate }}</p>
+            <h4>{{ generalService.formatIntegers(wood?.maximum) }}</h4>
+            <img src="assets/icons/re-storage.png" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-mine--resource-card-ctrl">
+        <pr-red-button label="{{ 'page.resource.sell' | translate }}" (onClicked)="openTradingWindow('sell', 'wood')" />
+        <pr-green-button label="{{ 'page.resource.buy' | translate }}" (onClicked)="openTradingWindow('buy', 'wood')" />
+      </div>
+      <pr-info-button image="resources" translateKey="trade-wood" />
+    </div>
+
     <!-- stone card -->
     <div class="pr-card pr-mine--resource-card">
       <div class="pr-mine--resource-card-info">
@@ -31,28 +53,6 @@
         />
       </div>
       <pr-info-button image="resources" translateKey="trade-stone" />
-    </div>
-
-    <!-- Wood card -->
-    <div class="pr-card pr-mine--resource-card">
-      <div class="pr-mine--resource-card-info">
-        <img src="assets/icons/re-wood.png" />
-        <div>
-          <small>{{ 'page.resource.wood' | translate }}: +{{ generalService.formatIntegers(wood?.rate) }}</small>
-          <div class="pr-mine--resource-storage">
-            <h4>{{ woodProduction }}</h4>
-            <p>{{ 'general.of' | translate }}</p>
-            <h4>{{ generalService.formatIntegers(wood?.maximum) }}</h4>
-            <img src="assets/icons/re-storage.png" />
-          </div>
-        </div>
-      </div>
-
-      <div class="pr-mine--resource-card-ctrl">
-        <pr-red-button label="{{ 'page.resource.sell' | translate }}" (onClicked)="openTradingWindow('sell', 'wood')" />
-        <pr-green-button label="{{ 'page.resource.buy' | translate }}" (onClicked)="openTradingWindow('buy', 'wood')" />
-      </div>
-      <pr-info-button image="resources" translateKey="trade-wood" />
     </div>
 
     <!-- wheat card -->

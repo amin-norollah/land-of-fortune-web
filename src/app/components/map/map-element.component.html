@@ -37,7 +37,7 @@
       >
         <img src="assets/icons/zoom_in.svg" />
       </p-button>
-      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.5">
+      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.375">
         <img src="assets/icons/zoom_out.svg" />
       </p-button>
       <p-button styleClass="pr-map--zoom-button" (onClick)="goToUserLocation()">
