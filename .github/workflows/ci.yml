@@ -48,13 +48,12 @@ jobs:
             sudo mv /tmp/* /var/www/psycho-front/
             
             echo "--------------------------------------------"
-            echo "⚠️ versioning ⚠️"            
+            echo "⚠️ versioning ⚠️"     
+            cd /var/www/       
             echo "Commit Message: ${{ env.COMMIT_MSG }}"
-            cd /var/www/
 
             # Run script to manage versioning
-            # sudo COMMIT_MSG="${{ env.COMMIT_MSG }}" node updateVersion.js
-            sudo node updateVersion.js
+            sudo COMMIT_MSG="${{ env.COMMIT_MSG }}" node updateVersion.js
 
             # copy it to new front-end directory
             sudo cp /var/www/version-front.json /var/www/psycho-front/src/assets/version.json
