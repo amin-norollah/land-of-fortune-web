@@ -34,6 +34,12 @@
     margin-top: 1rem;
   }
 
+  #version {
+    position: fixed;
+    bottom: 0.7rem;
+    left: 1.8rem;
+  }
+
   ::ng-deep .p-dropdown-trigger {
     display: none;
   }

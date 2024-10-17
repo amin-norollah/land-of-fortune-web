@@ -11,6 +11,8 @@ import { ResourceService } from '../../shared/services/resource.service';
 import { fadeAnimation, fadeWithDelayAnimation } from '../../shared/animations/fadeAnimation';
 import { JwtService } from '../../shared/services/jwt.service';
 import { ImageLoaderService } from '../../shared/services/imageLoader.service';
+import { HttpClient } from '@angular/common/http';
+import { VersionService } from '../../shared/services/version.service';
 
 @Component({
   selector: 'pr-login',
@@ -35,9 +37,13 @@ export class LoginComponent {
   //reference code
   refCode?: string;
 
+  //app version
+  version: string = '';
+
   //telegram
   private readonly telegramService = inject(TelegramWebappService);
   constructor(
+    private versionService: VersionService,
     private router: Router,
     private userService: UserService,
     private configService: ConfigService,
@@ -45,7 +51,11 @@ export class LoginComponent {
     private resourceService: ResourceService,
     private jwtService: JwtService,
     private route: ActivatedRoute
-  ) {}
+  ) {
+    this.versionService.getVersion().subscribe((data) => {
+      this.version = `v${data.major}.${data.minor}.${data.patch}`;
+    });
+  }
 
   ngAfterViewInit(): void {
     let telObj: any;

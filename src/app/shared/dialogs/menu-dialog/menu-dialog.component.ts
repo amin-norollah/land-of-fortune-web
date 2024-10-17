@@ -10,6 +10,7 @@ import { UserService } from '../../services/user.service';
 import { RedButtonComponent } from '../../components/red-button/red-button.component';
 import { InfoDialogComponent } from '../info-dialog/info-dialog.component';
 import { RoadmapDialogComponent } from '../roadmap-dialog/roadmap-dialog.component';
+import { VersionService } from '../../services/version.service';
 
 @Component({
   selector: 'pr-menu-dialog',
@@ -118,12 +119,20 @@ export class MenuDialogComponent {
     translateKey: 'terms-of-service',
   };
 
+  //app version
+  version: string = '';
+
   constructor(
     private translateService: TranslateService,
-    private userService: UserService
+    private userService: UserService,
+    private versionService: VersionService
   ) {
     effect(() => {
       this.configSignal = this.userService.configSignal();
+    });
+
+    this.versionService.getVersion().subscribe((data) => {
+      this.version = `v${data.major}.${data.minor}.${data.patch}`;
     });
   }
 
