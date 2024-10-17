@@ -11,10 +11,12 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ICoin } from '../../shared/models/coin.model';
 import { IUserConfig } from '../../shared/models/user.model';
 import { WorldMode } from '../../pages/main/world/world.component';
+import { BadgeModule } from 'primeng/badge';
+
 @Component({
   selector: 'pr-header',
   standalone: true,
-  imports: [ProgressBarModule, TooltipModule, TranslateModule],
+  imports: [ProgressBarModule, TooltipModule, TranslateModule, BadgeModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -51,7 +53,7 @@ export class HeaderComponent {
     private router: Router,
     private userService: UserService,
     private resourceService: ResourceService,
-    private generalService: GeneralService
+    protected generalService: GeneralService
   ) {
     //signals
     effect(() => {
@@ -114,6 +116,27 @@ export class HeaderComponent {
     }
   }
 
+  getResourceAmount(resourceName: ResourceFixTypes | 'coin'): string {
+    let rate = 0;
+    switch (resourceName) {
+      case 'coin':
+        rate = this.coin ? this.coin.rate + this.coin.extra : 0;
+        return this.generalService.formatFloats(rate, 1);
+      case 'wood':
+        rate = this.wood?.rate || 0;
+        return this.generalService.formatIntegers(rate);
+      case 'iron':
+        rate = this.iron?.rate || 0;
+        return this.generalService.formatIntegers(rate);
+      case 'stone':
+        rate = this.stone?.rate || 0;
+        return this.generalService.formatIntegers(rate);
+      case 'food':
+        rate = this.food ? this.food.rate - (this.food.consumption || 0) : 0;
+        return this.generalService.formatIntegers(rate);
+    }
+  }
+
   openNewsPage() {
     const mode: WorldMode = 'report';
 
@@ -121,5 +144,11 @@ export class HeaderComponent {
     this.router.navigate(['/main/world'], {
       queryParams: { mode: mode, index: 1 },
     });
+  }
+
+  notificationCount() {
+    if (!this.userConfig) return 0;
+
+    return this.userConfig.notification.count < 10 ? this.userConfig.notification.count : '+';
   }
 }

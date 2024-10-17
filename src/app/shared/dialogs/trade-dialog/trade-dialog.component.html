@@ -1,9 +1,4 @@
-<pr-base-dialog
-  [(visible)]="visible"
-  [image]="'assets/dialogs/trade/' + resourceType + '.jpg'"
-  height="95%"
-  (onShow)="onShow()"
->
+<pr-base-dialog [(visible)]="visible" [image]="'assets/dialogs/trade/' + resourceType + '.jpg'" (onShow)="onShow()">
   <div class="pr-trade-dialog">
     <h3>{{ 'page.resource.' + mode | translate }} {{ 'general.' + resourceType | translate }}</h3>
     <small> {{ getDescriptionTranslate(true) }} </small>

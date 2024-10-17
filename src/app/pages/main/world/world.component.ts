@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { UserService } from '../../../shared/services/user.service';
 import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 import { VillageService } from '../../../shared/services/village.service';
-import { forkJoin, tap } from 'rxjs';
+import { finalize, forkJoin, tap } from 'rxjs';
 import { ConfigService } from '../../../shared/services/config.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { BattleReportComponent } from '../../../components/battle-report/battle-report.component';
@@ -61,22 +61,20 @@ export class WorldComponent {
 
     forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
       .pipe(
-        tap(([villages, user]) => {
-          //find capital and use its data for map
-          const capital = villages.find((x) => x.capital);
+        tap(([villages, userConfig]) => {
+          const capital = villages.find((village) => village.capital);
           if (capital) {
-            const temp = capital.coordinate.split(',');
-            this.targetCoordinate = { x: +temp[0], y: +temp[1] };
+            const [x, y] = capital.coordinate.split(',').map(Number);
+            this.targetCoordinate = { x, y };
             this.targetMapId = capital.mapId;
           }
+        }),
+        finalize(() => {
+          this.isLoading = false;
         })
       )
       .subscribe({
-        next: () => {
-          this.isLoading = false;
-        },
         error: () => {
-          this.isLoading = false;
           this.isError = true;
         },
       });

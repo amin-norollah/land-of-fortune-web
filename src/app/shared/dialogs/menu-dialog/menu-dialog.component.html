@@ -1,4 +1,4 @@
-<pr-base-dialog [(visible)]="visible" position="center" height="330px" (onShow)="onShow()">
+<pr-base-dialog [(visible)]="visible" height="70%" position="center" (onShow)="onShow()">
   <div class="pr-menu-dialog">
     <h3>{{ 'menu.title' | translate }}</h3>
     <p>{{ 'menu.description' | translate }}</p>
@@ -38,8 +38,15 @@
       </p-dropdown>
     </span>
 
+    <!-- links -->
+    <div class="pr-menu-dialog--links">
+      <pr-dialog-button label="{{ 'menu.terms' | translate }}" (onClicked)="terms.visible = true" />
+      <pr-dialog-button label="{{ 'menu.roadmap' | translate }}" (onClicked)="roadmap.visible = true" />
+    </div>
+
+    <!-- control buttons -->
     <div style="display: flex; gap: 0.5rem">
-      <pr-dialog-button label="{{ 'buttons.close' | translate }}" (onClicked)="visible = false" />
+      <pr-red-button label="{{ 'buttons.close' | translate }}" (onClicked)="visible = false" />
       <pr-green-button
         label="{{ 'buttons.update' | translate }}"
         (onClicked)="update()"
@@ -47,5 +54,14 @@
         [loading]="isLoading"
       />
     </div>
+
+    <!-- version -->
+    <small id="version">{{ version }}</small>
   </div>
 </pr-base-dialog>
+
+<!-- road map -->
+<pr-roadmap-dialog [(visible)]="roadmap.visible"></pr-roadmap-dialog>
+
+<!-- terms of service -->
+<pr-info-dialog [(visible)]="terms.visible" image="terms" [translateKey]="terms.translateKey"></pr-info-dialog>

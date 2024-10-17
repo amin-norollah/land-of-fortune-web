@@ -24,6 +24,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
+      - name: Get the last commit message
+        run: echo "COMMIT_MSG=$(git log -1 --pretty=%B)" >> $GITHUB_ENV
+
       - name: Set-up SSH
         uses: webfactory/ssh-agent@v0.9.0
         with:
@@ -43,6 +46,17 @@ jobs:
             echo "--------------------------------------------"
             echo "⚠️ Moving new files to /var/www/psycho-front... ⚠️"
             sudo mv /tmp/* /var/www/psycho-front/
+            
+            echo "--------------------------------------------"
+            echo "⚠️ versioning ⚠️"     
+            cd /var/www/       
+            echo "Commit Message: ${{ env.COMMIT_MSG }}"
+
+            # Run script to manage versioning
+            sudo COMMIT_MSG="${{ env.COMMIT_MSG }}" node updateVersion.js
+
+            # copy it to new front-end directory
+            sudo cp /var/www/version-front.json /var/www/psycho-front/src/assets/version.json
 
             echo "--------------------------------------------"
             echo "⚠️ building application... ⚠️"        

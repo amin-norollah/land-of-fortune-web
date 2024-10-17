@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW 2020 (64-Bit) -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="48px" height="48px" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 48 48"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:red}
+    .fil1 {fill:white;fill-rule:nonzero}
+   ]]>
+  </style>
+ </defs>
+ <g id="Layer_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <circle class="fil0" cx="24" cy="24" r="24"/>
+  <path class="fil1" d="M37.84 14.63c1.406,1.447 1.591,3.746 1.591,9.37 0,5.624 -0.185,7.923 -1.591,9.37 -1.406,1.445 -2.871,1.56 -13.84,1.56 -10.969,0 -12.434,-0.115 -13.84,-1.56 -1.406,-1.447 -1.591,-3.746 -1.591,-9.37 0,-5.624 0.185,-7.923 1.591,-9.37 1.405,-1.446 2.871,-1.56 13.84,-1.56 10.969,0 12.434,0.115 13.84,1.56zm-16.444 14.139l7.809 -4.525 -7.809 -4.455 0 8.98z"/>
+ </g>
+</svg>

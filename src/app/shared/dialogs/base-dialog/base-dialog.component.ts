@@ -26,7 +26,7 @@ export class BaseDialogComponent {
   @Output() onShow = new EventEmitter<void>();
   @Output() onHide = new EventEmitter<void>();
 
-  @Input() height: string = '80%';
+  @Input() height?: string;
   @Input() closable: boolean = true;
   @Input() image: string = '';
   @Input() position:
@@ -43,7 +43,16 @@ export class BaseDialogComponent {
   backgroundColor: string = '#6c2874';
   backgroundImage: string = 'radial-gradient(circle farthest-corner at 15% 30%, #6c2874 0%, #132b35 100%)';
 
+  constructor() {
+    //To manage the Android phone's back button to close a dialog
+    window.addEventListener('popstate', this.handleBackButton.bind(this));
+  }
+
   ngOnInit(): void {}
+
+  ngOnDestroy(): void {
+    window.removeEventListener('popstate', this.handleBackButton.bind(this));
+  }
 
   onShown() {
     this.onShow.emit();
@@ -52,5 +61,14 @@ export class BaseDialogComponent {
   onHidden() {
     this.visibleChange.emit(false);
     this.onHide.emit();
+  }
+
+  handleBackButton(event: PopStateEvent) {
+    //close the dialog
+    this.onHidden();
+
+    //prevent the event from propagating and closing the app or navigating back
+    event.preventDefault();
+    event.stopPropagation();
   }
 }

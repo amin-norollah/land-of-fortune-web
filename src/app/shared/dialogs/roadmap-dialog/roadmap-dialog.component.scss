@@ -1,0 +1,71 @@
+@import '../../../../assets/scss/variables';
+
+.pr-roadmap-dialog {
+  margin-top: 1.5rem;
+  min-height: 16rem;
+  transition: all 0.5s;
+
+  & h3 {
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  & h4 {
+    text-align: center;
+  }
+
+  & p {
+    text-align: justify;
+    hyphens: auto;
+    margin-bottom: 1rem;
+    font-size: 0.8 * $font-size-base;
+  }
+
+  .event-item {
+    display: flex;
+    gap: 5px;
+    margin: 0.3rem 0;
+
+    & > i {
+      margin-top: 3px;
+      font-size: 0.75rem;
+      color: $color-accent;
+    }
+  }
+
+  .rotated {
+    transform: rotate(-90deg);
+    transform-origin: left bottom;
+    white-space: nowrap;
+    position: absolute;
+    top: 5.75rem;
+  }
+
+  ::ng-deep .p-timeline-event {
+    display: grid;
+    grid-template-columns: 20px 20px 1fr;
+  }
+
+  ::ng-deep .p-timeline-event-separator i {
+    color: $color-accent;
+  }
+
+  ::ng-deep .p-timeline-event-opposite {
+    padding: 0;
+    min-width: auto;
+  }
+
+  ::ng-deep .p-timeline-event-content {
+    margin: -0.2rem 0 0.8rem 0.3rem;
+    padding: 0.5rem 1rem;
+    border-radius: $border-radius;
+    box-shadow:
+      #32325d40 0px 2px 5px -1px,
+      #0000004d 0px 1px 3px -1px;
+    background-color: #f4d5af;
+  }
+
+  ::ng-deep .p-timeline .p-timeline-event-connector {
+    background-color: $color-accent;
+  }
+}

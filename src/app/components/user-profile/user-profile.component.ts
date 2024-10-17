@@ -3,7 +3,7 @@ import { Component, effect } from '@angular/core';
 import { UserService } from '../../shared/services/user.service';
 import { StorageMap } from '@ngx-pwa/local-storage';
 import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
-import { IUSerData, IUserConfig, IUserScores } from '../../shared/models/user.model';
+import { IUserConfig } from '../../shared/models/user.model';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -14,10 +14,6 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrl: './user-profile.component.scss',
 })
 export class UserProfileComponent {
-  // data?: IUserConfigResponse;
-
-  userSignal?: IUSerData;
-  scoresSignal?: IUserScores;
   configSignal?: IUserConfig;
 
   constructor(
@@ -26,8 +22,6 @@ export class UserProfileComponent {
   ) {
     //signals
     effect(() => {
-      this.userSignal = this.userService.userSignal();
-      this.scoresSignal = this.userService.scoresSignal();
       this.configSignal = this.userService.configSignal();
     });
   }
@@ -38,13 +32,20 @@ export class UserProfileComponent {
   }
 
   getRank() {
-    const rank = this.scoresSignal?.rank || 100000;
+    const rank = this.configSignal?.scores.rank || 100000;
     return rank >= 10000 ? '+100,000' : rank;
   }
 
-  getTotal() {
-    if (this.scoresSignal && this.scoresSignal.defense)
-      return (this.scoresSignal.attack / this.scoresSignal.defense) * 100;
-    else return 0;
+  getScore(mode: 'attack' | 'defense' | 'total') {
+    switch (mode) {
+      case 'attack':
+        return (this.configSignal?.scores?.attack || 0) * 100;
+      case 'defense':
+        return (this.configSignal?.scores?.defense || 0) * 100;
+      case 'total':
+        if (this.configSignal && this.configSignal.scores) {
+          return ((this.configSignal.scores.attack + this.configSignal.scores.defense) / 2) * 100;
+        } else return 0;
+    }
   }
 }

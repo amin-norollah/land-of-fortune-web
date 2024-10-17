@@ -12,6 +12,7 @@ import { ButtonModule } from 'primeng/button';
 import { CanvasService } from '../../shared/services/canvas.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { WorldMode } from '../../pages/main/world/world.component';
+import { UserService } from '../../shared/services/user.service';
 
 @Component({
   selector: 'pr-map-element',
@@ -30,12 +31,13 @@ import { WorldMode } from '../../pages/main/world/world.component';
   animations: [fadeAnimation],
 })
 export class MapElementComponent {
-  readonly slowDownFactor = 0.45;
+  readonly slowDownFactor = 0.5;
 
   @Input()
   userMap: number = 1;
   @Input()
   userCoordinate: IMapCoordinate = { x: 0, y: 0 };
+  protected userConfigId: number = 0;
 
   //from path for search
   searchAddress?: {
@@ -82,6 +84,7 @@ export class MapElementComponent {
   mapReloadSignal?: boolean;
 
   constructor(
+    private userService: UserService,
     private mapService: MapService,
     private calcService: MapCalcService,
     private canvasService: CanvasService,
@@ -90,6 +93,7 @@ export class MapElementComponent {
   ) {
     //effects
     effect(() => {
+      this.userConfigId = this.userService.configSignal()?.id || 0;
       this.mapReloadSignal = this.mapService.mapReloadSignal() || false;
 
       //perform map initialize without cache again when the signal fires
@@ -331,16 +335,17 @@ export class MapElementComponent {
     if (this.isDragging) {
       this.dx = clientX - this.lastX;
       this.dy = clientY - this.lastY;
+      const factor = this.slowDownFactor + (1 - this.scaleFactor) * 0.2;
 
       this.blocks.forEach((block) => {
         if (block.position) {
-          block.position.x += this.dx * this.slowDownFactor;
-          block.position.y += this.dy * this.slowDownFactor;
+          block.position.x += this.dx * factor;
+          block.position.y += this.dy * factor;
         }
       });
 
-      this.lastX = clientX - this.dx * this.slowDownFactor;
-      this.lastY = clientY - this.dy * this.slowDownFactor;
+      this.lastX = clientX - this.dx * factor;
+      this.lastY = clientY - this.dy * factor;
     }
   }
 

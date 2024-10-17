@@ -145,6 +145,7 @@ export class CanvasService {
       isGradient: boolean;
     }
   ) {
+    // gradient
     if (rec.isGradient) {
       const gradient = ctx.createLinearGradient(rec.x, rec.y, rec.x, rec.y + rec.height);
 
@@ -154,7 +155,9 @@ export class CanvasService {
       gradient.addColorStop(1, rec.color);
 
       ctx.fillStyle = gradient;
-    } else ctx.fillStyle = rec.color;
+    } else {
+      ctx.fillStyle = rec.color;
+    }
     ctx.beginPath();
 
     //external hexagon path (outer border)

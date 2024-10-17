@@ -1,27 +1,19 @@
 import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
 import { Observable, catchError, map, of, shareReplay, switchMap, throwError } from 'rxjs';
-import { ILoginToken, IUSerData, IUpdateUserConfig, IUserConfig, IUserScores } from '../models/user.model';
+import { ILoginToken, IUpdateUserConfig, IUserConfig } from '../models/user.model';
 import { JwtService } from './jwt.service';
 import { IResponse } from '../models/response.model';
 import { TranslateService } from '@ngx-translate/core';
-
-export interface IUserConfigResponse {
-  user: IUSerData;
-  config: IUserConfig;
-  scores: IUserScores;
-}
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
   private readonly cacheExpirationInMinutes = 30;
-  private userConfigCache?: IUserConfigResponse;
+  private userConfigCache?: IUserConfig;
   private lastFetchTimestamp?: number;
-  scoresSignal: WritableSignal<IUserScores | undefined> = signal(undefined);
   configSignal: WritableSignal<IUserConfig | undefined> = signal(undefined);
-  userSignal: WritableSignal<IUSerData | undefined> = signal(undefined);
 
   constructor(
     private httpService: HttpService,
@@ -65,12 +57,7 @@ export class UserService {
       return throwError(() => new Error('Refresh token is null'));
     }
 
-    return this.httpService.post('auth/refresh', { refreshToken }).pipe(
-      map((response) => response.data.accessToken),
-      catchError((error) => {
-        throw error;
-      })
-    );
+    return this.httpService.post('auth/refresh', { refreshToken }).pipe(map((response) => response.data.accessToken));
   }
 
   /**
@@ -81,7 +68,13 @@ export class UserService {
   createUserConfig(config: IUpdateUserConfig): Observable<void> {
     return this.httpService.post('users/config', config).pipe(
       map((response) => {
-        this.storeData(response.data);
+        this.userConfigCache = response.data;
+        this.configSignal.set(response.data);
+        this.lastFetchTimestamp = Date.now();
+
+        //change language
+        localStorage.setItem('def_lang', response.data.lang);
+        this.translateService.use(response.data.lang);
       })
     );
   }
@@ -95,12 +88,16 @@ export class UserService {
     return this.httpService.put('users/config', config).pipe(
       map((response: IResponse<IUserConfig>) => {
         if (this.userConfigCache && response.data) {
-          this.userConfigCache.config = response.data;
-          this.configSignal.set(response.data);
+          this.userConfigCache = {
+            ...response.data,
+            username: this.userConfigCache.username,
+            isPremium: this.userConfigCache.isPremium,
+          };
+          this.configSignal.set(this.userConfigCache);
 
           //change language
-          localStorage.setItem('def_lang', response.data.lang);
-          this.translateService.use(response.data.lang);
+          localStorage.setItem('def_lang', this.userConfigCache.lang);
+          this.translateService.use(this.userConfigCache.lang);
         }
       })
     );
@@ -110,7 +107,7 @@ export class UserService {
    *
    * @returns
    */
-  getUserConfig(firstCache: boolean = true): Observable<IUserConfigResponse> {
+  getUserConfig(firstCache: boolean = true): Observable<IUserConfig> {
     //check if the cache is valid
     if (firstCache && this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
       return of(this.userConfigCache);
@@ -123,34 +120,45 @@ export class UserService {
   }
 
   /**
-   * used to update coin from map dialog
+   *
+   * @returns
    */
-  internalSetNewUserConfig(config: IUserConfig) {
-    if (this.userConfigCache) {
-      this.userConfigCache.config = config;
-      this.configSignal.set(config);
-    }
-  }
-
-  private fetchUserConfig(): Observable<IUserConfigResponse> {
-    return this.httpService.get('users/config').pipe(
-      map((response) => {
-        this.storeData(response.data);
-        return response.data;
+  clearNotification(): Observable<void> {
+    return this.httpService.post('users/notification/reset', null).pipe(
+      map((response: IResponse<Date>) => {
+        if (response.data && this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
+          this.userConfigCache.notification = { count: 0, lastCheck: new Date(response.data) };
+          this.lastFetchTimestamp = Date.now();
+          this.configSignal.set(this.userConfigCache);
+        }
       })
     );
   }
 
-  private storeData(data: any) {
-    this.userConfigCache = data;
-    this.scoresSignal.set(data.scores);
-    this.configSignal.set(data.config);
-    this.userSignal.set(data.user);
-    this.lastFetchTimestamp = Date.now();
+  /**
+   * used to update coin from map dialog
+   */
+  internalSetNewUserConfig(config: IUserConfig) {
+    if (this.userConfigCache) {
+      this.userConfigCache = config;
+      this.configSignal.set(config);
+    }
+  }
 
-    //change language
-    localStorage.setItem('def_lang', data.config.lang);
-    this.translateService.use(data.config.lang);
+  private fetchUserConfig(): Observable<IUserConfig> {
+    return this.httpService.get('users/config').pipe(
+      map((response) => {
+        this.userConfigCache = response.data;
+        this.configSignal.set(response.data);
+        this.lastFetchTimestamp = Date.now();
+
+        //change language
+        localStorage.setItem('def_lang', response.data.lang);
+        this.translateService.use(response.data.lang);
+
+        return response.data;
+      })
+    );
   }
 
   private isCacheValid(): boolean {

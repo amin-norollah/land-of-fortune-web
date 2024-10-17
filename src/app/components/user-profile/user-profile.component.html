@@ -4,11 +4,7 @@
 
   <div class="pr-user-profile--info">
     <!-- username -->
-    <h4>
-      {{ 'user-prefix.' + configSignal?.prefix | translate }} {{ configSignal?.name | titlecase }} ({{
-        userSignal?.username
-      }})
-    </h4>
+    <h4>{{ 'user-prefix.' + configSignal?.prefix | translate }} {{ configSignal?.name | titlecase }}</h4>
     <div class="pr-user-profile--info-scores">
       <span class="pr-user-profile--info-score">
         <small>{{ 'comp.user-profile.ranking' | translate }}</small>
@@ -18,20 +14,20 @@
 
       <span class="pr-user-profile--info-score">
         <small>{{ 'comp.user-profile.overall' | translate }}</small>
-        <h4>{{ getTotal() | number: '1.1-1' }} %</h4>
+        <h4>{{ getScore('total') | number: '1.1-1' }} %</h4>
         <img src="assets/icons/score-overall.png" />
       </span>
 
       <span class="pr-user-profile--info-score">
         <small>{{ 'comp.user-profile.attack' | translate }}</small>
-        <h4>{{ scoresSignal?.attack || 0 | number: '1.1-1' }}%</h4>
+        <h4>{{ getScore('attack') | number: '1.1-1' }}%</h4>
         <img src="assets/icons/score-attack.png" />
       </span>
 
       <span class="pr-user-profile--info-score">
         <small>{{ 'comp.user-profile.defense' | translate }}</small>
         <img src="assets/icons/score-defense.png" />
-        <h4>{{ scoresSignal?.defense || 0 | number: '1.1-1' }}%</h4>
+        <h4>{{ getScore('defense') | number: '1.1-1' }}%</h4>
       </span>
     </div>
   </div>

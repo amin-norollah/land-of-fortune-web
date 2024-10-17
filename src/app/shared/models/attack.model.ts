@@ -67,6 +67,7 @@ export interface IBattleReports {
   members: string;
   srcUserConfigId: number;
   desUserConfigId: number;
+  createAt: Date;
 }
 
 export interface IBattleNews {

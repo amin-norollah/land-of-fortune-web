@@ -59,6 +59,7 @@ $shadow-card:
   inset 10px 20px 30px 0 #000000b3,
   inset -10px -20px 30px 0 black;
 $shadow-text:
+  0px 3px 3px darken($color-accent, 15%),
   1px 1px 1px darken($color-accent, 15%),
   -1px -1px 1px darken($color-accent, 15%),
   -1px 1px 1px darken($color-accent, 15%),

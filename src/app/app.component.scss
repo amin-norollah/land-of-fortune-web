@@ -62,20 +62,24 @@
   }
 
   & p {
-    font-size: 0.8 * $font-size-base;
+    font-size: 0.75 * $font-size-base;
   }
 
   & small {
     color: #7e643f;
-    font-size: 0.7 * $font-size-base;
+    font-size: 0.65 * $font-size-base;
   }
 
   & label {
-    font-size: 0.8 * $font-size-base;
+    font-size: 0.75 * $font-size-base;
   }
 
   & strong {
     color: darken($color-accent, 10%);
+  }
+
+  & h4 {
+    font-size: 0.8 * $font-size-base;
   }
 
   ::ng-deep .p-button {
@@ -137,7 +141,7 @@
   }
 
   ::ng-deep .p-divider.p-divider-horizontal {
-    margin: 0.25rem 0;
+    margin: 0;
   }
 
   ::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
@@ -186,7 +190,7 @@
 
 ::ng-deep .p-divider .p-divider-content {
   background-color: #f1c998;
-  padding: 0.5rem;
+  padding: 0.1rem;
 }
 
 ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item {
@@ -218,10 +222,11 @@
 
 //progressbar
 ::ng-deep .p-progressbar .p-progressbar-value {
-  background: $color-tertiary;
+  background: $color-accent;
 }
 ::ng-deep .p-progressbar {
-  background: rgba($color-tertiary, 0.3);
+  background: rgba($color-accent, 0.3);
+  box-shadow: 0px 1px 1px $back-color-2;
 }
 
 //

@@ -13,6 +13,7 @@ import { GeneralService } from '../../../shared/services/general.service';
 import { UserService } from '../../../shared/services/user.service';
 import { DialogButtonComponent } from '../../../shared/components/dialog-button/dialog-button.component';
 import { environment } from '../../../../environments/environment';
+import { SpinnerComponent } from '../../../components/spinner/spinner.component';
 
 @Component({
   selector: 'pr-friends',
@@ -27,12 +28,14 @@ import { environment } from '../../../../environments/environment';
     MessagesModule,
     DecimalPipe,
     DialogButtonComponent,
+    SpinnerComponent,
   ],
   templateUrl: './friends.component.html',
   styleUrl: './friends.component.scss',
   animations: [fadeAnimation],
 })
 export class FriendsComponent {
+  isLoading = true;
   invitationLink: string = '';
   showInvitationMsg: boolean = false;
 
@@ -59,7 +62,10 @@ export class FriendsComponent {
   }
 
   ngOnInit(): void {
-    this.friendsService.getFriends().subscribe(() => {});
+    this.isLoading = true;
+    this.friendsService.getFriends().subscribe(() => {
+      this.isLoading = false;
+    });
   }
 
   copyInviteLink() {
