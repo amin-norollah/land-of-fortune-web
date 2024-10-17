@@ -118,7 +118,7 @@ export class MapBlockCanvasComponent {
             break;
 
           case 'agriculture':
-            if (item.extra.resource && item.extra.resource.length > 0 && item.extra.resource[0].rate >= 10) {
+            if (item.extra.resource && item.extra.resource.length > 0 && item.extra.resource[0].rate >= 6) {
               image = `/assets/textures/${item.extra.conquer.type}.png`;
             } else {
               image = `/assets/textures/${item.extra.conquer.type}-no.png`;
