@@ -57,10 +57,10 @@ jobs:
             VERSION=$(jq -r '. | "\(.major).\(.minor).\(.patch)"' version-front.json)
             # Increment minor for 'feat' commits, patch for others
             if [[ "$COMMIT_MSG" == feat* ]]; then
-              sudo jq '.minor += 1 | .patch = 0' version-front.json > temp.json && mv temp.json version-front.json
+              sudo jq '.minor += 1 | .patch = 0' version-front.json > temp.json && sudo mv temp.json version-front.json
               echo "Adding minor"
             else
-              sudo jq '.patch += 1' version-front.json > temp.json && mv temp.json version-front.json
+              sudo jq '.patch += 1' version-front.json > temp.json && sudo mv temp.json version-front.json
               echo "Adding patch"
             fi
 
