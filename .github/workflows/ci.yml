@@ -52,20 +52,21 @@ jobs:
             COMMIT_MSG="${{ env.COMMIT_MSG }}"
             echo "Commit Message: ${{ env.COMMIT_MSG }}"
             cd /var/www/
+            sudo chmod 777 version-front.json
 
-            # Read current version from version-front.json
-            VERSION=$(jq -r '. | "\(.major).\(.minor).\(.patch)"' version-front.json)
-            # Increment minor for 'feat' commits, patch for others
-            if [[ "$COMMIT_MSG" == feat* ]]; then
-              sudo jq '.minor += 1 | .patch = 0' version-front.json > temp.json && sudo mv temp.json version-front.json
-              echo "Adding minor"
-            else
-              sudo jq '.patch += 1' version-front.json > temp.json && sudo mv temp.json version-front.json
-              echo "Adding patch"
-            fi
+            # Ensure the Node.js script can run
+            chmod +x updateVersion.js
+            # Install Node.js dependencies if any
+            npm init -y
+            npm install fs path
+            # Run the version update script
+            node updateVersion.js
 
             echo "Updated version:"
             cat version-front.json
+
+            #reset permission
+            sudo chmod 644 version-front.json
 
             # copy it to new front-end directory
             sudo cp /var/www/version-front.json /var/www/psycho-front/src/assets/version.json
