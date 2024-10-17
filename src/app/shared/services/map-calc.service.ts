@@ -14,7 +14,7 @@ export class MapCalcService {
 
   private readonly size = {
     width: 719,
-    height: 413,
+    height: 407,
   };
 
   constructor() {}
