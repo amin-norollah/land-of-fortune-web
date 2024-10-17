@@ -8,6 +8,7 @@
     border-radius: 1.75rem;
     border-image: url(/assets/other/btn-border.png) 30 / 30px round;
     transition: filter 0.1s;
+    min-height: 2.6rem;
     gap: 5px;
 
     &:active {
