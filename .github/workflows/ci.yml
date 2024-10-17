@@ -49,24 +49,14 @@ jobs:
             
             echo "--------------------------------------------"
             echo "⚠️ versioning ⚠️"            
-            COMMIT_MSG="${{ env.COMMIT_MSG }}"
             echo "Commit Message: ${{ env.COMMIT_MSG }}"
             cd /var/www/
 
-            # Ensure the Node.js script can run
-            sudo chmod +x updateVersion.js
-            sudo chmod 777 version-front.json
-            # Install Node.js dependencies if any
-            npm init -y
-            npm install fs path
-            # Run the version update script
-            node updateVersion.js
+            # Run script to manage versioning
+            sudo COMMIT_MSG=${{ env.COMMIT_MSG }} node updateVersion.js
 
             echo "Updated version:"
             cat version-front.json
-
-            #reset permission
-            sudo chmod 644 version-front.json
 
             # copy it to new front-end directory
             sudo cp /var/www/version-front.json /var/www/psycho-front/src/assets/version.json
