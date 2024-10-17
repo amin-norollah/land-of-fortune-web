@@ -42,13 +42,17 @@
     transition: all 2 * $translation-time;
 
     & > span {
-      display: flex;
+      // display: flex;
+      display: grid;
+      grid-template-columns: 1.3rem 1fr;
       align-items: center;
-      justify-content: space-evenly;
+      justify-content: center;
       @include card-style();
+      padding-left: 0.4rem;
+      padding-right: 0.2rem;
 
       & > img {
-        width: 30%;
+        width: 1.3rem;
         aspect-ratio: 1 / 1;
       }
 

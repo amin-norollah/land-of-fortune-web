@@ -512,6 +512,6 @@ export class BuildingDialogService {
   ////////////////////////////////////////////////////
   private getReqValue(value: number | undefined, level: number) {
     if (!value) return undefined;
-    return Math.floor(level > 1 ? value * level + value * Math.pow(1.1, level) : value * level);
+    return Math.floor(level > 1 ? value * (level - 1) + value * Math.pow(1.1, level) : value * level);
   }
 }

@@ -63,7 +63,7 @@
           <!-- max people -->
           <span class="resource-item">
             <p>{{ 'page.village.buildings.items.max-people' | translate }}</p>
-            <p>{{ generalService.formatIntegers(dSrv.currentFeatures.maxPeople) }}</p>
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.maxPeople) }}</p>
           </span>
         }
         @if (dSrv.currentFeatures.maxResource?.wood) {
@@ -71,7 +71,7 @@
           <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>{{ 'page.village.buildings.items.max-wood' | translate }}</p>
-            <p>{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.wood) }}</p>
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.wood) }}</p>
           </span>
         }
         @if (dSrv.currentFeatures.maxResource?.iron) {
@@ -79,7 +79,7 @@
           <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>{{ 'page.village.buildings.items.max-iron' | translate }}</p>
-            <p>{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.iron) }}</p>
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.iron) }}</p>
           </span>
         }
         @if (dSrv.currentFeatures.maxResource?.stone) {
@@ -87,7 +87,7 @@
           <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>{{ 'page.village.buildings.items.max-stone' | translate }}</p>
-            <p>{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.stone) }}</p>
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.stone) }}</p>
           </span>
         }
 
@@ -96,7 +96,7 @@
           <span class="resource-item">
             <img src="assets/icons/re-storage.png" />
             <p>{{ 'page.village.buildings.items.max-food' | translate }}</p>
-            <p>{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.food) }}</p>
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.maxResource!.food) }}</p>
           </span>
         }
       </div>

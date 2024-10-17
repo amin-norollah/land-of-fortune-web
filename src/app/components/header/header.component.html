@@ -18,12 +18,12 @@
   <div></div>
 </section>
 
-<section class="pr-header--resource" [style.height]="show ? '2.3rem' : '0'">
+<section class="pr-header--resource" [style.height]="show ? '2.2rem' : '0'">
   <!-- wood -->
   <span pTooltip="{{ 'comp.header.wood' | translate }}" tooltipPosition="right" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-wood.png" />
     <div>
-      <small id="per-hour">{{ 'general.per-hour' | translate }}</small>
+      <h4>{{ generalService.formatIntegers(wood?.amount) }}</h4>
       <h4>+{{ getResourceProduction('wood') }}</h4>
     </div>
   </span>
@@ -31,7 +31,7 @@
   <span pTooltip="{{ 'comp.header.food' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-food.png" />
     <div>
-      <small id="per-hour">{{ 'general.per-hour' | translate }}</small>
+      <h4>{{ generalService.formatIntegers(food?.amount) }}</h4>
       <h4>+{{ getResourceProduction('food') }}</h4>
     </div>
   </span>
@@ -39,7 +39,7 @@
   <span pTooltip="{{ 'comp.header.stone' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-stone.png" />
     <div>
-      <small id="per-hour">{{ 'general.per-hour' | translate }}</small>
+      <h4>{{ generalService.formatIntegers(stone?.amount) }}</h4>
       <h4>+{{ getResourceProduction('stone') }}</h4>
     </div>
   </span>
@@ -47,7 +47,7 @@
   <span pTooltip="{{ 'comp.header.iron' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-iron.png" />
     <div>
-      <small id="per-hour">{{ 'general.per-hour' | translate }}</small>
+      <h4>{{ generalService.formatIntegers(iron?.amount) }}</h4>
       <h4>+{{ getResourceProduction('iron') }}</h4>
     </div>
   </span>
@@ -55,7 +55,7 @@
   <span pTooltip="{{ 'comp.header.coin' | translate }}" tooltipPosition="left" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-coin.png" />
     <div>
-      <small id="per-hour">{{ 'general.per-hour' | translate }}</small>
+      <h4>{{ generalService.formatFloats(coin?.amount, 1) }}</h4>
       <h4>+{{ getResourceProduction('coin') }}</h4>
     </div>
   </span>

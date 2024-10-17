@@ -169,9 +169,9 @@ export class MapBlockCanvasComponent {
 
     // Set brightness filter for out territory only
     if (item.extra && item.extra.conquer && item.extra.conquer.userConfigId === this.userConfigId) {
-      this.context.filter = `brightness(1.12)`;
+      this.context.filter = `brightness(1.15)`;
     } else {
-      this.context.filter = `brightness(0.9)`;
+      this.context.filter = `brightness(0.8)`;
     }
     this.context.drawImage(img, x, y, this.tileSize.width, this.tileSize.height);
 
