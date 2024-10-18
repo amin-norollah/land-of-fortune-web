@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output, effect } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { GeneralService } from '../../../shared/services/general.service';
 import { InfoButtonComponent } from '../../../shared/components/info-button/info-button.component';
 import { IVillageWithBuildingAndPeople } from '../../../shared/models/village.model';
 import { IPeopleType } from '../../../shared/models/config.model';
 import { ResourceService } from '../../../shared/services/resource.service';
 import { IResource } from '../../../shared/models/resource.model';
+import { PeopleFixTypes } from '../../../shared/models/people.model';
 
 @Component({
   selector: 'pr-village-aspects',
@@ -60,7 +61,8 @@ export class VillageAspectsComponent {
 
   constructor(
     protected generalService: GeneralService,
-    private resourceService: ResourceService
+    private resourceService: ResourceService,
+    private translateService: TranslateService
   ) {
     effect(() => {
       this.wood = this.resourceService.woodSignal();
@@ -114,5 +116,29 @@ export class VillageAspectsComponent {
 
   expand() {
     this.isExpanded = !this.isExpanded;
+  }
+
+  getPeopleAmount(inputType: PeopleFixTypes) {
+    if (!this.selectedVillage) return '';
+
+    const _type = this.peopleTypesSignal?.find((x) => x.name === inputType);
+    const person = this.selectedVillage.people.find((x) => x.peopleTypesId === _type?.id);
+    if (!person) return '';
+
+    const available = this.generalService.formatIntegers(person.amount - person.block);
+    const all = this.generalService.formatIntegers(person.amount);
+
+    return `${available} / ${all}`;
+  }
+
+  getPeopleTitle(inputType: PeopleFixTypes) {
+    if (!this.selectedVillage) return '';
+
+    const _type = this.peopleTypesSignal?.find((x) => x.name === inputType);
+    const person = this.selectedVillage.people.find((x) => x.peopleTypesId === _type?.id);
+    if (!person) return '';
+
+    const translateMode = person.amount > 1 ? 'plural' : 'name';
+    return this.translateService.instant(`people-types.${inputType}.${translateMode}`);
   }
 }

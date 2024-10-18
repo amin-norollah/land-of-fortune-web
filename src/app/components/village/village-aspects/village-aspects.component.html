@@ -30,61 +30,26 @@
 <div
   class="village-aspects-popup"
   [ngStyle]="{
-    height: isExpanded ? '15rem' : '0',
+    height: isExpanded ? '18rem' : '0',
   }"
 >
-  <!----------------->
-  <!--  resources  -->
-  <section class="item-container">
-    <h5>{{ 'page.village.resource' | translate }}</h5>
-    <div>
-      <span style="grid-template-columns: 1fr 1.5fr">
-        <div>
-          <img src="assets/icons/h-wood.png" height="16px" />
-        </div>
-        <h4>{{ generalService.formatIntegers(wood?.amount || 0) }} {{ 'general.woods' | translate }}</h4>
-      </span>
-      <span style="grid-template-columns: 1fr 1.5fr">
-        <div>
-          <img src="assets/icons/h-stone.png" height="16px" />
-        </div>
-        <h4>{{ generalService.formatIntegers(stone?.amount || 0) }} {{ 'general.stones' | translate }}</h4>
-      </span>
-      <span style="grid-template-columns: 1fr 1.5fr">
-        <div>
-          <img src="assets/icons/h-iron.png" height="16px" />
-        </div>
-        <h4>{{ generalService.formatIntegers(iron?.amount || 0) }} {{ 'general.irons' | translate }}</h4>
-      </span>
-      <span style="grid-template-columns: 1fr 1.5fr">
-        <div>
-          <img src="assets/icons/h-food.png" height="16px" />
-        </div>
-        <h4>{{ generalService.formatIntegers(food?.amount || 0) }} {{ 'general.foods' | translate }}</h4>
-      </span>
-    </div>
-    <!-- info card -->
-    <pr-info-button image="village-resource" translateKey="village-resource" />
-  </section>
-
   <!-------------->
   <!--  people  -->
-  <section class="item-container">
+  <section class="item-container" style="grid-area: people">
     <h5>{{ 'page.village.people' | translate }}</h5>
-    <div>
+    <div class="item-container-piece">
       <span>
         <small>{{ 'page.village.total' | translate }}</small>
         <h4>{{ generalService.formatIntegers(stat.people) }}</h4>
       </span>
       <span>
-        <small>{{ 'page.village.rate' | translate }}</small>
-        <h4>{{ generalService.formatIntegers(stat.rate) }}</h4>
-      </span>
-      <span>
         <small>{{ 'page.village.max' | translate }}</small>
         <h4>{{ generalService.formatIntegers(stat.max) }}</h4>
       </span>
-
+      <span>
+        <small>{{ 'page.village.rate' | translate }}</small>
+        <h4>{{ generalService.formatIntegers(stat.rate) }}</h4>
+      </span>
       <span>
         <small>{{ 'page.village.unemployed' | translate }}</small>
         <h4>{{ generalService.formatIntegers(stat.unemployed) }}</h4>
@@ -96,9 +61,9 @@
 
   <!------------------------>
   <!-- defense and attack -->
-  <section class="item-container">
+  <section class="item-container" style="grid-area: aspects">
     <h5>{{ 'page.village.aspects' | translate }}</h5>
-    <div>
+    <div class="item-container-piece" style="justify-content: center; height: 70%">
       <span style="grid-template-columns: 1fr 1.5fr">
         <div>
           <img src="assets/icons/score-attack.png" height="16px" />
@@ -118,18 +83,96 @@
 
   <!-------------->
   <!-- warriors -->
-  <section class="item-container">
+  <section class="item-container" style="grid-area: warriors">
     <h5>{{ 'page.village.warriors' | translate }}</h5>
-    <div>
-      <span>
-        <small>{{ 'page.village.total' | translate }}</small>
-        <h4>{{ generalService.formatIntegers(stat.warriors) }}</h4>
-      </span>
-      <span>
-        <small>{{ 'page.village.blocked' | translate }}</small>
-        <h4>{{ generalService.formatIntegers(stat.block) }}</h4>
-      </span>
-    </div>
+    <section>
+      <div class="item-container-piece">
+        <span style="min-height: 20px">
+          <small>{{ 'page.village.total' | translate }}</small>
+          <h4>{{ generalService.formatIntegers(stat.warriors) }}</h4>
+        </span>
+        <span style="min-height: 20px">
+          <small>{{ 'page.village.blocked' | translate }}</small>
+          <h4>{{ generalService.formatIntegers(stat.block) }}</h4>
+        </span>
+      </div>
+      <div class="item-container-piece">
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-scout.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('scout') }}</h4>
+            <small>{{ getPeopleTitle('scout') }}</small>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-archer.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('archer') }}</h4>
+            <small>{{ getPeopleTitle('archer') }}</small>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-swordsman.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('swordsman') }}</h4>
+            <small>{{ getPeopleTitle('swordsman') }}</small>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-axeman.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('axeman') }}</h4>
+            <small>{{ getPeopleTitle('axeman') }}</small>
+          </div>
+        </span>
+      </div>
+      <div class="item-container-piece">
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-settler.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('settler') }}</h4>
+            <small>{{ getPeopleTitle('settler') }}</small>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-spearman.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('spearman') }}</h4>
+            <small>{{ getPeopleTitle('spearman') }}</small>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-cavalry.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('cavalry') }}</h4>
+            <small>{{ getPeopleTitle('cavalry') }}</small>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-heavy-cavalry.png" height="20px" />
+          </div>
+          <div style="justify-content: flex-start">
+            <h4>{{ getPeopleAmount('heavy cavalry') }}</h4>
+            <small>{{ getPeopleTitle('heavy cavalry') }}</small>
+          </div>
+        </span>
+      </div>
+    </section>
     <!-- info card -->
     <pr-info-button image="village-warriors" translateKey="village-warriors" />
   </section>
