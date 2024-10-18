@@ -68,60 +68,70 @@
   "people-types": {
     "unemployed": {
       "name": "Unemployed",
+      "plural": "Unemployed",
       "description": "",
       "strengths": "",
       "weaknesses": ""
     },
     "worker": {
       "name": "Worker",
+      "plural": "Workers",
       "description": "",
       "strengths": "",
       "weaknesses": ""
     },
     "settler": {
       "name": "Settler",
+      "plural": "Settlers",
       "description": "The foundation of your civilization. Settlers establish new villages and expand your territory.",
       "strengths": "Essential for expansion.",
       "weaknesses": "Weak in combat, easily defeated by enemy units."
     },
     "scout": {
       "name": "Scout",
+      "plural": "Scouts",
       "description": "Fast and agile, ideal for scouting enemy territory and gathering information.",
       "strengths": "High speed, can move quickly across the map.",
       "weaknesses": "Low attack and defense, vulnerable to enemy units."
     },
     "archer": {
       "name": "Archer",
+      "plural": "Archers",
       "description": "Ranged units that can attack from a distance, ideal for harassing enemies and defending against infantry.",
       "strengths": "Good range, can attack from a distance.",
       "weaknesses": "Low defense, vulnerable to melee attacks."
     },
     "swordsman": {
       "name": "Swordsman",
+      "plural": "Swordsmen",
       "description": "Strong and versatile infantry units, effective in both attack and defense.",
       "strengths": "Good balance of attack and defense.",
       "weaknesses": "Slow, vulnerable to ranged attacks."
     },
     "axeman": {
       "name": "Axeman",
+      "plural": "Axemen",
       "description": "Powerful melee units with high attack, ideal for breaking through enemy defenses.",
       "strengths": "High attack, good for breaking through enemy lines.",
       "weaknesses": "Vulnerable to ranged attacks."
     },
     "spearman": {
       "name": "Spearman",
+      "plural": "Spearmen",
       "description": "Cheap and numerous, good for early game defense and offense.",
       "strengths": "Good for defending against cavalry.",
       "weaknesses": "Low attack, vulnerable to stronger infantry units."
     },
     "cavalry": {
       "name": "Cavalry",
+      "plural": "Cavalries",
       "description": "Fast and mobile units, ideal for flanking and harassing enemies.",
       "strengths": "High speed, good for flanking and attacking weaker units.",
       "weaknesses": "Vulnerable to the spearman unit."
     },
     "heavy cavalry": {
       "name": "Heavy Cavalry",
+      "plural": "Heavy Cavalries",
       "description": "Strong and powerful cavalry units, ideal for leading charges and breaking through enemy lines.",
       "strengths": "High attack and defense, good for leading charges.",
       "weaknesses": "Expensive to train, vulnerable to the spearman unit."

@@ -115,14 +115,6 @@
         "By inviting friends, you gain 10% of the coins they collect per hour, giving you a continuous stream of rewards as they play. Additionally, you'll receive 5% of the coins from any friends they refer."
       ]
     },
-    "village-resource": {
-      "title": "Available Resources",
-      "descriptions": [
-        "This section provides an overview of all the resources that this village can access and use for its upgrades and development.",
-        "You can increase resource storage capacity by upgrading the \"Granary\" building, and boost the production rate of specific resources by upgrading other related buildings within the village.",
-        "Also, you can attack other players to gain more resources (up to the storage limit set by the Granary). And you can expand your resource production by purchasing and developing more tiles on the map."
-      ]
-    },
     "village-people": {
       "title": "Village Population",
       "descriptions": [
