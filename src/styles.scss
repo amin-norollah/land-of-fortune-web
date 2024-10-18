@@ -221,7 +221,7 @@ p-dropdown {
 /////////////////////////////////////////////
 /* Basic Scrollbar Styling */
 ::-webkit-scrollbar {
-  width: 0.3rem;
+  width: 0; // 0.3rem;
 }
 ::-webkit-scrollbar-track {
   background-color: transparent;

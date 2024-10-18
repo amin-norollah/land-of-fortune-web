@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { fadeAnimation, fadeWithDelayAnimation } from '../../shared/animations/fadeAnimation';
+import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { TabViewModule } from 'primeng/tabview';
 import { BattleReportItemComponent } from './battle-report-item/battle-report-item.component';
 import { AttackType, IAttacks, IBattleNews, IBattleReports } from '../../shared/models/attack.model';
@@ -11,7 +11,7 @@ import { IPeopleType, IResourceType } from '../../shared/models/config.model';
 import { AttackService } from '../../shared/services/attack.service';
 import { UserService } from '../../shared/services/user.service';
 import { IUserConfig } from '../../shared/models/user.model';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { BadgeModule } from 'primeng/badge';
@@ -81,7 +81,7 @@ export class BattleReportComponent {
 
       //calculate badges
       if (this.userConfig) {
-        const lastCheck = new Date(this.userConfig!.notification.lastCheck).getTime();
+        const lastCheck = new Date(this.userConfig!.notification.lastCheck).getTime() - 2000;
         this.badge = {
           ongoing: this.attacks.filter((x) => new Date(x.createAt).getTime() > lastCheck).length,
           news: this.newsReports.filter((x) => new Date(x.time).getTime() > lastCheck).length,

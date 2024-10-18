@@ -272,15 +272,28 @@ export class BattleReportItemComponent {
   goToMap(type: 'attacker' | 'defender') {
     const mode: WorldMode = 'map';
     //update query parameter without reloading
-    console.log('this.battleReportDetails', this.battleReportDetails);
-    this.router.navigate(['/main/world'], {
-      queryParams: {
-        mode: mode,
-        location:
-          type === 'attacker'
-            ? `${this.battleReportDetails?.srcAddress.mapId},${this.battleReportDetails?.srcAddress.blockCo},${this.battleReportDetails?.srcAddress.tileId}`
-            : `${this.battleReportDetails?.desAddress.mapId},${this.battleReportDetails?.desAddress.blockCo},${this.battleReportDetails?.desAddress.tileId}`,
-      },
-    });
+
+    if (this.mode === 'history') {
+      console.log('this.battleReportDetails', this.battleReportDetails);
+      this.router.navigate(['/main/world'], {
+        queryParams: {
+          mode: mode,
+          location:
+            type === 'attacker'
+              ? `${this.battleReportDetails?.srcAddress.mapId},${this.battleReportDetails?.srcAddress.blockCo},${this.battleReportDetails?.srcAddress.tileId}`
+              : `${this.battleReportDetails?.desAddress.mapId},${this.battleReportDetails?.desAddress.blockCo},${this.battleReportDetails?.desAddress.tileId}`,
+        },
+      });
+    } else if (this.mode === 'ongoing') {
+      this.router.navigate(['/main/world'], {
+        queryParams: {
+          mode: mode,
+          location:
+            type === 'attacker'
+              ? `${this._attack?.srcAddress.mapId},${this._attack?.srcAddress.blockCo},${this._attack?.srcAddress.tileId}`
+              : `${this._attack?.desAddress.mapId},${this._attack?.desAddress.blockCo},${this._attack?.desAddress.tileId}`,
+        },
+      });
+    }
   }
 }

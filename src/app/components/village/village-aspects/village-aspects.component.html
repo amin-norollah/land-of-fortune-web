@@ -1,4 +1,4 @@
-<section class="village-aspects" (click)="expand()">
+<section class="village-aspects" (click)="expand()" (keyup.enter)="expand()" tabindex="0" role="button">
   <div class="village-aspects-title">
     <i class="pi pi-question-circle"></i>
     <h5>Village Information</h5>
@@ -6,7 +6,7 @@
 
   <div class="village-aspects-icons">
     <!-- reload button -->
-    <div (click)="reload($event)">
+    <div (click)="reload($event)" (keyup.enter)="reload($event)" tabindex="0" role="button">
       <i class="pi pi-sync" [ngClass]="{ 'pi-spin': reloadActive }" style="font-size: 0.75rem"></i>
     </div>
 
@@ -66,13 +66,13 @@
     <div class="item-container-piece" style="justify-content: center; height: 70%">
       <span style="grid-template-columns: 1fr 1.5fr">
         <div>
-          <img src="assets/icons/score-attack.png" height="16px" />
+          <img src="assets/icons/score-attack.png" alt="score attack" height="16px" />
         </div>
         <h4>{{ generalService.formatIntegers(stat.attack) }} {{ 'page.village.strength' | translate }}</h4>
       </span>
       <span style="grid-template-columns: 1fr 1.5fr">
         <div>
-          <img src="assets/icons/h-defense.png" height="16px" />
+          <img src="assets/icons/h-defense.png" alt="score defense" height="16px" />
         </div>
         <h4>{{ generalService.formatIntegers(stat.defense) }} {{ 'page.village.strength' | translate }}</h4>
       </span>
@@ -99,7 +99,7 @@
       <div class="item-container-piece">
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-scout.png" height="20px" />
+            <img src="assets/icons/p-scout.png" alt="scout unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('scout') }}</h4>
@@ -108,7 +108,7 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-archer.png" height="20px" />
+            <img src="assets/icons/p-archer.png" alt="archer unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('archer') }}</h4>
@@ -117,7 +117,7 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-swordsman.png" height="20px" />
+            <img src="assets/icons/p-swordsman.png" alt="swordsman unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('swordsman') }}</h4>
@@ -126,7 +126,7 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-axeman.png" height="20px" />
+            <img src="assets/icons/p-axeman.png" alt="axeman unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('axeman') }}</h4>
@@ -137,7 +137,7 @@
       <div class="item-container-piece">
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-settler.png" height="20px" />
+            <img src="assets/icons/p-settler.png" alt="settler unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('settler') }}</h4>
@@ -146,7 +146,7 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-spearman.png" height="20px" />
+            <img src="assets/icons/p-spearman.png" alt="spearman unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('spearman') }}</h4>
@@ -155,7 +155,7 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-cavalry.png" height="20px" />
+            <img src="assets/icons/p-cavalry.png" alt="cavalry unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('cavalry') }}</h4>
@@ -164,7 +164,7 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-heavy-cavalry.png" height="20px" />
+            <img src="assets/icons/p-heavy-cavalry.png" alt="heavy cavalry unit" height="20px" />
           </div>
           <div style="justify-content: flex-start">
             <h4>{{ getPeopleAmount('heavy cavalry') }}</h4>

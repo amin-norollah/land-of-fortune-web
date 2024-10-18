@@ -3,7 +3,7 @@
   } @else {
     <!-- general info -->
     <section class="pr-village-info">
-      <pr-village-aspects [reloadActive]="isReloadPeople" [selectedVillage]="selectedVillage" [peopleTypesSignal]="peopleTypesSignal" (reloadClicked)="reloadPeople()"/>
+      <pr-village-aspects [reloadActive]="isReloadPeople"  [peopleTypesSignal]="peopleTypesSignal" [selectedVillage]="selectedVillage" (reloadClicked)="reloadPeople()"/>
     </section>
 
     <!------------------------>
@@ -359,7 +359,7 @@
       </div>
 
       <!-- main background -->
-      <img #back [src]="'assets/village/bg'+((walls?.level||0)>0?1:0)+'.jpg'" />
+      <img #back [src]="'assets/village/bg'+((walls?.level||0)>0?1:0)+'.jpg'" alt="main background of village" />
 
       <!-- select village dropdown -->
       <p-dropdown
@@ -375,7 +375,7 @@
               <p>{{ selectedVillage.level }}</p>
               <p>{{ selectedVillage.title }}</p>
               @if (selectedVillage.capital) {
-                <img src="assets/icons/star.svg" />
+                <img src="assets/icons/star.svg" alt="star"/>
               }
             </div>
           }
@@ -385,7 +385,7 @@
             <p>{{ village.level }}</p>
             <p>{{ village.title }}</p>
             @if (village.capital) {
-              <img src="assets/icons/star.svg" />
+              <img src="assets/icons/star.svg" alt="star"/>
             }
           </div>
         </ng-template>
