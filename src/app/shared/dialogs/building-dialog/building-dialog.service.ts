@@ -343,37 +343,37 @@ export class BuildingDialogService {
     let img = '';
     switch (peopleType?.name) {
       case 'unemployed':
-        img = 'assets/icons/wo-people.png';
+        img = 'assets/icons/p-unemployed.svg';
         break;
       case 'worker':
-        img = 'assets/icons/p-worker.png';
+        img = 'assets/icons/p-worker.svg';
         break;
       case 'settler':
-        img = 'assets/icons/p-settler.png';
+        img = 'assets/icons/p-settler.svg';
         break;
       case 'scout':
-        img = 'assets/icons/p-scout.png';
+        img = 'assets/icons/p-scout.svg';
         break;
       case 'swordsman':
-        img = 'assets/icons/p-swordsman.png';
+        img = 'assets/icons/p-swordsman.svg';
         break;
       case 'archer':
-        img = 'assets/icons/p-archer.png';
+        img = 'assets/icons/p-archer.svg';
         break;
       case 'axeman':
-        img = 'assets/icons/p-axe-man.png';
+        img = 'assets/icons/p-axe-man.svg';
         break;
       case 'spearman':
-        img = 'assets/icons/p-spearman.png';
+        img = 'assets/icons/p-spearman.svg';
         break;
       case 'cavalry':
-        img = 'assets/icons/p-cavalry.png';
+        img = 'assets/icons/p-cavalry.svg';
         break;
       case 'heavy cavalry':
-        img = 'assets/icons/p-heavy-cavalry.png';
+        img = 'assets/icons/p-heavy-cavalry.svg';
         break;
       default:
-        img = 'assets/icons/wo-people.png';
+        img = 'assets/icons/p-unemployed.svg';
         break;
     }
 

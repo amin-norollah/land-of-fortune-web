@@ -20,6 +20,16 @@
     height: 70px;
   }
 
+  .item-title {
+    display: flex;
+    gap: 0.3rem;
+    margin: 0 0.3rem;
+
+    & > h4 {
+      min-width: 9ch;
+    }
+  }
+
   .item-info {
     display: grid;
     grid-template-columns: 72px 1fr;

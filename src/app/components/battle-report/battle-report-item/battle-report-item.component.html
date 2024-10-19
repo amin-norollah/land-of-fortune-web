@@ -74,7 +74,7 @@
         <div class="properties-items">
           @for (p of attack?.attackPeople; track $index) {
             <span class="resource-item">
-              <img [src]="'assets/icons/p-' + getPeopleName(p.people.peopleTypesId) + '.png'" />
+              <img [src]="'assets/icons/p-' + getPeopleName(p.people.peopleTypesId) + '.svg'" />
               <small>+{{ p.num }}</small>
             </span>
           }
@@ -98,8 +98,8 @@
             @let involved = getInvolvedReport();
             @for (item of involved; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
+                <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                <small>{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
             @if (involved.length === 0) {
@@ -135,7 +135,7 @@
             @let captives = getCaptivesReport();
             @for (item of captives; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                <img [src]="'assets/icons/p-' + item.name + '.svg'" />
                 <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
@@ -150,8 +150,8 @@
             @let dead = getDeadReport();
             @for (item of dead; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
+                <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                <small>-{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
             @if (dead.length === 0) {
@@ -171,7 +171,7 @@
               @let prisoners = getDefenderPrisonersReport();
               @for (item of prisoners; track $index) {
                 <span class="resource-item">
-                  <img [src]="'assets/icons/p-' + item.name + '.png'" />
+                  <img [src]="'assets/icons/p-' + item.name + '.svg'" />
                   <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
                 </span>
               }
@@ -186,8 +186,8 @@
               @let dead2 = getDefenderDeadReport();
               @for (item of dead2; track $index) {
                 <span class="resource-item">
-                  <img [src]="'assets/icons/p-' + item.name + '.png'" />
-                  <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
+                  <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                  <small>-{{ generalService.formatIntegers(item.num,3) }}</small>
                 </span>
               }
               @if (dead2.length === 0) {
