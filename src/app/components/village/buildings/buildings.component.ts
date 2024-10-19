@@ -30,4 +30,8 @@ export class BuildingsComponent {
 
     return diff > 0;
   }
+
+  clickOnBuilding() {
+    return this.name ? this.onClick.emit(this.building) : null;
+  }
 }

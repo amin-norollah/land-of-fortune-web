@@ -18,7 +18,16 @@
             [src]="
               checkBuildingUpdate(building!.buildingUpdate!) ? 'assets/icons/gear.svg' : 'assets/icons/checked.svg'
             "
+            alt="building upgrade process"
           />
+        </span>
+      }
+
+      @if (building?.isUpdated) {
+        <span>
+          <svg width="6" height="6">
+            <circle cx="3" cy="3" r="3" fill="red" />
+          </svg>
         </span>
       }
     </div>
@@ -28,7 +37,11 @@
     <img
       [style.width]="imageSize + 'px'"
       [src]="'assets/village/' + image + '.png'"
-      (click)="name ? onClick.emit(building) : null"
+      alt="building image"
+      (click)="clickOnBuilding()"
+      (keyup.enter)="clickOnBuilding()"
+      tabindex="0"
+      role="button"
     />
   }
 </span>

@@ -9,6 +9,36 @@
     <!------------------------>
     <!-- indoor map -->
     <section class="pr-village-indoor">
+       <!-- select village dropdown -->
+       <p-dropdown
+       class="pr-village-indoor-selector"
+       appendTo="body"
+       [options]="villageSignal!"
+       [(ngModel)]="selectedVillage"
+       placeholder="Select a village"
+     >
+       <ng-template pTemplate="selectedItem">
+         @if (selectedVillage) {
+           <div class="pr-village-indoor-selector-item">
+             <p>{{ selectedVillage.level }}</p>
+             <p>{{ selectedVillage.title }}</p>
+             @if (selectedVillage.capital) {
+               <img src="assets/icons/star.svg" alt="star"/>
+             }
+           </div>
+         }
+       </ng-template>
+       <ng-template let-village pTemplate="item">
+         <div class="pr-village-indoor-selector-item">
+           <p>{{ village.level }}</p>
+           <p>{{ village.title }}</p>
+           @if (village.capital) {
+             <img src="assets/icons/star.svg" alt="star"/>
+           }
+         </div>
+       </ng-template>
+     </p-dropdown>
+     
       <!-- bakery -->
       <div>
         @let bakery = getBuilding('bakery');
@@ -360,36 +390,6 @@
 
       <!-- main background -->
       <img #back [src]="'assets/village/bg'+((walls?.level||0)>0?1:0)+'.jpg'" alt="main background of village" />
-
-      <!-- select village dropdown -->
-      <p-dropdown
-        class="pr-village-indoor-selector"
-        appendTo="body"
-        [options]="villageSignal!"
-        [(ngModel)]="selectedVillage"
-        placeholder="Select a village"
-      >
-        <ng-template pTemplate="selectedItem">
-          @if (selectedVillage) {
-            <div class="pr-village-indoor-selector-item">
-              <p>{{ selectedVillage.level }}</p>
-              <p>{{ selectedVillage.title }}</p>
-              @if (selectedVillage.capital) {
-                <img src="assets/icons/star.svg" alt="star"/>
-              }
-            </div>
-          }
-        </ng-template>
-        <ng-template let-village pTemplate="item">
-          <div class="pr-village-indoor-selector-item">
-            <p>{{ village.level }}</p>
-            <p>{{ village.title }}</p>
-            @if (village.capital) {
-              <img src="assets/icons/star.svg" alt="star"/>
-            }
-          </div>
-        </ng-template>
-      </p-dropdown>
     </section>
 
     <!-- building dialog  -->

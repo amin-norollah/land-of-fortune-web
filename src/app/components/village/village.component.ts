@@ -118,6 +118,17 @@ export class VillageComponent {
     this.dialog.buildingName = buildingType;
     this.dialog.people = this.selectedVillage?.people || [];
 
+    //if the building is automatically upgraded and the user clicks on it, update the data to ensure that there is no upgraded sign displayed at the front
+    if (building.isUpdated) {
+      const buildingIndex = this.selectedVillage?.buildings.findIndex((x) => x.id === building.id);
+      if (buildingIndex && buildingIndex >= 0 && this.villageSignal) {
+        const vilIndex = this.villageSignal.findIndex((x) => x.id === this.selectedVillage?.id);
+        if (vilIndex >= 0) {
+          this.villageSignal[vilIndex].buildings[buildingIndex].isUpdated = undefined;
+        }
+      }
+    }
+
     setTimeout(() => {
       this.dialog.visible = true;
     }, 0);
