@@ -141,6 +141,15 @@
         "Warriors are essential for both defending the village and launching attacks on enemy villages or lands. Ensure they are well-trained and equipped for the best combat outcomes.",
         "You can also manage the recruitment and training of new warriors to strengthen your village's military power."
       ]
+    },
+    "chance-machine": {
+      "title": "Chance Machine",
+      "descriptions": [
+        "Step into the Chance Machine, where luck meets opportunity! This thrilling game is your gateway to unlocking amazing rewards with just the spin of the wheel.",
+        "The mechanics are simple but exhilarating, just like a classic cherry chance machine. Every spin is a chance to win, and the more shapes you match, the bigger your reward!",
+        "Here's how it works: if no shapes are repeated, you'll still walk away with 500 coins. If you match two shapes, you'll earn 1000 coins. Matching three shapes gives you 5000 coins, four shapes get you 20000 coins, and five matching shapes reward a whopping 80000 coins. Hit the jackpot by matching all the shapes, and you'll win an incredible 150000 coins!",
+        "But that's not all! The more you play and level up, the bigger your rewards grow. As your level increases, so does the potential for even larger prizes with every spin."
+      ]
     }
   }
 }

@@ -52,6 +52,10 @@ export class ChanceMachineComponent {
     }
   }
 
+  infoClicked(event: MouseEvent) {
+    event.stopPropagation();
+  }
+
   /**
    *
    */

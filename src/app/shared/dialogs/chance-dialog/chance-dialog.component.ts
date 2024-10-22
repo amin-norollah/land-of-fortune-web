@@ -146,22 +146,22 @@ export class ChanceDialogComponent {
           confetti({
             particleCount: 350,
             spread: 70,
-            scalar: 0.5,
-            origin: { y: 0.9, x: 0 },
+            scalar: 0.85,
+            origin: { y: 0.8, x: 0 },
             zIndex: 100000,
           });
           confetti({
             particleCount: 150,
             spread: 90,
-            scalar: 0.5,
-            origin: { y: 0.9 },
+            scalar: 0.85,
+            origin: { y: 0.8 },
             zIndex: 100000,
           });
           confetti({
             particleCount: 350,
             spread: 70,
-            scalar: 0.5,
-            origin: { y: 0.9, x: 1 },
+            scalar: 0.85,
+            origin: { y: 0.8, x: 1 },
             zIndex: 100000,
           });
         }, 500);
