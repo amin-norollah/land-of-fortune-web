@@ -1,0 +1,34 @@
+<div class="pr-vil-animation">
+  <svg
+    viewBox="0 0 1024 1433"
+    preserveAspectRatio="xMidYMid meet"
+    xmlns="http://www.w3.org/2000/svg"
+    width="100%"
+    height="100%"
+    style="border: 1px solid black"
+    (click)="onSvgClick($event)"
+  >
+    <!-- Path (optional, just to visualize the movement) -->
+    <!-- <path *ngIf="pathString" [attr.d]="pathString" fill="none" stroke="blue" /> -->
+
+    <!-- Loop through the dots and render each one -->
+    @for (dot of dots; track $index) {
+      <!-- <circle
+        [attr.cx]="dot.currentPosition.x"
+        [attr.cy]="dot.currentPosition.y"
+        r="10"
+        fill="red"
+        class="animated-dot"
+      ></circle> -->
+
+      <image
+        [attr.x]="dot.currentPosition.x - 12 / 2"
+        [attr.y]="dot.currentPosition.y - 22"
+        [attr.width]="12"
+        [attr.height]="22"
+        [attr.href]="'assets/village/figures/' + dot.image + '-' + dot.currentPosition.i + '.png'"
+        class="animated-dot"
+      ></image>
+    }
+  </svg>
+</div>

@@ -16,6 +16,7 @@ import { Subscription, forkJoin, interval, takeWhile, timer } from 'rxjs';
 import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
 import { GeneralService } from '../../shared/services/general.service';
 import { VillageAspectsComponent } from './village-aspects/village-aspects.component';
+import { VillageAnimationComponent } from './village-animation/village-animation.component';
 
 @Component({
   selector: 'pr-village',
@@ -29,6 +30,7 @@ import { VillageAspectsComponent } from './village-aspects/village-aspects.compo
     DropdownModule,
     InfoButtonComponent,
     VillageAspectsComponent,
+    VillageAnimationComponent,
   ],
   templateUrl: './village.component.html',
   styleUrl: './village.component.scss',
