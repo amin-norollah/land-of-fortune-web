@@ -163,6 +163,26 @@ export class VillageAnimationComponent implements OnInit {
         ],
         currentIndex: 0,
       },
+
+      //farmer
+      {
+        initial: true,
+        image: '2',
+        currentPosition: { x: 611, y: 839, i: 4 },
+        path: [
+          { x: 611, y: 839, i: 4 },
+          { x: 665, y: 884, i: 2 },
+          { x: 665, y: 884, i: 4 },
+          { x: 717, y: 914, i: 2 },
+          { x: 768, y: 884, i: 3 },
+          { x: 768, y: 884, i: 4 },
+          { x: 834, y: 839, i: 3 },
+          { x: 834, y: 839, i: 4 },
+          { x: 843, y: 820, i: 4 },
+          { x: 792, y: 785, i: 4 },
+        ],
+        currentIndex: 0,
+      },
     ];
 
     // Start moving the dots along their respective paths
