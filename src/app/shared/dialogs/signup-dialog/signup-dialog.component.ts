@@ -9,6 +9,7 @@ import { StepperModule } from 'primeng/stepper';
 import { DividerModule } from 'primeng/divider';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { fadeAnimation } from '../../animations/fadeAnimation';
+import confetti from 'canvas-confetti';
 
 @Component({
   selector: 'pr-signup-dialog',
@@ -209,6 +210,35 @@ export class SignupDialogComponent {
 
   switchLanguage() {
     this.tranService.use(this.selectedLanguage);
+  }
+
+  enableGiftNotification() {
+    this.giftNotification = true;
+
+    //congrats animation
+    setTimeout(() => {
+      confetti({
+        particleCount: 350,
+        spread: 70,
+        scalar: 0.5,
+        origin: { y: 0.9, x: 0 },
+        zIndex: 100000,
+      });
+      confetti({
+        particleCount: 150,
+        spread: 90,
+        scalar: 0.5,
+        origin: { y: 0.9 },
+        zIndex: 100000,
+      });
+      confetti({
+        particleCount: 350,
+        spread: 70,
+        scalar: 0.5,
+        origin: { y: 0.9, x: 1 },
+        zIndex: 100000,
+      });
+    }, 250);
   }
 
   applyConfig() {
