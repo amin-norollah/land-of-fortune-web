@@ -1,0 +1,36 @@
+<pr-base-dialog [(visible)]="visible" position="center" (onShow)="onShow()" (onHide)="onHide()">
+  <div class="chance-machine-dialog">
+    <h3 style="margin-bottom: 1rem">{{ 'chance-machine.ready' | translate }}</h3>
+    <p>{{ 'chance-machine.dialog-subtitle' | translate }}</p>
+
+    <div style="height: 2.5rem; margin-bottom: 1rem">
+      @if (reward) {
+        <span class="machine-reward" @fadeAnimation>
+          <img src="assets/icons/h-coin.png" alt="coin" />
+          <h2>+{{ reward }}</h2>
+        </span>
+      }
+      @if (error) {
+        <p>{{ 'chance-machine.dialog-error' | translate }}</p>
+      }
+    </div>
+
+    <div class="machine-items">
+      @for (item of items; track $index) {
+        <pr-chance-item
+          [continues]="item.continue"
+          [selectedId]="item.selectedId"
+          [highlight]="item.highlight"
+          (stopped)="item.stopped = true"
+        />
+      }
+    </div>
+
+    @if (!waiting) {
+      <pr-green-button label="Roll" (onClicked)="startMachine()" @fadeAnimation />
+    }
+    @if (reward !== undefined) {
+      <pr-green-button label="Close" (onClicked)="visible = false" @fadeAnimation />
+    }
+  </div>
+</pr-base-dialog>

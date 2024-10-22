@@ -171,7 +171,6 @@ export class AttackService {
           .map((x) => {
             return { ...x, report: this.reportProtobufService.decode(x.report) } as IBattleReports;
           });
-        console.log(this.historyReportCache);
 
         //signal
         this.historyReportSignal.set(this.historyReportCache!);

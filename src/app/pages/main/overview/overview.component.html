@@ -5,6 +5,9 @@
   <!-- balance -->
   <pr-balance [balance]="10000"></pr-balance>
 
+  <!-- chance machine -->
+  <pr-chance-machine />
+
   <!-- coin farm -->
   <div class="pr-card pr-overview--coin">
     <h3>{{ 'comp.farming.title' | translate }}</h3>
@@ -20,8 +23,10 @@
     <!-- info -->
     <pr-info-button image="coin-farm" translateKey="farming" />
   </div>
-
-  <!-- ------------- -->
-  <!-- reward dialog -->
-  <pr-reward-dialog [(visible)]="rewardDialog.visible" [reward]="rewardDialog.reward" />
 </section>
+
+<!-- ------------- -->
+<!-- reward dialog -->
+@if (rewardDialog.visible) {
+  <pr-reward-dialog [(visible)]="rewardDialog.visible" [reward]="rewardDialog.reward" />
+}

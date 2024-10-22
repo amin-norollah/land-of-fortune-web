@@ -1,0 +1,31 @@
+@import '../../../../../assets/scss/variables';
+
+.chance-item {
+  background-color: #fff;
+
+  height: 6.5rem;
+  position: relative;
+
+  &-image {
+    position: absolute;
+    width: 37px;
+    height: 37px;
+    margin: 3px;
+    & > img {
+      background: beige;
+      width: 100%;
+      border-radius: $border-radius;
+      transition: box-shadow 0.3s;
+    }
+  }
+
+  &-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: $z-index-2;
+    background: linear-gradient(0deg, black 0%, #00597491 20%, #9bf3ff00 35%, #00000000 65%, #00597491 80%, black 100%);
+  }
+}

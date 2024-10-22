@@ -19,6 +19,7 @@ export interface IUserConfig {
   color: string;
   happiness: number;
   conquered: number;
+  lastTryChance?: Date;
   notification: {
     count: number;
     lastCheck: Date;

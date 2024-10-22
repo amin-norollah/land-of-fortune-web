@@ -1,0 +1,27 @@
+<div
+  class="pr-card chance-machine"
+  (click)="chanceMachineClicked()"
+  (keyup.enter)="chanceMachineClicked()"
+  tabindex="0"
+  role="button"
+>
+  <div class="chance-machine--image">
+    <img src="assets/icons/chance-machine.png" alt="chance machine" height="90%" />
+    <span [ngClass]="{ animation: readyToPlay }"></span>
+  </div>
+  <div class="chance-machine--info">
+    @if (readyToPlay) {
+      <h3 style="margin-bottom: 0.5rem">{{ 'chance-machine.ready' | translate }}</h3>
+    } @else {
+      <h3 style="margin-bottom: 0.5rem">{{ timestamp }}</h3>
+    }
+    <small>{{ 'chance-machine.subtitle1' | translate }}</small>
+    <small>{{ 'chance-machine.subtitle2' | translate }}</small>
+    <!-- info -->
+    <pr-info-button image="coin-farm" translateKey="farming" />
+  </div>
+</div>
+
+@if (chanceDialog.visible) {
+  <pr-chance-dialog [(visible)]="chanceDialog.visible"></pr-chance-dialog>
+}

@@ -190,5 +190,13 @@
   "internal-errors": {
     "title": "Oops, ${1} Trouble!",
     "description": " The ${1} page isn't working right now. Could you please check your internet and try again later? I'm sure it'll be up and running soon!"
+  },
+  "chance-machine": {
+    "name": "Chance Machine",
+    "ready": "Ready to Play!",
+    "subtitle1": "Roll for a chance to win!",
+    "subtitle2": "You get a free roll every 12 hours.",
+    "dialog-subtitle": "Try your luck with the chance machine and earn coins",
+    "dialog-error": "You have attempted your chance. Please try again in 12 hours!"
   }
 }

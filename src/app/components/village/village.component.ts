@@ -12,7 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { IPeople } from '../../shared/models/people.model';
 import { CommonModule } from '@angular/common';
-import { forkJoin, timer } from 'rxjs';
+import { Subscription, forkJoin, interval, takeWhile, timer } from 'rxjs';
 import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
 import { GeneralService } from '../../shared/services/general.service';
 import { VillageAspectsComponent } from './village-aspects/village-aspects.component';
@@ -64,6 +64,9 @@ export class VillageComponent {
   @ViewChild('back', { static: false }) backImage!: ElementRef<HTMLImageElement>;
   backFactor: number = 1;
 
+  //for adding new unemployed dynamically
+  subscription?: Subscription;
+
   constructor(
     protected generalService: GeneralService,
     private configService: ConfigService,
@@ -90,6 +93,12 @@ export class VillageComponent {
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     this.getBackgroundSize();
+  }
+
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 
   getBackgroundSize() {

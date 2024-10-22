@@ -5,6 +5,8 @@ import { ILoginToken, IUpdateUserConfig, IUserConfig } from '../models/user.mode
 import { JwtService } from './jwt.service';
 import { IResponse } from '../models/response.model';
 import { TranslateService } from '@ngx-translate/core';
+import { IChanceMachine } from '../models/chanceMachine.model';
+import { ResourceService } from './resource.service';
 
 @Injectable({
   providedIn: 'root',
@@ -18,7 +20,8 @@ export class UserService {
   constructor(
     private httpService: HttpService,
     private jwtService: JwtService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    private resourceService: ResourceService
   ) {}
 
   /**
@@ -131,6 +134,29 @@ export class UserService {
           this.lastFetchTimestamp = Date.now();
           this.configSignal.set(this.userConfigCache);
         }
+      })
+    );
+  }
+
+  /**
+   *
+   */
+  tryChance(): Observable<IChanceMachine> {
+    return this.httpService.get('users/chance').pipe(
+      map((response: IResponse<IChanceMachine>) => {
+        if (this.userConfigCache && response.data) {
+          this.userConfigCache = {
+            ...response.data.config,
+            username: this.userConfigCache.username,
+            isPremium: this.userConfigCache.isPremium,
+          };
+          this.configSignal.set(this.userConfigCache);
+
+          //set new coin
+          this.resourceService.internalSetNewCoin(response.data.coin);
+        }
+
+        return response.data!;
       })
     );
   }
