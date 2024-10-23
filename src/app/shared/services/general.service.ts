@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { IMapCoordinate } from '../models/map.model';
+import { IResource } from '../models/resource.model';
 
 @Injectable({
   providedIn: 'root',
@@ -61,10 +62,17 @@ export class GeneralService {
     return `${rate}`;
   }
 
-  calcResource(amount: number, rate: number, max: number, updatedAt: Date): number {
-    const hours = this.getDifferenceInHours(new Date(), new Date(updatedAt));
+  calcResource(res?: IResource): number {
+    if (!res) return 0;
 
-    return Math.min(max, Math.floor(amount + hours * rate));
+    const hours = this.getDifferenceInHours(new Date(Date.now()), new Date(res.updatedAt));
+
+    const value = Math.min(res.maximum, Math.round((res.amount + hours * res.rate) * 100) / 100);
+
+    if (value !== res.amount) {
+      res.updatedAt = new Date(Date.now());
+    }
+    return value;
   }
 
   getDifferenceInHours(date1: Date, date2: Date): number {

@@ -23,7 +23,7 @@
   <span pTooltip="{{ 'comp.header.wood' | translate }}" tooltipPosition="right" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-wood.png" />
     <div>
-      <h4>{{ generalService.formatIntegers(wood?.amount) }}</h4>
+      <h4>{{ generalService.formatFloats(wood?.amount) }}</h4>
       <h4>+{{ getResourceProduction('wood') }}</h4>
     </div>
   </span>
@@ -31,7 +31,7 @@
   <span pTooltip="{{ 'comp.header.stone' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-stone.png" />
     <div>
-      <h4>{{ generalService.formatIntegers(stone?.amount) }}</h4>
+      <h4>{{ generalService.formatFloats(stone?.amount) }}</h4>
       <h4>+{{ getResourceProduction('stone') }}</h4>
     </div>
   </span>
@@ -39,7 +39,7 @@
   <span pTooltip="{{ 'comp.header.iron' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-iron.png" />
     <div>
-      <h4>{{ generalService.formatIntegers(iron?.amount) }}</h4>
+      <h4>{{ generalService.formatFloats(iron?.amount) }}</h4>
       <h4>+{{ getResourceProduction('iron') }}</h4>
     </div>
   </span>
@@ -47,7 +47,7 @@
    <span pTooltip="{{ 'comp.header.food' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
     <img src="assets/icons/h-food.png" />
     <div>
-      <h4>{{ generalService.formatIntegers(food?.amount) }}</h4>
+      <h4>{{ generalService.formatFloats(food?.amount) }}</h4>
       <h4>+{{ getResourceProduction('food') }}</h4>
     </div>
   </span>

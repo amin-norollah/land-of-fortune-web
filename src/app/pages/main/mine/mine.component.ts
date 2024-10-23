@@ -35,11 +35,6 @@ export class MineComponent {
   stone?: IResource;
   food?: IResource;
 
-  woodProduction: string = '0';
-  ironProduction: string = '0';
-  stoneProduction: string = '0';
-  foodProduction: string = '0';
-
   trade: { visible: boolean; mode: 'sell' | 'buy'; resourceType: ResourceFixTypes } = {
     visible: false,
     mode: 'buy',
@@ -56,77 +51,10 @@ export class MineComponent {
       this.iron = this.resourceService.ironSignal();
       this.stone = this.resourceService.stoneSignal();
       this.food = this.resourceService.foodSignal();
-
-      this.woodProduction = this.calcValue('wood');
-      this.ironProduction = this.calcValue('iron');
-      this.stoneProduction = this.calcValue('stone');
-      this.foodProduction = this.calcValue('food');
     });
   }
 
-  ngOnInit(): void {
-    //update amount each 3 secs
-    setInterval(() => {
-      this.woodProduction = this.calcValue('wood');
-      this.ironProduction = this.calcValue('iron');
-      this.stoneProduction = this.calcValue('stone');
-      this.foodProduction = this.calcValue('food');
-    }, 1000);
-  }
-
-  calcValue(type: ResourceFixTypes) {
-    switch (type) {
-      case 'stone':
-        if (this.stone)
-          return this.generalService.formatIntegers(
-            this.generalService.calcResource(
-              this.stone?.amount,
-              this.stone?.rate,
-              this.stone?.maximum,
-              this.stone?.updatedAt
-            )
-          );
-        else return '0';
-
-      case 'iron':
-        if (this.iron)
-          return this.generalService.formatIntegers(
-            this.generalService.calcResource(
-              this.iron?.amount,
-              this.iron?.rate,
-              this.iron?.maximum,
-              this.iron?.updatedAt
-            )
-          );
-        else return '0';
-
-      case 'wood':
-        if (this.wood)
-          return this.generalService.formatIntegers(
-            this.generalService.calcResource(
-              this.wood?.amount,
-              this.wood?.rate,
-              this.wood?.maximum,
-              this.wood?.updatedAt
-            )
-          );
-        else return '0';
-
-      case 'food':
-        if (this.food)
-          return this.generalService.formatIntegers(
-            this.generalService.calcResource(
-              this.food?.amount,
-              this.food?.rate,
-              this.food?.maximum,
-              this.food?.updatedAt
-            )
-          );
-        else return '0';
-      default:
-        return '0';
-    }
-  }
+  ngOnInit(): void {}
 
   /**
    *

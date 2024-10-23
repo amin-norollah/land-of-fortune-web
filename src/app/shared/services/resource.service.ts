@@ -5,11 +5,13 @@ import { IResponse } from '../models/response.model';
 import { ICreateTrade, IResource, IResponseTrade } from '../models/resource.model';
 import { ConfigService } from './config.service';
 import { ICoin } from '../models/coin.model';
+import { GeneralService } from './general.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ResourceService {
+  private resTimeout: any;
   private readonly cacheExpirationInMinutes = 30;
   private coinCache?: ICoin;
   private resourceCache?: IResource[];
@@ -23,7 +25,8 @@ export class ResourceService {
 
   constructor(
     private httpService: HttpService,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private generalService: GeneralService
   ) {}
 
   /**
@@ -101,6 +104,9 @@ export class ResourceService {
           this.coinSignal.set(response.data.coin);
         }
 
+        //reset timeout before get new resource
+        clearTimeout(this.resTimeout);
+
         if (this.resourceCache && targetIndex !== undefined && targetIndex >= 0) {
           this.resourceCache[targetIndex] = response.data.target;
           switch (this.resourceCache[targetIndex].resourceTypesName) {
@@ -118,6 +124,9 @@ export class ResourceService {
               break;
           }
         }
+
+        //run timeout to update res amount each sec
+        this.calcNewResourceAmounts();
 
         return true;
       }),
@@ -156,6 +165,8 @@ export class ResourceService {
   }
 
   private fetchResource(): Observable<IResource[]> {
+    //reset timeout before get new resource
+    clearTimeout(this.resTimeout);
     return this.httpService.get('resource').pipe(
       map((response: IResponse<IResource[]>) => {
         this.resourceCache = response.data;
@@ -180,6 +191,10 @@ export class ResourceService {
               console.error('signal error', updatedResource);
           }
         });
+
+        //run timeout to update res amount each sec
+        this.calcNewResourceAmounts();
+
         return this.resourceCache!;
       })
     );
@@ -206,5 +221,44 @@ export class ResourceService {
     }
 
     return cacheExpirationTimestamp > Date.now();
+  }
+
+  private calcNewResourceAmounts() {
+    clearTimeout(this.resTimeout);
+
+    if (!this.resourceCache) {
+      this.resTimeout = setTimeout(() => {
+        this.calcNewResourceAmounts();
+      }, 1000);
+      return;
+    }
+
+    const ironIndex = this.resourceCache?.findIndex((x) => x.resourceTypesName === 'iron');
+    if (ironIndex >= 0) {
+      this.resourceCache[ironIndex].amount = this.generalService.calcResource(this.ironSignal());
+      this.ironSignal.set(this.resourceCache[ironIndex]);
+    }
+
+    const foodIndex = this.resourceCache?.findIndex((x) => x.resourceTypesName === 'food');
+    if (foodIndex >= 0) {
+      this.resourceCache[foodIndex].amount = this.generalService.calcResource(this.foodSignal());
+      this.foodSignal.set(this.resourceCache[foodIndex]);
+    }
+
+    const stoneIndex = this.resourceCache?.findIndex((x) => x.resourceTypesName === 'stone');
+    if (stoneIndex >= 0) {
+      this.resourceCache[stoneIndex].amount = this.generalService.calcResource(this.stoneSignal());
+      this.stoneSignal.set(this.resourceCache[stoneIndex]);
+    }
+
+    const woodIndex = this.resourceCache?.findIndex((x) => x.resourceTypesName === 'wood');
+    if (woodIndex >= 0) {
+      this.resourceCache[woodIndex].amount = this.generalService.calcResource(this.woodSignal());
+      this.woodSignal.set(this.resourceCache[woodIndex]);
+    }
+
+    this.resTimeout = setTimeout(() => {
+      this.calcNewResourceAmounts();
+    }, 1000);
   }
 }

@@ -12,7 +12,7 @@
         <div>
           <small>{{ 'page.resource.wood' | translate }}: +{{ generalService.formatIntegers(wood?.rate) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>{{ woodProduction }}</h4>
+            <h4>{{ generalService.formatFloats(wood?.amount) }}</h4>
             <p>{{ 'general.of' | translate }}</p>
             <h4>{{ generalService.formatIntegers(wood?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
@@ -34,7 +34,9 @@
         <div>
           <small>{{ 'page.resource.stone' | translate }}: +{{ generalService.formatIntegers(stone?.rate) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>{{ stoneProduction }}</h4>
+            <h4>
+              {{ generalService.formatFloats(stone?.amount) }}
+            </h4>
             <p>{{ 'general.of' | translate }}</p>
             <h4>{{ generalService.formatIntegers(stone?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
@@ -62,7 +64,7 @@
         <div>
           <small>{{ 'page.resource.food' | translate }}: +{{ generalService.formatIntegers(food?.rate) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>{{ foodProduction }}</h4>
+            <h4>{{ generalService.formatFloats(food?.amount) }}</h4>
             <p>{{ 'general.of' | translate }}</p>
             <h4>{{ generalService.formatIntegers(food?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
@@ -84,7 +86,7 @@
         <div>
           <small>{{ 'page.resource.iron' | translate }}: +{{ generalService.formatIntegers(iron?.rate) }}</small>
           <div class="pr-mine--resource-storage">
-            <h4>{{ ironProduction }}</h4>
+            <h4>{{ generalService.formatFloats(iron?.amount) }}</h4>
             <p>{{ 'general.of' | translate }}</p>
             <h4>{{ generalService.formatIntegers(iron?.maximum) }}</h4>
             <img src="assets/icons/re-storage.png" />
