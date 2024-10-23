@@ -22,6 +22,7 @@ export class ManageBarracksComponent {
       this.people = people;
       this.isLoading = true;
     });
+    this._barracksBuilding = value;
   }
   get barracksBuilding(): IBuildingsWithUpdateRequests | undefined {
     return this._barracksBuilding;

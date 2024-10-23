@@ -26,7 +26,7 @@
     </div>
   </div>
 
-  <p-accordion>
+  <p-accordion [activeIndex]="1">
     <!-- characteristics -->
     <p-accordionTab header="Unit Characteristics">
       <p style="text-align: justify">
@@ -113,19 +113,28 @@
     }
 
     <div>
+      <pr-dialog-button [disabled]="num < 5 || disableControl" label="-5" (onClicked)="num = num > 0 ? num - 5 : num" />
       <pr-dialog-button
         [disabled]="num === 0 || disableControl"
-        label="-"
+        label="-1"
         (onClicked)="num = num > 0 ? num - 1 : num"
       />
       <p-inputNumber [disabled]="disableControl" inputId="minmax" [min]="0" [max]="maxNum" [(ngModel)]="num" />
 
-      <pr-dialog-button [disabled]="num >= maxNum || disableControl" label="+" (onClicked)="num = num + 1" />
+      <pr-dialog-button [disabled]="num >= maxNum || disableControl" label="+1" (onClicked)="num = num + 1" />
+      <pr-dialog-button [disabled]="num + 5 > maxNum || disableControl" label="+5" (onClicked)="num = num + 5" />
+      <pr-dialog-button
+        [disabled]="num >= maxNum || disableControl"
+        [label]="'buttons.max' | translate"
+        (onClicked)="num = maxNum"
+      />
+    </div>
+    <section class="item-control--train">
       <pr-green-button
         [disabled]="disableTrain || disableControl || num <= 0"
         [label]="'page.village.buildings.manage-barracks.train' | translate"
         (onClicked)="sendRequest()"
       />
-    </div>
+    </section>
   </div>
 </div>

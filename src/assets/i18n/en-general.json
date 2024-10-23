@@ -13,7 +13,8 @@
     "alliance": "Alliance",
     "start": "Start",
     "claim": "Claim",
-    "update": "Update"
+    "update": "Update",
+    "max": "Max"
   },
   "general": {
     "per-hour": "Per Hour",

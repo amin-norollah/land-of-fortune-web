@@ -1,12 +1,11 @@
 .pr-vil-animation {
   & svg {
-    border: 1px solid black;
     width: 100%;
     height: 100%;
   }
 
   .animated-dot {
     position: absolute;
-    transition: all 3s linear;
+    transition: all 3.8s linear;
   }
 }

@@ -24,7 +24,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '1',
-        currentPosition: { x: 245, y: 443, i: 1 },
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 245, y: 443, i: 1 },
           { x: 206, y: 468, i: 1 },
@@ -43,7 +43,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '2',
-        currentPosition: { x: 422, y: 389, i: 1 },
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 422, y: 389, i: 1 },
           { x: 377, y: 419, i: 1 },
@@ -61,7 +61,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '1',
-        currentPosition: { x: 257, y: 787, i: 1 },
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 257, y: 787, i: 1 },
           { x: 204, y: 827, i: 1 },
@@ -76,7 +76,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '1',
-        currentPosition: { x: 600, y: 411, i: 1 },
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 600, y: 411, i: 1 },
           { x: 563, y: 451, i: 1 },
@@ -97,7 +97,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '2',
-        currentPosition: { x: 455, y: 667, i: 1 },
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 455, y: 667, i: 1 },
           { x: 416, y: 725, i: 1 },
@@ -115,7 +115,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '2',
-        currentPosition: { x: 865, y: 785, i: 1 },
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 865, y: 785, i: 1 },
           { x: 846, y: 836, i: 1 },
@@ -131,7 +131,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '2',
-        currentPosition: { x: 523, y: 623, i: 1 },
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 523, y: 623, i: 1 },
           { x: 455, y: 667, i: 1 },
@@ -148,8 +148,8 @@ export class VillageAnimationComponent implements OnInit {
       },
       {
         initial: true,
-        image: '2',
-        currentPosition: { x: 569, y: 938, i: 1 },
+        image: '3',
+        currentPosition: { x: 0, y: 0, i: 1 },
         path: [
           { x: 569, y: 938, i: 1 },
           { x: 485, y: 995, i: 1 },
@@ -168,7 +168,7 @@ export class VillageAnimationComponent implements OnInit {
       {
         initial: true,
         image: '2',
-        currentPosition: { x: 611, y: 839, i: 4 },
+        currentPosition: { x: 0, y: 0, i: 4 },
         path: [
           { x: 611, y: 839, i: 4 },
           { x: 665, y: 884, i: 2 },
@@ -183,10 +183,116 @@ export class VillageAnimationComponent implements OnInit {
         ],
         currentIndex: 0,
       },
+
+      //outwalk
+      {
+        initial: true,
+        image: '2',
+        currentPosition: { x: 0, y: 0, i: 4 },
+        path: [
+          { x: 801, y: 1420, i: 4 },
+          { x: 738, y: 1365, i: 4 },
+          { x: 677, y: 1323, i: 4 },
+          { x: 626, y: 1266, i: 4 },
+          { x: 545, y: 1209, i: 4 },
+          { x: 461, y: 1167, i: 4 },
+          { x: 377, y: 1119, i: 4 },
+          { x: 286, y: 1167, i: 1 },
+          { x: 214, y: 1209, i: 1 },
+          { x: 151, y: 1257, i: 1 },
+          { x: 106, y: 1263, i: 1 },
+          { x: 64, y: 1185, i: 4 },
+          { x: -5, y: 1125, i: 4 },
+        ],
+        currentIndex: 0,
+      },
+      {
+        initial: true,
+        image: '3',
+        currentPosition: { x: 0, y: 0, i: 2 },
+        path: [
+          { x: -5, y: 1119, i: 2 },
+          { x: -5, y: 1119, i: 2 },
+          { x: 37, y: 1152, i: 2 },
+          { x: 67, y: 1194, i: 2 },
+          { x: 88, y: 1245, i: 2 },
+          { x: 136, y: 1278, i: 2 },
+          { x: 181, y: 1251, i: 3 },
+          { x: 229, y: 1218, i: 3 },
+          { x: 289, y: 1179, i: 3 },
+          { x: 353, y: 1143, i: 3 },
+          { x: 431, y: 1092, i: 3 },
+          { x: 431, y: 1092, i: 4 },
+        ],
+        currentIndex: 0,
+      },
+      //mine
+      {
+        initial: true,
+        image: '2',
+        currentPosition: { x: 0, y: 0, i: 2 },
+        path: [
+          { x: 674, y: 1254, i: 4 },
+          { x: 638, y: 1233, i: 4 },
+          { x: 596, y: 1206, i: 4 },
+          { x: 575, y: 1185, i: 4 },
+          { x: 605, y: 1158, i: 3 },
+          { x: 650, y: 1134, i: 3 },
+          { x: 702, y: 1104, i: 3 },
+          { x: 753, y: 1064, i: 3 },
+          { x: 781, y: 1049, i: 3 },
+          { x: 781, y: 1049, i: 2 },
+          { x: 729, y: 1083, i: 1 },
+          { x: 702, y: 1104, i: 1 },
+          { x: 753, y: 1134, i: 2 },
+          { x: 801, y: 1167, i: 2 },
+          { x: 801, y: 1167, i: 1 },
+          { x: 744, y: 1134, i: 4 },
+          { x: 699, y: 1107, i: 4 },
+          { x: 699, y: 1107, i: 3 },
+        ],
+        currentIndex: 0,
+      },
+      //embassy
+      {
+        initial: true,
+        image: '3',
+        currentPosition: { x: 0, y: 0, i: 2 },
+        path: [
+          { x: 431, y: 511, i: 2 },
+          { x: 488, y: 544, i: 2 },
+          { x: 560, y: 583, i: 2 },
+          { x: 626, y: 625, i: 2 },
+          { x: 686, y: 661, i: 2 },
+          { x: 738, y: 628, i: 3 },
+        ],
+        currentIndex: 0,
+      },
+      //near palace
+      {
+        initial: true,
+        image: '1',
+        currentPosition: { x: 0, y: 0, i: 2 },
+        path: [
+          { x: 289, y: 670, i: 2 },
+          { x: 325, y: 688, i: 2 },
+          { x: 359, y: 707, i: 2 },
+          { x: 398, y: 725, i: 2 },
+          { x: 443, y: 755, i: 2 },
+          { x: 479, y: 767, i: 2 },
+          { x: 512, y: 737, i: 3 },
+          { x: 512, y: 737, i: 4 },
+          { x: 488, y: 752, i: 1 },
+          { x: 530, y: 779, i: 2 },
+          { x: 530, y: 779, i: 1 },
+        ],
+        currentIndex: 0,
+      },
     ];
 
     // Start moving the dots along their respective paths
     this.dots.forEach((dot) => {
+      dot.currentPosition = dot.path[0];
       this.moveDotAlongPath(dot);
     });
   }
@@ -204,7 +310,7 @@ export class VillageAnimationComponent implements OnInit {
         () => {
           this.moveDotAlongPath(dot);
         },
-        dot.initial ? 0 : 3000
+        dot.initial ? 0 : 3800
       );
       dot.initial = false;
     } else {
