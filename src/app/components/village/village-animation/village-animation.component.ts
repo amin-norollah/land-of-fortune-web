@@ -339,14 +339,14 @@ export class VillageAnimationComponent implements OnInit {
 
   // Handle click event to log coordinates
   onSvgClick(event: MouseEvent): void {
-    const svg = (event.target as SVGElement).closest('svg');
-    if (svg) {
-      const point = svg.createSVGPoint();
-      point.x = event.clientX;
-      point.y = event.clientY;
-      const svgPoint = point.matrixTransform(svg.getScreenCTM()?.inverse());
-
-      console.log(`{ x: ${svgPoint.x.toFixed(0)}, y: ${svgPoint.y.toFixed(0)}, i: 1 },`);
-    }
+    //NOTE: log the location that user clicked for getting location of animations
+    // const svg = (event.target as SVGElement).closest('svg');
+    // if (svg) {
+    //   const point = svg.createSVGPoint();
+    //   point.x = event.clientX;
+    //   point.y = event.clientY;
+    //   const svgPoint = point.matrixTransform(svg.getScreenCTM()?.inverse());
+    //   console.log(`{ x: ${svgPoint.x.toFixed(0)}, y: ${svgPoint.y.toFixed(0)}, i: 1 },`);
+    // }
   }
 }

@@ -18,7 +18,6 @@
 
         @for (item of attacks; track $index) {
           <pr-battle-report-item
-            [@fadeAnimation]
             mode="ongoing"
             [username]="userConfig?.name || ''"
             [attack]="item"
@@ -94,7 +93,6 @@
 
         @for (item of srcHistoryReports; track $index) {
           <pr-battle-report-item
-            [@fadeAnimation]
             mode="history"
             [username]="userConfig?.name || ''"
             [history]="item"
@@ -131,7 +129,6 @@
       @if (activeIndex === 3) {
         @for (item of desHistoryReports; track $index) {
           <pr-battle-report-item
-            [@fadeAnimation]
             mode="history"
             [username]="userConfig?.name || ''"
             [history]="item"

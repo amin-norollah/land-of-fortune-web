@@ -14,6 +14,7 @@ import { BattleReportComponent } from '../../../components/battle-report/battle-
 import { ActivatedRoute, Router } from '@angular/router';
 import { WorldItemComponent } from './world-item/world-item.component';
 import { InternalErrorMessageComponent } from '../../../components/internal-error-message/internal-error-message.component';
+import { AttackService } from '../../../shared/services/attack.service';
 
 export type WorldMode = 'village' | 'map' | 'report' | 'squad' | 'royal';
 
@@ -45,6 +46,7 @@ export class WorldComponent {
 
   constructor(
     private userService: UserService,
+    private attackService: AttackService,
     private villageService: VillageService,
     private configService: ConfigService,
     private activatedRoute: ActivatedRoute,
@@ -60,26 +62,30 @@ export class WorldComponent {
     this.isLoading = true;
     this.isError = false;
 
-    forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
-      .pipe(
-        tap(([villages, userConfig]) => {
-          const capital = villages.find((village) => village.capital);
-          if (capital) {
-            const [x, y] = capital.coordinate.split(',').map(Number);
-            this.targetCoordinate = { x, y };
-            this.targetMapId = capital.mapId;
-            this.targetTile = capital.tileId;
-          }
-        }),
-        finalize(() => {
-          this.isLoading = false;
-        })
-      )
-      .subscribe({
-        error: () => {
-          this.isError = true;
-        },
-      });
+    //first get attacks to calculate changes in villages
+    this.attackService.getAttacks().subscribe(() => {
+      //then get all related data in parallel
+      forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
+        .pipe(
+          tap(([villages, userConfig]) => {
+            const capital = villages.find((village) => village.capital);
+            if (capital) {
+              const [x, y] = capital.coordinate.split(',').map(Number);
+              this.targetCoordinate = { x, y };
+              this.targetMapId = capital.mapId;
+              this.targetTile = capital.tileId;
+            }
+          }),
+          finalize(() => {
+            this.isLoading = false;
+          })
+        )
+        .subscribe({
+          error: () => {
+            this.isError = true;
+          },
+        });
+    });
   }
 
   changeMode(mode: WorldMode) {
