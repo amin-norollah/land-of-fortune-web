@@ -4,26 +4,31 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  // gap: 1rem;
-  min-height: 16rem;
+  height: 379px;
   transition: all 0.5s;
 
-  & h3 {
+  position: relative;
+
+  & h2 {
+    color: $color-primary;
     margin-top: 2rem;
   }
 
   & p {
+    color: $color-primary;
     text-align: justify;
     margin-bottom: 0.5rem;
     font-size: 0.8 * $font-size-base;
   }
 
-  .machine-items {
+  &-items {
     display: grid;
-    grid-template-columns: 45px 45px 45px 45px 45px 45px;
+    grid-template-columns: 39px 39px 39px 39px 39px 39px;
+    gap: 5px;
     justify-content: center;
-    gap: 0.3rem;
-    margin-bottom: 2rem;
+
+    position: absolute;
+    top: 99px;
 
     pr-chance-item {
       position: relative;
@@ -34,13 +39,53 @@
     }
   }
 
-  .machine-reward {
+  &-reward {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    position: absolute;
+    bottom: 28px;
+    height: 78px;
+    width: 245px;
+    z-index: $z-index-3;
 
-    & > img {
-      height: 2.9rem;
+    & > span {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      & > img {
+        height: 2.9rem;
+      }
+    }
+  }
+
+  &-background {
+    position: absolute;
+    width: 342px;
+    z-index: $z-index-2;
+  }
+
+  &-background2 {
+    position: absolute;
+    top: 5%;
+    width: 319px;
+    height: 95%;
+    box-shadow:
+      0 0 20px 7px #ff00b391,
+      0 0 26px 20px #35d0ff93;
+  }
+
+  &-control {
+    position: absolute;
+    top: 202px;
+    right: 48px;
+    z-index: $z-index-3;
+
+    ::ng-deep .pr-green-button .p-button {
+      padding: 0.3rem 1.3rem;
+
+      min-height: auto;
     }
   }
 }

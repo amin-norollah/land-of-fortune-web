@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { VisibilityService } from '../../../shared/services/visibility.service';
 
 interface Dot {
   initial: boolean;
@@ -17,6 +18,8 @@ interface Dot {
 })
 export class VillageAnimationComponent implements OnInit {
   dots: Dot[] = [];
+
+  constructor(private visibilityService: VisibilityService) {}
 
   ngOnInit(): void {
     // Initialize dots with paths
@@ -298,6 +301,14 @@ export class VillageAnimationComponent implements OnInit {
   }
 
   moveDotAlongPath(dot: Dot): void {
+    //do not run animation if the browser tab is not active
+    if (document.hidden) {
+      setTimeout(() => {
+        this.moveDotAlongPath(dot);
+      }, 250);
+      return;
+    }
+
     if (dot.currentIndex < dot.path.length) {
       // Update the current position of the dot
       dot.currentPosition = dot.path[dot.currentIndex];
@@ -310,7 +321,7 @@ export class VillageAnimationComponent implements OnInit {
         () => {
           this.moveDotAlongPath(dot);
         },
-        dot.initial ? 0 : 3800
+        dot.initial ? 0 : 5300
       );
       dot.initial = false;
     } else {

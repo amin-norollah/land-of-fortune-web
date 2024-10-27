@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { BaseDialogComponent } from '../base-dialog/base-dialog.component';
 import { SpinnerComponent } from '../../../components/spinner/spinner.component';
 import { ChanceItemComponent } from './chance-item/chance-item.component';
 import { timer, forkJoin } from 'rxjs';
@@ -9,11 +8,12 @@ import { UserService } from '../../services/user.service';
 import { IChanceMachine } from '../../models/chanceMachine.model';
 import confetti from 'canvas-confetti';
 import { TranslateModule } from '@ngx-translate/core';
+import { DialogModule } from 'primeng/dialog';
 
 @Component({
   selector: 'pr-chance-dialog',
   standalone: true,
-  imports: [BaseDialogComponent, SpinnerComponent, ChanceItemComponent, GreenButtonComponent, TranslateModule],
+  imports: [DialogModule, SpinnerComponent, ChanceItemComponent, GreenButtonComponent, TranslateModule],
   templateUrl: './chance-dialog.component.html',
   styleUrl: './chance-dialog.component.scss',
   animations: [fadeAnimation],

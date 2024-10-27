@@ -35,21 +35,21 @@ export class ChanceItemComponent {
   @Output() stopped = new EventEmitter<void>();
 
   items: { id: number; y: number; image: string; opacity: string; order: number }[] = [
-    { id: 0, y: 45 * 1 - 15, image: `assets/chance/start.jpg`, opacity: '1', order: 1 },
-    { id: 1, y: 45 * 2 - 15, image: `assets/chance/1.jpg`, opacity: '1', order: 2 },
-    { id: 2, y: 45 * 3 - 15, image: `assets/chance/2.jpg`, opacity: '1', order: 3 },
-    { id: 3, y: 45 * 4 - 15, image: `assets/chance/3.jpg`, opacity: '1', order: 4 },
-    { id: 4, y: 45 * 5 - 15, image: `assets/chance/4.jpg`, opacity: '1', order: 5 },
-    { id: 5, y: 45 * 6 - 15, image: `assets/chance/5.jpg`, opacity: '1', order: 6 },
-    { id: 6, y: 45 * 7 - 15, image: `assets/chance/6.jpg`, opacity: '1', order: 7 },
-    { id: 7, y: 45 * 8 - 15, image: `assets/chance/7.jpg`, opacity: '1', order: 8 },
-    { id: 8, y: 45 * 9 - 15, image: `assets/chance/8.jpg`, opacity: '1', order: 9 },
-    { id: 9, y: 45 * 10 - 15, image: `assets/chance/9.jpg`, opacity: '1', order: 10 },
-    { id: 10, y: 45 * 11 - 15, image: `assets/chance/10.jpg`, opacity: '1', order: 11 },
-    { id: 11, y: 45 * 12 - 15, image: `assets/chance/11.jpg`, opacity: '1', order: 12 },
-    { id: 12, y: 45 * 13 - 15, image: `assets/chance/12.jpg`, opacity: '1', order: 13 },
-    { id: 13, y: 45 * 14 - 15, image: `assets/chance/13.jpg`, opacity: '1', order: 14 },
-    { id: 14, y: 45 * 0 - 15, image: `assets/chance/14.jpg`, opacity: '1', order: 0 },
+    { id: 0, y: 39 * 1 - 10, image: `assets/chance/start.jpg`, opacity: '1', order: 1 },
+    { id: 1, y: 39 * 2 - 10, image: `assets/chance/1.jpg`, opacity: '1', order: 2 },
+    { id: 2, y: 39 * 3 - 10, image: `assets/chance/2.jpg`, opacity: '1', order: 3 },
+    { id: 3, y: 39 * 4 - 10, image: `assets/chance/3.jpg`, opacity: '1', order: 4 },
+    { id: 4, y: 39 * 5 - 10, image: `assets/chance/4.jpg`, opacity: '1', order: 5 },
+    { id: 5, y: 39 * 6 - 10, image: `assets/chance/5.jpg`, opacity: '1', order: 6 },
+    { id: 6, y: 39 * 7 - 10, image: `assets/chance/6.jpg`, opacity: '1', order: 7 },
+    { id: 7, y: 39 * 8 - 10, image: `assets/chance/7.jpg`, opacity: '1', order: 8 },
+    { id: 8, y: 39 * 9 - 10, image: `assets/chance/8.jpg`, opacity: '1', order: 9 },
+    { id: 9, y: 39 * 10 - 10, image: `assets/chance/9.jpg`, opacity: '1', order: 10 },
+    { id: 10, y: 39 * 11 - 10, image: `assets/chance/10.jpg`, opacity: '1', order: 11 },
+    { id: 11, y: 39 * 12 - 10, image: `assets/chance/11.jpg`, opacity: '1', order: 12 },
+    { id: 12, y: 39 * 13 - 10, image: `assets/chance/12.jpg`, opacity: '1', order: 13 },
+    { id: 13, y: 39 * 14 - 10, image: `assets/chance/13.jpg`, opacity: '1', order: 14 },
+    { id: 14, y: 39 * 0 - 10, image: `assets/chance/14.jpg`, opacity: '1', order: 0 },
   ];
 
   animationTimeout?: any;
@@ -77,11 +77,11 @@ export class ChanceItemComponent {
             if (item.order === 3) {
               this.currentId = item.id;
             }
-            item.y = item.y - 45;
+            item.y = item.y - 39;
             item.opacity = '1';
             item.order--;
           } else {
-            item.y = 45 * 13 - 15;
+            item.y = 39 * 13 - 10;
             item.opacity = '0';
             item.order = 14;
           }

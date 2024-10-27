@@ -138,7 +138,7 @@ export class OverviewComponent {
             origin: { y: 0.9, x: 1 },
             zIndex: 100000,
           });
-        }, 650);
+        }, 250);
       },
       error: () => {
         //TODO:
