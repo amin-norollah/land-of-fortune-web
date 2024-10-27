@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { VisibilityService } from '../../../shared/services/visibility.service';
 
 interface Dot {
   initial: boolean;
@@ -19,7 +18,7 @@ interface Dot {
 export class VillageAnimationComponent implements OnInit {
   dots: Dot[] = [];
 
-  constructor(private visibilityService: VisibilityService) {}
+  constructor() {}
 
   ngOnInit(): void {
     // Initialize dots with paths
