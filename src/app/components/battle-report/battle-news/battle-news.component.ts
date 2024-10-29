@@ -50,4 +50,25 @@ export class BattleNewsComponent {
       },
     });
   }
+
+  formatDate(_date: Date): string {
+    const date = new Date(_date);
+    const now = new Date();
+    const timeOptions: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
+    const formattedTime = date.toLocaleString('en-US', timeOptions);
+
+    // Check if the date is today or yesterday
+    const isToday = date.toDateString() === now.toDateString();
+    const isYesterday = new Date(now.setDate(now.getDate() - 1)).toDateString() === date.toDateString();
+
+    if (isToday) {
+      return `${formattedTime} today`;
+    } else if (isYesterday) {
+      return `${formattedTime} yesterday`;
+    } else {
+      const dayOptions: Intl.DateTimeFormatOptions = { weekday: 'long' };
+      const dayName = date.toLocaleString('en-US', dayOptions);
+      return `${formattedTime} ${dayName}`;
+    }
+  }
 }

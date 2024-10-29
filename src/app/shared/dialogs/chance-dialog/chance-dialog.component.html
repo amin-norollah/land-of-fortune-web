@@ -14,6 +14,10 @@
       <p>{{ 'chance-machine.dialog-subtitle' | translate }}</p> -->
 
       <div class="chance-machine-dialog-reward">
+        @if (!reward && !error) {
+          <p>{{ 'chance-machine.dialog-subtitle' | translate }}</p>
+        }
+
         @if (reward) {
           <span @fadeAnimation>
             <img src="assets/icons/h-coin.png" alt="coin" />

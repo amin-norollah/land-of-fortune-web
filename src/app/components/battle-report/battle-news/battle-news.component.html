@@ -1,5 +1,5 @@
 <main class="pr-ba-item">
-  <img [src]="'assets/avatars/medium/' + news.report.profile.image + '.png'" alt="user image" width="100px" />
+  <img [src]="'assets/avatars/medium/' + news.report.profile.image + '.png'" alt="user image" width="85px" />
   <div>
     <h4>{{ getTitle() }}</h4>
     <div class="pr-ba-item-info">
@@ -7,6 +7,7 @@
       @if (news.report.profile.village) {
         <small>{{ 'general.village' | translate }}: {{ news.report.profile.village }}</small>
       }
+      <small id="date">{{ formatDate(news.time) }}</small>
     </div>
 
     <p class="pr-ba-item-message">{{ getMessage() }}</p>

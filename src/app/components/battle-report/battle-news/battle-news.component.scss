@@ -6,6 +6,7 @@
   display: grid;
   grid-template-columns: 100px 1fr;
   align-items: center;
+  justify-items: center;
   gap: 2 * $gap;
   width: 100%;
   padding: 0.5rem 1rem;
@@ -31,6 +32,10 @@
       color: $color-tertiary;
       margin: 0;
       font-weight: normal;
+    }
+
+    #date {
+      color: $text-color;
     }
   }
 

@@ -11,13 +11,11 @@
 
   & h2 {
     color: $color-primary;
-    margin-top: 2rem;
   }
 
   & p {
     color: $color-primary;
-    text-align: justify;
-    margin-bottom: 0.5rem;
+    text-align: center;
     font-size: 0.8 * $font-size-base;
   }
 
@@ -79,7 +77,7 @@
   &-control {
     position: absolute;
     top: 202px;
-    right: 48px;
+    right: 54px;
     z-index: $z-index-3;
 
     ::ng-deep .pr-green-button .p-button {
