@@ -42,25 +42,25 @@
         <p>{{ 'comp.battle-report.items.result.' + battleReportDetails?.result | translate }}</p>
       </div>
     }
+  </div>
 
-    <!-- members and addresses  -->
-    <div class="information-members">
-      <span (click)="goToMap('attacker')">
-        <img src="assets/icons/score-attack.png" width="22px" />
-        <small class="attacker" [style.color]="username === members.attacker ? '#8cff57' : '#ff8d8d'">{{
-          members.attacker | slice: 0 : 10
-        }}</small>
-        <img src="assets/icons/goTo.svg" width="10px" />
-      </span>
+  <!-- members and addresses  -->
+  <div class="members">
+    <span (click)="goToMap('defender')">
+      <img src="assets/icons/score-defense.png" width="22px" />
+      <small class="defender" [style.color]="username === members.defender ? '#8cff57' : '#ff8d8d'">{{
+        members.defender | slice: 0 : 16
+      }}</small>
+      <img src="assets/icons/goTo.svg" width="10px" />
+    </span>
 
-      <span (click)="goToMap('defender')">
-        <img src="assets/icons/score-defense.png" width="22px" />
-        <small class="defender" [style.color]="username === members.defender ? '#8cff57' : '#ff8d8d'">{{
-          members.defender | slice: 0 : 10
-        }}</small>
-        <img src="assets/icons/goTo.svg" width="10px" />
-      </span>
-    </div>
+    <span (click)="goToMap('attacker')">
+      <img src="assets/icons/score-attack.png" width="22px" />
+      <small class="attacker" [style.color]="username === members.attacker ? '#8cff57' : '#ff8d8d'">{{
+        members.attacker | slice: 0 : 16
+      }}</small>
+      <img src="assets/icons/goTo.svg" width="10px" />
+    </span>
   </div>
 
   <!--*****************************************-->
@@ -88,6 +88,9 @@
   <!--*****************************************-->
   <!-- history properties -->
   @if (mode === 'history') {
+  <!-- scores -->
+    <pr-battle-score [mode]="username === members.defender ? 'defense' : 'attack'" [progress]="getScoreReport()" style="grid-area: score;"></pr-battle-score>
+
     <p-accordion class="properties" (activeIndexChange)="activeIndexChange($event)">
       <!-- attacker -->
       <p-accordionTab [header]="'comp.battle-report.items.accordion.attacker' | translate">

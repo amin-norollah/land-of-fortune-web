@@ -53,14 +53,7 @@
         }
 
         @for (item of newsReports; track $index) {
-          <!-- TODO: -->
-          <!-- <pr-battle-report-item
-            [@fadeAnimation]
-            mode="ongoing"
-            [username]="userConfig?.name || ''"
-            [attack]="item"
-            [peopleTypes]="peopleTypes"
-          /> -->
+          <pr-battle-news [news]="item" />
         }
 
         <!-- empty message -->

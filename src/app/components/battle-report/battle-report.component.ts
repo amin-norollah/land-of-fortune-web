@@ -15,6 +15,7 @@ import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { SpinnerComponent } from '../spinner/spinner.component';
 import { BadgeModule } from 'primeng/badge';
+import { BattleNewsComponent } from './battle-news/battle-news.component';
 
 @Component({
   selector: 'pr-battle-report',
@@ -27,6 +28,7 @@ import { BadgeModule } from 'primeng/badge';
     BattleReportItemComponent,
     SpinnerComponent,
     BadgeModule,
+    BattleNewsComponent,
   ],
   templateUrl: './battle-report.component.html',
   styleUrl: './battle-report.component.scss',

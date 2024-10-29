@@ -12,11 +12,19 @@ import { Router } from '@angular/router';
 import { WorldMode } from '../../../pages/main/world/world.component';
 import { Subscription, interval, takeWhile } from 'rxjs';
 import { fadeWithDelayAnimation } from '../../../shared/animations/fadeAnimation';
+import { BattleScoreComponent } from '../battle-score/battle-score.component';
 
 @Component({
   selector: 'pr-battle-report-item',
   standalone: true,
-  imports: [CommonModule, AccordionModule, GreenButtonComponent, RedButtonComponent, TranslateModule],
+  imports: [
+    CommonModule,
+    AccordionModule,
+    GreenButtonComponent,
+    RedButtonComponent,
+    TranslateModule,
+    BattleScoreComponent,
+  ],
   templateUrl: './battle-report-item.component.html',
   styleUrl: './battle-report-item.component.scss',
   animations: [fadeWithDelayAnimation],
@@ -255,15 +263,7 @@ export class BattleReportItemComponent {
    *
    */
   getScoreReport() {
-    //this.activeIndex for prevent rerendering
-    if (this.mode === 'ongoing' || this.activeIndex !== 2) return '';
-
-    const scoreKey = this._history?.mode === 'src' ? 'attack' : 'defense';
-    const score = this.battleReportDetails?.scores[scoreKey] || 0;
-
-    return score >= 0
-      ? `Your ${scoreKey} score increases by ${score.toFixed(2)}`
-      : `Your ${scoreKey} score decreases by ${score.toFixed(2)}`;
+    return (this.battleReportDetails?.scores.defense || 0) * 100;
   }
 
   /**

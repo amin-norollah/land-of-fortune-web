@@ -59,12 +59,30 @@
         "history": "There are no battle histories involving your villages and territories."
       },
       "news": {
-        "ca": "The attacker successfully seized new territory from the opponent with an attack score of ${1}.",
-        "ra-s": "The defender failed to protect their village from the raid, resulting in the loss of resources and troops with an defend score of ${1}.",
-        "ra-f": "The attacker was unsuccessful in raiding the opponent with an attack score of ${1}, suffering significant losses in battle, and many were taken prisoner.",
-        "ro-k": "A tragedy struck the royal family, leading to one member killing another. This incident has diminished the kingdom's royalty and left its villages vulnerable to attacks.",
-        "ro-s": "A new achievement has occurred within the royal family, resulting in temporarily improved defenses across all villages in the kingdom.",
-        "ro-f": "Recent unfortunate events in the royal family have left this kingdom vulnerable to attacks."
+        "CA": {
+          "title": "Territory Seized",
+          "description": "The attacker successfully seized new territory from the opponent with an attack score of ${1}."
+        },
+        "RA_S": {
+          "title": "Village Raid Failure",
+          "description": "The defender failed to protect their village from the raid, resulting in the loss of resources and troops with a defend score of ${1}."
+        },
+        "RA_F": {
+          "title": "Raid Attempt Unsuccessful",
+          "description": "The attacker was unsuccessful in raiding the opponent with an attack score of ${1}, suffering significant losses in battle, and many were taken prisoner."
+        },
+        "RO_K": {
+          "title": "Royal Family Tragedy",
+          "description": "A tragedy struck the royal family, leading to one member killing another. This incident has diminished the kingdom's royalty and left its villages vulnerable to attacks."
+        },
+        "RO_S": {
+          "title": "Royal Achievement",
+          "description": "A new achievement has occurred within the royal family, resulting in temporarily improved defenses across all villages in the kingdom."
+        },
+        "RO_F": {
+          "title": "Royal Vulnerability",
+          "description": "Recent unfortunate events in the royal family have left this kingdom vulnerable to attacks."
+        }
       }
     },
     "user-profile": {

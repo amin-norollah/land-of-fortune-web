@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, EventEmitter, Output, effect } from '@angular/core';
+import { Component, EventEmitter, Input, Output, effect } from '@angular/core';
 import { GeneralService } from '../../../shared/services/general.service';
 import { ResourceService } from '../../../shared/services/resource.service';
 
@@ -11,52 +11,25 @@ import { ResourceService } from '../../../shared/services/resource.service';
   styleUrl: './battle-score.component.scss',
 })
 export class BattleScoreComponent {
-  @Output() claimable = new EventEmitter<boolean>();
+  @Input() progress: number = 0;
+  @Input() mode: 'attack' | 'defense' = 'attack';
 
-  value: number = 0;
-  max: number = 800;
-  factor: number = 0.01;
-
-  interval: any | null = null;
-  progress: number = 0;
-
-  constructor(
-    private gService: GeneralService,
-    private resourceService: ResourceService
-  ) {
-    //signals
-    effect(() => {
-      const coin = this.resourceService.coinSignal();
-      if (coin) {
-        const amount = coin.rate + coin.extra;
-        this.factor = amount / 3600;
-        this.max = amount * 12;
-        this.value = Math.min(
-          (new Date().getTime() / 1000 - new Date(coin.updatedAt).getTime() / 1000) * this.factor,
-          this.max
-        );
-
-        this.calcFarm();
+  private basePath: string = '/assets/icons/battle';
+  getImageUrl(type: 'left' | 'right'): string {
+    if (type === 'left') {
+      if (this.mode === 'attack') {
+        return `url('${this.basePath}/score-red-left.svg')`;
+      } else {
+        return `url('${this.basePath}/score-green-left.svg')`;
       }
-    });
-  }
-
-  ngOnInit(): void {
-    this.interval = setInterval(() => {
-      this.calcFarm();
-    }, 1000);
-  }
-
-  ngOnDestroy(): void {
-    if (this.interval) clearInterval(this.interval);
-  }
-
-  private calcFarm() {
-    if (this.value < this.max) {
-      this.value = this.gService.fixValue(this.value + this.factor);
+    } else {
+      if (this.mode === 'attack') {
+        return `url('${this.basePath}/score-green-right.svg')`;
+      } else {
+        return `url('${this.basePath}/score-red-right.svg')`;
+      }
     }
-    const tmp = (this.value / this.max) * 100;
-    this.progress = tmp > 3 ? tmp : 3;
-    this.claimable.emit(this.progress > 10);
   }
+
+  constructor(private gService: GeneralService) {}
 }
