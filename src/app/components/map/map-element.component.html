@@ -35,15 +35,17 @@
         (onClick)="zoomIn()"
         [disabled]="scaleFactor >= 1"
       >
-        <img src="assets/icons/zoom_in.svg" />
+        <img src="assets/icons/zoom_in.svg" alt="zoom in icon" />
       </p-button>
       <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.375">
-        <img src="assets/icons/zoom_out.svg" />
+        <img src="assets/icons/zoom_out.svg" alt="zoom out icon" />
       </p-button>
       <p-button styleClass="pr-map--zoom-button" (onClick)="goToUserLocation()">
-        <img src="assets/icons/location.svg" />
+        <img src="assets/icons/location.svg" alt="your location icon" />
       </p-button>
     </div>
+
+    <pr-info-button translateKey="map-overall" />
   }
 
   <!-- map dialog -->

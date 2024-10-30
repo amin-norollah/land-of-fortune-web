@@ -150,6 +150,17 @@
         "Here's how it works: if no shapes are repeated, you'll still walk away with 500 coins. If you match two shapes, you'll earn 1000 coins. Matching three shapes gives you 5000 coins, four shapes get you 20000 coins, and five matching shapes reward a whopping 80000 coins. Hit the jackpot by matching all the shapes, and you'll win an incredible 150000 coins!",
         "But that's not all! The more you play and level up, the bigger your rewards grow. As your level increases, so does the potential for even larger prizes with every spin."
       ]
+    },
+    "map-overall": {
+      "title": "Map Overview",
+      "descriptions": [
+        "Welcome to map page! Here, you can manage your territory and connect with fellow players.",
+        "Want to expand? Just double-click on the empty hexagons next to your borders to buy new territory.",
+        "Boost your lands by maximizing their production! Developing your territory can increase resource output by 2 to 5 times.",
+        "Build outposts to keep your land safe from attacks! These will help your territory stand strong against enemies, and you can upgrade them to make them even tougher.",
+        "Feeling adventurous? Double-click on enemy tiles to launch an attack. You can raid their villages or claim/destroy their lands, but watch out for their strongholds and outposts — make sure to take those out first!",
+        "You can also send a friendly invitation for your squad!"
+      ]
     }
   }
 }

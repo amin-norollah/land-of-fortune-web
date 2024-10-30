@@ -61,15 +61,15 @@
       "news": {
         "CA": {
           "title": "Territory Seized",
-          "description": "The attacker successfully seized new territory from the opponent with an attack score of ${1}."
+          "description": "The attacker successfully captured new territory from the opponent with an attack score of ${1}%."
         },
         "RA_S": {
           "title": "Village Raid Failure",
-          "description": "The defender failed to protect their village from the raid, resulting in the loss of resources and troops with a defend score of ${1}."
+          "description": "The defender failed to protect their village from the raid, resulting in the loss of resources and troops with a defend score of ${1}%."
         },
         "RA_F": {
           "title": "Raid Attempt Unsuccessful",
-          "description": "The attacker was unsuccessful in raiding the opponent with an attack score of ${1}, suffering significant losses in battle, and many were taken prisoner."
+          "description": "The attacker was unsuccessful in raiding the opponent with an attack score of ${1}%, suffering significant losses in battle, and many were taken prisoner."
         },
         "RO_K": {
           "title": "Royal Family Tragedy",

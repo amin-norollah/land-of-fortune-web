@@ -13,6 +13,7 @@ import { CanvasService } from '../../shared/services/canvas.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { WorldMode } from '../../pages/main/world/world.component';
 import { UserService } from '../../shared/services/user.service';
+import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
 
 @Component({
   selector: 'pr-map-element',
@@ -24,6 +25,7 @@ import { UserService } from '../../shared/services/user.service';
     SpinnerComponent,
     InternalErrorMessageComponent,
     MapBlockCanvasComponent,
+    InfoButtonComponent
   ],
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',

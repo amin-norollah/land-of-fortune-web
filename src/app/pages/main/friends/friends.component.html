@@ -16,8 +16,8 @@
     <h4>{{ 'page.friends.invitation' | translate }}</h4>
     <div class="pr-friends--invite-link">
       <input type="text" pInputText [readOnly]="true" [ngModel]="invitationLink" (click)="copyInviteLink()" />
-      <img src="assets/icons/telegram.svg" width="26px" (click)="onInvite()" />
-      <img src="assets/icons/share.svg" width="26px" (click)="onShared()" />
+      <img src="assets/icons/telegram.svg" alt="telegram icon" width="26px" (click)="onInvite()" />
+      <img src="assets/icons/share.svg" alt="share icon" width="26px" (click)="onShared()" />
 
       @if (showInvitationMsg) {
         <p id="msg-copied">{{ 'page.friends.copied' | translate }}</p>
@@ -42,14 +42,14 @@
             <div class="pr-friends--invite-lst-item" [@fadeAnimation]>
               <p>{{ friend.level }}</p>
 
-              <img [src]="'assets/avatars/small/' + friend.image + '.png'" [width]="42" />
+              <img [src]="'assets/avatars/small/' + friend.image + '.png'" alt="friends avatars" width="40" />
               <p>{{ friend.name }}</p>
               <p>+{{ friend.rate | number: '1.2-2' }} Coin</p>
             </div>
           }
         } @else {
           <div class="pr-friends--invite-no-friends" [@fadeAnimation]>
-            <img src="assets/imgs/no-friends.png" />
+            <img src="assets/imgs/no-friends.png" alt="no friends image" />
             <small>{{ 'page.friends.no-friends' | translate }}</small>
           </div>
         }
