@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { DividerModule } from 'primeng/divider';
@@ -37,13 +37,18 @@ export class DismissBarracksItemComponent {
 
   vilId: number = 0;
 
-  constructor(private peopleService: PeopleService) {}
+  constructor(
+    private peopleService: PeopleService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngAfterViewInit(): void {
     this.checkMaxNum();
     this.disableControl = false;
     this.error = false;
     this.vilId = this.person.villageId;
+
+    this.cdr.detectChanges();
   }
 
   checkMaxNum() {

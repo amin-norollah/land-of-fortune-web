@@ -14,6 +14,7 @@ import { UserService } from '../../../shared/services/user.service';
 import { DialogButtonComponent } from '../../../shared/components/dialog-button/dialog-button.component';
 import { environment } from '../../../../environments/environment';
 import { SpinnerComponent } from '../../../components/spinner/spinner.component';
+import { ResourceService } from '../../../shared/services/resource.service';
 
 @Component({
   selector: 'pr-friends',
@@ -46,7 +47,8 @@ export class FriendsComponent {
     protected generalService: GeneralService,
     private translateService: TranslateService,
     private friendsService: FriendsService,
-    private userService: UserService
+    private userService: UserService,
+    private resourceService: ResourceService
   ) {
     effect(() => {
       this.friends = this.friendsService.friendsSignal();
@@ -64,6 +66,7 @@ export class FriendsComponent {
   ngOnInit(): void {
     this.isLoading = true;
     this.friendsService.getFriends().subscribe(() => {
+      this.resourceService.getCoins(false).subscribe(() => {});
       this.isLoading = false;
     });
   }
