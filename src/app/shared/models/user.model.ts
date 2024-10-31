@@ -43,3 +43,11 @@ export interface IUpdateUserConfig {
   lang?: string;
   refCode?: string;
 }
+
+export interface IRivalConfig {
+  image: string;
+  prefix: string;
+  name: string;
+  level: string;
+  scores: { rank: number; overall: number };
+}

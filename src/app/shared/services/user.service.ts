@@ -1,7 +1,7 @@
 import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
 import { Observable, catchError, map, of, shareReplay, switchMap, throwError } from 'rxjs';
-import { ILoginToken, IUpdateUserConfig, IUserConfig } from '../models/user.model';
+import { ILoginToken, IRivalConfig, IUpdateUserConfig, IUserConfig } from '../models/user.model';
 import { JwtService } from './jwt.service';
 import { IResponse } from '../models/response.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -169,6 +169,17 @@ export class UserService {
       this.userConfigCache = config;
       this.configSignal.set(config);
     }
+  }
+
+  /**
+   *
+   */
+  rivalUserConfig(configId: number): Observable<IRivalConfig> {
+    return this.httpService.get('users/config/rival/' + configId).pipe(
+      map((response: IResponse<IRivalConfig>) => {
+        return response.data!;
+      })
+    );
   }
 
   private fetchUserConfig(): Observable<IUserConfig> {

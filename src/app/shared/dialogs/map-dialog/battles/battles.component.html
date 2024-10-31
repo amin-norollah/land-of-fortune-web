@@ -10,8 +10,38 @@
       <!-- step 1  -->
       <p-stepperPanel>
         <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
-          <!-- description -->
-          <small class="description">Select the action you want to take against this opponent:</small>
+          <!-- user data -->
+          <div class="user-config">
+            @if (rivalUserConfig) {
+              <div class="user-config--info">
+                <img [src]="'assets/avatars/medium/' + rivalUserConfig.image + '.png'" alt="user image" width="85px" />
+                <div style="width: 100%">
+                  <div class="user-config--info-title">
+                    <div class="user-config--info-title-level">
+                      <p>{{ rivalUserConfig.level }}</p>
+                    </div>
+                    <h4>{{ getPrefix() }} {{ rivalUserConfig.name }}</h4>
+                  </div>
+
+                  <div class="user-config--info-scores">
+                    <span class="user-config--info-score">
+                      <small>{{ 'comp.user-profile.ranking' | translate }}</small>
+                      <h4>#{{ rivalUserConfig.scores.rank }}</h4>
+                      <img src="assets/icons/ranking.png" alt="user ranking" />
+                    </span>
+
+                    <span class="user-config--info-score">
+                      <small>{{ 'comp.user-profile.overall' | translate }}</small>
+                      <h4>{{ rivalUserConfig.scores.overall | number: '1.1-1' }} %</h4>
+                      <img src="assets/icons/score-overall.png" alt="overall score" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            } @else {
+              <pr-spinner />
+            }
+          </div>
 
           <!-- options -->
           @switch (landState) {

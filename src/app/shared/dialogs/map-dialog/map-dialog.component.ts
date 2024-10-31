@@ -35,7 +35,7 @@ export class MapDialogComponent {
   @Output() rerender = new EventEmitter<boolean>();
 
   mode: 'battle' | 'village' | 'territory' | 'none' = 'none';
-  image: string = '';
+  // image: string = '';
   landState:
     | MapConquerTypes
     | 'village'
@@ -69,39 +69,39 @@ export class MapDialogComponent {
         //when it is user's territory but not developed
         case 'none':
           const tileType = this.getTileType(this.tile.code);
-          switch (tileType) {
-            case 'land':
-            case 'desert':
-            case 'mountain':
-            case 'forest':
-            case 'sea':
-              this.image = `assets/dialogs/map/${tileType}.jpg`;
-              break;
-            // case 'none':
-            // case 'village':
-            // case 'city':
-            default:
-              this.image = 'assets/dialogs/map/other.jpg';
-              break;
-          }
+          // switch (tileType) {
+          //   case 'land':
+          //   case 'desert':
+          //   case 'mountain':
+          //   case 'forest':
+          //   case 'sea':
+          //     this.image = `assets/dialogs/map/${tileType}.jpg`;
+          //     break;
+          //   // case 'none':
+          //   // case 'village':
+          //   // case 'city':
+          //   default:
+          //     this.image = 'assets/dialogs/map/other.jpg';
+          //     break;
+          // }
           this.landState = rivalLand ? 'battle-land' : 'not-developed';
           break;
         case 'forestry':
         case 'mining':
         case 'agriculture':
         case 'fishing':
-          this.image = `assets/dialogs/map/${this.tile?.extra?.conquer.type}.jpg`;
+          // this.image = `assets/dialogs/map/${this.tile?.extra?.conquer.type}.jpg`;
           this.landState = rivalLand ? 'battle-land' : (this.tile?.extra?.conquer.type as MapConquerTypes);
           break;
         case 'outpost_1':
         case 'outpost_2':
         case 'outpost_3':
         case 'outpost_4':
-          this.image = `assets/dialogs/map/outpost.jpg`;
+          // this.image = `assets/dialogs/map/outpost.jpg`;
           this.landState = rivalLand ? 'battle-land' : (this.tile?.extra?.conquer.type as MapConquerTypes);
           break;
         default:
-          this.image = 'assets/dialogs/map/other.jpg';
+          // this.image = 'assets/dialogs/map/other.jpg';
           this.landState = rivalLand ? 'battle-land' : 'not-developed';
           break;
       }
@@ -113,11 +113,11 @@ export class MapDialogComponent {
     else {
       if (this.tile?.extra?.village) {
         if (this.userVillages?.some((village) => village.id === this.tile?.extra?.village?.id)) {
-          this.image = 'assets/dialogs/map/other.jpg';
+          // this.image = 'assets/dialogs/map/other.jpg';
           this.mode = 'village';
           this.landState = 'village';
         } else {
-          this.image = 'assets/dialogs/map/battle.jpg';
+          // this.image = 'assets/dialogs/map/battle.jpg';
           this.mode = 'battle';
           this.landState = 'battle-village';
         }
@@ -125,21 +125,21 @@ export class MapDialogComponent {
         if (!this.tile) return;
 
         const tileType = this.getTileType(this.tile.code);
-        switch (tileType) {
-          case 'land':
-          case 'desert':
-          case 'mountain':
-          case 'forest':
-          case 'sea':
-            this.image = `assets/dialogs/map/${tileType}.jpg`;
-            break;
-          // case 'none':
-          // case 'village':
-          // case 'city':
-          default:
-            this.image = 'assets/dialogs/map/other.jpg';
-            break;
-        }
+        // switch (tileType) {
+        //   case 'land':
+        //   case 'desert':
+        //   case 'mountain':
+        //   case 'forest':
+        //   case 'sea':
+        //     this.image = `assets/dialogs/map/${tileType}.jpg`;
+        //     break;
+        //   // case 'none':
+        //   // case 'village':
+        //   // case 'city':
+        //   default:
+        //     this.image = 'assets/dialogs/map/other.jpg';
+        //     break;
+        // }
 
         //add dialog mode
         this.mode = 'territory';
@@ -151,7 +151,7 @@ export class MapDialogComponent {
   }
 
   onHide() {
-    this.image = '';
+    // this.image = '';
     this.mode = 'none';
     this.visible = false;
   }

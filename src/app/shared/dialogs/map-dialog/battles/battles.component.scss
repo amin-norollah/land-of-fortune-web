@@ -8,6 +8,7 @@
   gap: 0.5rem;
   height: 100%;
   overflow: auto;
+  margin-top: 1rem;
 
   ::ng-deep .p-stepper .p-stepper-panels {
     padding: 0;
@@ -28,18 +29,83 @@
     height: 100%;
     width: 100%;
 
-    .description {
-      margin-bottom: 0.5rem;
-      width: 90%;
-      text-align: center;
+    .user-config {
+      padding: 0.5rem 0.25rem;
+      margin: 0.25rem 0;
+      width: 100%;
+      border-radius: $border-radius;
+      background-color: #f4d5af;
+      box-shadow:
+        #32325d40 0px 2px 5px -1px,
+        #0000004d 0px 1px 3px -1px;
+
+      min-width: 14rem;
+
+      &--info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &-title {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 1rem;
+          margin-left: 0.5rem;
+
+          &-level {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            text-align: center;
+            min-width: 2.5ch;
+            height: 2.5ch;
+            background-color: $color-accent;
+
+            & > p {
+              color: white;
+              margin: 0;
+            }
+          }
+        }
+
+        &-scores {
+          display: flex;
+          gap: 1vh;
+        }
+
+        &-score {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: calc($gap/2);
+          padding: 0.25rem 0.25rem 0.25rem 1.75rem;
+          width: 100%;
+          position: relative;
+
+          & > img {
+            position: absolute;
+            top: 0.6rem;
+            left: 0.5rem;
+            height: 1.5rem;
+          }
+        }
+      }
     }
+
+    // .description {
+    //   display: block;
+    //   margin-bottom: 0.5rem;
+    //   text-align: center;
+    // }
 
     .options {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 5px;
-      margin: 0.5rem 0;
+      margin-top: 1rem;
     }
 
     .army {
