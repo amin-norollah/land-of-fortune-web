@@ -74,16 +74,16 @@ export class ChanceItemComponent {
       if (this.continues || (this._selectedId && this.currentId !== this._selectedId)) {
         this.items.forEach((item) => {
           if (item.order >= 0) {
-            if (item.order === 3) {
+            if (item.order === 2) {
               this.currentId = item.id;
             }
-            item.y = item.y - 39;
-            item.opacity = '1';
             item.order--;
+            item.y = 39 * item.order - 10;
+            item.opacity = '1';
           } else {
-            item.y = 39 * 13 - 10;
+            item.order = 13;
+            item.y = 39 * 12 - 10;
             item.opacity = '0';
-            item.order = 14;
           }
         });
       }

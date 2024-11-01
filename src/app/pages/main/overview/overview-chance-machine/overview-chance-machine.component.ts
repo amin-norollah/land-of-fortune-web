@@ -53,8 +53,8 @@ export class ChanceMachineComponent {
   }
 
   /**
-   * 
-   * @param event 
+   *
+   * @param event
    */
   infoClicked(event: MouseEvent) {
     event.stopPropagation();

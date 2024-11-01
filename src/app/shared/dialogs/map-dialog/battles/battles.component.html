@@ -14,28 +14,26 @@
           <div class="user-config">
             @if (rivalUserConfig) {
               <div class="user-config--info">
-                <img [src]="'assets/avatars/medium/' + rivalUserConfig.image + '.png'" alt="user image" width="85px" />
-                <div style="width: 100%">
-                  <div class="user-config--info-title">
-                    <div class="user-config--info-title-level">
-                      <p>{{ rivalUserConfig.level }}</p>
-                    </div>
-                    <h4>{{ getPrefix() }} {{ rivalUserConfig.name }}</h4>
+                <img [src]="'assets/avatars/signup/' + rivalUserConfig.image + '.jpg'" alt="user image" width="75px" />
+                <div class="user-config--info-title">
+                  <div class="user-config--info-title-level">
+                    <p>{{ rivalUserConfig.level }}</p>
                   </div>
+                  <h4>{{ getPrefix() }} {{ rivalUserConfig.name }}</h4>
+                </div>
 
-                  <div class="user-config--info-scores">
-                    <span class="user-config--info-score">
-                      <small>{{ 'comp.user-profile.ranking' | translate }}</small>
-                      <h4>#{{ rivalUserConfig.scores.rank }}</h4>
-                      <img src="assets/icons/ranking.png" alt="user ranking" />
-                    </span>
+                <div class="user-config--info-scores">
+                  <span class="user-config--info-score">
+                    <small>{{ 'comp.user-profile.ranking' | translate }}</small>
+                    <h4>#{{ rivalUserConfig.scores.rank }}</h4>
+                    <img src="assets/icons/ranking.png" alt="user ranking" />
+                  </span>
 
-                    <span class="user-config--info-score">
-                      <small>{{ 'comp.user-profile.overall' | translate }}</small>
-                      <h4>{{ rivalUserConfig.scores.overall | number: '1.1-1' }} %</h4>
-                      <img src="assets/icons/score-overall.png" alt="overall score" />
-                    </span>
-                  </div>
+                  <span class="user-config--info-score">
+                    <small>{{ 'comp.user-profile.overall' | translate }}</small>
+                    <h4>{{ rivalUserConfig.scores.overall | number: '1.1-1' }} %</h4>
+                    <img src="assets/icons/score-overall.png" alt="overall score" />
+                  </span>
                 </div>
               </div>
             } @else {
@@ -94,7 +92,7 @@
               <h4>{{ 'page.map.dialogs.army.available-defense' | translate }}</h4>
               <!-- tile defense -->
               <span class="resource-item">
-                <img src="assets/icons/h-defense.png" />
+                <img src="assets/icons/h-defense.png" alt="defense badge" />
                 <small>+{{ defense }}</small>
               </span>
             </div>
@@ -137,7 +135,7 @@
                         <p>{{ selectedVillage.level }}</p>
                         <p>{{ selectedVillage.title }}</p>
                         @if (selectedVillage.capital) {
-                          <img src="assets/icons/star.svg" />
+                          <img src="assets/icons/star.svg" alt="star badge" />
                         }
                       </div>
                     }
@@ -147,7 +145,7 @@
                       <p>{{ village.level }}</p>
                       <p>{{ village.title }}</p>
                       @if (village.capital) {
-                        <img src="assets/icons/star.svg" />
+                        <img src="assets/icons/star.svg" alt="star badge" />
                       }
                     </div>
                   </ng-template>
