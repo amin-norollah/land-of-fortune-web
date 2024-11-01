@@ -1,0 +1,166 @@
+{
+  "info": {
+    "terms-of-service": {
+      "title": "Nutzungsbedingungen für Land of Fortune",
+      "descriptions": [
+        "Durch das Spielen des Spiels stimmst du den von den Spielentwicklern und Administratoren festgelegten Regeln und Richtlinien zu, um ein faires und angenehmes Erlebnis für alle Spieler zu gewährleisten.",
+        "Du bist für alle Handlungen verantwortlich, die mit deinem Konto vorgenommen werden. Missbrauch, Betrug oder missbräuchliches Verhalten können zur Sperrung oder Kündigung deines Kontos führen.",
+        "Die Spielwährung und -gegenstände sind über die TON-Blockchain an den realen Wert gebunden. Bitte sei dir der Risiken im Zusammenhang mit Kryptowährungen bewusst und verwalte deine Vermögenswerte verantwortungsvoll.",
+        "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern. Änderungen werden den Nutzern über die Spieleplattform oder offizielle Kanäle mitgeteilt.",
+        "Durch die weitere Nutzung von Land of Fortune bestätigst du, dass du diese Bedingungen gelesen, verstanden und akzeptiert hast."
+      ]
+    },
+    "road-map": {
+      "title": "Land of Fortune Fahrplan",
+      "description": "Dieser Fahrplan spiegelt unser Engagement wider, eine florierende und ansprechende Spielerfahrung für Land of Fortune zu schaffen. Indem wir ihn teilen, möchten wir Transparenz wahren und Vertrauen innerhalb unserer Gemeinschaft aufbauen.",
+      "items": [
+        {
+          "title": "Entwicklung und Erstveröffentlichung",
+          "deadline": "2024-10-15T12:00:00.000Z",
+          "descriptions": [
+            "Abschluss der Kernentwicklung des Spiels, einschließlich Design, Mechaniken und erster Funktionen.",
+            "Durchführung interner Tests, um die Stabilität des Spiels und eine reibungslose Spielerfahrung zu gewährleisten.",
+            "Veröffentlichung der Betaversion von *Land of Fortune* für frühzeitige Zugänge, um Feedback zu sammeln und Fehler zu identifizieren.",
+            "Einführung wichtiger Spielfunktionen wie Reichsaufbau, Ressourcenmanagement und erste Belohnungen im Spiel."
+          ]
+        },
+        {
+          "title": "Partnerschaften und Zusammenarbeit",
+          "deadline": "2025-02-01T12:00:00.000Z",
+          "descriptions": [
+            "Aufbau strategischer Partnerschaften mit anderen Spielen oder Plattformen, um Cross-Promotions innerhalb des TON-Ökosystems zu ermöglichen.",
+            "Zusammenarbeit mit Influencern und wichtigen Community-Mitgliedern, um die Sichtbarkeit zu erhöhen und neue Spieler für das Spiel zu gewinnen."
+          ]
+        },
+        {
+          "title": "Kontinuierliche Verbesserung",
+          "deadline": "2025-06-15T12:00:00.000Z",
+          "descriptions": [
+            "Regelmäßige Updates mit neuen Inhalten, Gameplay-Verbesserungen und Korrekturen veröffentlichen, um die Qualität des Spiels zu erhalten.",
+            "Sicherstellung eines konstanten Supports und Wartung, um Spielerprobleme oder -anliegen schnell zu lösen."
+          ]
+        },
+        {
+          "title": "Token Generation Event (TGE)",
+          "deadline": "",
+          "descriptions": [
+            "Durchführung des Token Generation Events (TGE), um die native Kryptowährung von Land of Fortune im TON-Ökosystem einzuführen.",
+            "Der Token wird für In-Game-Käufe, Spielerbelohnungen und andere spielbezogene Aktivitäten verwendet."
+          ]
+        },
+        {
+          "title": "Staking und Wachstumsinitiativen",
+          "deadline": "",
+          "descriptions": [
+            "Implementierung eines Staking-Systems, bei dem Spieler Anreize durch das Halten und Staking des nativen Tokens verdienen können.",
+            "Einführung von Belohnungsinitiativen, um langfristiges Spielerengagement und Loyalität zu fördern.",
+            "Investition der TGE-Erträge in die Weiterentwicklung des Spiels, Funktionsverbesserungen und Teamerweiterung.",
+            "Priorisierung von Marketingmaßnahmen und Aufbau strategischer Partnerschaften, um die Spielergemeinschaft zu vergrößern und die Position des Spiels im TON-Ökosystem zu stärken."
+          ]
+        }
+      ]
+    },
+    "farming": {
+      "title": "Landwirtschaftliche Belohnungen",
+      "descriptions": [
+        "Die landwirtschaftliche Belohnung zeigt die Gesamtzahl der Münzen, die du als Steuern von deinen Dorfbewohnern sammeln kannst. Es ist wichtig, deine Steuern regelmäßig einzufordern und sie zur sicheren Aufbewahrung in den Hauptpalast jeder Siedlung zu übertragen.",
+        "Dorfbewohner können Münzen maximal 12 Stunden lang sammeln; danach können sie keine weiteren mehr sammeln.",
+        "Stelle sicher, dass du deine Münzen einsammelst, bevor diese Frist abläuft!"
+      ]
+    },
+    "trade-stone": {
+      "title": "Steinspeicherung",
+      "descriptions": [
+        "Stein ist unerlässlich, um deine Armee auszubilden und Gebäude aufzurüsten. Du kannst mehr Stein erhalten, indem du das 'Mine'-Gebäude aufrüstest und neue Ländereien um dein Dorf beanspruchst und entwickelst.",
+        "Darüber hinaus kann das Angreifen von Dörfern anderer Spieler mehr Stein einbringen.",
+        "Um Stein auf sicherere und effizientere Weise zu erhalten, kannst du auf der Ressourcen-Seite handeln. Dort kannst du Steine kaufen oder verkaufen, um genug für deine Bedürfnisse zu erhalten oder Geld zu verdienen."
+      ]
+    },
+    "trade-iron": {
+      "title": "Eisenspeicherung",
+      "descriptions": [
+        "Eisen ist entscheidend für die Ausbildung von Truppen und den Bau von Gebäuden. Du kannst mehr Eisen sammeln, indem du deine 'Eisenmine' aufrüstest und neue Ländereien um dein Dorf beanspruchst und entwickelst.",
+        "Du kannst auch Eisen erhalten, indem du Angriffe auf die Dörfer anderer Spieler startest.",
+        "Um Eisen auf sicherere und effizientere Weise zu erhalten, kannst du auf der Ressourcen-Seite handeln, wo du Eisen kaufen oder verkaufen kannst, um Geld zu verdienen oder genug Eisen für deine Bedürfnisse zu sichern."
+      ]
+    },
+    "trade-food": {
+      "title": "Nahrungsmittelspeicherung",
+      "descriptions": [
+        "Nahrung ist wichtig, um deine Armee zu versorgen und deine Bevölkerung zu unterstützen. Du kannst deinen Nahrungsmittelvorrat erhöhen, indem du deine 'Farm' aufrüstest und neue Ländereien beanspruchst und entwickelst.",
+        "Eine weitere Möglichkeit, Nahrung zu sammeln, ist das Überfallen der Dörfer anderer Spieler.",
+        "Um Nahrung sicher und effizient zu beschaffen, kannst du die Ressourcen-Seite zum Handeln verwenden, um Nahrung zu kaufen oder zu verkaufen, um deinen Bedarf zu decken."
+      ]
+    },
+    "trade-wood": {
+      "title": "Holzlagerung",
+      "descriptions": [
+        "Holz ist wichtig für den Bau von Strukturen und die Herstellung von Gegenständen. Du kannst mehr Holz sammeln, indem du deine 'Sägewerk' aufrüstest und neue Ländereien um dein Dorf beanspruchst und entwickelst.",
+        "Das Angreifen der Dörfer anderer Spieler kann ebenfalls zusätzliches Holz einbringen.",
+        "Für eine sicherere Methode, Holz zu beschaffen, handel auf der Ressourcen-Seite, wo du Holz kaufen oder verkaufen kannst, um Geld zu verdienen oder genug für deine Projekte zu sammeln."
+      ]
+    },
+    "friend-coins": {
+      "title": "Gesamtbelohnungen",
+      "descriptions": [
+        "Lade Freunde ein, um zusätzliche Belohnungen zu verdienen. Für jeden eingeladenen Freund erhältst du 10 % der Münzen, die sie pro Stunde verdienen, und 5 % der Münzen, die sie von ihren eigenen Freunden sammeln.",
+        "Dieses Belohnungssystem funktioniert über mehrere Ebenen. Wenn deine eingeladenen Freunde andere einladen, erhältst du weiterhin einen Prozentsatz der Münzen, die von allen Mitgliedern in deinem Empfehlungsnetzwerk gesammelt werden.",
+        "Je mehr Freunde du einlädst und je aktiver dein Netzwerk ist, desto mehr Münzen wirst du ansammeln. Deine Gesamtbelohnungen wachsen exponentiell, wenn sich deine Empfehlungskette erweitert."
+      ]
+    },
+    "friend-benefits": {
+      "title": "Vorteile des Freundeeinladens",
+      "descriptions": [
+        "Lade deine Freunde ins Spiel ein und schalte eine Welt voller Belohnungen frei! Jedes Mal, wenn deine eingeladenen Freunde sich mit dem Spiel beschäftigen, verdienst du exklusive Boni, die deinen Fortschritt steigern.",
+        "Durch das Einladen von Freunden erhältst du 10 % der Münzen, die sie pro Stunde sammeln, was dir einen kontinuierlichen Belohnungsstrom bringt, während sie spielen. Außerdem erhältst du 5 % der Münzen von Freunden, die sie selbst eingeladen haben."
+      ]
+    },
+    "village-people": {
+      "title": "Bevölkerung des Dorfes",
+      "descriptions": [
+        "Dieser Abschnitt bietet umfassende Informationen über die Menschen, die in diesem Dorf leben. Er enthält Details wie:",
+        "1. Die Gesamtbevölkerung, die derzeit im Dorf wohnt.",
+        "2. Die stündliche Rate, mit der arbeitslose Personen ins Dorf ziehen.",
+        "3. Die maximale Bevölkerungszahl des Dorfes, bestimmt durch verfügbare Unterkünfte und Infrastruktur.",
+        "4. Die Anzahl der arbeitslosen Dorfbewohner, die für Aufgaben wie Upgrades, Training und andere Aktivitäten verfügbar sind."
+      ]
+    },
+    "village-aspects": {
+      "title": "Stärken des Dorfes",
+      "descriptions": [
+        "Dieser Abschnitt berechnet die gesamte Angriffs- und Verteidigungsstärke des Dorfes.",
+        "Die Angriffsstärke zeigt die maximale Kraft, die dieses Dorf bei Angriffen auf andere Dörfer oder Gebiete einsetzen kann.",
+        "Die Verteidigungsstärke ist entscheidend, um dein Dorf vor feindlichen Angriffen zu schützen. Es ist wichtig, diesen Wert kontinuierlich zu verbessern, da er direkt die Fähigkeit deines Dorfes beeinflusst, sich gegen Angreifer zu verteidigen."
+      ]
+    },
+    "village-warriors": {
+      "title": "Krieger des Dorfes",
+      "descriptions": [
+        "Dieser Abschnitt bietet detaillierte Informationen über die derzeit im Dorf verfügbaren Krieger.",
+        "Er enthält die Gesamtzahl der kampfbereiten Krieger und die Anzahl der Blockeinheiten.",
+        "Krieger sind sowohl für die Verteidigung des Dorfes als auch für Angriffe auf feindliche Dörfer oder Ländereien unerlässlich. Stelle sicher, dass sie gut ausgebildet und ausgerüstet sind, um die besten Kampfergebnisse zu erzielen.",
+        "Du kannst auch die Rekrutierung und Ausbildung neuer Krieger verwalten, um die militärische Stärke deines Dorfes zu erhöhen."
+      ]
+    },
+    "chance-machine": {
+      "title": "Glücksmaschine",
+      "descriptions": [
+        "Tritt in die Glücksmaschine ein, wo Glück auf Gelegenheit trifft! Dieses aufregende Spiel ist dein Tor zu unglaublichen Belohnungen mit nur einem Dreh des Rades.",
+        "Die Mechanik ist einfach, aber aufregend, genau wie eine klassische Kirsch-Glücksmaschine. Jeder Dreh ist eine Chance zu gewinnen, und je mehr Formen du übereinstimmst, desto größer wird deine Belohnung!",
+        "So funktioniert es: Wenn keine Formen wiederholt werden, erhältst du trotzdem 500 Münzen. Bei zwei gleichen Formen erhältst du 1000 Münzen. Drei gleiche Formen geben dir 5000 Münzen, vier gleiche 20000 Münzen, und fünf gleiche Formen belohnen dich mit unglaublichen 80000 Münzen. Erreiche den Jackpot, indem du alle Formen übereinstimmst, und gewinne unglaubliche 150000 Münzen!",
+        "Aber das ist noch nicht alles! Je mehr du spielst und aufsteigst, desto größer werden deine Belohnungen. Mit jedem Levelaufstieg steigt das Potenzial für noch größere Preise bei jedem Dreh."
+      ]
+    },
+    "map-overall": {
+      "title": "Kartenübersicht",
+      "descriptions": [
+        "Willkommen auf der Karten-Seite! Hier kannst du dein Territorium verwalten und dich mit anderen Spielern verbinden.",
+        "Möchtest du erweitern? Doppelklicke einfach auf die leeren Sechsecke neben deinen Grenzen, um neues Gebiet zu kaufen.",
+        "Verbessere dein Land, indem du seine Produktion maximierst! Die Entwicklung deines Territoriums kann die Ressourcenausgabe um das Zwei- bis Fünffache steigern.",
+        "Baue Außenposten, um dein Land vor Angriffen zu schützen! Diese werden deinem Territorium helfen, gegen Feinde stark zu bleiben, und du kannst sie aufrüsten, um sie noch widerstandsfähiger zu machen.",
+        "Fühlst du dich abenteuerlustig? Doppelklicke auf feindliche Felder, um einen Angriff zu starten. Du kannst ihre Dörfer überfallen oder ihr Land beanspruchen/zerstören, aber achte auf ihre Festungen und Außenposten — stelle sicher, dass du diese zuerst ausschaltest!",
+        "Du kannst auch eine freundliche Einladung an dein Team senden!"
+      ]
+    }
+  }
+}

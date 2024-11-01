@@ -1,0 +1,208 @@
+{
+  "buttons": {
+    "add": "Hinzufügen",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "create": "Erstellen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "attack": "Angreifen",
+    "raiding": "Überfall",
+    "capture": "Erobern",
+    "destroy": "Zerstören",
+    "alliance": "Allianz",
+    "start": "Starten",
+    "claim": "Beanspruchen",
+    "update": "Aktualisieren",
+    "max": "Max"
+  },
+  "general": {
+    "per-hour": "Pro Stunde",
+    "coin": "Münze",
+    "coins": "Münzen",
+    "wood": "Holz",
+    "iron": "Eisen",
+    "stone": "Stein",
+    "food": "Nahrung",
+    "woods": "Hölzer",
+    "irons": "Eisen",
+    "stones": "Steine",
+    "foods": "Nahrungen",
+    "people": "Leute",
+    "time": "Zeit",
+    "level": "Stufe",
+    "of": "von",
+    "upgrade": "Aufrüsten",
+    "village": "Dorf",
+    "hours": "Stunden",
+    "today": "heute",
+    "yesterday": "gestern"
+  },
+  "user-prefix": {
+    "king": "König",
+    "queen": "Königin",
+    "monarch": "Monarch",
+    "overlord": "Oberherr"
+  },
+  "level-prefix": {
+    "beginner": "Anfänger",
+    "novice": "Neuling",
+    "adept": "Kenner",
+    "proficient": "Fortgeschrittener",
+    "skilled": "Geschickter",
+    "expert": "Experte",
+    "master": "Meister",
+    "luminary": "Leuchte",
+    "authority": "Autorität",
+    "eminence": "Berühmtheit",
+    "grandmaster": "Großmeister"
+  },
+  "building-types": {
+    "palace": "Palast",
+    "farm": "Bauernhof",
+    "barracks": "Kaserne",
+    "granary": "Kornspeicher",
+    "sawmill": "Sägewerk",
+    "blacksmith": "Schmiede",
+    "embassy": "Botschaft",
+    "bakery": "Bäckerei",
+    "fortress": "Festung",
+    "prison": "Gefängnis",
+    "mine": "Mine",
+    "walls": "Mauern"
+  },
+  "people-types": {
+    "unemployed": {
+      "name": "Arbeitslos",
+      "plural": "Arbeitslose",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "worker": {
+      "name": "Arbeiter",
+      "plural": "Arbeiter",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "settler": {
+      "name": "Siedler",
+      "plural": "Siedler",
+      "description": "Das Fundament deiner Zivilisation. Siedler gründen neue Dörfer und erweitern dein Gebiet.",
+      "strengths": "Wichtig für die Expansion.",
+      "weaknesses": "Schwach im Kampf, leicht von Feindeinheiten zu besiegen."
+    },
+    "scout": {
+      "name": "Späher",
+      "plural": "Späher",
+      "description": "Schnell und wendig, ideal für die Erkundung feindlicher Gebiete und Informationsbeschaffung.",
+      "strengths": "Hohe Geschwindigkeit, kann sich schnell über die Karte bewegen.",
+      "weaknesses": "Geringer Angriff und Verteidigung, anfällig für Feindeinheiten."
+    },
+    "archer": {
+      "name": "Bogenschütze",
+      "plural": "Bogenschützen",
+      "description": "Fernkampfeinheiten, die aus der Distanz angreifen können, ideal zur Belästigung von Feinden und Verteidigung gegen Infanterie.",
+      "strengths": "Gute Reichweite, kann aus der Distanz angreifen.",
+      "weaknesses": "Geringe Verteidigung, anfällig für Nahkampfangriffe."
+    },
+    "swordsman": {
+      "name": "Schwertkämpfer",
+      "plural": "Schwertkämpfer",
+      "description": "Starke und vielseitige Infanterieeinheiten, effektiv im Angriff und in der Verteidigung.",
+      "strengths": "Gute Balance aus Angriff und Verteidigung.",
+      "weaknesses": "Langsam, anfällig für Fernangriffe."
+    },
+    "axeman": {
+      "name": "Axtkämpfer",
+      "plural": "Axtkämpfer",
+      "description": "Starke Nahkampfeinheiten mit hohem Angriff, ideal zum Durchbrechen von Verteidigungen.",
+      "strengths": "Hoher Angriff, gut zum Durchbrechen feindlicher Linien.",
+      "weaknesses": "Anfällig für Fernangriffe."
+    },
+    "spearman": {
+      "name": "Speerträger",
+      "plural": "Speerträger",
+      "description": "Billig und zahlreich, gut für frühe Verteidigungs- und Angriffsstrategien.",
+      "strengths": "Gut zur Verteidigung gegen Kavallerie.",
+      "weaknesses": "Geringer Angriff, anfällig für stärkere Infanterieeinheiten."
+    },
+    "cavalry": {
+      "name": "Kavallerie",
+      "plural": "Kavallerien",
+      "description": "Schnelle und mobile Einheiten, ideal zum Flankieren und Belästigen von Feinden.",
+      "strengths": "Hohe Geschwindigkeit, gut zum Flankieren und Angreifen schwächerer Einheiten.",
+      "weaknesses": "Anfällig für Speerträgereinheiten."
+    },
+    "heavy cavalry": {
+      "name": "Schwere Kavallerie",
+      "plural": "Schwere Kavallerien",
+      "description": "Starke und mächtige Kavallerieeinheiten, ideal für Anführer bei Angriffen und zum Durchbrechen von Linien.",
+      "strengths": "Hoher Angriff und Verteidigung, gut für Angriffe.",
+      "weaknesses": "Teuer in der Ausbildung, anfällig für Speerträgereinheiten."
+    }
+  },
+  "tasks": {
+    "tabs": {
+      "main": "Haupt",
+      "referrals": "Empfehlungen",
+      "special": "Spezial",
+      "tutorial": "Tutorials"
+    },
+    "game": {
+      "resource": {
+        "title": "Sammle ${1} ${2}",
+        "description": "Sammle ${1} Einheiten der Ressource ${2}"
+      }
+    },
+    "referral": {
+      "title": "Lade ${1} Freunde ein",
+      "description": "Lade ${1} Freunde ins Spiel ein"
+    },
+    "tutorial": {
+      "1": {
+        "title": "Tutorial abschließen",
+        "description": "Beende das Spiel-Tutorial"
+      }
+    },
+    "social_media": {
+      "x": {
+        "title": "Tritt unserem X-Kanal bei",
+        "description": "Folge unserem Kanal für mehr Informationen"
+      },
+      "telegram": {
+        "title": "Tritt unserem Telegram-Kanal bei",
+        "description": "Folge unserem Kanal für mehr Informationen"
+      },
+      "youtube": {
+        "title": "Tritt unserem YouTube-Kanal bei",
+        "description": "Folge unserem Kanal für mehr Informationen"
+      }
+    }
+  },
+  "menu": {
+    "title": "Einstellungen",
+    "description": "Du kannst deine Grundinformationen anpassen.",
+    "name": "Anzeigename",
+    "language": "Sprache",
+    "prefix": "Präfix",
+    "roadmap": "Projekt-Roadmap",
+    "terms": "Nutzungsbedingungen"
+  },
+  "others": {
+    "reward": "Du hast hart gearbeitet und es hat sich gelohnt! Nutze diese Münzen weise, um dein Spielerlebnis zu verbessern und dein Imperium zu stärken."
+  },
+  "internal-errors": {
+    "title": "Ups, ${1} Problem!",
+    "description": "Die Seite ${1} funktioniert derzeit nicht. Bitte überprüfe dein Internet und versuche es später erneut. Sie wird bald wieder laufen!"
+  },
+  "chance-machine": {
+    "name": "Glücksmaschine",
+    "ready": "Bereit zum Spielen!",
+    "subtitle1": "Drehe für eine Gewinnchance!",
+    "subtitle2": "Du erhältst alle 12 Stunden einen kostenlosen Dreh.",
+    "dialog-subtitle": "Versuche dein Glück mit der Glücksmaschine und verdiene Münzen.",
+    "dialog-error": "Du hast deine Chance versucht. Bitte versuche es in 12 Stunden erneut!"
+  }
+}

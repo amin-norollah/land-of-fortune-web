@@ -1,0 +1,96 @@
+{
+  "comp": {
+    "header": {
+      "wood": "Stündliche Holzproduktionsrate",
+      "food": "Stündliche Nahrungsproduktionsrate",
+      "stone": "Stündliche Steinproduktionsrate",
+      "iron": "Stündliche Eisenproduktionsrate",
+      "coin": "Stündliche Münzproduktionsrate"
+    },
+    "navigation": {
+      "user": "Benutzer",
+      "resource": "Ressource",
+      "friends": "Freunde",
+      "tasks": "Aufgaben"
+    },
+    "balance": {
+      "title": "Gesamtsaldo"
+    },
+    "farming": {
+      "title": "Landwirtschaftsbelohnung",
+      "subtitle": "Rüste dein Dorf auf, um höhere landwirtschaftliche Belohnungen pro Stunde zu erhalten.",
+      "claim": "Münzen beanspruchen"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "Beanspruchen",
+          "failed": "Armee entsperren"
+        },
+        "result": {
+          "title": "Ergebnis",
+          "captured": "Erobert",
+          "destroyed": "Zerstört",
+          "raided": "Überfallen",
+          "failed": "Gescheitert",
+          "upcoming": "Kommend"
+        },
+        "accordion": {
+          "ongoing": "Details der Armee",
+          "attacker": "Angriffsbericht des Angreifers",
+          "defender": "Verteidigungsbericht des Verteidigers",
+          "scores": "Punkte",
+          "involved": "Kräfte",
+          "attacker-captives": "Versklavt",
+          "defender-captives": "Gefangene",
+          "loots": "Beute",
+          "dead": "Tote",
+          "empty": "Leer"
+        }
+      },
+      "tabs": {
+        "active": "Laufend",
+        "news": "Nachrichten",
+        "history-src": "Angriffe",
+        "history-des": "Verteidigung"
+      },
+      "empties": {
+        "active": "Es gibt keine aktiven Angriffe auf oder von deinen Dörfern oder Gebieten.",
+        "news": "Es gibt keine Nachrichten von deinen Nachbarn; alles ist friedlich.",
+        "history": "Es gibt keine Schlachtverläufe, die deine Dörfer und Gebiete betreffen."
+      },
+      "news": {
+        "CA": {
+          "title": "Gebiet erobert",
+          "description": "Der Angreifer hat erfolgreich ein neues Gebiet vom Gegner erobert mit einem Angriffswert von ${1}%."
+        },
+        "RA_S": {
+          "title": "Fehlschlag bei Dorfüberfall",
+          "description": "Der Verteidiger konnte sein Dorf nicht vor dem Überfall schützen, was zum Verlust von Ressourcen und Truppen führte, mit einem Verteidigungswert von ${1}%."
+        },
+        "RA_F": {
+          "title": "Überfallversuch gescheitert",
+          "description": "Der Angreifer konnte den Gegner nicht überfallen, mit einem Angriffswert von ${1}%, erlitt erhebliche Verluste und viele wurden gefangen genommen."
+        },
+        "RO_K": {
+          "title": "Tragödie in der Königsfamilie",
+          "description": "Eine Tragödie hat die Königsfamilie heimgesucht, bei der ein Mitglied ein anderes tötete. Dieses Ereignis hat das Königtum geschwächt und die Dörfer anfällig für Angriffe gemacht."
+        },
+        "RO_S": {
+          "title": "Königlicher Erfolg",
+          "description": "Ein neuer Erfolg in der Königsfamilie hat die Verteidigung aller Dörfer im Königreich vorübergehend verbessert."
+        },
+        "RO_F": {
+          "title": "Königliche Anfälligkeit",
+          "description": "Jüngste unglückliche Ereignisse in der Königsfamilie haben dieses Königreich anfällig für Angriffe gemacht."
+        }
+      }
+    },
+    "user-profile": {
+      "ranking": "Rangliste",
+      "overall": "Gesamtpunktzahl",
+      "attack": "Angriffspunktzahl",
+      "defense": "Verteidigungspunktzahl"
+    }
+  }
+}

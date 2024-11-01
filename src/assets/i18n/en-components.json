@@ -32,7 +32,8 @@
           "captured": "Captured",
           "destroyed": "Destroyed",
           "raided": "Raided",
-          "failed": "Failed"
+          "failed": "Failed",
+          "upcoming": "Upcoming"
         },
         "accordion": {
           "ongoing": "Details of the Army",

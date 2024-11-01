@@ -172,7 +172,7 @@
                 {{ generalService.formatIntegers(dSrv.upgradeReq.people.value) }}
               </p>
               <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }">
-                {{ this.dSrv.getPeopleImg('req').name }}
+                {{ 'people-types.' + this.dSrv.getPeopleImg('req').name + '.name' | translate }}
               </p>
             </span>
           }

@@ -60,7 +60,7 @@
                   [width]="85"
                   [title]="'page.map.dialogs.icons.fishing' | translate"
                   [price]="benefits?.fishing?.price?.toString()"
-                  time="3 hours"
+                  [time]="'3 ' + hoursTranslated"
                   [disabled]="!ableToDevelop?.fishing"
                   [showError]="!ableToDevelop?.fishing"
                   [loading]="wait4API"
@@ -75,7 +75,7 @@
                   [width]="85"
                   [title]="'page.map.dialogs.icons.agriculture' | translate"
                   [price]="benefits?.agriculture?.price?.toString()"
-                  time="3 hours"
+                  [time]="'3 ' + hoursTranslated"
                   [disabled]="!ableToDevelop?.agriculture"
                   [showError]="!ableToDevelop?.agriculture"
                   [loading]="wait4API"
@@ -90,7 +90,7 @@
                   [width]="85"
                   [title]="'page.map.dialogs.icons.forestry' | translate"
                   [price]="benefits?.forestry?.price?.toString()"
-                  time="3 hours"
+                  [time]="'3 ' + hoursTranslated"
                   [disabled]="!ableToDevelop?.forestry"
                   [showError]="!ableToDevelop?.forestry"
                   [loading]="wait4API"
@@ -105,7 +105,7 @@
                   [width]="85"
                   [title]="'page.map.dialogs.icons.mining' | translate"
                   [price]="benefits?.mining?.price?.toString()"
-                  time="3 hours"
+                  [time]="'3 ' + hoursTranslated"
                   [disabled]="!ableToDevelop?.mining"
                   [showError]="!ableToDevelop?.mining"
                   [loading]="wait4API"
@@ -120,7 +120,7 @@
                   [width]="85"
                   [title]="'page.map.dialogs.icons.outpost' | translate"
                   [price]="benefits?.outpost_1?.price?.toString()"
-                  time="3 hours"
+                  [time]="'3 ' + hoursTranslated"
                   [disabled]="!ableToDevelop?.outpost_1"
                   [showError]="!ableToDevelop?.outpost_1"
                   [loading]="wait4API"
@@ -145,7 +145,7 @@
                 [width]="85"
                 [title]="'page.map.dialogs.icons.level-up' | translate"
                 [price]="benefits?.outpost_2?.price?.toString()"
-                time="3 hours"
+                [time]="'3 ' + hoursTranslated"
                 [disabled]="!ableToDevelop?.outpost_2"
                 [showError]="!ableToDevelop?.outpost_2"
                 [loading]="wait4API"
@@ -169,7 +169,7 @@
                 [width]="85"
                 [title]="'page.map.dialogs.icons.level-up' | translate"
                 [price]="benefits?.outpost_3?.price?.toString()"
-                time="3 hours"
+                [time]="'3 ' + hoursTranslated"
                 [disabled]="!ableToDevelop?.outpost_3"
                 [showError]="!ableToDevelop?.outpost_3"
                 [loading]="wait4API"
@@ -193,7 +193,7 @@
                 [width]="85"
                 [title]="'page.map.dialogs.icons.level-up' | translate"
                 [price]="benefits?.outpost_4?.price?.toString()"
-                time="3 hours"
+                [time]="'3 ' + hoursTranslated"
                 [disabled]="!ableToDevelop?.outpost_4"
                 [showError]="!ableToDevelop?.outpost_4"
                 [loading]="wait4API"
@@ -228,7 +228,7 @@
             @for (item of availableResources; track $index) {
               <!-- resource-item class is global -->
               <span class="resource-item">
-                <img [src]="'assets/icons/h-' + item.name + '.png'" />
+                <img [src]="'assets/icons/h-' + item.name + '.png'" alt="people image" />
                 <small>+{{ item.value }}</small>
               </span>
             }

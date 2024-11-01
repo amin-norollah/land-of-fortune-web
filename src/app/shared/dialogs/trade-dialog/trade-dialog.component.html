@@ -12,7 +12,7 @@
         [label]="'+' + generalService.formatIntegers(addButtonBucketSize)"
         (onClicked)="bucketClicked('normal')"
       />
-      <pr-dialog-button label="Max" (onClicked)="bucketClicked('max')" />
+      <pr-dialog-button [label]="'buttons.max' | translate" (onClicked)="bucketClicked('max')" />
     </div>
 
     <!-- current  -->
@@ -113,7 +113,7 @@
 
     <!-- control -->
     <div class="pr-trade-dialog--control">
-      <pr-dialog-button label="Close" (onClicked)="visible = false" />
+      <pr-dialog-button [label]="'buttons.close' | translate" (onClicked)="visible = false" />
       @if (mode === 'buy') {
         <pr-green-button
           [label]="'page.resource.' + mode | translate"

@@ -23,7 +23,7 @@
 
     <p-accordion>
       <!-- characteristics -->
-      <p-accordionTab header="Unit Characteristics">
+      <p-accordionTab [header]="'page.village.buildings.manage-barracks.accordion1' | translate">
         <p style="text-align: justify">
           {{ 'people-types.settler.description' | translate }}
         </p>
@@ -32,7 +32,7 @@
       </p-accordionTab>
 
       <!-- requirements -->
-      <p-accordionTab header="Training Requirements">
+      <p-accordionTab [header]="'page.village.buildings.manage-barracks.accordion2' | translate">
         <div class="settler-info-req">
           <span class="resource-item">
             <img src="assets/icons/h-coin.png" />

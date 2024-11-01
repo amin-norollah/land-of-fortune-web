@@ -82,6 +82,7 @@
       "royal": "Royal Family"
     },
     "village": {
+      "information": "Village Information",
       "aspects": "Aspects",
       "people": "People",
       "warriors": "Warriors",
@@ -109,7 +110,8 @@
           "benefits": "Benefits",
           "recruit": "Recruit",
           "dismiss": "Dismiss",
-          "upgrade": "Upgrade to Level"
+          "upgrade": "Upgrade to Level",
+          "performance": "Current performance"
         },
 
         "error": "Insufficient resources for this upgrade.",
@@ -146,7 +148,9 @@
             "barracks-level": "Not enough barracks level!",
             "unemployed-people": "Not enough unemployed people!",
             "server": "Something went wrong with your request."
-          }
+          },
+          "accordion1": "Unit Characteristics",
+          "accordion2": "Training Requirements"
         },
         "dismiss-barracks": {
           "dismiss": "Dismiss",
@@ -225,7 +229,8 @@
         "army": {
           "title": "Choose the number of warriors to send to battle",
           "available-defense": "Extra Defense",
-
+          "select-warriors": "Select the village and warriors to send:",
+          "select-village": "Select a village",
           "stat-title": "Your army is heading to battle...",
           "stat-description": "These data are estimates and may change.",
           "stat-time": "Duration",

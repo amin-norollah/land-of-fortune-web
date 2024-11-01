@@ -1,7 +1,7 @@
 <main class="pr-building-main-tab">
   <div class="pr-building-main-tab-features-container" [style.background]="'#f4d5af'">
     @if (dSrv.building.level > 0) {
-      <h4>Current performance</h4>
+      <h4>{{ 'page.village.buildings.menu.performance' | translate }}</h4>
       <div class="pr-building-main-tab-features">
         @if (dSrv.currentFeatures.coin) {
           <span class="resource-item">

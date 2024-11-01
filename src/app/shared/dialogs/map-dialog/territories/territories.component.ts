@@ -1,7 +1,7 @@
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IMapCoordinate, IMapTileUpgradeQueues, IMapTiles, MapConquerTypes } from '../../../models/map.model';
 import { GeneralService } from '../../../services/general.service';
 import { MapDialogService } from '../map-dialog.service';
@@ -86,10 +86,14 @@ export class TerritoriesComponent {
   //settler dialog
   settlerDialogVisible = false;
 
+  //
+  hoursTranslated: string = '';
+
   constructor(
     protected generalService: GeneralService,
     protected mapService: MapService,
-    protected mapDialogService: MapDialogService
+    protected mapDialogService: MapDialogService,
+    private translateService: TranslateService
   ) {}
 
   ngAfterViewInit(): void {
@@ -160,6 +164,8 @@ export class TerritoriesComponent {
         this.isLoading = false;
       });
     }, 100);
+
+    this.hoursTranslated = this.translateService.instant('general.hours');
   }
 
   ngOnDestroy(): void {

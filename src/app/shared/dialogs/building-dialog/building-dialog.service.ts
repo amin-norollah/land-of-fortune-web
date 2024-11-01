@@ -378,7 +378,7 @@ export class BuildingDialogService {
     }
 
     return {
-      name: peopleType?.name === 'unemployed' ? undefined : peopleType?.name,
+      name: peopleType?.name, // peopleType?.name === 'unemployed' ? undefined : peopleType?.name,
       img: img,
     };
   }

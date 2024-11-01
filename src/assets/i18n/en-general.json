@@ -19,6 +19,7 @@
   "general": {
     "per-hour": "Per Hour",
     "coin": "Coin",
+    "coins": "Coins",
     "wood": "Wood",
     "iron": "Iron",
     "stone": "Stone",
@@ -32,7 +33,10 @@
     "level": "Level",
     "of": "of",
     "upgrade": "Upgrade",
-    "village": "Village"
+    "village": "Village",
+    "hours": "Hours",
+    "today": "today",
+    "yesterday": "yesterday"
   },
   "user-prefix": {
     "king": "King",

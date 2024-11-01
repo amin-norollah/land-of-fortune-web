@@ -1,0 +1,245 @@
+{
+  "page": {
+    "signup": {
+      "avatar": {
+        "title": "Avatar",
+        "subtitle": "Elige un avatar para representarte:"
+      },
+      "name": {
+        "title": "Tu Nombre Preferido",
+        "subtitle": "¿Cómo te gustaría que te llamáramos?"
+      },
+      "prefix": {
+        "title": "Prefijo",
+        "subtitle": "Elige un prefijo para tu cuenta o quédate con la opción predeterminada:"
+      },
+      "language": {
+        "title": "Idioma",
+        "subtitle": "Selecciona el idioma que te gustaría usar:"
+      },
+      "welcome": {
+        "title": "¡Bienvenido a Tierra de la Fortuna!",
+        "respect": "Respetamos cualquier elección que hagas y apreciamos tu apoyo.",
+        "first": {
+          "bold": "Juega activamente",
+          "message": "puedes jugar activamente reuniendo recursos, mejorando tu aldea e incluso saqueando a otros jugadores para recolectar sus recursos y monedas."
+        },
+        "second": {
+          "bold": "Revisa el juego a diario",
+          "message": "si prefieres un enfoque más pasivo, simplemente puedes iniciar sesión diariamente para reclamar tus monedas y completar cualquier tarea disponible para ganar más."
+        },
+        "or": "O",
+        "button": "Crea tu cuenta"
+      },
+      "gift": {
+        "title": "¡Tu Aventura Comienza Aquí!",
+        "description": "¡Estamos encantados de tenerte con nosotros! Como bienvenida especial, te hemos proporcionado colonos para ayudarte a comenzar tu viaje.",
+        "gift-text": "Vienen equipados con:",
+        "proceed-text": "Esperando tus órdenes para construir el imperio!",
+        "button": "⚔️ Continuar ⚔️"
+      }
+    },
+    "resource": {
+      "title": "Almacenamiento y Mercado",
+      "stone": "Piedra por hora",
+      "wood": "Madera por hora",
+      "food": "Comida por hora",
+      "iron": "Hierro por hora",
+      "buy": "Comprar",
+      "sell": "Vender",
+      "dialog": {
+        "description1": "¿Cuántos cubos de ${1} te gustaría comprar?",
+        "description2": "Cada cubo contiene 250 unidades de ${1}.",
+        "current": "Recursos Actuales",
+        "price": "Precio",
+        "price-text1": "Precio por unidad de ${1}: ${2} de ${3} a ${4} monedas",
+        "price-text2": "Precio por unidad de ${1}: ${3}",
+        "increased": "aumentado",
+        "decreased": "disminuido",
+        "commission": "Comisión por unidad de ${1}: 0.02 moneda",
+        "estimate": "Estimado",
+        "requires": "Requiere",
+        "receives": "Recibe"
+      }
+    },
+    "friends": {
+      "total": "Recompensas Totales",
+      "referrals": "Referidos",
+      "invitation": "Tu Enlace de Invitación",
+      "copied": "¡Copiado!",
+      "friends": "Tus Amigos",
+      "level": "Nivel",
+      "name": "Nombre",
+      "reward": "Recompensa",
+      "no-friends": "¿Aún no has agregado amigos? Copia el enlace de arriba y pásalo a tu equipo."
+    },
+    "world": {
+      "world": "Mundo",
+      "village": "Aldeas",
+      "map": "Mapa",
+      "report": "Informes",
+      "squad": "Escuadrón",
+      "royal": "Familia Real"
+    },
+    "village": {
+      "information": "Información de la Aldea",
+      "aspects": "Aspectos",
+      "people": "Gente",
+      "warriors": "Guerreros",
+      "total": "Total",
+      "max": "Máximo",
+      "rate": "Tasa",
+      "strength": "Fuerza",
+      "unemployed": "Desempleado",
+      "blocked": "En Batalla",
+      "buildings": {
+        "palace": "El centro de tu imperio, el Palacio, sirve como la sede de tu poder. Mejora el Palacio para desbloquear avances para tu civilización.",
+        "farm": "Las granjas producen el alimento que sustenta a tu población. Expande y mejora tus granjas para aumentar el suministro de alimentos de tu imperio.",
+        "barracks": "En los Cuarteles entrenas nuevos guerreros para defender tus tierras. Mejora los Cuarteles para reclutar soldados más poderosos.",
+        "granary": "El Granero almacena las reservas de recursos de tu imperio, protegiendo tus suministros de agotarse. Expande el Granero para almacenar más recursos.",
+        "sawmill": "El Aserradero proporciona los recursos de madera necesarios para la construcción y el progreso tecnológico. Mejora el Aserradero para aumentar la producción de madera.",
+        "blacksmith": "En la Herrería puedes investigar nuevas tecnologías de armas y armaduras para equipar a tu ejército con un poder militar más fuerte. Mejora la Herrería para aumentar la producción de hierro.",
+        "embassy": "La Embajada facilita las relaciones diplomáticas y las negociaciones de tratados con civilizaciones rivales. Mejora la Embajada para desbloquear nuevas opciones diplomáticas y aumentar la tasa de población.",
+        "bakery": "La Panadería convierte tus reservas de grano en pan, proporcionando una fuente continua de alimento para tu gente. Expande la Panadería para alimentar a más bocas.",
+        "fortress": "Tu Fortaleza es una estructura fuertemente fortificada que puede resistir ataques enemigos. Mejora la Fortaleza para fortalecer tus capacidades defensivas.",
+        "prison": "La Prisión retiene soldados enemigos capturados y espías. Expande la Prisión para detener a más prisioneros de guerra.",
+        "walls": "Las Murallas defensivas de tu ciudad protegen contra fuerzas invasoras. Refuerza las Murallas para hacer que tu asentamiento sea más difícil de invadir.",
+        "mine": "La Mina extrae piedra valiosa y mineral de hierro, un recurso crucial para la fabricación de armas y armaduras. Mejora la Mina para aumentar la producción de hierro y fortalecer tu ejército.",
+
+        "menu": {
+          "benefits": "Beneficios",
+          "recruit": "Reclutar",
+          "dismiss": "Despedir",
+          "upgrade": "Mejorar a Nivel",
+          "performance": "Rendimiento Actual"
+        },
+
+        "error": "Recursos insuficientes para esta mejora.",
+        "claim": "Reclamar Regalos",
+        "benefits": "Beneficios",
+        "requirements": "Requisitos",
+        "in-progress": "Mejora en Progreso",
+        "not-upgraded-msg": "Para desbloquear aún más funciones increíbles, puedes mejorar este edificio a un nivel superior.",
+
+        "items": {
+          "defense": "Defensa de la Aldea:",
+          "defense-enhance": "Defensa mejorada de la aldea:",
+          "trap": "Número de Trampas:",
+          "max-people": "Máximo de personas:",
+          "max-wood": "Capacidad máxima de madera:",
+          "max-stone": "Capacidad máxima de piedra:",
+          "max-iron": "Capacidad máxima de hierro:",
+          "max-food": "Capacidad máxima de comida:"
+        },
+
+        "manage-barracks": {
+          "command": "a tu mando",
+          "battle": "en batalla",
+          "training": "entrenamiento",
+          "train": "Entrenar",
+          "attack": "Ataque",
+          "defense": "Defensa",
+          "speed": "Velocidad",
+          "level": "Nivel de Cuarteles",
+          "error": {
+            "coin": "¡No hay suficientes monedas!",
+            "resource": "¡No hay suficientes recursos!",
+            "food-rate": "¡No hay suficiente tasa de alimentos!",
+            "barracks-level": "¡No hay suficiente nivel de cuarteles!",
+            "unemployed-people": "¡No hay suficientes personas desempleadas!",
+            "server": "Algo salió mal con tu solicitud."
+          },
+          "accordion1": "Características de la Unidad",
+          "accordion2": "Requisitos de Entrenamiento"
+        },
+        "dismiss-barracks": {
+          "dismiss": "Despedir",
+          "warning": "Una vez que despidas una unidad, no podrás recuperarla.",
+          "message": "¿Necesitas liberar a tu población o cambiar tipos de unidades? Usa la opción de despido. Recuerda, esta acción es permanente."
+        },
+        "manage-palace": {
+          "command": "a tu mando (úsalo en la sección de mapa)",
+          "training": "entrenamiento",
+          "error": {
+            "server": "Algo salió mal con tu solicitud.",
+            "exist": "Solo puedes entrenar a un colono a la vez.",
+            "resource": "No tienes suficientes recursos para entrenar esta unidad."
+          }
+        }
+      }
+    },
+    "map": {
+      "error": {
+        "title": "¡Ups, Problema en el Mapa!",
+        "message": "La página del mapa no funciona en este momento. ¿Podrías revisar tu internet e intentarlo de nuevo más tarde? ¡Estoy seguro de que pronto estará en funcionamiento!"
+      },
+      "dialogs": {
+        "titles": {
+          "village": "Tu Aldea",
+          "battle-village": "Aldea Rival",
+          "battle-land": "Tierra Rival",
+          "no-territory": "Reclamar Tierra",
+          "not-developed": "Mejorar Propiedad",
+          "desert": "Paisajes Áridos",
+          "forestry": "Gestión Forestal",
+          "mining": "Extracción de Minerales",
+          "agriculture": "Cultivo y Ganadería",
+          "fishing": "Recolección Marina",
+          "outpost_1": "Puesto de Avanzada Estándar",
+          "outpost_2": "Bastión Estratégico",
+          "outpost_3": "Base de Torre de Vigilancia",
+          "outpost_4": "Fortaleza Impenetrable"
+        },
+        "description": {
+          "village": "La aldea bajo tu liderazgo ha crecido y prosperado. Los aldeanos han trabajado arduamente para cultivar la tierra, construir estructuras sólidas y establecer una comunidad vibrante. Como líder, te enorgullecen los logros de tu gente y estás decidido a asegurar su bienestar y crecimiento continuo.",
+          "no-territory": "Tu gente ha prosperado bajo tu liderazgo, y ha llegado el momento de reclamar nuevas tierras. Reúne a tus exploradores más experimentados y prepárate para expandir las fronteras de tu dominio.",
+          "not-developed": "Las tierras que has reclamado están llenas de potencial, pero sientes que no se están aprovechando al máximo. Revisa tus recursos y formula un plan para sacar el máximo provecho de tus posesiones actuales.",
+          "desert": "Los desiertos áridos contienen reservas no explotadas de metales preciosos y minerales que podrían aumentar tu riqueza.",
+          "forestry": "Los densos bosques ocultan una gran cantidad de madera y recursos de vida silvestre para apoyar a tu creciente población.",
+          "mining": "Las cadenas montañosas prometen abundantes vetas de minerales valiosos para impulsar tu poder industrial.",
+          "agriculture": "Los valles fértiles y las llanuras ofrecen la oportunidad de obtener abundantes cosechas para alimentar a tu pueblo.",
+          "fishing": "Las regiones costeras llenas de peces pueden proporcionar una fuente confiable de alimentos para tu dominio.",
+          "outpost_1": "Un puesto de avanzada básico que proporciona defensa mínima para tu territorio. Considera mejorarlo para fortalecer tu posición contra posibles amenazas.",
+          "outpost_2": "Un bastión bien ubicado que mejora tus capacidades defensivas. Mejora este puesto de avanzada para fortalecer aún más tus defensas y disuadir a los enemigos.",
+          "outpost_3": "Equipado con torres de vigilancia, esta base ofrece una mejor vigilancia y defensa. Mejora para obtener protección mejorada y alerta temprana contra ataques.",
+          "outpost_4": "Una fortaleza formidable diseñada para resistir ataques significativos. Este puesto de avanzada está en su nivel máximo y no requiere más mejoras."
+        },
+        "resource": {
+          "no-territory": "Recursos Disponibles",
+          "territory": "Recursos Asignados"
+        },
+        "icons": {
+          "forestry": "Forestal",
+          "mining": "Minería",
+          "agriculture": "Agricultura",
+          "fishing": "Pesca",
+          "outpost": "Puesto de Avanzada",
+          "settler": "Nueva Aldea",
+          "claim": "Reclamar",
+          "level-up": "Subir de Nivel",
+          "erase": "Borrar",
+          "raid": "Incursión",
+          "capture": "Capturar",
+          "destroy": "Destruir",
+          "alliance": "Alianza"
+        },
+        "settler": {
+          "title": "Nombre de Nueva Aldea"
+        },
+        "army": {
+          "title": "Elige el número de guerreros para enviar a la batalla",
+          "available-defense": "Defensa Extra",
+          "select-warriors": "Selecciona la aldea y los guerreros para enviar:",
+          "select-village": "Selecciona una aldea",
+          "stat-title": "Tu ejército se dirige a la batalla...",
+          "stat-description": "Estos datos son estimaciones y pueden cambiar.",
+          "stat-time": "Duración",
+          "stat-defense": "Defensa Estimada",
+          "stat-chance": "Probabilidad de Victoria",
+          "stat-ambush": "Pérdidas por Emboscada",
+          "stat-battle": "Pérdidas en la Batalla"
+        }
+      }
+    }
+  }
+}

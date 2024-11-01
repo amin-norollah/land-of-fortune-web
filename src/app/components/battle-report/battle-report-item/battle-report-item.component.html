@@ -12,7 +12,7 @@
     @if (mode === 'ongoing') {
       <!-- arrival time -->
       <div class="information-time">
-        <small>Upcoming</small>
+        <small>{{'comp.battle-report.items.buttons.upcoming' | translate"}}</small>
         <h3>{{ generalService.secondsToTimeFormat(timer) }}</h3>
       </div>
     } @else if (history?.mode === 'src' && !history?.claim) {

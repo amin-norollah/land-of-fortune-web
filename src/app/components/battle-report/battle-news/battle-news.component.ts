@@ -54,20 +54,20 @@ export class BattleNewsComponent {
   formatDate(_date: Date): string {
     const date = new Date(_date);
     const now = new Date();
-    const timeOptions: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' };
-    const formattedTime = date.toLocaleString('en-US', timeOptions);
+    const timeOptions: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
+    const formattedTime = date.toLocaleTimeString(this.translateService.currentLang, timeOptions);
 
     // Check if the date is today or yesterday
     const isToday = date.toDateString() === now.toDateString();
     const isYesterday = new Date(now.setDate(now.getDate() - 1)).toDateString() === date.toDateString();
 
     if (isToday) {
-      return `${formattedTime} today`;
+      return `${formattedTime} ${this.translateService.instant('general.today')}`;
     } else if (isYesterday) {
-      return `${formattedTime} yesterday`;
+      return `${formattedTime} ${this.translateService.instant('general.yesterday')}`;
     } else {
       const dayOptions: Intl.DateTimeFormatOptions = { weekday: 'long' };
-      const dayName = date.toLocaleString('en-US', dayOptions);
+      const dayName = date.toLocaleDateString(this.translateService.currentLang, dayOptions);
       return `${formattedTime} ${dayName}`;
     }
   }
