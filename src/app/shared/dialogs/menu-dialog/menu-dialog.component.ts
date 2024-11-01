@@ -73,6 +73,22 @@ export class MenuDialogComponent {
       name: 'Russian',
     },
     {
+      id: 'ar',
+      name: 'Arabic',
+    },
+    {
+      id: 'fa',
+      name: 'Persian',
+    },
+    {
+      id: 'ja',
+      name: 'Japanese',
+    },
+    {
+      id: 'hi',
+      name: 'Hindi',
+    },
+    {
       id: 'fr',
       name: 'French',
     },
@@ -87,22 +103,6 @@ export class MenuDialogComponent {
     {
       id: 'zh',
       name: 'Chinese',
-    },
-    {
-      id: 'ja',
-      name: 'Japanese',
-    },
-    {
-      id: 'hi',
-      name: 'Hindi',
-    },
-    {
-      id: 'ar',
-      name: 'Arabic',
-    },
-    {
-      id: 'fa',
-      name: 'Persian',
     },
   ];
 
