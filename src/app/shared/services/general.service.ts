@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, WritableSignal, signal } from '@angular/core';
 import { IMapCoordinate } from '../models/map.model';
 import { IResource } from '../models/resource.model';
 
@@ -6,6 +6,8 @@ import { IResource } from '../models/resource.model';
   providedIn: 'root',
 })
 export class GeneralService {
+  public langSignal: WritableSignal<string> = signal(localStorage.getItem('def_lang') || 'en');
+
   constructor() {}
 
   fixValue(input: number | string) {

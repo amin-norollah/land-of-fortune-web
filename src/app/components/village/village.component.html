@@ -44,7 +44,7 @@
         @let bakery = getBuilding('bakery');
         @if ((bakery?.level || 0) > 0) {
           <pr-buildings
-            name="Bakery"
+            [name]="'building-types.bakery'|translate"
             [building]="bakery"
             image="bakery"
             [imageSize]="40 * backFactor"
@@ -55,7 +55,7 @@
           />
         } @else {
           <pr-buildings
-            name="Bakery"
+            [name]="'building-types.bakery'|translate"
             [building]="bakery"
             image="half-vertical"
             [imageSize]="40 * backFactor"
@@ -72,7 +72,7 @@
         @let fortress = getBuilding('fortress');
         @if ((fortress?.level || 0) > 0) {
           <pr-buildings
-            name="Fortress"
+            [name]="'building-types.fortress'|translate"
             [building]="fortress"
             image="fortress"
             [imageSize]="65 * backFactor"
@@ -83,7 +83,7 @@
           />
         } @else {
           <pr-buildings
-            name="Fortress"
+            [name]="'building-types.fortress'|translate"
             [building]="fortress"
             image="half-vertical"
             [imageSize]="50 * backFactor"
@@ -100,7 +100,7 @@
         @let sawmill = getBuilding('sawmill');
         @if ((sawmill?.level || 0) > 0) {
           <pr-buildings
-            name="Sawmill"
+            [name]="'building-types.sawmill'|translate"
             [building]="sawmill"
             image="sawmill"
             [imageSize]="48 * backFactor"
@@ -111,7 +111,7 @@
           />
         } @else {
           <pr-buildings
-            name="Sawmill"
+            [name]="'building-types.sawmill'|translate"
             [building]="sawmill"
             image="half-horizontal"
             [imageSize]="44 * backFactor"
@@ -129,7 +129,7 @@
         @let barracks = getBuilding('barracks');
         @if ((barracks?.level || 0) > 0) {
           <pr-buildings
-            name="Barracks"
+            [name]="'building-types.barracks'|translate"
             [building]="barracks"
             image="barracks"
             [imageSize]="82 * backFactor"
@@ -140,7 +140,7 @@
           />
         } @else {
           <pr-buildings
-            name="Barracks"
+            [name]="'building-types.barracks'|translate"
             [building]="barracks"
             image="half"
             [imageSize]="65 * backFactor"
@@ -157,7 +157,7 @@
         @let prison = getBuilding('prison');
         @if ((prison?.level || 0) > 0) {
           <pr-buildings
-            name="Prison"
+            [name]="'building-types.prison'|translate"
             [building]="prison"
             image="prison"
             [imageSize]="65 * backFactor"
@@ -168,7 +168,7 @@
           />
         } @else {
           <pr-buildings
-            name="Prison"
+            [name]="'building-types.prison'|translate"
             [building]="prison"
             image="half"
             [imageSize]="62 * backFactor"
@@ -185,7 +185,7 @@
         @let granary = getBuilding('granary');
         @if ((granary?.level || 0) > 0) {
           <pr-buildings
-            name="Granary"
+            [name]="'building-types.granary'|translate"
             [building]="granary"
             image="granary"
             [imageSize]="70 * backFactor"
@@ -196,7 +196,7 @@
           />
         } @else {
           <pr-buildings
-            name="Granary"
+            [name]="'building-types.granary'|translate"
             [building]="granary"
             image="half"
             [imageSize]="50 * backFactor"
@@ -213,7 +213,7 @@
         @let blacksmith = getBuilding('blacksmith');
         @if ((blacksmith?.level || 0) > 0) {
           <pr-buildings
-            name="Blacksmith"
+            [name]="'building-types.blacksmith'|translate"
             [building]="blacksmith"
             image="blacksmith"
             [imageSize]="70 * backFactor"
@@ -224,7 +224,7 @@
           />
         } @else {
           <pr-buildings
-            name="Blacksmith"
+            [name]="'building-types.blacksmith'|translate"
             [building]="blacksmith"
             image="half"
             [imageSize]="55 * backFactor"
@@ -241,7 +241,7 @@
         @let embassy = getBuilding('embassy');
         @if ((embassy?.level || 0) > 0) {
           <pr-buildings
-          name="Embassy"
+          [name]="'building-types.embassy'|translate"
           [building]="embassy"
           image="embassy"
           [imageSize]="65 * backFactor"
@@ -252,7 +252,7 @@
         />
         } @else {
           <pr-buildings
-          name="Embassy"
+          [name]="'building-types.embassy'|translate"
           [building]="embassy"
           image="half-vertical"
           [imageSize]="58 * backFactor"
@@ -270,7 +270,7 @@
         @let farm = getBuilding('farm');
         @if ((farm?.level || 0) > 0) {
           <pr-buildings
-          name="Farm"
+          [name]="'building-types.farm'|translate"
           [building]="farm"
           image="farm"
           [imageSize]="60 * backFactor"
@@ -281,7 +281,7 @@
         />
         } @else {
           <pr-buildings
-          name="Farm"
+          [name]="'building-types.farm'|translate"
           [building]="farm"
           image="half"
           [imageSize]="40 * backFactor"
@@ -299,7 +299,7 @@
       <div>
         @if ((palace?.level || 0) > 0) {
           <pr-buildings
-          name="Palace"
+          [name]="'building-types.palace'|translate"
           [building]="palace"
           image="palace"
           [imageSize]="92 * backFactor"
@@ -310,7 +310,7 @@
         />
         } @else {
           <pr-buildings
-          name="Palace"
+          [name]="'building-types.palace'|translate"
           [building]="palace"
           image="half"
           [imageSize]="75 * backFactor"
@@ -348,7 +348,7 @@
        @let walls = getBuilding('walls');
       <div>
         <pr-buildings
-          name="walls"
+          [name]="'building-types.walls'|translate"
           [building]="walls"
           image="empty"
           [imageSize]="40 * backFactor"
@@ -364,7 +364,7 @@
         @let mine = getBuilding('mine');
         @if ((mine?.level || 0) > 0) {
           <pr-buildings
-          name="mine"
+          [name]="'building-types.mine'|translate"
           [building]="mine"
           image="mine"
           [imageSize]="70 * backFactor"
@@ -375,7 +375,7 @@
         />
         } @else {
           <pr-buildings
-          name="mine"
+          [name]="'building-types.mine'|translate"
           [building]="mine"
           image="half-vertical"
           [imageSize]="58 * backFactor"

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, effect } from '@angular/core';
 import { BaseDialogComponent } from '../base-dialog/base-dialog.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { GreenButtonComponent } from '../../components/green-button/green-button.component';
 import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
 import { FormsModule } from '@angular/forms';
@@ -123,7 +123,6 @@ export class MenuDialogComponent {
   version: string = '';
 
   constructor(
-    private translateService: TranslateService,
     private userService: UserService,
     private versionService: VersionService
   ) {
@@ -175,13 +174,6 @@ export class MenuDialogComponent {
           this.isModified = false;
           this.isLoading = false;
           this.visible = false;
-
-          let defLang = localStorage.getItem('def_lang');
-          if (this.selectedLanguage && defLang !== this.selectedLanguage.id) {
-            defLang = this.selectedLanguage.id;
-            localStorage.setItem('def_lang', defLang);
-            this.translateService.setDefaultLang(defLang);
-          }
         },
         error: () => {
           this.isLoading = false;

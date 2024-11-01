@@ -4,9 +4,9 @@ import { Observable, catchError, map, of, shareReplay, switchMap, throwError } f
 import { ILoginToken, IRivalConfig, IUpdateUserConfig, IUserConfig } from '../models/user.model';
 import { JwtService } from './jwt.service';
 import { IResponse } from '../models/response.model';
-import { TranslateService } from '@ngx-translate/core';
 import { IChanceMachine } from '../models/chanceMachine.model';
 import { ResourceService } from './resource.service';
+import { GeneralService } from './general.service';
 
 @Injectable({
   providedIn: 'root',
@@ -20,8 +20,8 @@ export class UserService {
   constructor(
     private httpService: HttpService,
     private jwtService: JwtService,
-    private translateService: TranslateService,
-    private resourceService: ResourceService
+    private resourceService: ResourceService,
+    private generalService: GeneralService
   ) {}
 
   /**
@@ -77,7 +77,7 @@ export class UserService {
 
         //change language
         localStorage.setItem('def_lang', response.data.lang);
-        this.translateService.use(response.data.lang);
+        this.generalService.langSignal.set(response.data.lang);
       })
     );
   }
@@ -100,7 +100,7 @@ export class UserService {
 
           //change language
           localStorage.setItem('def_lang', this.userConfigCache.lang);
-          this.translateService.use(this.userConfigCache.lang);
+          this.generalService.langSignal.set(this.userConfigCache.lang);
         }
       })
     );
@@ -191,7 +191,7 @@ export class UserService {
 
         //change language
         localStorage.setItem('def_lang', response.data.lang);
-        this.translateService.use(response.data.lang);
+        this.generalService.langSignal.set(response.data.lang);
 
         return response.data;
       })

@@ -97,6 +97,7 @@ export class CanvasService {
       title: string;
     }
   ) {
+    ctx.direction = 'ltr';
     ctx.fillStyle = '#ffffffa0';
     ctx.beginPath();
     ctx.moveTo(rec.x + rec.radius, rec.y);

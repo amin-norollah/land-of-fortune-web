@@ -44,7 +44,7 @@
 
               <img [src]="'assets/avatars/small/' + friend.image + '.png'" alt="friends avatars" width="40" />
               <p>{{ friend.name }}</p>
-              <p>+{{ friend.rate | number: '1.2-2' }} Coin</p>
+              <p>+{{ friend.rate | number: '1.2-2' }} {{ 'general.coin' | translate }}</p>
             </div>
           }
         } @else {
