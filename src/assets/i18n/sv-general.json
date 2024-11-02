@@ -1,0 +1,208 @@
+{
+  "buttons": {
+    "add": "Lägg till",
+    "close": "Stäng",
+    "cancel": "Avbryt",
+    "create": "Skapa",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "attack": "Anfall",
+    "raiding": "Räd",
+    "capture": "Fånga",
+    "destroy": "Förstör",
+    "alliance": "Allians",
+    "start": "Starta",
+    "claim": "Hämta",
+    "update": "Uppdatera",
+    "max": "Max"
+  },
+  "general": {
+    "per-hour": "Per timme",
+    "coin": "Mynt",
+    "coins": "Mynt",
+    "wood": "Trä",
+    "iron": "Järn",
+    "stone": "Sten",
+    "food": "Mat",
+    "woods": "Trän",
+    "irons": "Järn",
+    "stones": "Stenar",
+    "foods": "Mat",
+    "people": "Personer",
+    "time": "Tid",
+    "level": "Nivå",
+    "of": "av",
+    "upgrade": "Uppgradera",
+    "village": "By",
+    "hours": "Timmar",
+    "today": "idag",
+    "yesterday": "igår"
+  },
+  "user-prefix": {
+    "king": "Kung",
+    "queen": "Drottning",
+    "monarch": "Monark",
+    "overlord": "Överherre"
+  },
+  "level-prefix": {
+    "beginner": "Nybörjare",
+    "novice": "Novis",
+    "adept": "Kunnig",
+    "proficient": "Skicklig",
+    "skilled": "Erfaren",
+    "expert": "Expert",
+    "master": "Mästare",
+    "luminary": "Ljuspunkt",
+    "authority": "Auktoritet",
+    "eminence": "Framstående",
+    "grandmaster": "Stor mästare"
+  },
+  "building-types": {
+    "palace": "Palats",
+    "farm": "Gård",
+    "barracks": "Kasern",
+    "granary": "Silos",
+    "sawmill": "Sågverk",
+    "blacksmith": "Smedja",
+    "embassy": "Ambassad",
+    "bakery": "Bageri",
+    "fortress": "Fästning",
+    "prison": "Fängelse",
+    "mine": "Gruva",
+    "walls": "Murar"
+  },
+  "people-types": {
+    "unemployed": {
+      "name": "Arbetslös",
+      "plural": "Arbetslösa",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "worker": {
+      "name": "Arbetare",
+      "plural": "Arbetare",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "settler": {
+      "name": "Nybyggare",
+      "plural": "Nybyggare",
+      "description": "Grunden för din civilisation. Nybyggare etablerar nya byar och utvidgar ditt territorium.",
+      "strengths": "Nödvändig för expansion.",
+      "weaknesses": "Svag i strid, lätt besegrad av fiendeenheter."
+    },
+    "scout": {
+      "name": "Spejare",
+      "plural": "Spejare",
+      "description": "Snabb och smidig, idealisk för att utforska fiendens territorium och samla information.",
+      "strengths": "Hög hastighet, kan snabbt förflytta sig över kartan.",
+      "weaknesses": "Låg anfall och försvar, sårbar mot fiendeenheter."
+    },
+    "archer": {
+      "name": "Bågskytt",
+      "plural": "Bågskyttar",
+      "description": "Långdistansenheter som kan attackera på avstånd, idealiska för att trakassera fiender och försvara mot infanteri.",
+      "strengths": "Bra räckvidd, kan attackera på avstånd.",
+      "weaknesses": "Låg försvar, sårbar mot närstridsattacker."
+    },
+    "swordsman": {
+      "name": "Svärdsman",
+      "plural": "Svärdsmän",
+      "description": "Starka och mångsidiga infanterienheter, effektiva både i anfall och försvar.",
+      "strengths": "Bra balans mellan anfall och försvar.",
+      "weaknesses": "Långsam, sårbar för långdistansattacker."
+    },
+    "axeman": {
+      "name": "Yxman",
+      "plural": "Yxmän",
+      "description": "Kraftfulla närstridsenheter med hög attack, idealiska för att bryta igenom fiendens försvar.",
+      "strengths": "Hög attack, bra för att bryta igenom fiendens linjer.",
+      "weaknesses": "Sårbar för långdistansattacker."
+    },
+    "spearman": {
+      "name": "Spjutman",
+      "plural": "Spjutmän",
+      "description": "Billiga och många, bra för tidigt försvar och anfall.",
+      "strengths": "Bra för att försvara mot kavalleri.",
+      "weaknesses": "Låg attack, sårbar för starkare infanterienheter."
+    },
+    "cavalry": {
+      "name": "Kavalleri",
+      "plural": "Kavallerier",
+      "description": "Snabba och mobila enheter, idealiska för flankering och trakassering av fiender.",
+      "strengths": "Hög hastighet, bra för flankering och attack mot svagare enheter.",
+      "weaknesses": "Sårbar mot spjutmän."
+    },
+    "heavy cavalry": {
+      "name": "Tungt Kavalleri",
+      "plural": "Tunga Kavallerier",
+      "description": "Starka och kraftfulla kavallerienheter, idealiska för att leda anfall och bryta igenom fiendens linjer.",
+      "strengths": "Hög attack och försvar, bra för att leda anfall.",
+      "weaknesses": "Dyr att träna, sårbar mot spjutmän."
+    }
+  },
+  "tasks": {
+    "tabs": {
+      "main": "Huvud",
+      "referrals": "Rekommendationer",
+      "special": "Speciella",
+      "tutorial": "Handledningar"
+    },
+    "game": {
+      "resource": {
+        "title": "Samla ${1} ${2}",
+        "description": "Samla ${1} enheter av ${2}-resurs"
+      }
+    },
+    "referral": {
+      "title": "Bjud in ${1} vänner",
+      "description": "Bjud in ${1} vänner till spelet"
+    },
+    "tutorial": {
+      "1": {
+        "title": "Slutför handledning",
+        "description": "Avsluta handledningen i spelet"
+      }
+    },
+    "social_media": {
+      "x": {
+        "title": "Gå med i vår X-kanal",
+        "description": "Följ vår kanal för mer information"
+      },
+      "telegram": {
+        "title": "Gå med i vår Telegram-kanal",
+        "description": "Följ vår kanal för mer information"
+      },
+      "youtube": {
+        "title": "Gå med i vår Youtube-kanal",
+        "description": "Följ vår kanal för mer information"
+      }
+    }
+  },
+  "menu": {
+    "title": "Inställningar",
+    "description": "Du kan anpassa din grundläggande information.",
+    "name": "Visningsnamn",
+    "language": "Språk",
+    "prefix": "Prefix",
+    "roadmap": "Projektfärdplan",
+    "terms": "Användarvillkor"
+  },
+  "others": {
+    "reward": "Du har arbetat hårt och varit dedikerad, och det har gett resultat! Använd dessa mynt klokt för att förbättra ditt spel och stärka ditt imperium."
+  },
+  "internal-errors": {
+    "title": "Hoppsan, ${1} Problem!",
+    "description": "Sidan ${1} fungerar inte just nu. Kan du kolla din internetanslutning och försöka igen senare? Den kommer säkert igång snart!"
+  },
+  "chance-machine": {
+    "name": "Chansmaskin",
+    "ready": "Redo att spela!",
+    "subtitle1": "Spinn för en chans att vinna!",
+    "subtitle2": "Du får en gratis spin varje 12:e timme.",
+    "dialog-subtitle": "Prova din tur med chansmaskinen och tjäna mynt.",
+    "dialog-error": "Du har försökt din chans. Vänligen försök igen om 12 timmar!"
+  }
+}

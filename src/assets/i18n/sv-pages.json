@@ -1,0 +1,245 @@
+{
+  "page": {
+    "signup": {
+      "avatar": {
+        "title": "Avatar",
+        "subtitle": "Välj en avatar för att representera dig:"
+      },
+      "name": {
+        "title": "Ditt föredragna namn",
+        "subtitle": "Vilket namn vill du att vi ska kalla dig?"
+      },
+      "prefix": {
+        "title": "Prefix",
+        "subtitle": "Välj ett prefix för ditt konto eller håll dig till standardalternativet:"
+      },
+      "language": {
+        "title": "Språk",
+        "subtitle": "Välj vilket språk du vill använda:"
+      },
+      "welcome": {
+        "title": "Välkommen till Land of Fortune!",
+        "respect": "Vi respekterar vilket val du än gör, och vi uppskattar ditt stöd.",
+        "first": {
+          "bold": "Spela spelet aktivt",
+          "message": "du kan spela aktivt genom att samla resurser, uppgradera din by och till och med raida andra spelare för att samla deras resurser och mynt."
+        },
+        "second": {
+          "bold": "Kolla spelet dagligen",
+          "message": "om du föredrar ett mer passivt tillvägagångssätt kan du helt enkelt logga in dagligen för att hämta dina mynt och slutföra eventuella tillgängliga uppgifter för att tjäna mer."
+        },
+        "or": "ELLER",
+        "button": "Skapa ditt konto"
+      },
+      "gift": {
+        "title": "Din resa börjar här!",
+        "description": "Vi är glada att ha dig med oss! Som en speciell välkomstgåva har vi försett dig med bosättare för att hjälpa dig på din resa.",
+        "gift-text": "De kommer utrustade med:",
+        "proceed-text": "Väntar på dina order för att bygga imperiet!",
+        "button": "⚔️ Fortsätt ⚔️"
+      }
+    },
+    "resource": {
+      "title": "Lager och Marknad",
+      "stone": "Sten per timme",
+      "wood": "Trä per timme",
+      "food": "Mat per timme",
+      "iron": "Järn per timme",
+      "buy": "Köp",
+      "sell": "Sälj",
+      "dialog": {
+        "description1": " Hur många ${1} hinkar vill du köpa?",
+        "description2": " Varje hink innehåller 250 enheter ${1}.",
+        "current": "Nuvarande Resurser",
+        "price": "Pris",
+        "price-text1": "${1} pris per enhet: ${2} från ${3} till ${4} mynt",
+        "price-text2": "${1} pris per enhet: ${3}",
+        "increased": "ökat",
+        "decreased": "minskat",
+        "commission": "${1} provision per enhet: 0,02 mynt",
+        "estimate": "Uppskattning",
+        "requires": "Kräver",
+        "receives": "Får"
+      }
+    },
+    "friends": {
+      "total": "Totala Belöningar",
+      "referrals": "Hänvisningar",
+      "invitation": "Din inbjudningslänk",
+      "copied": "Kopierat!",
+      "friends": "Dina Vänner",
+      "level": "Nivå",
+      "name": "Namn",
+      "reward": "Belöning",
+      "no-friends": "Inga vänner tillagda än? Kopiera länken ovan och dela den med ditt gäng."
+    },
+    "world": {
+      "world": "Värld",
+      "village": "Byar",
+      "map": "Karta",
+      "report": "Rapporter",
+      "squad": "Trupp",
+      "royal": "Kungliga Familjen"
+    },
+    "village": {
+      "information": "Byinformation",
+      "aspects": "Aspekter",
+      "people": "Människor",
+      "warriors": "Krigare",
+      "total": "Totalt",
+      "max": "Maximalt",
+      "rate": "Takt",
+      "strength": "Styrka",
+      "unemployed": "Arbetslösa",
+      "blocked": "I Strid",
+      "buildings": {
+        "palace": "Palatset är ditt imperiums centrum, ditt maktsäte. Uppgradera det för att låsa upp framsteg för din civilisation.",
+        "farm": "Gårdar producerar maten som försörjer din befolkning. Utöka och uppgradera dina gårdar för att öka imperiets matförsörjning.",
+        "barracks": "I barackerna tränar du nya krigare för att försvara dina marker. Uppgradera barackerna för att rekrytera starkare soldater.",
+        "granary": "Silon lagrar resurser, skyddar dina förnödenheter från utarmning. Utöka silon för att hålla fler resurser.",
+        "sawmill": "Sågverket förser dig med trä för konstruktion och teknologisk utveckling. Uppgradera sågverket för att öka träproduktionen.",
+        "blacksmith": "Vid smedjan kan du forska fram nya vapen- och rustningsteknologier för att stärka din armé. Uppgradera smedjan för att öka järnproduktionen.",
+        "embassy": "Ambassaden underlättar diplomatiska relationer och förhandlingar med rivaliserande civilisationer. Uppgradera för att låsa upp nya diplomatiska alternativ och öka befolkningstakten.",
+        "bakery": "Bageriet omvandlar spannmål till bröd, en stadig matkälla för ditt folk. Utöka bageriet för att försörja fler.",
+        "fortress": "Fästningen är en kraftigt befäst struktur som kan motstå fiendeattacker. Uppgradera fästningen för att stärka ditt försvar.",
+        "prison": "Fängelset håller fångade fiendesoldater och spioner. Utöka fängelset för att hålla fler krigsfångar.",
+        "walls": "Ditt stadsförsvar skyddar mot invaderande styrkor. Stärk murarna för att göra din bosättning svårare att inta.",
+        "mine": "Gruvan utvinner värdefull sten och järnmalm, en viktig resurs för att smida vapen och rustningar. Uppgradera gruvan för att öka järnproduktionen och stärka din armé.",
+
+        "menu": {
+          "benefits": "Fördelar",
+          "recruit": "Rekrytera",
+          "dismiss": "Avskeda",
+          "upgrade": "Uppgradera till Nivå",
+          "performance": "Nuvarande prestanda"
+        },
+
+        "error": "Otillräckliga resurser för denna uppgradering.",
+        "claim": "Hämta Gåvor",
+        "benefits": "Fördelar",
+        "requirements": "Krav",
+        "in-progress": "Uppgradering Pågår",
+        "not-upgraded-msg": "För att låsa upp ännu fler fantastiska funktioner, kan du uppgradera denna byggnad till en högre nivå!",
+
+        "items": {
+          "defense": "Befolkningens Försvar:",
+          "defense-enhance": "Förstärkt byförsvar:",
+          "trap": "Antal fällor:",
+          "max-people": "Max antal människor:",
+          "max-wood": "Max träförråd:",
+          "max-stone": "Max stenförråd:",
+          "max-iron": "Max järnförråd:",
+          "max-food": "Max matförråd:"
+        },
+
+        "manage-barracks": {
+          "command": "till ditt förfogande",
+          "battle": "i strid",
+          "training": "tränar",
+          "train": "Träna",
+          "attack": "Attack",
+          "defense": "Försvar",
+          "speed": "Hastighet",
+          "level": "Barackernas Nivå",
+          "error": {
+            "coin": "Inte tillräckligt med mynt!",
+            "resource": "Inte tillräckligt med resurser!",
+            "food-rate": "Inte tillräckligt med matfrekvens!",
+            "barracks-level": "Inte tillräckligt hög baracknivå!",
+            "unemployed-people": "Inte tillräckligt många arbetslösa!",
+            "server": "Något gick fel med din begäran."
+          },
+          "accordion1": "Enhetens Egenskaper",
+          "accordion2": "Träningskrav"
+        },
+        "dismiss-barracks": {
+          "dismiss": "Avskeda",
+          "warning": "När du avskedar en enhet kan du inte få tillbaka den.",
+          "message": "Behöver du frigöra din befolkning eller byta enhetstyper? Använd alternativet för att avskeda. Kom ihåg, denna åtgärd är permanent."
+        },
+        "manage-palace": {
+          "command": "till ditt förfogande (använd det i kartsektionen)",
+          "training": "tränar",
+          "error": {
+            "server": "Något gick fel med din begäran",
+            "exist": "Du kan bara träna en bosättare åt gången.",
+            "resource": "Du har inte tillräckligt med resurser för att träna denna enhet."
+          }
+        }
+      }
+    },
+    "map": {
+      "error": {
+        "title": "Oj, Kartproblem!",
+        "message": "Kartsidan fungerar inte just nu. Kan du kontrollera din internetanslutning och försöka igen senare? Jag är säker på att den kommer vara igång snart!"
+      },
+      "dialogs": {
+        "titles": {
+          "village": "Din By",
+          "battle-village": "Rivaliserande By",
+          "battle-land": "Rivaliserande Land",
+          "no-territory": "Kräv Land",
+          "not-developed": "Förbättra Hållning",
+          "desert": "Ökenlandskap",
+          "forestry": "Skogsbrukshantering",
+          "mining": "Mineralutvinning",
+          "agriculture": "Jordbruks- och Boskapsodling",
+          "fishing": "Fiske",
+          "outpost_1": "Standardutpost",
+          "outpost_2": "Strategisk Bastion",
+          "outpost_3": "Utkikstornsbas",
+          "outpost_4": "Oövervinnelig Fästning"
+        },
+        "description": {
+          "village": "Byn under ditt ledarskap har vuxit och blomstrat. Byborna har arbetat oförtröttligt för att odla marken, bygga stadiga byggnader och skapa ett livligt samhälle. Som ledare är du stolt över ditt folks prestationer och är fast besluten att säkerställa deras fortsatta välfärd och tillväxt.",
+          "no-territory": "Ditt folk har blomstrat under ditt ledarskap, och tiden har kommit att göra anspråk på nya landområden. Samla dina mest erfarna upptäcktsresande och förbered dig för att utöka ditt rikes gränser.",
+          "not-developed": "De landområden du har gjort anspråk på är rika på potential, men du känner att de inte utnyttjas till fullo. Granska dina resurser och utarbeta en plan för att maximera vinsten från dina befintliga ägor.",
+          "desert": "Ökenlandskap döljer orörda reserver av värdefulla metaller och mineraler som kan öka din rikedom.",
+          "forestry": "Täta skogar innehåller en rikedom av timmer och vilda resurser för att stödja din växande befolkning.",
+          "mining": "Bergskedjor lovar rikliga ådror av värdefulla malmer och stenar för att driva din industriella styrka.",
+          "agriculture": "Bördiga dalar och slätter erbjuder möjlighet till rikliga skördar för att föda ditt folk.",
+          "fishing": "Kustregioner med fiskrika vatten kan ge en pålitlig matkälla för ditt rike.",
+          "outpost_1": "En grundläggande utpost som ger minimalt försvar för ditt territorium. Överväg att uppgradera för att stärka din position mot potentiella hot.",
+          "outpost_2": "En välplacerad bastion som förbättrar dina försvarsmöjligheter. Uppgradera denna utpost för att ytterligare förstärka dina försvar och avskräcka fiender.",
+          "outpost_3": "Utrustad med utkikstorn, denna bas erbjuder förbättrad övervakning och försvar. Uppgradera för bättre skydd och tidig varning mot attacker.",
+          "outpost_4": "En formidabel fästning designad för att motstå betydande angrepp. Denna utpost är på sin maximala nivå och kräver inga ytterligare uppgraderingar."
+        },
+        "resource": {
+          "no-territory": "Tillgängliga Resurser",
+          "territory": "Tilldelade Resurser"
+        },
+        "icons": {
+          "forestry": "Skogsbruk",
+          "mining": "Gruvdrift",
+          "agriculture": "Jordbruk",
+          "fishing": "Fiske",
+          "outpost": "Utpost",
+          "settler": "Ny By",
+          "claim": "Kräv",
+          "level-up": "Uppgradera",
+          "erase": "Radera",
+          "raid": "Räd",
+          "capture": "Fånga",
+          "destroy": "Förstöra",
+          "alliance": "Allians"
+        },
+        "settler": {
+          "title": "Nytt Bynamn"
+        },
+        "army": {
+          "title": "Välj antalet krigare att skicka i strid",
+          "available-defense": "Extra Försvar",
+          "select-warriors": "Välj byn och krigare att skicka:",
+          "select-village": "Välj en by",
+          "stat-title": "Din armé är på väg till strid...",
+          "stat-description": "Dessa data är uppskattningar och kan förändras.",
+          "stat-time": "Varaktighet",
+          "stat-defense": "Uppskattat Försvar",
+          "stat-chance": "Vinstchans",
+          "stat-ambush": "Förluster från Bakhåll",
+          "stat-battle": "Förluster i Strid"
+        }
+      }
+    }
+  }
+}
