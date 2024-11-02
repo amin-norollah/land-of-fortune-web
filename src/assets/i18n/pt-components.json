@@ -1,0 +1,96 @@
+{
+  "comp": {
+    "header": {
+      "wood": "Taxa de produção de madeira por hora",
+      "food": "Taxa de produção de comida por hora",
+      "stone": "Taxa de produção de pedra por hora",
+      "iron": "Taxa de produção de ferro por hora",
+      "coin": "Taxa de produção de moedas por hora"
+    },
+    "navigation": {
+      "user": "Usuário",
+      "resource": "Recurso",
+      "friends": "Amigos",
+      "tasks": "Tarefas"
+    },
+    "balance": {
+      "title": "Saldo Total"
+    },
+    "farming": {
+      "title": "Recompensa de Agricultura",
+      "subtitle": "Melhore sua vila para ganhar recompensas maiores de agricultura por hora.",
+      "claim": "Reivindicar moedas"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "Reivindicar",
+          "failed": "Desbloquear Exército"
+        },
+        "result": {
+          "title": "Resultado",
+          "captured": "Capturado",
+          "destroyed": "Destruído",
+          "raided": "Saqueado",
+          "failed": "Falhou",
+          "upcoming": "Próximo"
+        },
+        "accordion": {
+          "ongoing": "Detalhes do Exército",
+          "attacker": "Relatório de Batalha do Atacante",
+          "defender": "Relatório de Batalha do Defensor",
+          "scores": "Pontuações",
+          "involved": "Forças",
+          "attacker-captives": "Escravizados",
+          "defender-captives": "Prisioneiros",
+          "loots": "Saques",
+          "dead": "Mortos",
+          "empty": "Vazio"
+        }
+      },
+      "tabs": {
+        "active": "Em Andamento",
+        "news": "Notícias",
+        "history-src": "Ataques",
+        "history-des": "Defesa"
+      },
+      "empties": {
+        "active": "Não há ataques ativos para ou de suas vilas ou territórios.",
+        "news": "Não há notícias dos seus vizinhos; tudo está em paz.",
+        "history": "Não há históricos de batalhas envolvendo suas vilas e territórios."
+      },
+      "news": {
+        "CA": {
+          "title": "Território Tomado",
+          "description": "O atacante capturou com sucesso um novo território do oponente com uma pontuação de ataque de ${1}%."
+        },
+        "RA_S": {
+          "title": "Falha na Incursão à Vila",
+          "description": "O defensor falhou em proteger sua vila do ataque, resultando na perda de recursos e tropas com uma pontuação de defesa de ${1}%."
+        },
+        "RA_F": {
+          "title": "Tentativa de Incursão Mal Sucedida",
+          "description": "O atacante não conseguiu saquear o oponente com uma pontuação de ataque de ${1}%, sofrendo perdas significativas na batalha, e muitos foram feitos prisioneiros."
+        },
+        "RO_K": {
+          "title": "Tragédia na Família Real",
+          "description": "Uma tragédia atingiu a família real, levando um membro a matar outro. Este incidente diminuiu a realeza do reino e deixou suas vilas vulneráveis a ataques."
+        },
+        "RO_S": {
+          "title": "Conquista Real",
+          "description": "Uma nova conquista ocorreu na família real, resultando em defesas temporariamente melhoradas em todas as vilas do reino."
+        },
+        "RO_F": {
+          "title": "Vulnerabilidade Real",
+          "description": "Eventos recentes e infelizes na família real deixaram este reino vulnerável a ataques."
+        }
+      }
+    },
+    "user-profile": {
+      "ranking": "Classificação",
+      "overall": "Pontuação Geral",
+      "attack": "Pontuação de Ataque",
+      "defense": "Pontuação de Defesa"
+    }
+  }
+}

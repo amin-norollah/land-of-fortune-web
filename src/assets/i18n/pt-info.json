@@ -1,0 +1,166 @@
+{
+  "info": {
+    "terms-of-service": {
+      "title": "Termos de Serviço para Land of Fortune",
+      "descriptions": [
+        "Ao jogar o jogo, você concorda em seguir as regras e diretrizes estabelecidas pelos desenvolvedores e administradores do jogo para garantir uma experiência justa e agradável para todos os jogadores.",
+        "Você é responsável por quaisquer ações realizadas com sua conta. Uso indevido, trapaça ou comportamento abusivo podem resultar na suspensão ou encerramento da sua conta.",
+        "A moeda e os itens do jogo estão atrelados ao valor real através da blockchain TON. Esteja ciente dos riscos envolvidos com criptomoeda e gerencie seus ativos de forma responsável.",
+        "Reservamo-nos o direito de modificar estes termos a qualquer momento. Quaisquer mudanças serão comunicadas aos usuários através da plataforma do jogo ou canais oficiais.",
+        "Ao continuar a usar o Land of Fortune, você reconhece que leu, entendeu e concorda com estes termos."
+      ]
+    },
+    "road-map": {
+      "title": "Roteiro de Land of Fortune",
+      "description": "Este roteiro reflete nosso compromisso em criar uma experiência próspera e envolvente para os jogadores de Land of Fortune. Ao compartilhá-lo, pretendemos manter a transparência e construir confiança dentro de nossa comunidade.",
+      "items": [
+        {
+          "title": "Desenvolvimento e Lançamento Inicial",
+          "deadline": "2024-10-15T12:00:00.000Z",
+          "descriptions": [
+            "Concluir o desenvolvimento principal do jogo, incluindo design, mecânicas e funcionalidades iniciais.",
+            "Conduzir testes internos para garantir a estabilidade do jogo e uma experiência tranquila para o jogador.",
+            "Lançar a versão beta de *Land of Fortune* para acesso antecipado, coletar feedback e identificar bugs.",
+            "Lançar recursos-chave do jogo, como construção de impérios, gestão de recursos e recompensas iniciais no jogo."
+          ]
+        },
+        {
+          "title": "Parcerias e Colaborações",
+          "deadline": "2025-02-01T12:00:00.000Z",
+          "descriptions": [
+            "Forjar parcerias estratégicas com outros jogos ou plataformas para permitir promoções cruzadas no ecossistema TON.",
+            "Trabalhar com influenciadores e membros-chave da comunidade para aumentar a visibilidade e atrair novos jogadores para o jogo."
+          ]
+        },
+        {
+          "title": "Melhoria Contínua",
+          "deadline": "2025-06-15T12:00:00.000Z",
+          "descriptions": [
+            "Lançar atualizações regulares com novos conteúdos, melhorias na jogabilidade e correções para manter a qualidade do jogo.",
+            "Garantir suporte e manutenção consistentes para resolver quaisquer problemas ou preocupações dos jogadores rapidamente."
+          ]
+        },
+        {
+          "title": "Evento de Geração de Tokens (TGE)",
+          "deadline": "",
+          "descriptions": [
+            "Realizar o Evento de Geração de Tokens (TGE) para introduzir a criptomoeda nativa de Land of Fortune no ecossistema TON.",
+            "O token será utilizado para compras no jogo, recompensas para jogadores e outras atividades relacionadas ao jogo."
+          ]
+        },
+        {
+          "title": "Iniciativas de Staking e Crescimento",
+          "deadline": "",
+          "descriptions": [
+            "Implementar um sistema de staking onde os jogadores possam ganhar incentivos ao manter e apostar o token nativo.",
+            "Lançar iniciativas de recompensas para incentivar o envolvimento e a lealdade de longo prazo dos jogadores.",
+            "Investir os lucros do TGE em mais desenvolvimento do jogo, melhorias de funcionalidades e expansão da equipe.",
+            "Priorizar esforços de marketing e formar parcerias estratégicas para expandir a comunidade de jogadores e fortalecer a posição do jogo no ecossistema TON."
+          ]
+        }
+      ]
+    },
+    "farming": {
+      "title": "Recompensas de Agricultura",
+      "descriptions": [
+        "A recompensa de agricultura mostra o total de moedas que você pode coletar como impostos de seus aldeões. É importante reivindicar seus impostos regularmente e transferi-los para o palácio principal de cada vila para mantê-los em segurança.",
+        "Os aldeões podem coletar moedas por um máximo de 12 horas; após esse período, eles não poderão coletar mais.",
+        "Certifique-se de reivindicar suas moedas antes que esse limite de tempo seja atingido!"
+      ]
+    },
+    "trade-stone": {
+      "title": "Armazenamento de Pedra",
+      "descriptions": [
+        "A pedra é essencial para treinar seu exército e melhorar construções. Você pode adquirir mais pedra aprimorando sua construção 'mina' e reivindicando e desenvolvendo novas terras ao redor da sua vila.",
+        "Além disso, atacar as vilas de outros jogadores pode render mais pedras.",
+        "Para uma maneira mais segura e eficiente de obter pedra, você pode negociar na página de recursos. Lá, você pode comprar ou vender pedras para obter o suficiente para suas necessidades ou ganhar dinheiro."
+      ]
+    },
+    "trade-iron": {
+      "title": "Armazenamento de Ferro",
+      "descriptions": [
+        "O ferro é crucial para treinar tropas e construir edifícios. Você pode obter mais ferro aprimorando sua 'mina de ferro' e reivindicando e desenvolvendo novas terras ao redor da sua vila.",
+        "Você também pode adquirir ferro lançando ataques a vilas de outros jogadores.",
+        "Para uma maneira mais segura e eficiente de obter ferro, considere negociar na página de recursos, onde você pode comprar ou vender ferro para ganhar dinheiro ou garantir o suficiente para suas necessidades."
+      ]
+    },
+    "trade-food": {
+      "title": "Armazenamento de Comida",
+      "descriptions": [
+        "A comida é vital para sustentar seu exército e apoiar sua população. Você pode aumentar seu suprimento de comida aprimorando sua 'fazenda' e reivindicando e desenvolvendo novas terras.",
+        "Outra maneira de reunir comida é fazendo incursões em vilas de outros jogadores.",
+        "Para obter comida de forma segura e eficiente, você pode usar a página de recursos para negociar, permitindo que você compre ou venda comida conforme suas necessidades."
+      ]
+    },
+    "trade-wood": {
+      "title": "Armazenamento de Madeira",
+      "descriptions": [
+        "A madeira é importante para construir estruturas e criar itens. Você pode coletar mais madeira aprimorando sua 'serraria' e reivindicando e desenvolvendo novas terras ao redor da sua vila.",
+        "Atacar vilas de outros jogadores também pode render madeira adicional.",
+        "Para uma maneira mais segura de obter madeira, negocie na página de recursos, onde você pode comprar ou vender madeira para ganhar dinheiro ou coletar o suficiente para seus projetos."
+      ]
+    },
+    "friend-coins": {
+      "title": "Recompensas Totais",
+      "descriptions": [
+        "Convide amigos para ganhar recompensas extras. Para cada amigo que você convidar, você receberá 10% das moedas que ele ganha por hora, e 5% das moedas que ele coleta dos próprios amigos.",
+        "Esse sistema de recompensas funciona em vários níveis. Se seus amigos convidados indicarem outras pessoas, você continuará ganhando uma porcentagem das moedas coletadas por todos os membros da sua rede de referência.",
+        "Quanto mais amigos você convidar, e quanto mais ativa for sua rede, mais moedas você acumulará. Suas recompensas totais crescem exponencialmente à medida que sua cadeia de indicações se expande."
+      ]
+    },
+    "friend-benefits": {
+      "title": "Benefícios de Convidar Amigos",
+      "descriptions": [
+        "Convide seus amigos para o jogo e desbloqueie um mundo de recompensas! Toda vez que seus amigos convidados se envolvem no jogo, você ganha bônus exclusivos que impulsionam seu progresso.",
+        "Ao convidar amigos, você ganha 10% das moedas que eles coletam por hora, garantindo um fluxo contínuo de recompensas enquanto jogam. Além disso, você receberá 5% das moedas de qualquer amigo que eles indicarem."
+      ]
+    },
+    "village-people": {
+      "title": "População da Vila",
+      "descriptions": [
+        "Esta seção fornece informações detalhadas sobre as pessoas que vivem nesta vila. Inclui detalhes como:",
+        "1. A população total atualmente residente na vila.",
+        "2. A taxa horária em que indivíduos desempregados estão se mudando para a vila.",
+        "3. A capacidade máxima da população da vila, determinada pelas moradias e infraestrutura disponíveis.",
+        "4. O número de aldeões desempregados disponíveis para tarefas como melhorias, treinamento e outras atividades."
+      ]
+    },
+    "village-aspects": {
+      "title": "Forças da Vila",
+      "descriptions": [
+        "Esta seção calcula a força total de ataque e defesa da vila.",
+        "A força de ataque indica a força máxima que esta vila pode exercer ao atacar outras vilas ou territórios.",
+        "A força de defesa é crucial para proteger sua vila contra ataques inimigos. É importante melhorar continuamente esse valor, pois ele afeta diretamente a capacidade de defesa de sua vila."
+      ]
+    },
+    "village-warriors": {
+      "title": "Guerreiros da Vila",
+      "descriptions": [
+        "Esta seção fornece informações detalhadas sobre os guerreiros atualmente disponíveis na vila.",
+        "Inclui o número total de guerreiros prontos para a batalha e o número de unidades de bloqueio.",
+        "Os guerreiros são essenciais tanto para defender a vila quanto para lançar ataques a vilas ou terras inimigas. Certifique-se de que estejam bem treinados e equipados para obter os melhores resultados de combate.",
+        "Você também pode gerenciar o recrutamento e treinamento de novos guerreiros para fortalecer o poder militar de sua vila."
+      ]
+    },
+    "chance-machine": {
+      "title": "Máquina da Sorte",
+      "descriptions": [
+        "Entre na Máquina da Sorte, onde sorte encontra oportunidade! Este jogo emocionante é sua porta de entrada para desbloquear recompensas incríveis com apenas uma rodada.",
+        "A mecânica é simples, mas emocionante, como uma clássica máquina de sorte. Cada rodada é uma chance de ganhar, e quanto mais formas você combinar, maior será sua recompensa!",
+        "Veja como funciona: se nenhuma forma se repetir, você ainda sai com 500 moedas. Se você combinar duas formas, ganha 1000 moedas. Três formas dão 5000 moedas, quatro formas dão 20000 moedas, e cinco formas combinadas recompensam incríveis 80000 moedas. Acerte o jackpot combinando todas as formas e ganhe incríveis 150000 moedas!",
+        "Mas não é só isso! Quanto mais você joga e sobe de nível, maiores se tornam suas recompensas. Conforme seu nível aumenta, cresce também o potencial para prêmios ainda maiores a cada rodada."
+      ]
+    },
+    "map-overall": {
+      "title": "Visão Geral do Mapa",
+      "descriptions": [
+        "Bem-vindo à página do mapa! Aqui, você pode gerenciar seu território e se conectar com outros jogadores.",
+        "Quer expandir? Basta clicar duas vezes nos hexágonos vazios ao lado das suas fronteiras para comprar um novo território.",
+        "Melhore suas terras maximizando a produção! Desenvolver seu território pode aumentar a produção de recursos de 2 a 5 vezes.",
+        "Construa postos avançados para manter sua terra segura contra ataques! Eles ajudarão seu território a se manter firme contra inimigos, e você pode melhorá-los para torná-los ainda mais resistentes.",
+        "Sentindo-se aventureiro? Clique duas vezes em ladrilhos inimigos para lançar um ataque. Você pode invadir as vilas deles ou reivindicar/destruir suas terras, mas tome cuidado com suas fortalezas e postos avançados — certifique-se de destruí-los primeiro!",
+        "Você também pode enviar um convite amigável para o seu esquadrão!"
+      ]
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "buttons": {
+    "add": "Adicionar",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "create": "Criar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "attack": "Atacar",
+    "raiding": "Incursão",
+    "capture": "Capturar",
+    "destroy": "Destruir",
+    "alliance": "Aliança",
+    "start": "Iniciar",
+    "claim": "Reivindicar",
+    "update": "Atualizar",
+    "max": "Máximo"
+  },
+  "general": {
+    "per-hour": "Por Hora",
+    "coin": "Moeda",
+    "coins": "Moedas",
+    "wood": "Madeira",
+    "iron": "Ferro",
+    "stone": "Pedra",
+    "food": "Comida",
+    "woods": "Madeiras",
+    "irons": "Ferros",
+    "stones": "Pedras",
+    "foods": "Comidas",
+    "people": "Pessoas",
+    "time": "Tempo",
+    "level": "Nível",
+    "of": "de",
+    "upgrade": "Melhorar",
+    "village": "Vila",
+    "hours": "Horas",
+    "today": "hoje",
+    "yesterday": "ontem"
+  },
+  "user-prefix": {
+    "king": "Rei",
+    "queen": "Rainha",
+    "monarch": "Monarca",
+    "overlord": "Suserano"
+  },
+  "level-prefix": {
+    "beginner": "Iniciante",
+    "novice": "Novato",
+    "adept": "Perito",
+    "proficient": "Proficiente",
+    "skilled": "Habilidoso",
+    "expert": "Especialista",
+    "master": "Mestre",
+    "luminary": "Luminar",
+    "authority": "Autoridade",
+    "eminence": "Eminência",
+    "grandmaster": "Grande Mestre"
+  },
+  "building-types": {
+    "palace": "Palácio",
+    "farm": "Fazenda",
+    "barracks": "Quartel",
+    "granary": "Celeiro",
+    "sawmill": "Serraria",
+    "blacksmith": "Ferreiro",
+    "embassy": "Embaixada",
+    "bakery": "Padaria",
+    "fortress": "Fortaleza",
+    "prison": "Prisão",
+    "mine": "Mina",
+    "walls": "Muros"
+  },
+  "people-types": {
+    "unemployed": {
+      "name": "Desempregado",
+      "plural": "Desempregados",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "worker": {
+      "name": "Trabalhador",
+      "plural": "Trabalhadores",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "settler": {
+      "name": "Colono",
+      "plural": "Colonizadores",
+      "description": "A base da sua civilização. Colonizadores estabelecem novas vilas e expandem seu território.",
+      "strengths": "Essencial para expansão.",
+      "weaknesses": "Fraco em combate, facilmente derrotado por unidades inimigas."
+    },
+    "scout": {
+      "name": "Batedor",
+      "plural": "Batedores",
+      "description": "Rápido e ágil, ideal para explorar territórios inimigos e coletar informações.",
+      "strengths": "Alta velocidade, pode se mover rapidamente pelo mapa.",
+      "weaknesses": "Baixo ataque e defesa, vulnerável a unidades inimigas."
+    },
+    "archer": {
+      "name": "Arqueiro",
+      "plural": "Arqueiros",
+      "description": "Unidades de longo alcance que podem atacar à distância, ideais para assediar inimigos e defender contra infantaria.",
+      "strengths": "Bom alcance, pode atacar à distância.",
+      "weaknesses": "Baixa defesa, vulnerável a ataques corpo a corpo."
+    },
+    "swordsman": {
+      "name": "Espadachim",
+      "plural": "Espadachins",
+      "description": "Unidades de infantaria fortes e versáteis, eficazes tanto no ataque quanto na defesa.",
+      "strengths": "Bom equilíbrio de ataque e defesa.",
+      "weaknesses": "Lento, vulnerável a ataques de longo alcance."
+    },
+    "axeman": {
+      "name": "Lenhador",
+      "plural": "Lenhadores",
+      "description": "Unidades de combate corpo a corpo poderosas com alto ataque, ideais para romper defesas inimigas.",
+      "strengths": "Alto ataque, bom para romper as linhas inimigas.",
+      "weaknesses": "Vulnerável a ataques de longo alcance."
+    },
+    "spearman": {
+      "name": "Lanceiro",
+      "plural": "Lanceiros",
+      "description": "Barato e numeroso, bom para defesa e ataque no início do jogo.",
+      "strengths": "Bom para defender contra cavalaria.",
+      "weaknesses": "Baixo ataque, vulnerável a unidades de infantaria mais fortes."
+    },
+    "cavalry": {
+      "name": "Cavalaria",
+      "plural": "Cavalarias",
+      "description": "Unidades rápidas e móveis, ideais para flanquear e assediar inimigos.",
+      "strengths": "Alta velocidade, boa para flanquear e atacar unidades mais fracas.",
+      "weaknesses": "Vulnerável à unidade de lanceiro."
+    },
+    "heavy cavalry": {
+      "name": "Cavalaria Pesada",
+      "plural": "Cavalarias Pesadas",
+      "description": "Unidades de cavalaria fortes e poderosas, ideais para liderar cargas e romper linhas inimigas.",
+      "strengths": "Alto ataque e defesa, boa para liderar cargas.",
+      "weaknesses": "Caro para treinar, vulnerável à unidade de lanceiro."
+    }
+  },
+  "tasks": {
+    "tabs": {
+      "main": "Principal",
+      "referrals": "Indicações",
+      "special": "Especial",
+      "tutorial": "Tutoriais"
+    },
+    "game": {
+      "resource": {
+        "title": "Colete ${1} ${2}",
+        "description": "Recolha ${1} unidades do recurso ${2}"
+      }
+    },
+    "referral": {
+      "title": "Convide ${1} Amigos",
+      "description": "Convide ${1} amigos para o jogo"
+    },
+    "tutorial": {
+      "1": {
+        "title": "Complete o Tutorial",
+        "description": "Termine o tutorial do jogo"
+      }
+    },
+    "social_media": {
+      "x": {
+        "title": "Junte-se ao nosso canal no X",
+        "description": "Siga nosso canal para mais informações"
+      },
+      "telegram": {
+        "title": "Junte-se ao nosso canal no Telegram",
+        "description": "Siga nosso canal para mais informações"
+      },
+      "youtube": {
+        "title": "Junte-se ao nosso canal no Youtube",
+        "description": "Siga nosso canal para mais informações"
+      }
+    }
+  },
+  "menu": {
+    "title": "Configurações",
+    "description": "Você pode personalizar suas informações básicas.",
+    "name": "Nome de Exibição",
+    "language": "Idioma",
+    "prefix": "Prefixo",
+    "roadmap": "Roteiro do Projeto",
+    "terms": "Termos de Serviço"
+  },
+  "others": {
+    "reward": "Você colocou muito trabalho e dedicação, e isso deu frutos! Use essas moedas sabiamente para melhorar seu jogo e fortalecer seu império."
+  },
+  "internal-errors": {
+    "title": "Ops, Problema de ${1}!",
+    "description": "A página ${1} não está funcionando agora. Por favor, verifique sua internet e tente novamente mais tarde. Tenho certeza de que estará funcionando em breve!"
+  },
+  "chance-machine": {
+    "name": "Máquina da Sorte",
+    "ready": "Pronto para Jogar!",
+    "subtitle1": "Gire para uma chance de ganhar!",
+    "subtitle2": "Você ganha uma rodada grátis a cada 12 horas.",
+    "dialog-subtitle": "Tente sua sorte com a máquina da sorte e ganhe moedas.",
+    "dialog-error": "Você já tentou sua sorte. Tente novamente em 12 horas!"
+  }
+}
