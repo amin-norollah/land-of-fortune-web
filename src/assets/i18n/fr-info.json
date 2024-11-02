@@ -1,0 +1,166 @@
+{
+  "info": {
+    "terms-of-service": {
+      "title": "Conditions d'utilisation pour Land of Fortune",
+      "descriptions": [
+        "En jouant au jeu, vous acceptez de suivre les règles et les directives établies par les développeurs et administrateurs du jeu pour garantir une expérience équitable et agréable pour tous les joueurs.",
+        "Vous êtes responsable de toutes les actions effectuées avec votre compte. Toute utilisation abusive, triche ou comportement abusif peut entraîner la suspension ou la résiliation de votre compte.",
+        "La monnaie et les objets du jeu sont liés à une valeur réelle via la blockchain TON. Veuillez être conscient des risques associés aux cryptomonnaies et gérer vos actifs de manière responsable.",
+        "Nous nous réservons le droit de modifier ces conditions à tout moment. Toute modification sera communiquée aux utilisateurs via la plateforme de jeu ou les canaux officiels.",
+        "En continuant à utiliser Land of Fortune, vous reconnaissez avoir lu, compris et accepté ces conditions."
+      ]
+    },
+    "road-map": {
+      "title": "Feuille de route de Land of Fortune",
+      "description": "Cette feuille de route reflète notre engagement à créer une expérience dynamique et engageante pour les joueurs de Land of Fortune. En la partageant, nous visons à maintenir la transparence et à instaurer la confiance au sein de notre communauté.",
+      "items": [
+        {
+          "title": "Développement et lancement initial",
+          "deadline": "2024-10-15T12:00:00.000Z",
+          "descriptions": [
+            "Compléter le développement principal du jeu, incluant le design, les mécaniques et les fonctionnalités initiales.",
+            "Effectuer des tests internes pour garantir la stabilité du jeu et une expérience fluide pour les joueurs.",
+            "Lancer la version bêta de *Land of Fortune* pour les joueurs en accès anticipé afin de recueillir des retours et identifier les bugs.",
+            "Déployer les fonctionnalités clés du jeu telles que la construction d'empire, la gestion des ressources et les récompenses initiales en jeu."
+          ]
+        },
+        {
+          "title": "Partenariats et collaborations",
+          "deadline": "2025-02-01T12:00:00.000Z",
+          "descriptions": [
+            "Établir des partenariats stratégiques avec d'autres jeux ou plateformes pour permettre des promotions croisées au sein de l'écosystème TON.",
+            "Collaborer avec des influenceurs et des membres clés de la communauté pour augmenter la visibilité et attirer de nouveaux joueurs vers le jeu."
+          ]
+        },
+        {
+          "title": "Amélioration continue",
+          "deadline": "2025-06-15T12:00:00.000Z",
+          "descriptions": [
+            "Publier des mises à jour régulières avec de nouveaux contenus, des améliorations de gameplay et des correctifs pour maintenir la qualité du jeu.",
+            "Assurer un support et une maintenance constants pour résoudre rapidement les problèmes ou préoccupations des joueurs."
+          ]
+        },
+        {
+          "title": "Événement de génération de jetons (TGE)",
+          "deadline": "",
+          "descriptions": [
+            "Organiser l'Événement de génération de jetons (TGE) pour introduire la cryptomonnaie native de Land of Fortune au sein de l'écosystème TON.",
+            "Le jeton sera utilisé pour les achats en jeu, les récompenses des joueurs et d'autres activités liées au jeu."
+          ]
+        },
+        {
+          "title": "Initiatives de staking et de croissance",
+          "deadline": "",
+          "descriptions": [
+            "Mettre en place un système de staking où les joueurs peuvent gagner des incitations en détenant et en stakant le jeton natif.",
+            "Lancer des initiatives de récompenses pour encourager l'engagement à long terme et la fidélité des joueurs.",
+            "Investir les recettes du TGE dans le développement du jeu, les améliorations des fonctionnalités et l'expansion de l'équipe.",
+            "Prioriser les efforts de marketing et établir des partenariats stratégiques pour développer la communauté des joueurs et renforcer la position du jeu dans l'écosystème TON."
+          ]
+        }
+      ]
+    },
+    "farming": {
+      "title": "Récompenses agricoles",
+      "descriptions": [
+        "La récompense agricole montre le nombre total de pièces que vous pouvez collecter en tant que taxes de vos villageois. Il est important de réclamer régulièrement vos taxes et de les transférer au palais principal de chaque village pour les mettre en sécurité.",
+        "Les villageois peuvent collecter des pièces pendant un maximum de 12 heures ; après cela, ils ne pourront plus en collecter davantage.",
+        "Assurez-vous de réclamer vos pièces avant que cette limite de temps ne soit atteinte !"
+      ]
+    },
+    "trade-stone": {
+      "title": "Stockage de pierre",
+      "descriptions": [
+        "La pierre est essentielle pour former votre armée et améliorer les bâtiments. Vous pouvez obtenir plus de pierre en améliorant votre bâtiment 'mine' et en revendiquant et développant de nouvelles terres autour de votre village.",
+        "De plus, attaquer les villages d'autres joueurs peut rapporter plus de pierre.",
+        "Pour obtenir de la pierre de manière plus sûre et efficace, vous pouvez échanger dans la page des ressources. Là, vous pouvez acheter ou vendre des pierres pour obtenir suffisamment de pierre pour vos besoins ou gagner de l'argent."
+      ]
+    },
+    "trade-iron": {
+      "title": "Stockage de fer",
+      "descriptions": [
+        "Le fer est crucial pour entraîner les troupes et construire des bâtiments. Vous pouvez collecter plus de fer en améliorant votre 'mine de fer' et en revendiquant et développant de nouvelles terres autour de votre village.",
+        "Vous pouvez également acquérir du fer en lançant des attaques sur les villages d'autres joueurs.",
+        "Pour obtenir du fer de manière plus sûre et efficace, envisagez d'échanger dans la page des ressources, où vous pouvez acheter ou vendre du fer pour gagner de l'argent ou sécuriser suffisamment de fer pour vos besoins."
+      ]
+    },
+    "trade-food": {
+      "title": "Stockage de nourriture",
+      "descriptions": [
+        "La nourriture est vitale pour soutenir votre armée et votre population. Vous pouvez augmenter votre approvisionnement en nourriture en améliorant votre 'ferme' et en revendiquant et développant de nouvelles terres.",
+        "Une autre façon de collecter de la nourriture est de piller les villages d'autres joueurs.",
+        "Pour obtenir de la nourriture de manière sûre et efficace, vous pouvez utiliser la page des ressources pour échanger, vous permettant d'acheter ou de vendre de la nourriture pour répondre à vos besoins."
+      ]
+    },
+    "trade-wood": {
+      "title": "Stockage de bois",
+      "descriptions": [
+        "Le bois est important pour construire des structures et fabriquer des objets. Vous pouvez collecter plus de bois en améliorant votre 'scierie' et en revendiquant et développant de nouvelles terres autour de votre village.",
+        "Attaquer les villages d'autres joueurs peut également rapporter du bois supplémentaire.",
+        "Pour obtenir du bois de manière plus sécurisée, échangez dans la page des ressources, où vous pouvez acheter ou vendre du bois pour gagner de l'argent ou rassembler suffisamment de bois pour vos projets."
+      ]
+    },
+    "friend-coins": {
+      "title": "Récompenses totales",
+      "descriptions": [
+        "Invitez des amis pour gagner des récompenses supplémentaires. Pour chaque ami invité, vous recevrez 10 % des pièces qu'ils gagnent par heure, et 5 % des pièces qu'ils collectent de leurs propres amis.",
+        "Ce système de récompense fonctionne sur plusieurs niveaux. Si vos amis invités en réfèrent d'autres, vous continuerez à gagner un pourcentage des pièces collectées par tous les membres de votre réseau de parrainage.",
+        "Plus vous invitez d'amis et plus votre réseau est actif, plus vous accumulerez de pièces. Vos récompenses totales augmentent de façon exponentielle à mesure que votre chaîne de parrainage se développe."
+      ]
+    },
+    "friend-benefits": {
+      "title": "Avantages d'inviter des amis",
+      "descriptions": [
+        "Invitez vos amis dans le jeu et débloquez un monde de récompenses ! Chaque fois que vos amis invités s'engagent dans le jeu, vous gagnez des bonus exclusifs qui stimulent votre progression.",
+        "En invitant des amis, vous gagnez 10 % des pièces qu'ils collectent par heure, vous procurant un flux continu de récompenses pendant qu'ils jouent. De plus, vous recevrez 5 % des pièces de tout ami qu'ils référent."
+      ]
+    },
+    "village-people": {
+      "title": "Population du village",
+      "descriptions": [
+        "Cette section fournit des informations complètes sur les habitants de ce village. Elle inclut des détails tels que :",
+        "1. La population totale résidant actuellement dans le village.",
+        "2. Le taux horaire auquel les individus sans emploi rejoignent le village.",
+        "3. La capacité maximale de population du village, déterminée par ses logements et infrastructures disponibles.",
+        "4. Le nombre de villageois sans emploi disponibles pour des tâches telles que les améliorations, la formation et d'autres activités."
+      ]
+    },
+    "village-aspects": {
+      "title": "Forces du village",
+      "descriptions": [
+        "Cette section calcule la force d'attaque et de défense totale du village.",
+        "La force d'attaque indique la puissance maximale que ce village peut exercer lorsqu'il attaque d'autres villages ou territoires.",
+        "La force de défense est cruciale pour protéger votre village des attaques ennemies. Il est important d'améliorer continuellement cette valeur, car elle affecte directement la capacité de votre village à se défendre contre les assaillants."
+      ]
+    },
+    "village-warriors": {
+      "title": "Guerriers du village",
+      "descriptions": [
+        "Cette section fournit des informations détaillées sur les guerriers actuellement disponibles dans le village.",
+        "Elle inclut le nombre total de guerriers prêts pour la bataille, ainsi que le nombre d'unités de blocage.",
+        "Les guerriers sont essentiels pour défendre le village et lancer des attaques sur les villages ou terres ennemis. Assurez-vous qu'ils sont bien formés et équipés pour obtenir les meilleurs résultats au combat.",
+        "Vous pouvez également gérer le recrutement et la formation de nouveaux guerriers pour renforcer la puissance militaire de votre village."
+      ]
+    },
+    "chance-machine": {
+      "title": "Machine à chance",
+      "descriptions": [
+        "Entrez dans la Machine à chance, où la chance rencontre l'opportunité ! Ce jeu palpitant est votre porte d'entrée pour débloquer des récompenses incroyables en un seul tour de roue.",
+        "Le mécanisme est simple mais exaltant, comme une machine à fruits classique. Chaque tour est une chance de gagner, et plus vous faites correspondre de formes, plus la récompense est grande !",
+        "Voici comment cela fonctionne : si aucune forme n'est répétée, vous partez avec 500 pièces. Si vous faites correspondre deux formes, vous gagnez 1000 pièces. Trois formes vous rapportent 5000 pièces, quatre formes vous rapportent 20000 pièces, et cinq formes vous récompensent d'un incroyable 80000 pièces. Obtenez le jackpot en faisant correspondre toutes les formes, et vous remportez un incroyable 150000 pièces !",
+        "Et ce n'est pas tout ! Plus vous jouez et montez en niveau, plus vos récompenses augmentent. À mesure que votre niveau augmente, le potentiel de gagner des prix encore plus importants augmente également avec chaque tour."
+      ]
+    },
+    "map-overall": {
+      "title": "Vue d'ensemble de la carte",
+      "descriptions": [
+        "Bienvenue sur la page de la carte ! Ici, vous pouvez gérer votre territoire et vous connecter avec d'autres joueurs.",
+        "Vous voulez vous étendre ? Double-cliquez simplement sur les hexagones vides à côté de vos frontières pour acheter un nouveau territoire.",
+        "Boostez vos terres en maximisant leur production ! Développer votre territoire peut augmenter la production de ressources de 2 à 5 fois.",
+        "Construisez des avant-postes pour protéger vos terres des attaques ! Ceux-ci aideront votre territoire à résister aux ennemis, et vous pouvez les améliorer pour les rendre encore plus résistants.",
+        "Envie d'aventure ? Double-cliquez sur les cases ennemies pour lancer une attaque. Vous pouvez piller leurs villages ou réclamer/détruire leurs terres, mais faites attention à leurs forteresses et avant-postes – assurez-vous de les éliminer en premier !",
+        "Vous pouvez également envoyer une invitation amicale pour votre escouade !"
+      ]
+    }
+  }
+}
