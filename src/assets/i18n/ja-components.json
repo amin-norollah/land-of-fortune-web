@@ -1,0 +1,96 @@
+{
+  "comp": {
+    "header": {
+      "wood": "毎時の木材生産率",
+      "food": "毎時の食料生産率",
+      "stone": "毎時の石材生産率",
+      "iron": "毎時の鉄生産率",
+      "coin": "毎時のコイン生産率"
+    },
+    "navigation": {
+      "user": "ユーザー",
+      "resource": "リソース",
+      "friends": "友達",
+      "tasks": "タスク"
+    },
+    "balance": {
+      "title": "合計残高"
+    },
+    "farming": {
+      "title": "農業報酬",
+      "subtitle": "村をアップグレードして、毎時の農業報酬を増やしましょう。",
+      "claim": "コインを受け取る"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "受け取る",
+          "failed": "軍を解放する"
+        },
+        "result": {
+          "title": "結果",
+          "captured": "捕獲",
+          "destroyed": "破壊",
+          "raided": "襲撃",
+          "failed": "失敗",
+          "upcoming": "今後の予定"
+        },
+        "accordion": {
+          "ongoing": "軍の詳細",
+          "attacker": "攻撃者の戦闘報告",
+          "defender": "防御者の戦闘報告",
+          "scores": "スコア",
+          "involved": "部隊",
+          "attacker-captives": "捕虜",
+          "defender-captives": "囚人",
+          "loots": "戦利品",
+          "dead": "死亡",
+          "empty": "空"
+        }
+      },
+      "tabs": {
+        "active": "進行中",
+        "news": "ニュース",
+        "history-src": "攻撃",
+        "history-des": "防御"
+      },
+      "empties": {
+        "active": "現在、村や領土への進行中の攻撃はありません。",
+        "news": "隣人からのニュースはありません。すべてが平和です。",
+        "history": "あなたの村や領土に関する戦闘履歴はありません。"
+      },
+      "news": {
+        "CA": {
+          "title": "領土を奪取",
+          "description": "攻撃者は攻撃スコア${1}%で相手から新しい領土を成功裏に奪取しました。"
+        },
+        "RA_S": {
+          "title": "村の襲撃失敗",
+          "description": "防御者は襲撃から村を守ることができず、リソースと部隊を失いました。防御スコアは${1}%でした。"
+        },
+        "RA_F": {
+          "title": "襲撃試みは不成功",
+          "description": "攻撃者は相手への襲撃に失敗し、攻撃スコア${1}%で大きな損害を受け、多くが囚われました。"
+        },
+        "RO_K": {
+          "title": "王家の悲劇",
+          "description": "王家に悲劇が発生し、一人が別の一人を殺害しました。この事件により王国の王族が減少し、村が攻撃に対して脆弱になりました。"
+        },
+        "RO_S": {
+          "title": "王家の業績",
+          "description": "王家に新しい業績があり、これにより王国内のすべての村の防御が一時的に改善されました。"
+        },
+        "RO_F": {
+          "title": "王家の脆弱性",
+          "description": "最近の不幸な出来事により、王家が攻撃に対して脆弱な状態になりました。"
+        }
+      }
+    },
+    "user-profile": {
+      "ranking": "ランキング",
+      "overall": "総合スコア",
+      "attack": "攻撃スコア",
+      "defense": "防御スコア"
+    }
+  }
+}
