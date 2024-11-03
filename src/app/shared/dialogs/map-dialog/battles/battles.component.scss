@@ -85,7 +85,7 @@
           width: 100%;
           position: relative;
           border-radius: $border-radius;
-          background-color: #cbdecb;
+          background-color: rgba(235, 160, 32, 0.7058823529);
           box-shadow:
             #32325d40 0px 2px 5px -1px,
             #0000004d 0px 1px 3px -1px;
@@ -95,6 +95,10 @@
             top: 0.6rem;
             left: 0.5rem;
             height: 1.5rem;
+          }
+
+          & > h4 {
+            color: #502204;
           }
         }
       }
