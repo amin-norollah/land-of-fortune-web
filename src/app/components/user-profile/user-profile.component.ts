@@ -5,11 +5,12 @@ import { StorageMap } from '@ngx-pwa/local-storage';
 import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
 import { IUserConfig } from '../../shared/models/user.model';
 import { TranslateModule } from '@ngx-translate/core';
+import { AvatarComponent } from '../avatar/avatar.component';
 
 @Component({
   selector: 'pr-user-profile',
   standalone: true,
-  imports: [TitleCasePipe, InfoButtonComponent, DecimalPipe, TranslateModule],
+  imports: [TitleCasePipe, InfoButtonComponent, DecimalPipe, TranslateModule, AvatarComponent],
   templateUrl: './user-profile.component.html',
   styleUrl: './user-profile.component.scss',
 })
@@ -47,5 +48,10 @@ export class UserProfileComponent {
           return ((this.configSignal.scores.attack + this.configSignal.scores.defense) / 2) * 100;
         } else return 0;
     }
+  }
+
+  updateNewAvatar(code: string) {
+    //TODO: update image
+    this.userService.updateUserAvatar(code).subscribe(() => {});
   }
 }

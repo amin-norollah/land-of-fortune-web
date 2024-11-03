@@ -107,6 +107,33 @@ export class UserService {
   }
 
   /**
+   * Refreshes the access token using the refresh token.
+   * @param refreshToken - The refresh token.
+   * @returns An Observable that emits the new access token.
+   */
+  updateUserAvatar(code: string): Observable<void> {
+    return this.httpService
+      .put('users/config/avatar', {
+        code: code,
+      })
+      .pipe(
+        map((response: IResponse<IUserConfig>) => {
+          if (this.userConfigCache && response.data) {
+            this.userConfigCache = {
+              ...response.data,
+              username: this.userConfigCache.username,
+              isPremium: this.userConfigCache.isPremium,
+            };
+            this.configSignal.set(this.userConfigCache);
+
+            //update coin
+            this.resourceService.getCoins(false).subscribe(() => {});
+          }
+        })
+      );
+  }
+
+  /**
    *
    * @returns
    */

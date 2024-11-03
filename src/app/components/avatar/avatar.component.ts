@@ -1,8 +1,10 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, Output, effect } from '@angular/core';
 import { BaseDialogComponent } from '../../shared/dialogs/base-dialog/base-dialog.component';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { DialogButtonComponent } from '../../shared/components/dialog-button/dialog-button.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { BorderButtonComponent } from '../../shared/components/border-button/border-button.component';
+import { ResourceService } from '../../shared/services/resource.service';
 
 interface IAvatarData {
   id: number;
@@ -14,7 +16,7 @@ interface IAvatarData {
 @Component({
   selector: 'pr-avatar',
   standalone: true,
-  imports: [BaseDialogComponent, DialogButtonComponent, TranslateModule],
+  imports: [BaseDialogComponent, BorderButtonComponent, DialogButtonComponent, TranslateModule],
   templateUrl: './avatar.component.html',
   styleUrl: './avatar.component.scss',
   animations: [fadeAnimation],
@@ -23,6 +25,7 @@ export class AvatarComponent implements AfterViewInit {
   @Input() imageFormat: 'jpg' | 'png' = 'jpg';
   @Input() imageCode: string = '';
   @Input() imageWidth: string = '70px';
+  @Input() needCoins: boolean = false;
   @Input() hasEditIcon = false;
   @Input() editAnimationTime: number = 4000;
   @Output() selectedAvatar = new EventEmitter<string>();
@@ -35,7 +38,13 @@ export class AvatarComponent implements AfterViewInit {
   selectedAvatarId = 1;
   avatars: IAvatarData[] = [];
 
-  constructor(private cdr: ChangeDetectorRef) {
+  //enoughCoins
+  enoughCoins = false;
+
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private resourceService: ResourceService
+  ) {
     const men = new Array(19).fill({}).map((_, i) => {
       const index = i + 1;
       return {
@@ -58,6 +67,11 @@ export class AvatarComponent implements AfterViewInit {
     this.avatars = [...men, ...women];
 
     this.selectedToView = this.avatars[0].image.replace('medium', 'high');
+
+    //check coins
+    effect(() => {
+      this.enoughCoins = (this.resourceService.coinSignal()?.amount || 0) >= 5000;
+    });
   }
 
   ngAfterViewInit(): void {
