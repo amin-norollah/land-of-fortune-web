@@ -1,10 +1,48 @@
 <div class="pr-avatar">
   <div class="pr-avatar-button" (click)="openSelectAvatar()">
-    <img [src]="image" alt="user avatar" [style.width]="imageWidth" />
+    <img
+      [src]="'assets/avatars/' + imageFormat + '/medium/' + imageCode + '.' + imageFormat"
+      alt="user avatar"
+      [style.width]="imageWidth"
+    />
   </div>
+
+  @if (hasEditIcon && editIconVisible) {
+    <div class="pr-avatar-overlay" @fadeAnimation>
+      <i class="pi pi-pencil"></i>
+    </div>
+  }
 
   <!-- select avatar dialog -->
   <pr-base-dialog [(visible)]="dialogVisible" position="center">
-    <div class="pr-avatar-dialog"></div>
+    <div class="pr-avatar-dialog">
+      <img [src]="selectedToView" alt="selected avatar" />
+      <div class="pr-avatar-dialog--items">
+        @for (item of avatars; track $index) {
+          @if (item.type === 'men') {
+            <div class="pr-avatar-dialog--items-container" (click)="selectAvatar(item.id)">
+              <img [src]="item.image" [alt]="item.type + 'avatars'" />
+              @if (item.id === selectedAvatarId) {
+                <div class="pr-avatar-dialog--items-selected"><i class="pi pi-check"></i></div>
+              }
+            </div>
+          }
+        }
+      </div>
+      <div class="pr-avatar-dialog--items">
+        @for (item of avatars; track $index) {
+          @if (item.type === 'women') {
+            <div class="pr-avatar-dialog--items-container" (click)="selectAvatar(item.id)">
+              <img [src]="item.image" [alt]="item.type + 'avatars'" />
+              @if (item.id === selectedAvatarId) {
+                <div class="pr-avatar-dialog--items-selected"><i class="pi pi-check"></i></div>
+              }
+            </div>
+          }
+        }
+      </div>
+
+      <pr-dialog-button label="{{ 'buttons.update' | translate }}" (onClicked)="applyAvatar()" />
+    </div>
   </pr-base-dialog>
 </div>

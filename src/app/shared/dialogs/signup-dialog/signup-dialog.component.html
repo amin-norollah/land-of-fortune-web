@@ -9,30 +9,37 @@
     @if (!giftNotification) {
       <p-stepper>
         <!-- step 1  -->
-        <!-- <p-stepperPanel>
+        <p-stepperPanel>
           <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
             <div class="pr-signup-dialog-step">
-              <h2>{{ 'page.signup.avatar.title' | translate }}</h2>
-              <p>{{ 'page.signup.avatar.subtitle' | translate }}</p>
-              <div class="pr-signup-dialog-items">
-                @for (avatar of avatars; track $index) {
-                  <div class="item" (click)="selectAvatar(avatar)">
-                    <img [src]="avatar.img" />
-                    @if (avatar.id === selectedAvatar) {
-                      <div class="item-selected"><i class="pi pi-check"></i></div>
-                    }
+              <!-- select language -->
+              <section class="card-container">
+                <h4>{{ 'page.signup.language.title' | translate }}</h4>
+                <p>{{ 'page.signup.language.subtitle' | translate }}</p>
+                <div class="pr-signup-dialog-language">
+                  <div *ngFor="let lang of languages" class="field-checkbox">
+                    <p-radioButton
+                      name="lang"
+                      [value]="lang.id"
+                      [(ngModel)]="selectedLanguage"
+                      (ngModelChange)="switchLanguage()"
+                    />
+                    <label [for]="lang.name" class="ml-2">
+                      {{ lang.name | titlecase }}
+                    </label>
                   </div>
-                }
-              </div>
+                </div>
+              </section>
             </div>
             <div class="pr-signup-dialog-control">
               <pr-dialog-button
                 label="{{ 'buttons.next' | translate }}"
                 [loading]="buttonLoading"
                 (onClicked)="nextCallback.emit()"
-              /></div
-          ></ng-template>
-        </p-stepperPanel> -->
+              />
+            </div>
+          </ng-template>
+        </p-stepperPanel>
 
         <!-- step 2  -->
         <p-stepperPanel>
@@ -43,7 +50,13 @@
                 <h4>{{ 'page.signup.name.title' | translate }}</h4>
                 <div class="card-container-row">
                   <!-- avatar -->
-                  <pr-avatar image="assets/avatars/png/medium/m-1.png" imageWidth="60px"></pr-avatar>
+                  <pr-avatar
+                    imageFormat="png"
+                    [imageCode]="selectedAvatar"
+                    imageWidth="4rem"
+                    [hasEditIcon]="true"
+                    (selectedAvatar)="selectAvatar($event)"
+                  ></pr-avatar>
 
                   <!-- name -->
                   <div style="display: flex; align-items: center; flex-direction: column; justify-content: center">
@@ -86,39 +99,6 @@
 
         <!-- step 3  -->
         <p-stepperPanel>
-          <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
-            <div class="pr-signup-dialog-step">
-              <!-- select language -->
-              <section class="card-container">
-                <h4>{{ 'page.signup.language.title' | translate }}</h4>
-                <p>{{ 'page.signup.language.subtitle' | translate }}</p>
-                <div class="pr-signup-dialog-language">
-                  <div *ngFor="let lang of languages" class="field-checkbox">
-                    <p-radioButton
-                      name="lang"
-                      [value]="lang.id"
-                      [(ngModel)]="selectedLanguage"
-                      (ngModelChange)="switchLanguage()"
-                    />
-                    <label [for]="lang.name" class="ml-2">
-                      {{ lang.name | titlecase }}
-                    </label>
-                  </div>
-                </div>
-              </section>
-            </div>
-            <div class="pr-signup-dialog-control">
-              <pr-dialog-button
-                label="{{ 'buttons.next' | translate }}"
-                [loading]="buttonLoading"
-                (onClicked)="nextCallback.emit()"
-              />
-            </div>
-          </ng-template>
-        </p-stepperPanel>
-
-        <!-- step 4  -->
-        <p-stepperPanel>
           <ng-template pTemplate="content" let-prevCallback="prevCallback" let-index="index">
             <div class="pr-signup-dialog-step">
               <h3>{{ 'page.signup.welcome.title' | translate }}</h3>
@@ -158,24 +138,24 @@
           <p>{{ 'page.signup.gift.gift-text' | translate }}</p>
           <div class="welcome-message--resource">
             <span class="resource-item">
-              <img src="assets/icons/h-coin.png" />
-              <p>2000 Coins</p>
+              <img src="assets/icons/h-coin.png" alt="gift coins" />
+              <p>2000 {{ 'general.coin' | translate }}</p>
             </span>
             <span class="resource-item">
-              <img src="assets/icons/h-wood.png" />
-              <p>500 Woods</p>
+              <img src="assets/icons/h-wood.png" alt="gift resources" />
+              <p>500 {{ 'general.wood' | translate }}</p>
             </span>
             <span class="resource-item">
-              <img src="assets/icons/h-stone.png" />
-              <p>500 Stones</p>
+              <img src="assets/icons/h-stone.png" alt="gift resources" />
+              <p>500 {{ 'general.stone' | translate }}</p>
             </span>
             <span class="resource-item">
-              <img src="assets/icons/h-iron.png" />
-              <p>500 Irons</p>
+              <img src="assets/icons/h-iron.png" alt="gift resources" />
+              <p>500 {{ 'general.iron' | translate }}</p>
             </span>
             <span class="resource-item">
-              <img src="assets/icons/h-food.png" />
-              <p>500 Foods</p>
+              <img src="assets/icons/h-food.png" alt="gift resources" />
+              <p>500 {{ 'general.food' | translate }}</p>
             </span>
           </div>
         </div>

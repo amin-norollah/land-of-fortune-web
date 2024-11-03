@@ -1,0 +1,71 @@
+.pr-avatar {
+  position: relative;
+
+  &-button {
+  }
+
+  &-overlay {
+    display: flex;
+    position: absolute;
+    bottom: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(0deg, rgba(0, 86, 97, 0.45) 0%, rgba(0, 86, 97, 0) 100%);
+    border-radius: 0 0 50% 50%;
+    pointer-events: none;
+
+    & > i {
+      color: white;
+    }
+  }
+
+  &-dialog {
+    display: grid;
+    grid-template-rows: 30vh 4.2rem 4.2rem;
+    justify-items: center;
+    gap: 0.5rem;
+    height: 100%;
+
+    & > img {
+      height: 100%;
+    }
+
+    &--items {
+      display: flex;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      width: 17.5rem;
+
+      &-container {
+        position: relative;
+      }
+
+      &-selected {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        position: absolute;
+        width: 1.5rem;
+        height: 1.5rem;
+        background-color: #3cd300;
+        border-radius: 50%;
+        bottom: 0.8rem;
+        left: 0.75rem;
+        opacity: 0.7;
+      }
+
+      & img {
+        width: 3rem;
+        margin-right: 0.2rem;
+        object-fit: contain;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      height: 0;
+    }
+  }
+}

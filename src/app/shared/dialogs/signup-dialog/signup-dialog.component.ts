@@ -11,6 +11,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { fadeAnimation } from '../../animations/fadeAnimation';
 import confetti from 'canvas-confetti';
 import { AvatarComponent } from '../../../components/avatar/avatar.component';
+import { GeneralService } from '../../services/general.service';
 
 @Component({
   selector: 'pr-signup-dialog',
@@ -110,76 +111,18 @@ export class SignupDialogComponent {
   selectedLanguage: string = 'en';
 
   //avatars
-  selectedAvatar = Math.ceil(Math.random() * 12);
-  avatars: { id: number; code: string; img: string }[] = [
-    /////////
-    {
-      id: 1,
-      code: 'm-1',
-      img: 'assets/avatars/jpg/medium/m-1.jpg',
-    },
-    {
-      id: 2,
-      code: 'm-2',
-      img: 'assets/avatars/jpg/medium/m-2.jpg',
-    },
-    {
-      id: 7,
-      code: 'w-1',
-      img: 'assets/avatars/jpg/medium/w-1.jpg',
-    },
-    {
-      id: 8,
-      code: 'w-2',
-      img: 'assets/avatars/jpg/medium/w-2.jpg',
-    },
-    /////////
-    {
-      id: 3,
-      code: 'm-3',
-      img: 'assets/avatars/jpg/medium/m-3.jpg',
-    },
-    {
-      id: 4,
-      code: 'm-4',
-      img: 'assets/avatars/jpg/medium/m-4.jpg',
-    },
-    {
-      id: 9,
-      code: 'w-3',
-      img: 'assets/avatars/jpg/medium/w-3.jpg',
-    },
-    {
-      id: 10,
-      code: 'w-4',
-      img: 'assets/avatars/jpg/medium/w-4.jpg',
-    },
-    /////////
-    {
-      id: 5,
-      code: 'm-5',
-      img: 'assets/avatars/jpg/medium/m-5.jpg',
-    },
-    {
-      id: 6,
-      code: 'm-6',
-      img: 'assets/avatars/jpg/medium/m-6.jpg',
-    },
-    {
-      id: 11,
-      code: 'w-5',
-      img: 'assets/avatars/jpg/medium/w-5.jpg',
-    },
-    {
-      id: 12,
-      code: 'w-6',
-      img: 'assets/avatars/jpg/medium/w-6.jpg',
-    },
-  ];
+  selectedAvatar: string = 'm-1';
 
   giftNotification: boolean = false;
 
-  constructor(private tranService: TranslateService) {}
+  constructor(
+    private tranService: TranslateService,
+    private generalService: GeneralService
+  ) {
+    const rnd1 = Math.random();
+    const rnd2 = Math.floor(Math.random() * 19) + 1;
+    this.selectedAvatar = rnd1 >= 0.5 ? `m-${rnd2}` : `w-${rnd2}`;
+  }
 
   onShow() {
     this.name = this.initialName;
@@ -206,12 +149,13 @@ export class SignupDialogComponent {
     }
   }
 
-  selectAvatar(avatar: { id: number; img: string }) {
-    this.selectedAvatar = avatar.id;
+  selectAvatar(code: string) {
+    this.selectedAvatar = code;
   }
 
   switchLanguage() {
-    this.tranService.use(this.selectedLanguage);
+    // this.tranService.use(this.selectedLanguage);
+    this.generalService.langSignal.set(this.selectedLanguage);
   }
 
   enableGiftNotification() {
@@ -250,11 +194,10 @@ export class SignupDialogComponent {
   }
 
   applyConfig() {
-    const image = this.avatars.find((x) => x.id === this.selectedAvatar)?.code || this.avatars[0].code;
     this.userConfigChange.emit({
       prefix: this.selectedPrefix,
       name: this.name ?? 'New User',
-      image: image,
+      image: this.selectedAvatar,
       lang: this.selectedLanguage,
     });
     this.visible = false;
