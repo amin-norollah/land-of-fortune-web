@@ -62,47 +62,47 @@ export class MenuDialogComponent {
     },
     {
       id: 'es',
-      name: 'Spanish',
+      name: 'Spanish - Español',
     },
     {
       id: 'pt',
-      name: 'Portuguese',
-    },
-    {
-      id: 'ru',
-      name: 'Russian',
-    },
-    {
-      id: 'ar',
-      name: 'Arabic',
-    },
-    {
-      id: 'fa',
-      name: 'Persian',
-    },
-    {
-      id: 'ja',
-      name: 'Japanese',
-    },
-    {
-      id: 'hi',
-      name: 'Hindi',
+      name: 'Portuguese - Português',
     },
     {
       id: 'fr',
-      name: 'French',
-    },
-    {
-      id: 'sv',
-      name: 'Swedish',
-    },
-    {
-      id: 'de',
-      name: 'German',
+      name: 'French - Français',
     },
     {
       id: 'zh',
-      name: 'Chinese',
+      name: 'Chinese - 中文',
+    },
+    {
+      id: 'ja',
+      name: 'Japanese - 日本語',
+    },
+    {
+      id: 'ru',
+      name: 'Russian - Русский',
+    },
+    {
+      id: 'sv',
+      name: 'Swedish - Svenska',
+    },
+    {
+      id: 'de',
+      name: 'German - Deutsch',
+    },
+    {
+      id: 'hi',
+      name: 'Hindi - हिंदी',
+    },
+    {
+      id: 'ar',
+      name: 'Arabic - العربية',
+    },
+    {
+      id: 'fa',
+      name: 'Persian - فارسی',
     },
   ];
 

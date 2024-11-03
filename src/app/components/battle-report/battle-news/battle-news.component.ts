@@ -55,7 +55,7 @@ export class BattleNewsComponent {
     const date = new Date(_date);
     const now = new Date();
     const timeOptions: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
-    const formattedTime = date.toLocaleTimeString(this.translateService.currentLang, timeOptions);
+    const formattedTime = date.toLocaleTimeString(this.translateService.defaultLang, timeOptions);
 
     // Check if the date is today or yesterday
     const isToday = date.toDateString() === now.toDateString();
@@ -67,7 +67,7 @@ export class BattleNewsComponent {
       return `${formattedTime} ${this.translateService.instant('general.yesterday')}`;
     } else {
       const dayOptions: Intl.DateTimeFormatOptions = { weekday: 'long' };
-      const dayName = date.toLocaleDateString(this.translateService.currentLang, dayOptions);
+      const dayName = date.toLocaleDateString(this.translateService.defaultLang, dayOptions);
       return `${formattedTime} ${dayName}`;
     }
   }

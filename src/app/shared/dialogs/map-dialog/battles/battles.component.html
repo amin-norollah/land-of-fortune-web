@@ -14,7 +14,11 @@
           <div class="user-config">
             @if (rivalUserConfig) {
               <div class="user-config--info">
-                <img [src]="'assets/avatars/signup/' + rivalUserConfig.image + '.jpg'" alt="user image" width="75px" />
+                <img
+                  [src]="'assets/avatars/jpg/medium/' + rivalUserConfig.image + '.jpg'"
+                  alt="user image"
+                  width="75px"
+                />
                 <div class="user-config--info-title">
                   <div class="user-config--info-title-level">
                     <p>{{ rivalUserConfig.level }}</p>

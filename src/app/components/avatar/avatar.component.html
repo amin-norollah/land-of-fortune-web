@@ -1,0 +1,10 @@
+<div class="pr-avatar">
+  <div class="pr-avatar-button" (click)="openSelectAvatar()">
+    <img [src]="image" alt="user avatar" [style.width]="imageWidth" />
+  </div>
+
+  <!-- select avatar dialog -->
+  <pr-base-dialog [(visible)]="dialogVisible" position="center">
+    <div class="pr-avatar-dialog"></div>
+  </pr-base-dialog>
+</div>

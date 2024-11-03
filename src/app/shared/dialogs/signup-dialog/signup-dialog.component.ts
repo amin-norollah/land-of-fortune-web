@@ -10,6 +10,7 @@ import { DividerModule } from 'primeng/divider';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { fadeAnimation } from '../../animations/fadeAnimation';
 import confetti from 'canvas-confetti';
+import { AvatarComponent } from '../../../components/avatar/avatar.component';
 
 @Component({
   selector: 'pr-signup-dialog',
@@ -24,6 +25,7 @@ import confetti from 'canvas-confetti';
     RadioButtonModule,
     StepperModule,
     DividerModule,
+    AvatarComponent,
   ],
   templateUrl: './signup-dialog.component.html',
   styleUrl: './signup-dialog.component.scss',
@@ -62,47 +64,47 @@ export class SignupDialogComponent {
     },
     {
       id: 'es',
-      name: 'Spanish',
+      name: 'Spanish - Español',
     },
     {
       id: 'pt',
-      name: 'Portuguese',
-    },
-    {
-      id: 'ru',
-      name: 'Russian',
+      name: 'Portuguese - Português',
     },
     {
       id: 'fr',
-      name: 'French',
-    },
-    {
-      id: 'sv',
-      name: 'Swedish',
-    },
-    {
-      id: 'de',
-      name: 'German',
+      name: 'French - Français',
     },
     {
       id: 'zh',
-      name: 'Chinese',
+      name: 'Chinese - 中文',
     },
     {
       id: 'ja',
-      name: 'Japanese',
+      name: 'Japanese - 日本語',
+    },
+    {
+      id: 'ru',
+      name: 'Russian - Русский',
+    },
+    {
+      id: 'sv',
+      name: 'Swedish - Svenska',
+    },
+    {
+      id: 'de',
+      name: 'German - Deutsch',
     },
     {
       id: 'hi',
-      name: 'Hindi',
+      name: 'Hindi - हिंदी',
     },
     {
       id: 'ar',
-      name: 'Arabic',
+      name: 'Arabic - العربية',
     },
     {
       id: 'fa',
-      name: 'Persian',
+      name: 'Persian - فارسی',
     },
   ];
   selectedLanguage: string = 'en';
@@ -114,64 +116,64 @@ export class SignupDialogComponent {
     {
       id: 1,
       code: 'm-1',
-      img: 'assets/avatars/signup/m-1.jpg',
+      img: 'assets/avatars/jpg/medium/m-1.jpg',
     },
     {
       id: 2,
       code: 'm-2',
-      img: 'assets/avatars/signup/m-2.jpg',
+      img: 'assets/avatars/jpg/medium/m-2.jpg',
     },
     {
       id: 7,
       code: 'w-1',
-      img: 'assets/avatars/signup/w-1.jpg',
+      img: 'assets/avatars/jpg/medium/w-1.jpg',
     },
     {
       id: 8,
       code: 'w-2',
-      img: 'assets/avatars/signup/w-2.jpg',
+      img: 'assets/avatars/jpg/medium/w-2.jpg',
     },
     /////////
     {
       id: 3,
       code: 'm-3',
-      img: 'assets/avatars/signup/m-3.jpg',
+      img: 'assets/avatars/jpg/medium/m-3.jpg',
     },
     {
       id: 4,
       code: 'm-4',
-      img: 'assets/avatars/signup/m-4.jpg',
+      img: 'assets/avatars/jpg/medium/m-4.jpg',
     },
     {
       id: 9,
       code: 'w-3',
-      img: 'assets/avatars/signup/w-3.jpg',
+      img: 'assets/avatars/jpg/medium/w-3.jpg',
     },
     {
       id: 10,
       code: 'w-4',
-      img: 'assets/avatars/signup/w-4.jpg',
+      img: 'assets/avatars/jpg/medium/w-4.jpg',
     },
     /////////
     {
       id: 5,
       code: 'm-5',
-      img: 'assets/avatars/signup/m-5.jpg',
+      img: 'assets/avatars/jpg/medium/m-5.jpg',
     },
     {
       id: 6,
       code: 'm-6',
-      img: 'assets/avatars/signup/m-6.jpg',
+      img: 'assets/avatars/jpg/medium/m-6.jpg',
     },
     {
       id: 11,
       code: 'w-5',
-      img: 'assets/avatars/signup/w-5.jpg',
+      img: 'assets/avatars/jpg/medium/w-5.jpg',
     },
     {
       id: 12,
       code: 'w-6',
-      img: 'assets/avatars/signup/w-6.jpg',
+      img: 'assets/avatars/jpg/medium/w-6.jpg',
     },
   ];
 

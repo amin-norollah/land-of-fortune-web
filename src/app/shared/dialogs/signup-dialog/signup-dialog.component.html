@@ -9,7 +9,7 @@
     @if (!giftNotification) {
       <p-stepper>
         <!-- step 1  -->
-        <p-stepperPanel>
+        <!-- <p-stepperPanel>
           <ng-template pTemplate="content" let-nextCallback="nextCallback" let-index="index">
             <div class="pr-signup-dialog-step">
               <h2>{{ 'page.signup.avatar.title' | translate }}</h2>
@@ -32,7 +32,7 @@
                 (onClicked)="nextCallback.emit()"
               /></div
           ></ng-template>
-        </p-stepperPanel>
+        </p-stepperPanel> -->
 
         <!-- step 2  -->
         <p-stepperPanel>
@@ -41,14 +41,22 @@
               <!-- enter your name -->
               <section class="card-container">
                 <h4>{{ 'page.signup.name.title' | translate }}</h4>
-                <p>{{ 'page.signup.name.subtitle' | translate }}</p>
-                <input
-                  type="text"
-                  pInputText
-                  [(ngModel)]="name"
-                  (keypress)="preventSpecialCharacters($event)"
-                  [maxlength]="20"
-                />
+                <div class="card-container-row">
+                  <!-- avatar -->
+                  <pr-avatar image="assets/avatars/png/medium/m-1.png" imageWidth="60px"></pr-avatar>
+
+                  <!-- name -->
+                  <div style="display: flex; align-items: center; flex-direction: column; justify-content: center">
+                    <p>{{ 'page.signup.name.subtitle' | translate }}</p>
+                    <input
+                      type="text"
+                      pInputText
+                      [(ngModel)]="name"
+                      (keypress)="preventSpecialCharacters($event)"
+                      [maxlength]="20"
+                    />
+                  </div>
+                </div>
               </section>
 
               <!-- select prefix -->
