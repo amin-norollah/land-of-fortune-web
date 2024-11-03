@@ -27,7 +27,7 @@ export class LoginComponent {
     visible: boolean;
     initialName: string;
   } = {
-    visible: true,
+    visible: false,
     initialName: '',
   };
 
