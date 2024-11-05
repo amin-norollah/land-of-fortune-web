@@ -41,6 +41,8 @@
       bottom: 1.3rem;
       width: 100%;
       z-index: $z-index-1;
+
+      animation: spin 90s linear infinite;
     }
   }
 }
@@ -48,5 +50,14 @@
 @media (orientation: landscape) {
   .pr-navbar {
     grid-template-columns: 19% 19% 1fr 19% 19%;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }

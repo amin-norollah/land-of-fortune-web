@@ -1,12 +1,12 @@
 <section class="pr-navbar">
   <!-- user section -->
   <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 0 }" (click)="onClicked(0)">
-    <img src="assets/icons/nav-user.png" />
+    <img src="assets/icons/nav-user.svg" />
     <h4>{{ 'comp.navigation.user' | translate }}</h4>
   </div>
   <!-- mining section -->
   <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 1 }" (click)="onClicked(1)">
-    <img src="assets/icons/nav-mining.png" />
+    <img src="assets/icons/nav-res.svg" />
     <h4>{{ 'comp.navigation.resource' | translate }}</h4>
   </div>
   <!-- world section -->
@@ -22,12 +22,12 @@
   </div>
   <!-- friends section -->
   <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 3 }" (click)="onClicked(3)">
-    <img src="assets/icons/nav-friends.png" />
+    <img src="assets/icons/nav-fri.svg" />
     <h4>{{ 'comp.navigation.friends' | translate }}</h4>
   </div>
   <!-- tasks section -->
   <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 4 }" (click)="onClicked(4)">
-    <img src="assets/icons/nav-airdrop.png" />
+    <img src="assets/icons/nav-tas.svg" />
     <h4>{{ 'comp.navigation.tasks' | translate }}</h4>
   </div>
 </section>
