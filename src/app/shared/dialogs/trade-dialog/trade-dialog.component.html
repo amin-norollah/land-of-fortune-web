@@ -27,7 +27,7 @@
       <span class="resource-item">
         <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" />
         <small
-          >{{ generalService.formatIntegers(targetResource?.amount) }}/
+          >{{ generalService.formatFloats(targetResource?.amount, 0) }}/
           {{ generalService.formatIntegers(targetResource?.maximum) }}</small
         >
       </span>
@@ -71,8 +71,8 @@
             <img [src]="'assets/icons/h-' + targetResource?.resourceTypesName + '.png'" />
             @if (trade.target.value > 0) {
               <small
-                >{{ 'general.' + resourceType | translate }}: {{ generalService.formatIntegers(trade.target.value) }} ±
-                {{ generalService.formatIntegers(trade.target.value / 100) }}</small
+                >{{ 'general.' + resourceType | translate }}: {{ generalService.formatFloats(trade.target.value, 0) }} ±
+                {{ generalService.formatFloats(trade.target.value / 100, 0) }}</small
               >
             } @else {
               <small>{{ 'general.' + resourceType | translate }}: 0</small>
@@ -92,7 +92,7 @@
             @if (trade.target.value > 0) {
               <small
                 >{{ 'general.' + resourceType | translate }}:
-                {{ generalService.formatIntegers(trade.target.value) }}</small
+                {{ generalService.formatFloats(trade.target.value, 0) }}</small
               >
             } @else {
               <small>{{ 'general.' + resourceType | translate }}: 0</small>
@@ -104,7 +104,7 @@
           <h4>{{ 'page.resource.dialog.receives' | translate }}:</h4>
           <span class="resource-item">
             <img src="assets/icons/h-coin.png" />
-            <small [ngClass]="{ red: !trade.coin.valid }">{{ generalService.formatIntegers(trade.coin.value) }}</small>
+            <small [ngClass]="{ red: !trade.coin.valid }">{{ generalService.formatFloats(trade.coin.value) }}</small>
           </span>
         </div>
         <img src="assets/icons/up.png" width="30px" />
