@@ -1,9 +1,10 @@
 @import '../../../assets/scss/variables';
 
 .pr-main {
-  background-image: url('/assets/imgs/main.jpg');
-  background-size: cover;
-  background-position: bottom;
+  background: url('/assets/imgs/back.jpg'), linear-gradient(to bottom, #25414e 45%, #000 55%);
+  background-size: contain, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
   height: 100%;
 
   &--container {
@@ -36,8 +37,8 @@
   }
 }
 
-@media (orientation: landscape) {
-  .pr-main {
-    background-image: url('/assets/imgs/main_landscape.jpg');
-  }
-}
+// @media (orientation: landscape) {
+//   .pr-main {
+//     background-image: url('/assets/imgs/main_landscape.jpg');
+//   }
+// }

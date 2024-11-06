@@ -80,6 +80,7 @@ export class VillageAspectsComponent {
     const unemployedType = this.peopleTypesSignal?.find((x) => x.name === 'unemployed');
 
     this.stat.people = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.amount, 0);
+
     this.stat.unemployed = Math.max(
       this.selectedVillage.people.find((x) => x.peopleTypesId === unemployedType?.id)?.amount || 0,
       0
@@ -99,13 +100,15 @@ export class VillageAspectsComponent {
     //defense and attack
     this.stat.attack = this.selectedVillage.people.reduce((personTotal, person) => {
       const type = this.peopleTypesSignal?.find((x) => x.id === person.peopleTypesId);
-      return personTotal + (person.amount - person.block) * (type?.attack || 0);
+      const value = Math.max((person.amount - person.block) * (type?.attack || 0), 0);
+      return personTotal + value;
     }, 0);
 
     this.stat.defense =
       this.selectedVillage.people.reduce((personTotal, person) => {
         const type = this.peopleTypesSignal?.find((x) => x.id === person.peopleTypesId);
-        return personTotal + (person.amount - person.block) * (type?.defense || 0);
+        const value = Math.max((person.amount - person.block) * (type?.defense || 0), 0);
+        return personTotal + value;
       }, 0) + this.selectedVillage.defense;
   }
 
@@ -125,10 +128,14 @@ export class VillageAspectsComponent {
     const person = this.selectedVillage.people.find((x) => x.peopleTypesId === _type?.id);
     if (!person) return '';
 
-    const available = this.generalService.formatIntegers(person.amount - person.block);
     const all = this.generalService.formatIntegers(person.amount);
 
-    return `${available} / ${all}`;
+    if (['unemployed', 'worker', 'settler'].includes(_type?.name || '')) {
+      return all;
+    } else {
+      const available = this.generalService.formatIntegers(Math.max(person.amount - person.block, 0));
+      return `${available} / ${all}`;
+    }
   }
 
   getPeopleTitle(inputType: PeopleFixTypes) {

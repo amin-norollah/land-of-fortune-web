@@ -1,9 +1,9 @@
 <main class="pr-br-item">
   <!-- main image -->
   @if (attack) {
-    <img class="logo" [src]="'assets/icons/battle/' + attack.type + '.png'" />
+    <img class="logo" [src]="'assets/icons/battle/' + attack.type + '.png'" alt="battle logo"/>
   } @else if (battleReportDetails) {
-    <img class="logo" [src]="'assets/icons/battle/' + battleReportDetails.type + '.png'" />
+    <img class="logo" [src]="'assets/icons/battle/' + battleReportDetails.type + '.png'"  alt="result battle"/>
   }
 
   <!-- for both src and des  -->
@@ -12,7 +12,7 @@
     @if (mode === 'ongoing') {
       <!-- arrival time -->
       <div class="information-time">
-        <small>{{'comp.battle-report.items.buttons.upcoming' | translate"}}</small>
+        <small>{{'comp.battle-report.items.result.upcoming' | translate}}</small>
         <h3>{{ generalService.secondsToTimeFormat(timer) }}</h3>
       </div>
     } @else if (history?.mode === 'src' && !history?.claim) {
@@ -35,9 +35,9 @@
       <!-- show summary result -->
       <div class="information-result">
         @if (isSucceeded) {
-          <img src="assets/icons/succeeded.svg" width="16px" />
+          <img src="assets/icons/succeeded.svg" width="16px" alt="success badge"/>
         } @else {
-          <img src="assets/icons/failed.svg" width="16px" />
+          <img src="assets/icons/failed.svg" width="16px"  alt="fail badge"/>
         }
         <p>{{ 'comp.battle-report.items.result.' + battleReportDetails?.result | translate }}</p>
       </div>
@@ -46,20 +46,20 @@
 
   <!-- members and addresses  -->
   <div class="members">
-    <span (click)="goToMap('defender')">
-      <img src="assets/icons/score-defense.png" width="22px" />
+    <span (click)="goToMap('defender')" (keyup.enter)="goToMap('defender')" tabindex="0" role="button">
+      <img src="assets/icons/score-defense.png" width="22px" alt="defense score"/>
       <small class="defender" [style.color]="username === members.defender ? '#8cff57' : '#ff8d8d'">{{
         members.defender | slice: 0 : 16
       }}</small>
-      <img src="assets/icons/goTo.svg" width="10px" />
+      <img src="assets/icons/goTo.svg" width="10px" alt="go to location"/>
     </span>
 
-    <span (click)="goToMap('attacker')">
-      <img src="assets/icons/score-attack.png" width="22px" />
+    <span (click)="goToMap('attacker')" (keyup.enter)="goToMap('attacker')" tabindex="0" role="button">
+      <img src="assets/icons/score-attack.png" width="22px" alt="attack score"/>
       <small class="attacker" [style.color]="username === members.attacker ? '#8cff57' : '#ff8d8d'">{{
         members.attacker | slice: 0 : 16
       }}</small>
-      <img src="assets/icons/goTo.svg" width="10px" />
+      <img src="assets/icons/goTo.svg" width="10px" alt="go to location"/>
     </span>
   </div>
 
@@ -74,7 +74,7 @@
         <div class="properties-items">
           @for (p of attack?.attackPeople; track $index) {
             <span class="resource-item">
-              <img [src]="'assets/icons/p-' + getPeopleName(p.people.peopleTypesId) + '.svg'" />
+              <img [src]="'assets/icons/p-' + getPeopleName(p.people.peopleTypesId) + '.svg'" alt="people type"/>
               <small>+{{ p.num }}</small>
             </span>
           }
@@ -101,7 +101,7 @@
             @let involved = getInvolvedReport();
             @for (item of involved; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                <img [src]="'assets/icons/p-' + item.name + '.svg'" alt="people involved"/>
                 <small>{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
@@ -115,7 +115,7 @@
             <h5>{{ 'comp.battle-report.items.accordion.loots' | translate }}</h5>
             @if (this.battleReportDetails?.attacker?.coins || 0 > 0) {
               <span class="resource-item">
-                <img [src]="'assets/icons/h-coin.png'" />
+                <img [src]="'assets/icons/h-coin.png'" alt="coin picture"/>
                 <small>+{{ generalService.formatFloats(this.battleReportDetails?.attacker?.coins) }}</small>
               </span>
             }
@@ -123,7 +123,7 @@
             @let loots = getLootsReport();
             @for (item of loots; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/h-' + item.name + '.png'" />
+                <img [src]="'assets/icons/h-' + item.name + '.png'" alt="loots"/>
                 <small>+{{ generalService.formatIntegers(item.num,3)}}</small>
               </span>
             }
@@ -138,7 +138,7 @@
             @let captives = getCaptivesReport();
             @for (item of captives; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                <img [src]="'assets/icons/p-' + item.name + '.svg'" alt="captives"/>
                 <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
@@ -153,7 +153,7 @@
             @let dead = getDeadReport();
             @for (item of dead; track $index) {
               <span class="resource-item">
-                <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                <img [src]="'assets/icons/p-' + item.name + '.svg'" alt="dead"/>
                 <small>-{{ generalService.formatIntegers(item.num,3) }}</small>
               </span>
             }
@@ -174,7 +174,7 @@
               @let prisoners = getDefenderPrisonersReport();
               @for (item of prisoners; track $index) {
                 <span class="resource-item">
-                  <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                  <img [src]="'assets/icons/p-' + item.name + '.svg'" alt="prisoners" />
                   <small>+{{ generalService.formatIntegers(item.num,3) }}</small>
                 </span>
               }
@@ -189,7 +189,7 @@
               @let dead2 = getDefenderDeadReport();
               @for (item of dead2; track $index) {
                 <span class="resource-item">
-                  <img [src]="'assets/icons/p-' + item.name + '.svg'" />
+                  <img [src]="'assets/icons/p-' + item.name + '.svg'" alt="dead" />
                   <small>-{{ generalService.formatIntegers(item.num,3) }}</small>
                 </span>
               }
@@ -200,13 +200,6 @@
           </div>
         </div>
       </p-accordionTab>
-
-      <!-- scores -->
-      <!-- <p-accordionTab [header]="'comp.battle-report.items.accordion.scores' | translate">
-        <div class="properties-items">
-          <small>{{ getScoreReport() }}</small>
-        </div>
-      </p-accordionTab> -->
     </p-accordion>
   }
 </main>

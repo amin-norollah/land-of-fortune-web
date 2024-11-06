@@ -181,7 +181,11 @@ export class BattleReportItemComponent {
       name: string;
       num: number;
     }[] = [];
-    for (const item of this.battleReportDetails?.peopleInvolved || []) {
+    const array =
+      this.battleReportDetails?.peopleInvolved?.sort((a, b) => {
+        return b.peopleTypeId - a.peopleTypeId;
+      }) || [];
+    for (const item of array) {
       const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
       involved.push({ name: peopleType?.name || '', num: item.num });
     }
@@ -198,7 +202,11 @@ export class BattleReportItemComponent {
       name: string;
       num: number;
     }[] = [];
-    for (const item of this.battleReportDetails?.attacker.captives || []) {
+    const array =
+      this.battleReportDetails?.attacker.captives?.sort((a, b) => {
+        return b.peopleTypeId - a.peopleTypeId;
+      }) || [];
+    for (const item of array) {
       const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
       captives.push({ name: peopleType?.name || '', num: item.num });
     }
@@ -216,7 +224,11 @@ export class BattleReportItemComponent {
       name: string;
       num: number;
     }[] = [];
-    for (const item of this.battleReportDetails?.attacker.dead || []) {
+    const array =
+      this.battleReportDetails?.attacker.dead?.sort((a, b) => {
+        return b.peopleTypeId - a.peopleTypeId;
+      }) || [];
+    for (const item of array) {
       const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
       dead.push({ name: peopleType?.name || '', num: item.num });
     }
@@ -234,7 +246,11 @@ export class BattleReportItemComponent {
       name: string;
       num: number;
     }[] = [];
-    for (const item of this.battleReportDetails?.defender?.captives || []) {
+    const array =
+      this.battleReportDetails?.defender?.captives?.sort((a, b) => {
+        return b.peopleTypeId - a.peopleTypeId;
+      }) || [];
+    for (const item of array) {
       const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
       captives.push({ name: peopleType?.name || '', num: item.num });
     }
@@ -252,7 +268,11 @@ export class BattleReportItemComponent {
       name: string;
       num: number;
     }[] = [];
-    for (const item of this.battleReportDetails?.defender?.dead || []) {
+    const array =
+      this.battleReportDetails?.defender?.dead?.sort((a, b) => {
+        return b.peopleTypeId - a.peopleTypeId;
+      }) || [];
+    for (const item of array) {
       const peopleType = this.peopleTypes.find((x) => x.id === item.peopleTypeId);
       dead.push({ name: peopleType?.name || '', num: item.num });
     }

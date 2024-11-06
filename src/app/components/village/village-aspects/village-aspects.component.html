@@ -84,7 +84,7 @@
     <section>
       <div class="item-container-piece">
         <span style="min-height: 20px">
-          <small>{{ 'page.village.total' | translate }}</small>
+          <small>{{ 'page.village.warriors' | translate }}</small>
           <h4>{{ generalService.formatIntegers(stat.warriors) }}</h4>
         </span>
         <span style="min-height: 20px">
@@ -122,20 +122,20 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
-            <img src="assets/icons/p-swordsman.svg" alt="swordsman unit" height="28px" />
-          </div>
-          <div>
-            <small>{{ getPeopleTitle('swordsman') }}</small>
-            <h4>{{ getPeopleAmount('swordsman') }}</h4>
-          </div>
-        </span>
-        <span style="grid-template-columns: 1fr 3fr">
-          <div>
             <img src="assets/icons/p-axeman.svg" alt="axeman unit" height="28px" />
           </div>
           <div>
             <small>{{ getPeopleTitle('axeman') }}</small>
             <h4>{{ getPeopleAmount('axeman') }}</h4>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
+            <img src="assets/icons/p-cavalry.svg" alt="cavalry unit" height="28px" />
+          </div>
+          <div>
+            <small>{{ getPeopleTitle('cavalry') }}</small>
+            <h4>{{ getPeopleAmount('cavalry') }}</h4>
           </div>
         </span>
       </div>
@@ -160,20 +160,20 @@
         </span>
         <span style="grid-template-columns: 1fr 3fr">
           <div>
+            <img src="assets/icons/p-swordsman.svg" alt="swordsman unit" height="28px" />
+          </div>
+          <div>
+            <small>{{ getPeopleTitle('swordsman') }}</small>
+            <h4>{{ getPeopleAmount('swordsman') }}</h4>
+          </div>
+        </span>
+        <span style="grid-template-columns: 1fr 3fr">
+          <div>
             <img src="assets/icons/p-spearman.svg" alt="spearman unit" height="28px" />
           </div>
           <div>
             <small>{{ getPeopleTitle('spearman') }}</small>
             <h4>{{ getPeopleAmount('spearman') }}</h4>
-          </div>
-        </span>
-        <span style="grid-template-columns: 1fr 3fr">
-          <div>
-            <img src="assets/icons/p-cavalry.svg" alt="cavalry unit" height="28px" />
-          </div>
-          <div>
-            <small>{{ getPeopleTitle('cavalry') }}</small>
-            <h4>{{ getPeopleAmount('cavalry') }}</h4>
           </div>
         </span>
         <span style="grid-template-columns: 1fr 3fr">
