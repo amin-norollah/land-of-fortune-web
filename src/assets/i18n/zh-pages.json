@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "登录您的帐户",
+      "title-signup": "创建新帐户",
+      "inputs": {
+        "email": "电子邮件",
+        "password": "密码",
+        "confirm-password": "确认密码"
+      },
+      "placeholders": {
+        "email": "输入您的电子邮件",
+        "password": "输入您的密码",
+        "confirm-password": "再次输入您的密码"
+      },
+      "buttons": {
+        "sign-in": "登录",
+        "signup": "新用户？ 注册",
+        "back": "已有账户？ 登录"
+      },
+      "other": "或继续使用",
+      "errors": {
+        "email": {
+          "req": "电子邮件是必填项。",
+          "invalid": "请输入有效的电子邮件地址。",
+          "exist": "请使用其他电子邮件地址。"
+        },
+        "password": {
+          "req": "密码是必填项。",
+          "invalid": "密码必须至少包含6个字符。"
+        },
+        "confirm-password": {
+          "req": "确认密码是必填项。",
+          "invalid": "密码不匹配。"
+        },
+        "server": {
+          "credential": "凭证无效",
+          "block": "用户的访问权限因违反政策而被撤销。"
+        },
+        "google": {
+          "req": "需要Google令牌。",
+          "invalid": "Google令牌无效。"
+        }
+      },
+      "password-temp": {
+        "promptLabel": "选择一个密码",
+        "weakLabel": "太简单",
+        "mediumLabel": "复杂度适中",
+        "strongLabel": "复杂密码",
+        "min-req": "最少6个字符"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "头像",

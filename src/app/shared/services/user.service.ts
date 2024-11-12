@@ -37,17 +37,53 @@ export class UserService {
    * @param telObj - The login credentials object.
    * @returns An Observable that emits the login token.
    */
-  login(telObj: any): Observable<string> {
-    return this.httpService.post('auth/login', telObj).pipe(
+  loginUsingTelegram(telObj: any): Observable<string> {
+    return this.httpService.post('auth/login/telegram', telObj).pipe(
       switchMap((response: IResponse<ILoginToken>) => {
         return this.jwtService
           .setToken(response.data!.accessToken, response.data!.refreshToken)
           .pipe(map(() => (response.data!.new ? 'new' : 'exist')));
-      }),
-      catchError((error: any) => {
-        throw error;
       })
     );
+  }
+
+  /**
+   * Logs the user in and returns the login token.
+   */
+  loginUsingGoogle(token: string): Observable<string> {
+    return this.httpService.post('auth/login/google', { token }).pipe(
+      switchMap((response: IResponse<ILoginToken>) => {
+        return this.jwtService
+          .setToken(response.data!.accessToken, response.data!.refreshToken)
+          .pipe(map(() => (response.data!.new ? 'new' : 'exist')));
+      })
+    );
+  }
+
+  /**
+   * Logs the user in and returns the login token.
+   */
+  createManually(email: string, password: string): Observable<string> {
+    return this.httpService.post('auth/manual/signup', { email, password }).pipe(
+      switchMap((response: IResponse<ILoginToken>) => {
+        return this.jwtService
+          .setToken(response.data!.accessToken, response.data!.refreshToken)
+          .pipe(map(() => (response.data!.new ? 'new' : 'exist')));
+      })
+    );
+  }
+
+  /**
+   * Logs the user in and returns the login token.
+   */
+  loginManually(email: string, password: string): Observable<void> {
+    return this.httpService
+      .post('auth/manual/login', { email, password })
+      .pipe(
+        switchMap((response: IResponse<ILoginToken>) =>
+          this.jwtService.setToken(response.data!.accessToken, response.data!.refreshToken)
+        )
+      );
   }
 
   /**
@@ -93,8 +129,11 @@ export class UserService {
         if (this.userConfigCache && response.data) {
           this.userConfigCache = {
             ...response.data,
-            username: this.userConfigCache.username,
+            sourceType: this.userConfigCache.sourceType,
             isPremium: this.userConfigCache.isPremium,
+            email: this.userConfigCache.email,
+            emailVerified: this.userConfigCache.emailVerified,
+            hasPassword: this.userConfigCache.hasPassword,
           };
           this.configSignal.set(this.userConfigCache);
 
@@ -121,8 +160,11 @@ export class UserService {
           if (this.userConfigCache && response.data) {
             this.userConfigCache = {
               ...response.data,
-              username: this.userConfigCache.username,
+              sourceType: this.userConfigCache.sourceType,
               isPremium: this.userConfigCache.isPremium,
+              email: this.userConfigCache.email,
+              emailVerified: this.userConfigCache.emailVerified,
+              hasPassword: this.userConfigCache.hasPassword,
             };
             this.configSignal.set(this.userConfigCache);
 
@@ -174,8 +216,11 @@ export class UserService {
         if (this.userConfigCache && response.data) {
           this.userConfigCache = {
             ...response.data.config,
-            username: this.userConfigCache.username,
+            sourceType: this.userConfigCache.sourceType,
             isPremium: this.userConfigCache.isPremium,
+            email: this.userConfigCache.email,
+            emailVerified: this.userConfigCache.emailVerified,
+            hasPassword: this.userConfigCache.hasPassword,
           };
           this.configSignal.set(this.userConfigCache);
 

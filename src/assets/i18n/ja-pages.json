@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "アカウントにサインイン",
+      "title-signup": "新しいアカウントを作成",
+      "inputs": {
+        "email": "メール",
+        "password": "パスワード",
+        "confirm-password": "パスワードを確認"
+      },
+      "placeholders": {
+        "email": "メールを入力",
+        "password": "パスワードを入力",
+        "confirm-password": "もう一度パスワードを入力"
+      },
+      "buttons": {
+        "sign-in": "サインイン",
+        "signup": "初めてですか？ 登録する",
+        "back": "アカウントをお持ちですか？ ログインする"
+      },
+      "other": "または次で続ける",
+      "errors": {
+        "email": {
+          "req": "メールは必須です。",
+          "invalid": "有効なメールアドレスを入力してください。",
+          "exist": "別のメールアドレスを使用してください。"
+        },
+        "password": {
+          "req": "パスワードは必須です。",
+          "invalid": "パスワードは6文字以上でなければなりません。"
+        },
+        "confirm-password": {
+          "req": "確認用のパスワードは必須です。",
+          "invalid": "パスワードが一致しません。"
+        },
+        "server": {
+          "credential": "無効な資格情報",
+          "block": "ポリシー違反のため、ユーザーのアクセス権が取り消されました。"
+        },
+        "google": {
+          "req": "Googleトークンが必要です。",
+          "invalid": "Googleトークンが無効です。"
+        }
+      },
+      "password-temp": {
+        "promptLabel": "パスワードを選択",
+        "weakLabel": "簡単すぎます",
+        "mediumLabel": "中程度の複雑さ",
+        "strongLabel": "複雑なパスワード",
+        "min-req": "最低6文字"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "アバター",

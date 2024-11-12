@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW 2020 (64-Bit) -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="48px" height="48px" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 48 48"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil1 {fill:#34A353;fill-rule:nonzero}
+    .fil0 {fill:#4280EF;fill-rule:nonzero}
+    .fil3 {fill:#E54335;fill-rule:nonzero}
+    .fil2 {fill:#F6B704;fill-rule:nonzero}
+   ]]>
+  </style>
+ </defs>
+ <g id="Layer_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g id="_1623752359312">
+   <path class="fil0" d="M47.045 24.576c0,-1.621 -0.157,-3.294 -0.418,-4.863l-22.64 0 0 9.255 12.967 0c-0.523,2.98 -2.248,5.594 -4.81,7.267l7.738 6.013c4.549,-4.235 7.163,-10.405 7.163,-17.672l0 0z"/>
+   <path class="fil1" d="M23.987 48c6.484,0 11.921,-2.144 15.895,-5.804l-7.738 -5.961c-2.144,1.465 -4.915,2.301 -8.157,2.301 -6.275,0 -11.555,-4.235 -13.49,-9.882l-7.948 6.118c4.079,8.104 12.34,13.228 21.438,13.228z"/>
+   <path class="fil2" d="M10.497 28.602c-0.993,-2.981 -0.993,-6.222 0,-9.203l-7.948 -6.17c-3.398,6.798 -3.398,14.797 0,21.543l7.948 -6.17z"/>
+   <path class="fil3" d="M23.987 9.517c3.399,-0.052 6.745,1.255 9.202,3.608l6.85 -6.902c-4.34,-4.078 -10.092,-6.274 -16.052,-6.222 -9.098,0 -17.359,5.124 -21.438,13.228l7.948 6.17c1.935,-5.699 7.215,-9.882 13.49,-9.882z"/>
+  </g>
+ </g>
+</svg>

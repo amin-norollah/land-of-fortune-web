@@ -8,8 +8,11 @@ export interface ILoginToken {
 
 export interface IUserConfig {
   id: number;
-  username: string;
+  sourceType: 'own' | 'google' | 'telegram';
   isPremium: boolean;
+  email: string;
+  emailVerified: boolean;
+  hasPassword: boolean;
   prefix: UserPrefix;
   name: string;
   image: string;
@@ -28,8 +31,9 @@ export interface IUserConfig {
 }
 
 export interface IDecodedToken {
-  sub: string;
-  username: string;
+  id: string;
+  type: 'own' | 'google' | 'telegram';
+  name: string;
   configId: number;
   lang: string;
   iat: number;

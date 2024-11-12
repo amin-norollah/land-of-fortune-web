@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "Melden Sie sich bei Ihrem Konto an",
+      "title-signup": "Neues Konto erstellen",
+      "inputs": {
+        "email": "E-Mail",
+        "password": "Passwort",
+        "confirm-password": "Passwort bestätigen"
+      },
+      "placeholders": {
+        "email": "Geben Sie Ihre E-Mail ein",
+        "password": "Geben Sie Ihr Passwort ein",
+        "confirm-password": "Geben Sie Ihr Passwort erneut ein"
+      },
+      "buttons": {
+        "sign-in": "Anmelden",
+        "signup": "Neu hier? Registrieren",
+        "back": "Haben Sie ein Konto? Einloggen"
+      },
+      "other": "oder weiter mit",
+      "errors": {
+        "email": {
+          "req": "E-Mail ist erforderlich.",
+          "invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+          "exist": "Bitte verwenden Sie eine andere E-Mail-Adresse."
+        },
+        "password": {
+          "req": "Passwort ist erforderlich.",
+          "invalid": "Das Passwort muss mindestens 6 Zeichen lang sein."
+        },
+        "confirm-password": {
+          "req": "Passwortbestätigung ist erforderlich.",
+          "invalid": "Passwörter stimmen nicht überein."
+        },
+        "server": {
+          "credential": "Ungültige Anmeldeinformationen",
+          "block": "Die Zugriffsrechte des Benutzers wurden aufgrund eines Richtlinienverstoßes widerrufen."
+        },
+        "google": {
+          "req": "Google-Token ist erforderlich.",
+          "invalid": "Google-Token ist nicht gültig."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Wählen Sie ein Passwort",
+        "weakLabel": "Zu einfach",
+        "mediumLabel": "Mittlere Komplexität",
+        "strongLabel": "Komplexes Passwort",
+        "min-req": "Mindestens 6 Zeichen"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "Avatar",

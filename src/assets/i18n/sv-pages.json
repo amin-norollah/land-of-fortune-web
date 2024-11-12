@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "Logga in på ditt konto",
+      "title-signup": "Skapa ett nytt konto",
+      "inputs": {
+        "email": "E-post",
+        "password": "Lösenord",
+        "confirm-password": "Bekräfta lösenord"
+      },
+      "placeholders": {
+        "email": "Ange din e-post",
+        "password": "Ange ditt lösenord",
+        "confirm-password": "Ange ditt lösenord igen"
+      },
+      "buttons": {
+        "sign-in": "Logga in",
+        "signup": "Ny här? Registrera dig",
+        "back": "Har du ett konto? Logga in"
+      },
+      "other": "eller fortsätt med",
+      "errors": {
+        "email": {
+          "req": "E-post är obligatoriskt.",
+          "invalid": "Vänligen ange en giltig e-postadress.",
+          "exist": "Vänligen använd en annan e-postadress."
+        },
+        "password": {
+          "req": "Lösenord är obligatoriskt.",
+          "invalid": "Lösenordet måste vara minst 6 tecken långt."
+        },
+        "confirm-password": {
+          "req": "Bekräfta lösenord är obligatoriskt.",
+          "invalid": "Lösenorden matchar inte."
+        },
+        "server": {
+          "credential": "Ogiltiga inloggningsuppgifter",
+          "block": "Användarens åtkomst har återkallats på grund av en policyöverträdelse."
+        },
+        "google": {
+          "req": "Google-token krävs.",
+          "invalid": "Google-token är inte giltig."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Välj ett lösenord",
+        "weakLabel": "För enkelt",
+        "mediumLabel": "Medelkomplexitet",
+        "strongLabel": "Komplext lösenord",
+        "min-req": "Minst 6 tecken"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "Avatar",

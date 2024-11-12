@@ -10,7 +10,7 @@ $back-color-2: #343131;
 $highlight-color: #26282b;
 $highlight-color-transparent: rgba(0, 0, 0, 0.9);
 $highlight-color-transparent-2: rgba(0, 0, 0, 0.7);
-$highlight-color-transparent-3: rgba(52, 58, 99, 0.45);
+$highlight-color-transparent-3: rgba(0, 116, 151, 0.45);
 $highlight-color-transparent-4: rgba(52, 58, 99, 0.22);
 
 // Text colors
@@ -59,7 +59,7 @@ $shadow-card:
   inset 10px 20px 30px 0 #000000b3,
   inset -10px -20px 30px 0 black;
 $shadow-text:
-  0px 3px 3px darken($color-accent, 15%),
+  0px 3px 3px darken($back-color-1, 15%),
   1px 1px 1px darken($color-accent, 15%),
   -1px -1px 1px darken($color-accent, 15%),
   -1px 1px 1px darken($color-accent, 15%),

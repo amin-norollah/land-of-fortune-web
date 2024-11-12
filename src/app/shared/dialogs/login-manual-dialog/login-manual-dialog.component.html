@@ -1,0 +1,112 @@
+<pr-base-dialog [(visible)]="visible" [closable]="false" position="center">
+  <div class="pr-login-manual-dialog">
+    @if (mode === 'sign-in') {
+      <h3>{{ 'page.sign-in.title' | translate }}</h3>
+    } @else {
+      <h3>{{ 'page.sign-in.title-signup' | translate }}</h3>
+    }
+
+    <form
+      class="pr-login-manual-dialog--form"
+      [formGroup]="emailForm"
+      (ngSubmit)="signIn()"
+      autocomplete="off"
+      @fadeAnimation
+    >
+      <div class="p-field">
+        <label for="email">{{ 'page.sign-in.inputs.email' | translate }}</label>
+        <input
+          id="email"
+          pInputText
+          formControlName="email"
+          type="email"
+          placeholder="{{ 'page.sign-in.placeholders.email' | translate }}"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="p-field">
+        <label for="password">{{ 'page.sign-in.inputs.password' | translate }}</label>
+        <p-password
+          id="password"
+          formControlName="password"
+          [feedback]="mode === 'sign-up'"
+          [toggleMask]="true"
+          autocomplete="new-password"
+          [placeholder]="'page.sign-in.placeholders.password' | translate"
+          [promptLabel]="'page.sign-in.password-temp.promptLabel' | translate"
+          [weakLabel]="'page.sign-in.password-temp.weakLabel' | translate"
+          [mediumLabel]="'page.sign-in.password-temp.mediumLabel' | translate"
+          [strongLabel]="'page.sign-in.password-temp.strongLabel' | translate"
+        >
+          <ng-template pTemplate="footer">
+            <small>{{ 'page.sign-in.password-temp.min-req' | translate }}</small>
+          </ng-template>
+        </p-password>
+      </div>
+
+      @if (mode === 'sign-up') {
+        <div class="p-field">
+          <label for="confirm-password">{{ 'page.sign-in.inputs.confirm-password' | translate }}</label>
+          <p-password
+            id="confirm-password"
+            formControlName="confirmPassword"
+            [feedback]="false"
+            [toggleMask]="true"
+            autocomplete="new-password"
+            placeholder="{{ 'page.sign-in.placeholders.confirm-password' | translate }}"
+          />
+        </div>
+      }
+
+      <div class="p-control">
+        <div class="p-errors">
+          @for (item of messages; track $index) {
+            <small>{{ item }}</small>
+          }
+        </div>
+        
+        @if (mode === 'sign-in') {
+          <pr-dialog-button
+            label="{{ 'page.sign-in.buttons.sign-in' | translate }}"
+            [loading]="loading"
+            [disabled]="emailForm.invalid"
+            (onClicked)="signIn()"
+          />
+          <h4 (click)="mode = 'sign-up'">{{ 'page.sign-in.buttons.signup' | translate }}</h4>
+        } @else {
+          <pr-green-button
+            label="{{ 'buttons.create' | translate }}"
+            [loading]="loading"
+            [disabled]="emailForm.invalid"
+            (onClicked)="signup()"
+          />
+          <h4 (click)="mode = 'sign-in'">{{ 'page.sign-in.buttons.back' | translate }}</h4>
+        }
+      </div>
+
+     
+    </form>
+
+    <!-- divider -->
+    <p-divider align="center">
+      <h4>{{ 'page.sign-in.other' | translate }}</h4>
+    </p-divider>
+
+    <!-- other authentications -->
+    <div class="pr-login-manual-dialog--others">
+      <!-- google -->
+      <button (click)="signUsingGoogle()" [disabled]="googleAuthStarted">
+        <img src="assets/icons/google.svg" alt="google authentication" />
+        @if (googleAuthStarted) {
+          <i class="pi pi-spin pi-spinner"></i>
+        }
+      </button>
+
+      <!-- telegram -->
+      <button (click)="openTelegram()">
+        <img src="assets/icons/telegram2.svg" alt="telegram authentication" />
+      </button>
+    </div>
+  </div>
+</pr-base-dialog>

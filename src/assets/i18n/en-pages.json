@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "Sign In to Your Account",
+      "title-signup": "Create New Account",
+      "inputs": {
+        "email": "Email",
+        "password": "Password",
+        "confirm-password": "Confirm Password"
+      },
+      "placeholders": {
+        "email": "Enter your email",
+        "password": "Enter your password",
+        "confirm-password": "Enter your password again"
+      },
+      "buttons": {
+        "sign-in": "Sign in",
+        "signup": "new here? Register",
+        "back": "have an account? Login"
+      },
+      "other": "or continue with",
+      "errors": {
+        "email": {
+          "req": "Email is required.",
+          "invalid": "Please enter a valid email address.",
+          "exist": "Please use a different email address."
+        },
+        "password": {
+          "req": "Password is required.",
+          "invalid": "Password must be at least 6 characters long."
+        },
+        "confirm-password": {
+          "req": "Confirm Password is required.",
+          "invalid": "Passwords do not match."
+        },
+        "server": {
+          "credential": "Invalid credentials",
+          "block": "The user's access privileges have been revoked due to a policy violation."
+        },
+        "google": {
+          "req": "Google token is required.",
+          "invalid": "Google token is not valid."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Choose a password",
+        "weakLabel": "Too simple",
+        "mediumLabel": "Average complexity",
+        "strongLabel": "Complex password",
+        "min-req": "Minimum 6 characters"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "Avatar",

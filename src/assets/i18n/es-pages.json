@@ -1,5 +1,56 @@
 {
   "page": {
+    "sign-in": {
+      "title": "Iniciar sesión en su cuenta",
+      "title-signup": "Crear nueva cuenta",
+      "inputs": {
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "confirm-password": "Confirmar contraseña"
+      },
+      "placeholders": {
+        "email": "Ingrese su correo electrónico",
+        "password": "Ingrese su contraseña",
+        "confirm-password": "Ingrese su contraseña nuevamente"
+      },
+      "buttons": {
+        "sign-in": "Iniciar sesión",
+        "signup": "¿Nuevo aquí? Registrarse",
+        "back": "¿Tienes una cuenta? Iniciar sesión"
+      },
+      "other": "o continuar con",
+      "errors": {
+        "email": {
+          "req": "Correo electrónico es requerido.",
+          "invalid": "Por favor ingrese una dirección de correo electrónico válida.",
+          "exist": "Por favor use una dirección de correo electrónico diferente."
+        },
+        "password": {
+          "req": "Contraseña es requerida.",
+          "invalid": "La contraseña debe tener al menos 6 caracteres."
+        },
+        "confirm-password": {
+          "req": "Confirmar contraseña es requerido.",
+          "invalid": "Las contraseñas no coinciden."
+        },
+        "server": {
+          "credential": "Credenciales no válidas",
+          "block": "Los privilegios de acceso del usuario han sido revocados debido a una violación de políticas."
+        },
+        "google": {
+          "req": "Se requiere el token de Google.",
+          "invalid": "El token de Google no es válido."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Elija una contraseña",
+        "weakLabel": "Demasiado simple",
+        "mediumLabel": "Complejidad promedio",
+        "strongLabel": "Contraseña compleja",
+        "min-req": "Mínimo 6 caracteres"
+      }
+    },
+
     "signup": {
       "avatar": {
         "title": "Avatar",

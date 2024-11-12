@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "Entrar na sua conta",
+      "title-signup": "Criar nova conta",
+      "inputs": {
+        "email": "Email",
+        "password": "Senha",
+        "confirm-password": "Confirmar Senha"
+      },
+      "placeholders": {
+        "email": "Digite seu email",
+        "password": "Digite sua senha",
+        "confirm-password": "Digite sua senha novamente"
+      },
+      "buttons": {
+        "sign-in": "Entrar",
+        "signup": "Novo por aqui? Registrar",
+        "back": "Tem uma conta? Entrar"
+      },
+      "other": "ou continuar com",
+      "errors": {
+        "email": {
+          "req": "Email é obrigatório.",
+          "invalid": "Por favor, insira um endereço de email válido.",
+          "exist": "Por favor, use um endereço de email diferente."
+        },
+        "password": {
+          "req": "Senha é obrigatória.",
+          "invalid": "A senha deve ter pelo menos 6 caracteres."
+        },
+        "confirm-password": {
+          "req": "Confirmar senha é obrigatório.",
+          "invalid": "As senhas não coincidem."
+        },
+        "server": {
+          "credential": "Credenciais inválidas",
+          "block": "Os privilégios de acesso do usuário foram revogados devido a uma violação de política."
+        },
+        "google": {
+          "req": "O token do Google é obrigatório.",
+          "invalid": "O token do Google não é válido."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Escolha uma senha",
+        "weakLabel": "Muito simples",
+        "mediumLabel": "Complexidade média",
+        "strongLabel": "Senha complexa",
+        "min-req": "Mínimo de 6 caracteres"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "Avatar",

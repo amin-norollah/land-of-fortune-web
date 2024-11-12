@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "Connectez-vous à votre compte",
+      "title-signup": "Créer un nouveau compte",
+      "inputs": {
+        "email": "Email",
+        "password": "Mot de passe",
+        "confirm-password": "Confirmez le mot de passe"
+      },
+      "placeholders": {
+        "email": "Entrez votre email",
+        "password": "Entrez votre mot de passe",
+        "confirm-password": "Entrez à nouveau votre mot de passe"
+      },
+      "buttons": {
+        "sign-in": "Se connecter",
+        "signup": "Nouveau ici ? S'inscrire",
+        "back": "Vous avez un compte ? Connectez-vous"
+      },
+      "other": "ou continuez avec",
+      "errors": {
+        "email": {
+          "req": "Email requis.",
+          "invalid": "Veuillez entrer une adresse email valide.",
+          "exist": "Veuillez utiliser une autre adresse email."
+        },
+        "password": {
+          "req": "Mot de passe requis.",
+          "invalid": "Le mot de passe doit comporter au moins 6 caractères."
+        },
+        "confirm-password": {
+          "req": "La confirmation du mot de passe est requise.",
+          "invalid": "Les mots de passe ne correspondent pas."
+        },
+        "server": {
+          "credential": "Identifiants invalides",
+          "block": "Les privilèges d'accès de l'utilisateur ont été révoqués en raison d'une violation de la politique."
+        },
+        "google": {
+          "req": "Le jeton Google est requis.",
+          "invalid": "Le jeton Google n'est pas valide."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Choisissez un mot de passe",
+        "weakLabel": "Trop simple",
+        "mediumLabel": "Complexité moyenne",
+        "strongLabel": "Mot de passe complexe",
+        "min-req": "Minimum 6 caractères"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "Avatar",
