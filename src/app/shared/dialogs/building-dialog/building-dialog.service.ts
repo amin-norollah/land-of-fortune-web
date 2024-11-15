@@ -267,11 +267,14 @@ export class BuildingDialogService {
     //people
     //find target people
     const peo = this.buildingReq?.find((x) => x.type === 'people');
-    const targetPeople = this.people.find((p) => p.peopleTypesId === peo?.peopleTypesId);
-    this.upgradeReq.people.value = this.calculatePeopleRequirement(nextLevel);
-    this.upgradeReq.people.valid =
-      (targetPeople && this.upgradeReq.people.value && this.upgradeReq.people.value <= targetPeople.amount) || false;
-
+    if (peo) {
+      const targetPeople = this.people.find((p) => p.peopleTypesId === peo?.peopleTypesId);
+      this.upgradeReq.people.value = this.calculatePeopleRequirement(nextLevel);
+      this.upgradeReq.people.valid =
+        (targetPeople && this.upgradeReq.people.value && this.upgradeReq.people.value <= targetPeople.amount) || false;
+    } else {
+      this.upgradeReq.people.valid = true;
+    }
     //check if need to have error
     this.inSufficientError =
       !this.upgradeReq.coin.valid ||

@@ -15,6 +15,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { WorldItemComponent } from './world-item/world-item.component';
 import { InternalErrorMessageComponent } from '../../../components/internal-error-message/internal-error-message.component';
 import { AttackService } from '../../../shared/services/attack.service';
+import { RoyalFamilyComponent } from '../../../components/royal-family/royal-family.component';
+import { SquadComponent } from '../../../components/squad/squad.component';
 
 export type WorldMode = 'village' | 'map' | 'report' | 'squad' | 'royal';
 
@@ -30,6 +32,8 @@ export type WorldMode = 'village' | 'map' | 'report' | 'squad' | 'royal';
     VillageComponent,
     BattleReportComponent,
     WorldItemComponent,
+    RoyalFamilyComponent,
+    SquadComponent,
   ],
   templateUrl: './world.component.html',
   styleUrl: './world.component.scss',
