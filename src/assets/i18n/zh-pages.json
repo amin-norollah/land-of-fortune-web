@@ -141,6 +141,8 @@
       "rate": "速率",
       "strength": "力量",
       "unemployed": "失业",
+      "available": "可用",
+      "training": "训练",
       "blocked": "战斗中",
       "buildings": {
         "palace": "帝国的中心，宫殿是你权力的象征。升级它以解锁你的文明进步。",

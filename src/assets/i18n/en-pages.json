@@ -141,6 +141,8 @@
       "rate": "Rate",
       "strength": "Strength",
       "unemployed": "Unemployed",
+      "available": "Available",
+      "training": "Training",
       "blocked": "In Battle",
       "buildings": {
         "palace": "The center of your empire, the Palace serves as the seat of your power. Upgrade it to unlock advancements for your civilization.",

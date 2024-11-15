@@ -91,7 +91,7 @@ export class HeaderComponent {
   }
 
   getUserLevelPrefix(level: number): string {
-    const prefix = this.levelPrefix[Math.floor(level / 3)] ?? this.levelPrefix[0];
+    const prefix = this.levelPrefix[Math.floor(level / 10)] ?? this.levelPrefix[0];
     return prefix;
   }
 

@@ -49,6 +49,10 @@
         flex-wrap: wrap;
         gap: 0.5rem;
         justify-content: center;
+
+        .red {
+          color: rgb(216, 12, 12);
+        }
       }
 
       ::ng-deep .p-divider {

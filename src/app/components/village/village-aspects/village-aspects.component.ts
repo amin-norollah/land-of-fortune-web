@@ -8,11 +8,12 @@ import { IPeopleType } from '../../../shared/models/config.model';
 import { ResourceService } from '../../../shared/services/resource.service';
 import { IResource } from '../../../shared/models/resource.model';
 import { PeopleFixTypes } from '../../../shared/models/people.model';
+import { PeopleDetailsComponent } from './people-details/people-details.component';
 
 @Component({
   selector: 'pr-village-aspects',
   standalone: true,
-  imports: [CommonModule, TranslateModule, InfoButtonComponent],
+  imports: [CommonModule, TranslateModule, InfoButtonComponent, PeopleDetailsComponent],
   templateUrl: './village-aspects.component.html',
   styleUrl: './village-aspects.component.scss',
 })
@@ -37,19 +38,15 @@ export class VillageAspectsComponent {
   stat: {
     attack: number;
     defense: number;
-    people: number;
     warriors: number;
-    unemployed: number;
-    rate: number;
+    training: number;
     max: number;
     block: number;
   } = {
     attack: 0,
     defense: 0,
-    people: 0,
     warriors: 0,
-    unemployed: 0,
-    rate: 0,
+    training: 0,
     max: 0,
     block: 0,
   };
@@ -77,22 +74,15 @@ export class VillageAspectsComponent {
       return;
     }
 
-    const unemployedType = this.peopleTypesSignal?.find((x) => x.name === 'unemployed');
-
-    this.stat.people = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.amount, 0);
-
-    this.stat.unemployed = Math.max(
-      this.selectedVillage.people.find((x) => x.peopleTypesId === unemployedType?.id)?.amount || 0,
-      0
-    );
     this.stat.max = this.selectedVillage.maxPeople;
-    this.stat.rate = this.selectedVillage.peopleRate;
 
     //calculate warriors
     this.stat.warriors = this.selectedVillage.people.reduce((personTotal, person) => {
       const type = this.peopleTypesSignal?.find((x) => x.id === person.peopleTypesId);
       return type?.type ? personTotal + person.amount : personTotal;
     }, 0);
+
+    this.stat.training = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.training, 0);
 
     //calculate in battles
     this.stat.block = this.selectedVillage.people.reduce((personTotal, person) => personTotal + person.block, 0);
@@ -121,21 +111,37 @@ export class VillageAspectsComponent {
     this.isExpanded = !this.isExpanded;
   }
 
-  getPeopleAmount(inputType: PeopleFixTypes) {
-    if (!this.selectedVillage) return '';
+  getPeopleData(inputType: PeopleFixTypes) {
+    if (!this.selectedVillage)
+      return {
+        available: 0,
+        training: 0,
+        blocks: 0,
+      };
 
     const _type = this.peopleTypesSignal?.find((x) => x.name === inputType);
     const person = this.selectedVillage.people.find((x) => x.peopleTypesId === _type?.id);
-    if (!person) return '';
+    if (!person)
+      return {
+        available: 0,
+        training: 0,
+        blocks: 0,
+      };
 
-    const all = this.generalService.formatIntegers(person.amount);
+    return {
+      available: person.amount - person.block - person.training,
+      training: person.training,
+      blocks: person.block,
+    };
 
-    if (['unemployed', 'worker', 'settler'].includes(_type?.name || '')) {
-      return all;
-    } else {
-      const available = this.generalService.formatIntegers(Math.max(person.amount - person.block, 0));
-      return `${available} / ${all}`;
-    }
+    // const all = this.generalService.formatIntegers(person.amount);
+
+    // if (['settler'].includes(_type?.name || '')) {
+    //   return all;
+    // } else {
+    //   const available = this.generalService.formatIntegers(Math.max(person.amount - person.block, 0));
+    //   return `${available} / ${all}`;
+    // }
   }
 
   getPeopleTitle(inputType: PeopleFixTypes) {

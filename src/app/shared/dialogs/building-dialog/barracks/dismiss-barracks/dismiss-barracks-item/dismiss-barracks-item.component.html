@@ -1,7 +1,7 @@
 <div class="pr-barracks-item">
   <!-- info -->
   <div class="item-info">
-    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" width="70px" />
+    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" width="70px" alt="people type image" />
     <div>
       <!-- general information -->
       <p-divider align="center">
@@ -15,7 +15,10 @@
         </div>
       </p-divider>
       <div class="item-info-general">
-        <p>{{ person.amount - person.block }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
+        <p>
+          {{ person.amount - person.block - person.training }} ~
+          {{ 'page.village.buildings.manage-barracks.command' | translate }}
+        </p>
         <p>{{ person.block }} ~ {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
       </div>
     </div>

@@ -6,9 +6,9 @@ import { DividerModule } from 'primeng/divider';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { DialogButtonComponent } from '../../../../../components/dialog-button/dialog-button.component';
 import { RedButtonComponent } from '../../../../../components/red-button/red-button.component';
-import { IPeopleWithQueues } from '../../../../../models/people.model';
 import { PeopleService } from '../../../../../services/people.service';
 import { IPeopleType } from '../../../../../models/config.model';
+import { IPeople } from '../../../../../models/people.model';
 
 @Component({
   selector: 'pr-dismiss-barracks-item',
@@ -29,7 +29,7 @@ export class DismissBarracksItemComponent {
   isLoading: boolean = true;
 
   @Input() peopleType?: IPeopleType;
-  @Input() person!: IPeopleWithQueues;
+  @Input() person!: IPeople;
   num: number = 0;
   maxNum: number = 0;
   disableControl: boolean = false;
@@ -52,7 +52,7 @@ export class DismissBarracksItemComponent {
   }
 
   checkMaxNum() {
-    this.maxNum = this.person.amount - this.person.block;
+    this.maxNum = this.person.amount - this.person.block - this.person.training;
   }
 
   sendRequest() {

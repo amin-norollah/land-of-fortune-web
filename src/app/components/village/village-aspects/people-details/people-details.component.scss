@@ -1,0 +1,44 @@
+@import '../../../../../assets/scss/variables';
+
+.pr-people-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  width: 100%;
+  min-height: 4.5rem;
+
+  background-color: $highlight-color-transparent;
+  border-radius: $border-radius;
+
+  & > small:first-child {
+    text-align: end;
+  }
+
+  & h4 {
+    font-size: 0.7 * $font-size-base;
+  }
+  & small {
+    font-size: 0.7 * $font-size-base;
+  }
+
+  & img {
+    object-fit: contain;
+  }
+
+  &--info {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0.5rem;
+    width: 100%;
+    & > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 100%;
+    }
+  }
+}

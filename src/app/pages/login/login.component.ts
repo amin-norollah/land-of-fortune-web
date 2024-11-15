@@ -63,70 +63,73 @@ export class LoginComponent {
 
   ngAfterViewInit(): void {
     let telObj: any;
-    // if (isDevMode()) {
-    //   const id = this.route.snapshot.queryParams['user'];
-    //   console.log('---> Dev Selected User:', id);
+    if (isDevMode()) {
+      const id = this.route.snapshot.queryParams['user'];
+      console.log('---> Dev Selected User:', id);
 
-    //   switch (id) {
-    //     case '1':
-    //       telObj = {
-    //         query_id: 'AAF48K1OAgAAAHjwrU7hJQW3',
-    //         user: {
-    //           id: 5614989432,
-    //           first_name: 'Amin',
-    //           last_name: '',
-    //           username: 'Balrug',
-    //           language_code: 'en',
-    //           allows_write_to_pm: true,
-    //         },
-    //         auth_date: '1728232451',
-    //         hash: '0fc123d0c164fb5099fd64f31ed14612cf04651eaa7971ddce0ba8110559b730',
-    //       };
-    //       break;
-    //     case '2':
-    //       telObj = {
-    //         user: {
-    //           id: 1561499432,
-    //           first_name: 'New',
-    //           last_name: '',
-    //           username: 'New',
-    //           language_code: 'en',
-    //           allows_write_to_pm: true,
-    //         },
-    //         chat_instance: '9323571364877512836',
-    //         chat_type: 'private',
-    //         start_param: '18581',
-    //         auth_date: '1728415013',
-    //         hash: '18353a579d4a155708dc8224a212589d82cfa391a2d3480fbad1e2a0a1fd4b23',
-    //       };
-    //       break;
-    //     case '3':
-    //     default:
-    //       telObj = {
-    //         user: {
-    //           id: 1661499000,
-    //           first_name: 'New 2',
-    //           last_name: '',
-    //           username: 'New 2',
-    //           language_code: 'en',
-    //           allows_write_to_pm: true,
-    //         },
-    //         chat_instance: '3323572344877512836',
-    //         chat_type: 'private',
-    //         start_param: '18581',
-    //         auth_date: '1728445013',
-    //         hash: 'c5e62e37a0124f626aef8d6604afdc4dd2d11f4b490d9b214053882589096266',
-    //       };
-    //       break;
-    //   }
-    // } else {
-    telObj = this.telegramService.initDataUnsafe;
-    if (!telObj || !telObj.user) {
-      this.isManual = true;
-      this.loading = false;
-      return;
+      switch (id) {
+        case '1':
+          telObj = {
+            user: {
+              id: 5614989432,
+              first_name: 'Amin',
+              last_name: '',
+              username: 'Balrug',
+              language_code: 'en',
+              allows_write_to_pm: true,
+              photo_url:
+                'https://t.me/i/userpic/320/IB96fkKJDHAKhAaXJ9Jsl-PC41LWUBcWeHpoqFSYXY62MQAJ3aceVaFZEMBVhNmp.svg',
+            },
+            chat_instance: '4136025800137016308',
+            chat_type: 'sender',
+            auth_date: '1731600715',
+            hash: 'ecfbfa5420c5392d32be21e03d48dc23601ebaadae24686fdeb39367c4f961b3',
+          };
+          break;
+        case '2':
+          telObj = {
+            query_id: 'AAF48K1OAgAAAHjwrU7KJqVI',
+            user: {
+              id: 5614989432,
+              first_name: 'Amin',
+              last_name: '',
+              username: 'Balrug',
+              language_code: 'en',
+              allows_write_to_pm: true,
+              photo_url:
+                'https://t.me/i/userpic/320/IB96fkKJDHAKhAaXJ9Jsl-PC41LWUBcWeHpoqFSYXY62MQAJ3aceVaFZEMBVhNmp.svg',
+            },
+            auth_date: '1731444304',
+            hash: '63bd170fb05d56473e8fe048618efbbbef6159ba2f621a711fcaef1363571a16',
+          };
+          break;
+        case '3':
+        default:
+          telObj = {
+            user: {
+              id: 1661499000,
+              first_name: 'New 2',
+              last_name: '',
+              username: 'New 2',
+              language_code: 'en',
+              allows_write_to_pm: true,
+            },
+            chat_instance: '3323572344877512836',
+            chat_type: 'private',
+            start_param: '18581',
+            auth_date: '1728445013',
+            hash: 'c5e62e37a0124f626aef8d6604afdc4dd2d11f4b490d9b214053882589096266',
+          };
+          break;
+      }
+    } else {
+      telObj = this.telegramService.initDataUnsafe;
+      if (!telObj || !telObj.user) {
+        this.isManual = true;
+        this.loading = false;
+        return;
+      }
     }
-    // }
 
     //reference if exist
     this.refCode = telObj.start_param;

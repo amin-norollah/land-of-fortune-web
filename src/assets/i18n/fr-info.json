@@ -115,16 +115,6 @@
         "En invitant des amis, vous gagnez 10 % des pièces qu'ils collectent par heure, vous procurant un flux continu de récompenses pendant qu'ils jouent. De plus, vous recevrez 5 % des pièces de tout ami qu'ils référent."
       ]
     },
-    "village-people": {
-      "title": "Population du village",
-      "descriptions": [
-        "Cette section fournit des informations complètes sur les habitants de ce village. Elle inclut des détails tels que :",
-        "1. La population totale résidant actuellement dans le village.",
-        "2. Le taux horaire auquel les individus sans emploi rejoignent le village.",
-        "3. La capacité maximale de population du village, déterminée par ses logements et infrastructures disponibles.",
-        "4. Le nombre de villageois sans emploi disponibles pour des tâches telles que les améliorations, la formation et d'autres activités."
-      ]
-    },
     "village-aspects": {
       "title": "Forces du village",
       "descriptions": [

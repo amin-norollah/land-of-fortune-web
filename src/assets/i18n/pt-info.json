@@ -115,16 +115,6 @@
         "Ao convidar amigos, você ganha 10% das moedas que eles coletam por hora, garantindo um fluxo contínuo de recompensas enquanto jogam. Além disso, você receberá 5% das moedas de qualquer amigo que eles indicarem."
       ]
     },
-    "village-people": {
-      "title": "População da Vila",
-      "descriptions": [
-        "Esta seção fornece informações detalhadas sobre as pessoas que vivem nesta vila. Inclui detalhes como:",
-        "1. A população total atualmente residente na vila.",
-        "2. A taxa horária em que indivíduos desempregados estão se mudando para a vila.",
-        "3. A capacidade máxima da população da vila, determinada pelas moradias e infraestrutura disponíveis.",
-        "4. O número de aldeões desempregados disponíveis para tarefas como melhorias, treinamento e outras atividades."
-      ]
-    },
     "village-aspects": {
       "title": "Forças da Vila",
       "descriptions": [

@@ -141,6 +141,8 @@
       "rate": "Taxa",
       "strength": "Força",
       "unemployed": "Desempregado",
+      "available": "Disponível",
+      "training": "Treinamento",
       "blocked": "Em Batalha",
       "buildings": {
         "palace": "O centro do seu império, o Palácio serve como o assento do seu poder. Melhore-o para desbloquear avanços para sua civilização.",

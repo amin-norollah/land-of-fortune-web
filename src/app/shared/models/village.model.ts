@@ -11,7 +11,6 @@ export interface IVillageWithBuildingAndPeople {
   level: number;
   defense: number;
   traps: number;
-  peopleRate: number;
   maxPeople: number;
   createdAt: Date;
   usersConfigId: number;

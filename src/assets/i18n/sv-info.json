@@ -115,16 +115,6 @@
         "Genom att bjuda in vänner får du 10% av mynten de samlar in per timme, vilket ger dig en kontinuerlig ström av belöningar när de spelar. Dessutom får du 5% av mynten från de vänner de hänvisar."
       ]
     },
-    "village-people": {
-      "title": "Bybefolkning",
-      "descriptions": [
-        "Detta avsnitt ger omfattande information om de människor som bor i denna by. Det inkluderar detaljer som: ",
-        "1. Den totala befolkningen som för närvarande bor i byn.",
-        "2. Den timvisa takten med vilken arbetslösa individer flyttar in i byn.",
-        "3. Den maximala befolkningskapaciteten i byn, bestämd av dess tillgängliga bostäder och infrastruktur.",
-        "4. Antalet arbetslösa bybor som är tillgängliga för uppgifter som uppgraderingar, utbildning och andra aktiviteter."
-      ]
-    },
     "village-aspects": {
       "title": "Bystyrkor",
       "descriptions": [

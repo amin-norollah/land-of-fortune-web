@@ -115,16 +115,6 @@
         "By inviting friends, you gain 10% of the coins they collect per hour, giving you a continuous stream of rewards as they play. Additionally, you'll receive 5% of the coins from any friends they refer."
       ]
     },
-    "village-people": {
-      "title": "Village Population",
-      "descriptions": [
-        "This section provides comprehensive information about the people living in this village. It includes details such as: ",
-        "1. The total population currently residing in the village.",
-        "2. The hourly rate at which unemployed individuals are moving into the village.",
-        "3. The maximum population capacity of the village, determined by its available housing and infrastructure.",
-        "4. The number of unemployed villagers available for tasks such as upgrades, training, and other activities."
-      ]
-    },
     "village-aspects": {
       "title": "Village Strengths",
       "descriptions": [

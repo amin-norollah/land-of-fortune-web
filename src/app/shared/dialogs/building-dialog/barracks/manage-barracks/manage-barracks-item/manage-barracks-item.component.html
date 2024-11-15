@@ -1,7 +1,7 @@
 <div class="pr-barracks-item">
   <!-- info -->
   <div class="item-info">
-    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" width="70px" />
+    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" width="70px" alt="people type image" />
     <div>
       <!-- general information -->
       <p-divider align="center">
@@ -15,10 +15,16 @@
         </div>
       </p-divider>
       <div class="item-info-general">
-        <p>{{ person.amount - person.block }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
-        <p>{{ person.block }} ~ {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
         <p>
-          {{ person.queue ? calcNumTraining() : 0 }} ~
+          {{ generalService.formatIntegers(stat.available) }} ~
+          {{ 'page.village.buildings.manage-barracks.command' | translate }}
+        </p>
+        <p>
+          {{ generalService.formatIntegers(stat.blocks) }} ~
+          {{ 'page.village.buildings.manage-barracks.battle' | translate }}
+        </p>
+        <p>
+          {{ generalService.formatIntegers(stat.training) }} ~
           {{ 'page.village.buildings.manage-barracks.training' | translate }}
           {{ remainingTrainingTime > 0 ? generalService.secondsToTimeFormat(remainingTrainingTime || 0) : '' }}
         </p>
@@ -58,39 +64,39 @@
       <div class="item-info-req">
         <span class="resource-item">
           <img src="assets/icons/h-coin.png" />
-          <p>{{ getPersonReq('coin')?.value }}</p>
+          <p [ngClass]="{ red: insufficient.coins }">{{ getPersonReq('coin')?.value }}</p>
         </span>
         @if (getPersonReq('resource', 'wood')) {
           <span class="resource-item">
             <img src="assets/icons/h-wood.png" />
-            <p>{{ getPersonReq('resource', 'wood')?.value }}</p>
+            <p [ngClass]="{ red: insufficient.wood }">{{ getPersonReq('resource', 'wood')?.value }}</p>
           </span>
         }
         @if (getPersonReq('resource', 'stone')) {
           <span class="resource-item">
             <img src="assets/icons/h-stone.png" />
-            <p>{{ getPersonReq('resource', 'stone')?.value }}</p>
+            <p [ngClass]="{ red: insufficient.stone }">{{ getPersonReq('resource', 'stone')?.value }}</p>
           </span>
         }
         @if (getPersonReq('resource', 'iron')) {
           <span class="resource-item">
             <img src="assets/icons/h-iron.png" />
-            <p>{{ getPersonReq('resource', 'iron')?.value }}</p>
+            <p [ngClass]="{ red: insufficient.iron }">{{ getPersonReq('resource', 'iron')?.value }}</p>
           </span>
         }
         @if (getPersonReq('resource', 'food')) {
           <span class="resource-item">
             <img src="assets/icons/h-food.png" />
-            <p>{{ getPersonReq('resource', 'food')?.value }}</p>
+            <p [ngClass]="{ red: insufficient.food }">{{ getPersonReq('resource', 'food')?.value }}</p>
           </span>
         }
         <span class="resource-item">
           <img src="assets/icons/p-unemployed.svg" />
-          <p>1</p>
+          <p [ngClass]="{ red: insufficient.unemployed }">1</p>
         </span>
         <span class="resource-item">
           <img src="assets/icons/h-food-hour.png" />
-          <p>-1</p>
+          <p [ngClass]="{ red: insufficient.foodConsumption }">-1</p>
         </span>
         <span class="resource-item">
           <img src="assets/icons/h-time.png" />
@@ -98,8 +104,10 @@
         </span>
         @if (getPersonReq('building')) {
           <span class="resource-item">
-            <p>{{ 'page.village.buildings.manage-barracks.level' | translate }}:</p>
-            <p>{{ getPersonReq('building')?.value }}</p>
+            <p [ngClass]="{ red: insufficient.barracks }">
+              {{ 'page.village.buildings.manage-barracks.level' | translate }}:
+            </p>
+            <p [ngClass]="{ red: insufficient.barracks }">{{ getPersonReq('building')?.value }}</p>
           </span>
         }
       </div>

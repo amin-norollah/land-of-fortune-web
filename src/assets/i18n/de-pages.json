@@ -141,6 +141,8 @@
       "rate": "Rate",
       "strength": "Stärke",
       "unemployed": "Arbeitslos",
+      "available": "Verfügbar",
+      "training": "Ausbildung",
       "blocked": "Im Kampf",
       "buildings": {
         "palace": "Das Zentrum deines Reiches, der Palast dient als Sitz deiner Macht. Rüste ihn auf, um Fortschritte für deine Zivilisation freizuschalten.",

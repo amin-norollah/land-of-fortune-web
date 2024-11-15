@@ -115,16 +115,6 @@
         "Al invitar a amigos, obtienes el 10% de las monedas que recolectan por hora, brindándote un flujo continuo de recompensas mientras juegan. Además, recibirás el 5% de las monedas de los amigos que ellos refieran."
       ]
     },
-    "village-people": {
-      "title": "Población de la Aldea",
-      "descriptions": [
-        "Esta sección proporciona información completa sobre las personas que viven en esta aldea. Incluye detalles como:",
-        "1. La población total que reside actualmente en la aldea.",
-        "2. La tasa horaria a la que individuos desempleados se trasladan a la aldea.",
-        "3. La capacidad máxima de población de la aldea, determinada por su infraestructura y vivienda disponibles.",
-        "4. La cantidad de aldeanos desempleados disponibles para tareas como mejoras, entrenamiento y otras actividades."
-      ]
-    },
     "village-aspects": {
       "title": "Fortalezas de la Aldea",
       "descriptions": [

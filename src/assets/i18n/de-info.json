@@ -115,16 +115,6 @@
         "Durch das Einladen von Freunden erhältst du 10 % der Münzen, die sie pro Stunde sammeln, was dir einen kontinuierlichen Belohnungsstrom bringt, während sie spielen. Außerdem erhältst du 5 % der Münzen von Freunden, die sie selbst eingeladen haben."
       ]
     },
-    "village-people": {
-      "title": "Bevölkerung des Dorfes",
-      "descriptions": [
-        "Dieser Abschnitt bietet umfassende Informationen über die Menschen, die in diesem Dorf leben. Er enthält Details wie:",
-        "1. Die Gesamtbevölkerung, die derzeit im Dorf wohnt.",
-        "2. Die stündliche Rate, mit der arbeitslose Personen ins Dorf ziehen.",
-        "3. Die maximale Bevölkerungszahl des Dorfes, bestimmt durch verfügbare Unterkünfte und Infrastruktur.",
-        "4. Die Anzahl der arbeitslosen Dorfbewohner, die für Aufgaben wie Upgrades, Training und andere Aktivitäten verfügbar sind."
-      ]
-    },
     "village-aspects": {
       "title": "Stärken des Dorfes",
       "descriptions": [

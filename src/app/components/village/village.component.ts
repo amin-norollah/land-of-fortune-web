@@ -78,7 +78,12 @@ export class VillageComponent {
     effect(() => {
       this.buildingTypesSignal = this.configService.buildingTypesSignal();
       this.villageSignal = this.villageService.villageSignal();
-      if (this.villageSignal) this.selectedVillage = this.villageSignal[0];
+      if (this.villageSignal) {
+        this.selectedVillage = this.villageSignal[0];
+        setTimeout(() => {
+          this.villageService.selectedVillage.set(this.selectedVillage);
+        }, 100);
+      }
       this.peopleTypesSignal = this.configService.peopleTypesSignal();
 
       //general info
@@ -152,5 +157,14 @@ export class VillageComponent {
     forkJoin([this.villageService.getVillages(false), timer(4000)]).subscribe(() => {
       this.isReloadPeople = false;
     });
+  }
+
+  /**
+   * set selected village to signal to let other component(buildings) find it
+   */
+  selectVillage() {
+    setTimeout(() => {
+      this.villageService.selectedVillage.set(this.selectedVillage);
+    }, 250);
   }
 }

@@ -141,6 +141,8 @@
       "rate": "Takt",
       "strength": "Styrka",
       "unemployed": "Arbetslösa",
+      "available": "Tillgänglig",
+      "training": "Träning",
       "blocked": "I Strid",
       "buildings": {
         "palace": "Palatset är ditt imperiums centrum, ditt maktsäte. Uppgradera det för att låsa upp framsteg för din civilisation.",

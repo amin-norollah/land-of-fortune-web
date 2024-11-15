@@ -14,6 +14,7 @@ export class VillageService {
   private villageCache?: IVillageWithBuildingAndPeople[];
   private lastFetchTimestamp?: number;
   villageSignal: WritableSignal<IVillageWithBuildingAndPeople[] | undefined> = signal(undefined);
+  selectedVillage: WritableSignal<IVillageWithBuildingAndPeople | undefined> = signal(undefined);
 
   constructor(
     private httpService: HttpService,

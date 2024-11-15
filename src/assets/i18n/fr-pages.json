@@ -141,6 +141,8 @@
       "rate": "Taux",
       "strength": "Force",
       "unemployed": "Sans emploi",
+      "available": "Disponible",
+      "training": "Entraînement",
       "blocked": "En bataille",
       "buildings": {
         "palace": "Le centre de votre empire, le Palais sert de siège de votre pouvoir. Améliorez-le pour débloquer des avancées pour votre civilisation.",

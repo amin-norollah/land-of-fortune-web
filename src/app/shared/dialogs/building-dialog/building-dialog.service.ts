@@ -14,6 +14,8 @@ import { ConfigService } from '../../services/config.service';
 import { GeneralService } from '../../services/general.service';
 import { ResourceService } from '../../services/resource.service';
 import { IPeople } from '../../models/people.model';
+import { IVillageWithBuildingAndPeople } from '../../models/village.model';
+import { VillageService } from '../../services/village.service';
 
 export interface IUpgradeReq {
   valid: boolean;
@@ -39,6 +41,7 @@ export class BuildingDialogService {
   buildingGiftsSignal?: IBuildingGift[];
   buildingTypesSignal?: IBuildingType[];
   peopleTypes?: IPeopleType[];
+  selectedVillage?: IVillageWithBuildingAndPeople;
 
   buildingReq?: IBuildingReq[];
   buildingGift?: IBuildingGift[];
@@ -127,7 +130,8 @@ export class BuildingDialogService {
   constructor(
     protected generalService: GeneralService,
     private configService: ConfigService,
-    private resourceService: ResourceService
+    private resourceService: ResourceService,
+    private villageService: VillageService
   ) {
     //effects
     effect(() => {
@@ -144,6 +148,8 @@ export class BuildingDialogService {
       this.buildingTypesSignal = this.configService.buildingTypesSignal();
 
       this.peopleTypes = this.configService.peopleTypesSignal();
+
+      this.selectedVillage = this.villageService.selectedVillage();
     });
   }
 
@@ -330,6 +336,36 @@ export class BuildingDialogService {
   }
 
   /**
+   *
+   */
+  getAvailableUnemployed() {
+    if (!this.selectedVillage) return 0;
+
+    const allPeople = this.selectedVillage.people;
+    return this.selectedVillage.maxPeople - allPeople.reduce((acc, p) => acc + p.amount, 0);
+  }
+
+  /**
+   *
+   */
+  getPeople() {
+    if (!this.selectedVillage) return null;
+    return this.selectedVillage.people;
+  }
+
+  /**
+   *
+   */
+  getSettler() {
+    if (!this.selectedVillage) return null;
+
+    const settlerType = this.peopleTypes?.find((x) => x.name === 'settler');
+    if (!settlerType) return null;
+
+    return this.selectedVillage.people.find((x) => x.peopleTypesId === settlerType.id);
+  }
+
+  /**
    * get the correct image of people to show in the html
    */
   getPeopleImg(mode: 'req' | 'gift') {
@@ -342,12 +378,6 @@ export class BuildingDialogService {
 
     let img = '';
     switch (peopleType?.name) {
-      case 'unemployed':
-        img = 'assets/icons/p-unemployed.svg';
-        break;
-      case 'worker':
-        img = 'assets/icons/p-worker.svg';
-        break;
       case 'settler':
         img = 'assets/icons/p-settler.svg';
         break;

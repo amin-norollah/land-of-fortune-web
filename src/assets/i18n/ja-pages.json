@@ -141,6 +141,8 @@
       "rate": "割合",
       "strength": "強さ",
       "unemployed": "失業者",
+      "available": "利用可能",
+      "training": "トレーニング",
       "blocked": "戦闘中",
       "buildings": {
         "palace": "帝国の中心であるパレスは、あなたの権力の拠点です。アップグレードして文明の進展を解放しましょう。",
