@@ -66,6 +66,7 @@
                       pInputText
                       [(ngModel)]="name"
                       (keypress)="preventSpecialCharacters($event)"
+                      (keydown)="closeKeyboardOnReturn($event)"
                       [maxlength]="20"
                     />
                   </div>

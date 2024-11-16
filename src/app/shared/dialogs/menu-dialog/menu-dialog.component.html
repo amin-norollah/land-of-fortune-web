@@ -19,7 +19,14 @@
     <!-- change name -->
     <span>
       <small>{{ 'menu.name' | translate }}</small>
-      <input type="text" pInputText [(ngModel)]="name" (keypress)="preventSpecialCharacters($event)" [maxlength]="20" />
+      <input
+        type="text"
+        pInputText
+        [(ngModel)]="name"
+        (keypress)="preventSpecialCharacters($event)"
+        [maxlength]="20"
+        (keydown)="closeKeyboardOnReturn($event)"
+      />
     </span>
 
     <!-- change language -->

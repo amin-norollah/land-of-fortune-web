@@ -14,7 +14,14 @@
       <h4 style="text-align: center">{{ 'page.map.dialogs.settler.title' | translate }}</h4>
 
       <!-- input -->
-      <input type="text" pInputText [placeholder]="placeholder" [(ngModel)]="name" maxlength="20" />
+      <input
+        type="text"
+        pInputText
+        [placeholder]="placeholder"
+        [(ngModel)]="name"
+        maxlength="20"
+        (keydown)="closeKeyboardOnReturn($event)"
+      />
 
       <!-- control -->
       <span>

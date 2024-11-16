@@ -180,4 +180,15 @@ export class MenuDialogComponent {
         },
       });
   }
+
+  /**
+   * Close keyboard on 'Return' key press
+   */
+  closeKeyboardOnReturn(event: KeyboardEvent): void {
+    if (event.key === 'Enter' || event.keyCode === 13) {
+      // Remove focus from the input element
+      const input = event.target as HTMLInputElement;
+      input.blur();
+    }
+  }
 }
