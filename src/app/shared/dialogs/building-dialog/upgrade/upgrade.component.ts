@@ -13,6 +13,7 @@ import { VillageService } from '../../../services/village.service';
 import { BuildingDialogService } from '../building-dialog.service';
 import { ResourceService } from '../../../services/resource.service';
 import { forkJoin } from 'rxjs';
+import { BorderButtonComponent } from '../../../components/border-button/border-button.component';
 
 @Component({
   selector: 'pr-building-upgrade',
@@ -27,6 +28,7 @@ import { forkJoin } from 'rxjs';
     InputNumberModule,
     DividerModule,
     KnobModule,
+    BorderButtonComponent,
   ],
   templateUrl: './upgrade.component.html',
   styleUrl: './upgrade.component.scss',
@@ -46,7 +48,9 @@ export class UpgradeComponent {
     protected dSrv: BuildingDialogService,
     private villageService: VillageService,
     private resourceService: ResourceService
-  ) {}
+  ) {
+    this.dSrv.checkPurchase();
+  }
 
   /**
    *
@@ -70,19 +74,21 @@ export class UpgradeComponent {
   /**
    *
    */
-  claimGift() {
+  claimGift(purchase: boolean = false) {
     this.isLoading = true;
-    this.villageService.claimBuildingGifts(this.dSrv.building.villageId, this.dSrv.building.id).subscribe(() => {
-      this.onUpgradeClaim.emit();
+    this.villageService
+      .claimBuildingGifts(this.dSrv.building.villageId, this.dSrv.building.id, purchase)
+      .subscribe(() => {
+        this.onUpgradeClaim.emit();
 
-      //load data again to sync
-      forkJoin([
-        this.villageService.getVillages(false),
-        this.resourceService.getResources(false),
-        this.resourceService.getCoins(false),
-      ]).subscribe(() => {
-        this.isLoading = false;
+        //load data again to sync
+        forkJoin([
+          this.villageService.getVillages(false),
+          this.resourceService.getResources(false),
+          this.resourceService.getCoins(false),
+        ]).subscribe(() => {
+          this.isLoading = false;
+        });
       });
-    });
   }
 }

@@ -141,17 +141,22 @@ export class VillageService {
   /**
    *
    */
-  claimBuildingGifts(vilId: number, buildingId: number): Observable<boolean> {
-    return this.httpService.put(`buildings/${buildingId}?villageId=${vilId}`, null).pipe(
-      map((_) => {
-        this.villageCache = undefined; //invalid cache
-        return true;
-      }),
-      catchError((error) => {
-        console.error('Error upgrade building:', error);
-        return of(false);
+  claimBuildingGifts(vilId: number, buildingId: number, purchase: boolean = false): Observable<boolean> {
+    return this.httpService
+      .put(`buildings/${buildingId}`, {
+        vilId: vilId,
+        purchase: purchase,
       })
-    );
+      .pipe(
+        map((_) => {
+          this.villageCache = undefined; //invalid cache
+          return true;
+        }),
+        catchError((error) => {
+          console.error('Error upgrade building:', error);
+          return of(false);
+        })
+      );
   }
 
   private fetchVillages(): Observable<IVillageWithBuildingAndPeople[]> {

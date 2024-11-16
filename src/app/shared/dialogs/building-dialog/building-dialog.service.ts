@@ -99,6 +99,13 @@ export class BuildingDialogService {
       food: number;
     };
   } = {};
+  purchase: {
+    active: boolean;
+    cost: number;
+  } = {
+    active: false,
+    cost: 1000,
+  };
   currentFeatures: {
     coin?: number;
     wood?: number;
@@ -284,6 +291,15 @@ export class BuildingDialogService {
       !this.upgradeReq.wood.valid ||
       !this.upgradeReq.people.valid;
     this.upgradeValid = !this.inSufficientError;
+  }
+
+  /**
+   *
+   */
+  checkPurchase() {
+    //cost for when user wants to purchase upgrade
+    this.purchase.cost = (this.building.level + 1) * 1000;
+    this.purchase.active = this.purchase.cost < (this.coinSignal?.amount || 0);
   }
 
   /**

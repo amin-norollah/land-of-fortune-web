@@ -199,6 +199,15 @@
         [loading]="isLoading"
         [disabled]="!dSrv.giftValid"
       />
+      <p-divider align="center">
+        <b>{{ 'page.signup.welcome.or' | translate }}</b>
+      </p-divider>
+      <pr-border-button
+        label="{{ dSrv.purchase.cost }}"
+        image="assets/icons/h-coin.png"
+        (onClicked)="claimGift(true)"
+        [disabled]="!dSrv.purchase.active"
+      />
     } @else {
       <pr-green-button
         [label]="'general.upgrade' | translate"
