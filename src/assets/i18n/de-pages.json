@@ -161,6 +161,7 @@
         "menu": {
           "benefits": "Vorteile",
           "recruit": "Rekrutieren",
+          "treasury": "Schatzamt",
           "dismiss": "Entlassen",
           "upgrade": "Upgrade auf Stufe",
           "performance": "Aktuelle Leistung"
@@ -216,6 +217,21 @@
             "server": "Etwas ist bei deiner Anfrage schiefgelaufen",
             "exist": "Du kannst nur einen Siedler gleichzeitig ausbilden.",
             "resource": "Nicht genug Ressourcen, um diese Einheit auszubilden."
+          },
+          "treasury": {
+            "deposit": "Einzahlen",
+            "withdraw": "Abheben",
+            "description": "Der Tresor schützt Ihre Münzen und bewahrt sie vor Angriffen anderer Spieler.",
+            "balance": "Aktueller Kontostand",
+            "upgrade": "Erweitern Sie die Kapazität um ${1} Münzen.",
+            "create": "Tresor bauen",
+            "errors": {
+              "coin": "Nicht genug Münzen!",
+              "bank": "Tresor existiert bereits!",
+              "no-bank": "Benutzer hat keinen Tresor!",
+              "space": "Tresor hat nicht genug Platz",
+              "fund": "Nicht genügend Tresormittel!"
+            }
           }
         }
       }

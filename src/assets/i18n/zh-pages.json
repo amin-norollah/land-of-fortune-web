@@ -161,6 +161,7 @@
         "menu": {
           "benefits": "福利",
           "recruit": "招募",
+          "treasury": "财政部",
           "dismiss": "解散",
           "upgrade": "升级到等级",
           "performance": "当前性能"
@@ -216,6 +217,21 @@
             "server": "请求出错",
             "exist": "一次只能训练一个定居者。",
             "resource": "没有足够资源来训练此单位。"
+          },
+          "treasury": {
+            "deposit": "存款",
+            "withdraw": "取款",
+            "description": "金库保护您的金币，使其免受其他玩家的任何攻击。",
+            "balance": "当前余额",
+            "upgrade": "升级以扩展容量 ${1} 个金币。",
+            "create": "建造金库",
+            "errors": {
+              "coin": "金币不足！",
+              "bank": "金库已存在！",
+              "no-bank": "用户没有金库！",
+              "space": "金库没有足够的空间",
+              "fund": "金库资金不足！"
+            }
           }
         }
       }

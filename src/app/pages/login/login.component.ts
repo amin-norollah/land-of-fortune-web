@@ -14,6 +14,7 @@ import { ImageLoaderService } from '../../shared/services/imageLoader.service';
 import { HttpClient } from '@angular/common/http';
 import { VersionService } from '../../shared/services/version.service';
 import { LoginDialogComponent } from '../../shared/dialogs/login-manual-dialog/login-manual-dialog.component';
+import { TreasuryService } from '../../shared/services/treasury.service';
 
 @Component({
   selector: 'pr-login',
@@ -52,6 +53,7 @@ export class LoginComponent {
     private userService: UserService,
     private configService: ConfigService,
     private imageLoaderService: ImageLoaderService,
+    private treasuryService: TreasuryService,
     private resourceService: ResourceService,
     private jwtService: JwtService,
     private route: ActivatedRoute
@@ -209,6 +211,7 @@ export class LoginComponent {
           this.configService.getConfigs(),
           this.resourceService.getResources(),
           this.resourceService.getCoins(),
+          this.treasuryService.getTreasury(),
           this.imageLoaderService.preFetchImages(),
           timer(2000),
         ]).subscribe({

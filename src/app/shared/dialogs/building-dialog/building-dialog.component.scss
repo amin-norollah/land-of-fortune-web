@@ -24,6 +24,13 @@
     text-align: justify;
   }
 
+  &--description {
+    margin-bottom: 8px;
+    text-align: justify;
+    overflow: hidden;
+    transition: all 0.5s;
+  }
+
   &--main {
     display: flex;
     flex-direction: column;

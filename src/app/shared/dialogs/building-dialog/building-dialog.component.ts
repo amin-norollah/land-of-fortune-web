@@ -19,6 +19,7 @@ import { ManageBarracksComponent } from './barracks/manage-barracks/manage-barra
 import { DismissBarracksComponent } from './barracks/dismiss-barracks/dismiss-barracks.component';
 import { ManagePalaceComponent } from './palace/manage-palace/manage-palace.component';
 import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
+import { TreasuryComponent } from './palace/treasury/treasury.component';
 
 export interface IUpgradeReq {
   valid: boolean;
@@ -43,6 +44,7 @@ export interface IUpgradeReq {
     ManageBarracksComponent,
     DismissBarracksComponent,
     ManagePalaceComponent,
+    TreasuryComponent,
   ],
   templateUrl: './building-dialog.component.html',
   styleUrl: './building-dialog.component.scss',
@@ -88,6 +90,9 @@ export class BuildingDialogComponent {
       return `assets/dialogs/buildings/${this.buildingName}${this.building.level === 0 ? '0' : ''}.jpg`;
     }
   }
+
+  //tab view
+  activeIndex: number = 0;
 
   constructor(
     protected generalService: GeneralService,

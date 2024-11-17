@@ -1,10 +1,16 @@
 <div class="pr-card pr-balance">
-  <img src="assets/icons/coin-dropped.png" />
+  <img src="assets/icons/coin-dropped.png" alt="coin dropped image" />
   <div class="pr-balance--info">
     <h3>{{ 'comp.balance.title' | translate }}</h3>
     <div>
       <h2>{{ balance | compactNumber }}</h2>
       <h2>{{ 'general.coins' | translate }}</h2>
     </div>
+    @if (treasury > 0) {
+      <div>
+        <h4>+{{ treasury | compactNumber }}</h4>
+        <h4>{{ 'page.village.buildings.menu.treasury' | translate }}</h4>
+      </div>
+    }
   </div>
 </div>

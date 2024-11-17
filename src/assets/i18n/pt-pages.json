@@ -160,6 +160,7 @@
         "menu": {
           "benefits": "Benefícios",
           "recruit": "Recrutar",
+          "treasury": "Tesouro",
           "dismiss": "Dispensar",
           "upgrade": "Melhorar para Nível",
           "performance": "Desempenho atual"
@@ -212,6 +213,21 @@
             "server": "Algo deu errado com sua solicitação",
             "exist": "Você só pode treinar um colono por vez.",
             "resource": "Não há recursos suficientes para treinar esta unidade."
+          },
+          "treasury": {
+            "deposit": "Depositar",
+            "withdraw": "Retirar",
+            "description": "O tesouro mantém suas moedas seguras, protegendo-as de ataques de outros jogadores.",
+            "balance": "Saldo Atual",
+            "upgrade": "Atualize para expandir a capacidade em ${1} moedas.",
+            "create": "Construir tesouro",
+            "errors": {
+              "coin": "Moedas insuficientes!",
+              "bank": "O tesouro já existe!",
+              "no-bank": "O usuário não possui um tesouro!",
+              "space": "O tesouro não tem espaço suficiente",
+              "fund": "Fundos insuficientes no tesouro!"
+            }
           }
         }
       }

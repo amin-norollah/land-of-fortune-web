@@ -161,6 +161,7 @@
         "menu": {
           "benefits": "Fördelar",
           "recruit": "Rekrytera",
+          "treasury": "Statsskuld",
           "dismiss": "Avskeda",
           "upgrade": "Uppgradera till Nivå",
           "performance": "Nuvarande prestanda"
@@ -216,6 +217,21 @@
             "server": "Något gick fel med din begäran",
             "exist": "Du kan bara träna en bosättare åt gången.",
             "resource": "Du har inte tillräckligt med resurser för att träna denna enhet."
+          },
+          "treasury": {
+            "deposit": "Insättning",
+            "withdraw": "Uttag",
+            "description": "Skattkammaren håller dina mynt säkra och skyddar dem från attacker av andra spelare.",
+            "balance": "Aktuellt saldo",
+            "upgrade": "Uppgradera för att utöka kapaciteten med ${1} mynt.",
+            "create": "Bygg skattkammare",
+            "errors": {
+              "coin": "Inte tillräckligt med mynt!",
+              "bank": "Skattkammaren finns redan!",
+              "no-bank": "Användaren har ingen skattkammare!",
+              "space": "Skattkammaren har inte tillräckligt med utrymme",
+              "fund": "Otillräckliga medel i skattkammaren!"
+            }
           }
         }
       }

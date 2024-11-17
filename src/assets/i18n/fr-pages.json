@@ -161,6 +161,7 @@
         "menu": {
           "benefits": "Avantages",
           "recruit": "Recruter",
+          "treasury": "Trésorerie",
           "dismiss": "Renvoyer",
           "upgrade": "Améliorer au niveau",
           "performance": "Performance actuelle"
@@ -216,6 +217,21 @@
             "server": "Un problème est survenu avec votre demande",
             "exist": "Vous ne pouvez entraîner qu'un seul colon à la fois.",
             "resource": "Ressources insuffisantes pour former cette unité."
+          },
+          "treasury": {
+            "deposit": "Déposer",
+            "withdraw": "Retirer",
+            "description": "Le trésor protège vos pièces, les mettant à l'abri des attaques d'autres joueurs.",
+            "balance": "Solde actuel",
+            "upgrade": "Améliorez pour augmenter la capacité de ${1} pièces.",
+            "create": "Construire un trésor",
+            "errors": {
+              "coin": "Pas assez de pièces !",
+              "bank": "Le trésor existe déjà !",
+              "no-bank": "L'utilisateur n'a pas de trésor !",
+              "space": "Le trésor n'a pas assez d'espace",
+              "fund": "Fonds du trésor insuffisants !"
+            }
           }
         }
       }

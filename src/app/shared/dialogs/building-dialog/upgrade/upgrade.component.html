@@ -168,7 +168,7 @@
           @if (dSrv.upgradeReq.people.value) {
             <span class="resource-item">
               <img [src]="this.dSrv.getPeopleImg('req').img" />
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }">
+              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }" style="min-width: auto">
                 {{ generalService.formatIntegers(dSrv.upgradeReq.people.value) }}
               </p>
               <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }">

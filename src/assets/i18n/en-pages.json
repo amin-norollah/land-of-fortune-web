@@ -161,6 +161,7 @@
         "menu": {
           "benefits": "Benefits",
           "recruit": "Recruit",
+          "treasury": "Treasury",
           "dismiss": "Dismiss",
           "upgrade": "Upgrade to Level",
           "performance": "Current performance"
@@ -216,6 +217,21 @@
             "server": "Something went wrong with your request",
             "exist": "You can only train one settler at a time.",
             "resource": "Don't have enough resources to train this unit."
+          },
+          "treasury": {
+            "deposit": "Deposit",
+            "withdraw": "Withdraw",
+            "description": "The treasury keeps your coins safe, shielding them from any attacks by other players.",
+            "balance": "Current Balance",
+            "upgrade": "Upgrade to expand capacity by ${1} coins.",
+            "create": "Build treasury",
+            "errors": {
+              "coin": "Not enough coins!",
+              "bank": "Treasury already exists!",
+              "no-bank": "User has no treasury!",
+              "space": "Treasury does not have enough space",
+              "fund": "Insufficient treasury funds!"
+            }
           }
         }
       }

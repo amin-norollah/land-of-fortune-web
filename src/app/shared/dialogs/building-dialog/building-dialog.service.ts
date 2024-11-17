@@ -238,6 +238,29 @@ export class BuildingDialogService {
    *
    */
   checkValidUpgrade() {
+    //reset
+    this.upgradeReq = {
+      coin: {
+        valid: false,
+      },
+      wood: {
+        valid: false,
+      },
+      stone: {
+        valid: false,
+      },
+      iron: {
+        valid: false,
+      },
+      food: {
+        valid: false,
+      },
+      time: 0,
+      people: {
+        valid: false,
+      },
+    };
+
     const nextLevel = this.building.level + 1;
 
     if (nextLevel === 0) return;
@@ -410,7 +433,7 @@ export class BuildingDialogService {
         img = 'assets/icons/p-archer.svg';
         break;
       case 'axeman':
-        img = 'assets/icons/p-axe-man.svg';
+        img = 'assets/icons/p-axeman.svg';
         break;
       case 'spearman':
         img = 'assets/icons/p-spearman.svg';
@@ -427,7 +450,7 @@ export class BuildingDialogService {
     }
 
     return {
-      name: peopleType?.name, // peopleType?.name === 'unemployed' ? undefined : peopleType?.name,
+      name: peopleType?.name ?? 'unemployed',
       img: img,
     };
   }

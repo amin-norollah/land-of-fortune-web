@@ -11,7 +11,7 @@ export class CompactNumberPipe implements PipeTransform {
     } else if (value < 1000000) {
       return `${(value / 1000).toFixed(fractionDigits)} K`;
     } else if (value < 1000000000) {
-      return `${(value / 1000000).toFixed(fractionDigits)}M`;
+      return `${(value / 1000000).toFixed(fractionDigits)} M`;
     } else {
       return `${(value / 1000000000).toFixed(fractionDigits)} B`;
     }
