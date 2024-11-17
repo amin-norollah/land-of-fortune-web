@@ -13,7 +13,7 @@ import { SpinnerComponent } from '../../../components/spinner/spinner.component'
 
 import { TabMenuModule } from 'primeng/tabmenu';
 import { TabViewModule } from 'primeng/tabview';
-import { MainTabComponent } from './main-tab/main.component';
+import { BenefitsTabComponent } from './benefits-tab/benefits-tab.component';
 import { BuildingDialogService } from './building-dialog.service';
 import { ManageBarracksComponent } from './barracks/manage-barracks/manage-barracks.component';
 import { DismissBarracksComponent } from './barracks/dismiss-barracks/dismiss-barracks.component';
@@ -37,7 +37,7 @@ export interface IUpgradeReq {
     DialogButtonComponent,
     BaseDialogComponent,
     UpgradeComponent,
-    MainTabComponent,
+    BenefitsTabComponent,
     SpinnerComponent,
     TabMenuModule,
     TabViewModule,

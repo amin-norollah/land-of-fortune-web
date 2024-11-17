@@ -173,6 +173,7 @@
         "requirements": "Krav",
         "in-progress": "Uppgradering Pågår",
         "not-upgraded-msg": "För att låsa upp ännu fler fantastiska funktioner, kan du uppgradera denna byggnad till en högre nivå!",
+        "storage": "Lagringskapacitet",
 
         "items": {
           "defense": "Befolkningens Försvar:",
@@ -182,7 +183,8 @@
           "max-wood": "Max träförråd:",
           "max-stone": "Max stenförråd:",
           "max-iron": "Max järnförråd:",
-          "max-food": "Max matförråd:"
+          "max-food": "Max matförråd:",
+          "storage": "${1}% fullt"
         },
 
         "manage-barracks": {

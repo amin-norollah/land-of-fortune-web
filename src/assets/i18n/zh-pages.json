@@ -173,6 +173,7 @@
         "requirements": "要求",
         "in-progress": "升级中",
         "not-upgraded-msg": "要解锁更多精彩功能，可以将此建筑升级到更高的等级！",
+        "storage": "存储容量",
 
         "items": {
           "defense": "村庄防御：",
@@ -182,7 +183,8 @@
           "max-wood": "最大木材储存：",
           "max-stone": "最大石材储存：",
           "max-iron": "最大铁储存：",
-          "max-food": "最大食物储存："
+          "max-food": "最大食物储存：",
+          "storage": "已满 ${1}%"
         },
 
         "manage-barracks": {

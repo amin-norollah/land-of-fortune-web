@@ -173,6 +173,7 @@
         "requirements": "Anforderungen",
         "in-progress": "Upgrade im Gange",
         "not-upgraded-msg": "Um noch mehr tolle Funktionen freizuschalten, kannst du dieses Gebäude auf eine höhere Stufe aufrüsten!",
+        "storage": "Speicherkapazität",
 
         "items": {
           "defense": "Dorfsverteidigung:",
@@ -182,7 +183,8 @@
           "max-wood": "Maximale Holzlagerung:",
           "max-stone": "Maximale Steinlagerung:",
           "max-iron": "Maximale Eisenlagerung:",
-          "max-food": "Maximale Nahrungsversorgung:"
+          "max-food": "Maximale Nahrungsversorgung:",
+          "storage": "${1}% voll"
         },
 
         "manage-barracks": {

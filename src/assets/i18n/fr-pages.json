@@ -173,6 +173,7 @@
         "requirements": "Exigences",
         "in-progress": "Amélioration en cours",
         "not-upgraded-msg": "Pour débloquer encore plus de fonctionnalités étonnantes, vous pouvez améliorer ce bâtiment à un niveau supérieur !",
+        "storage": "Capacité de stockage",
 
         "items": {
           "defense": "Défense du village :",
@@ -182,7 +183,8 @@
           "max-wood": "Capacité maximale de stockage de bois :",
           "max-stone": "Capacité maximale de stockage de pierre :",
           "max-iron": "Capacité maximale de stockage de fer :",
-          "max-food": "Capacité maximale de stockage de nourriture :"
+          "max-food": "Capacité maximale de stockage de nourriture :",
+          "storage": "${1}% plein"
         },
 
         "manage-barracks": {

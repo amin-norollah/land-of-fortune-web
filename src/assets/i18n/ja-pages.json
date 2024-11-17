@@ -171,6 +171,8 @@
         "requirements": "必要条件",
         "in-progress": "アップグレード中",
         "not-upgraded-msg": "さらに素晴らしい機能を解放するために、この建物を上位レベルにアップグレードできます！",
+        "storage": "ストレージ容量",
+
         "items": {
           "defense": "村の防御:",
           "defense-enhance": "村の防御力を強化:",
@@ -179,7 +181,8 @@
           "max-wood": "最大木材保管量:",
           "max-stone": "最大石材保管量:",
           "max-iron": "最大鉄保管量:",
-          "max-food": "最大食料保管量:"
+          "max-food": "最大食料保管量:",
+          "storage": "${1}% 使用中"
         },
         "manage-barracks": {
           "command": "あなたの指揮下で",

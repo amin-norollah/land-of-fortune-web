@@ -171,6 +171,8 @@
         "requirements": "Requisitos",
         "in-progress": "Melhoria em Progresso",
         "not-upgraded-msg": "Para desbloquear ainda mais recursos incríveis, você pode melhorar este edifício para um nível superior!",
+        "storage": "Capacidade de Armazenamento",
+
         "items": {
           "defense": "Defesa da Vila:",
           "defense-enhance": "Defesa aprimorada da vila:",
@@ -179,7 +181,8 @@
           "max-wood": "Armazenamento máximo de madeira:",
           "max-stone": "Armazenamento máximo de pedra:",
           "max-iron": "Armazenamento máximo de ferro:",
-          "max-food": "Armazenamento máximo de comida:"
+          "max-food": "Armazenamento máximo de comida:",
+          "storage": "${1}% cheio"
         },
         "manage-barracks": {
           "command": "ao seu comando",
