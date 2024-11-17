@@ -294,7 +294,6 @@ export class BattleReportItemComponent {
     //update query parameter without reloading
 
     if (this.mode === 'history') {
-      console.log('this.battleReportDetails', this.battleReportDetails);
       this.router.navigate(['/main/world'], {
         queryParams: {
           mode: mode,

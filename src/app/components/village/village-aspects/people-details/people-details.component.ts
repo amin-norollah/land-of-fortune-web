@@ -25,7 +25,6 @@ export class PeopleDetailsComponent {
    *
    */
   changeMode() {
-    console.log('ddddd');
     this.mode = this.mode === 'data' ? 'info' : 'data';
   }
 }

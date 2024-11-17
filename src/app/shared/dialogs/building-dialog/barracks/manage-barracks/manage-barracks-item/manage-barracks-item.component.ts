@@ -219,8 +219,6 @@ export class ManageBarracksItemComponent {
 
     // Disable train button if no training is possible
     this.disableTrain = this.maxNum <= 0;
-
-    console.log(this.insufficient);
   }
 
   /**
@@ -314,7 +312,7 @@ export class ManageBarracksItemComponent {
           this.disableControl = false;
         },
         error: (error) => {
-          console.log(error);
+          console.error(error);
           if (error.status === 500) this.error = 'server';
           else this.error = error.error.message;
 

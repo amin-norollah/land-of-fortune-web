@@ -75,7 +75,6 @@ export class ManageTreasuryDialogComponent {
     //   this.available = this.type === 'deposit' ? this.treasury.max - this.treasury.amount : this.treasury.amount;
     // } else this.available = 0;
     // this.value = 0;
-    // console.log('sdf', this.available, this.value);
     // this.ready = true;
   }
 

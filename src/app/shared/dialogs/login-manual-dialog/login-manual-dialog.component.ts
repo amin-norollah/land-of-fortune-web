@@ -179,7 +179,7 @@ export class LoginDialogComponent {
         },
         error: (error: any) => {
           this.messages = [this.tranService.instant('page.sign-in.errors.' + error.error.message)];
-          console.log(error);
+          console.error(error);
         },
       });
     } else {

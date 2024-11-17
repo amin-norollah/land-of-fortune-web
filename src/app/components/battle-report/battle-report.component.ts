@@ -127,7 +127,6 @@ export class BattleReportComponent {
         this.isLoading = false;
       },
     });
-    // else console.log('refreshData');
   }
 
   /**

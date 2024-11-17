@@ -30,8 +30,6 @@ export class MapCalcService {
     this.numRows = Math.min(this.maximumExpand, Math.ceil(width / this.size.width + 3)); //block width
     this.numColumns = Math.min(this.maximumExpand, Math.ceil(height / this.size.height + 3)); //block height
 
-    // console.log(this.numRows, this.numColumns);
-
     //use for adding new blocks
     this.isMobile = event?.target.innerWidth ?? window.innerWidth <= 768;
   }

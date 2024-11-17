@@ -25,7 +25,6 @@ export class ChanceItemComponent {
     if (!value) return;
 
     this._selectedId = value;
-    console.log('value', value);
   }
   get selectedId(): number | undefined {
     return this._selectedId;
