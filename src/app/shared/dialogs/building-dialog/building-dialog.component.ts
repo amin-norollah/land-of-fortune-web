@@ -17,9 +17,10 @@ import { BenefitsTabComponent } from './benefits-tab/benefits-tab.component';
 import { BuildingDialogService } from './building-dialog.service';
 import { ManageBarracksComponent } from './barracks/manage-barracks/manage-barracks.component';
 import { DismissBarracksComponent } from './barracks/dismiss-barracks/dismiss-barracks.component';
-import { ManagePalaceComponent } from './palace/manage-palace/manage-palace.component';
+import { PalaceRecruitComponent } from './palace/palace-recruit/palace-recruit.component';
 import { DialogButtonComponent } from '../../components/dialog-button/dialog-button.component';
 import { TreasuryComponent } from './palace/treasury/treasury.component';
+import { StorageComponent } from './storage/storage.component';
 
 export interface IUpgradeReq {
   valid: boolean;
@@ -43,8 +44,9 @@ export interface IUpgradeReq {
     TabViewModule,
     ManageBarracksComponent,
     DismissBarracksComponent,
-    ManagePalaceComponent,
+    PalaceRecruitComponent,
     TreasuryComponent,
+    StorageComponent
   ],
   templateUrl: './building-dialog.component.html',
   styleUrl: './building-dialog.component.scss',

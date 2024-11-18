@@ -121,12 +121,6 @@ export class ManageBarracksItemComponent {
     this.disableControl = false;
     this.error = '';
 
-    //calculate remaining time for training and maximum num
-    // setTimeout(() => {
-    //   this.checkMaxNum();
-    //   this.calcRemainTrainingTime();
-    // }, 100);
-
     this.interval = setInterval(() => {
       if (this.remainingTrainingTime > 0) {
         this.remainingTrainingTime--;
@@ -220,73 +214,6 @@ export class ManageBarracksItemComponent {
     // Disable train button if no training is possible
     this.disableTrain = this.maxNum <= 0;
   }
-
-  /**
-   *
-   */
-  // intervalTimer() {
-  //   setTimeout(() => {
-  //     if (this.person.training <= 0) return;
-
-  //     const needs = (this.peopleType?.time || 1) * this.person.training ?? 1;
-
-  //     const updated = new Date(this.person.updatedAt).getTime() / 1000;
-  //     const now = Date.now() / 1000;
-  //     const elapsed = now - updated;
-
-  //     const newTraining = Math.max(this.person.training - Math.ceil(elapsed / needs), 0);
-  //     this.stat = {
-  //       available: Math.max(this.person.amount - this.person.block - newTraining, 0),
-  //       training: newTraining,
-  //       blocks: Math.max(this.person.block, 0),
-  //     };
-
-  //     this.remainingTrainingTime = Math.floor(updated + needs - now);
-
-  //     if (newTraining > 0) {
-  //       this.intervalTimer();
-  //     }
-  //   }, 1000);
-  // }
-
-  /**
-   *
-   */
-  // calcRemainTrainingTime() {
-  //   if (this.person.training <= 0) return;
-
-  //   const updated = new Date(this.person.updatedAt).getTime() / 1000;
-  //   const elapsed = updated + (this.peopleType?.time || 0) * this.person.training;
-  //   const elapsedSeconds = Math.floor(Math.abs(Date.now() / 1000 - elapsed));
-  //   this.remainingTrainingTime = elapsedSeconds;
-
-  //   //interval for clock
-  //   clearInterval(this.remainInterval);
-  //   this.remainInterval = setInterval(() => {
-  //     this.remainingTrainingTime--;
-
-  //     this.stat = {
-  //       available: Math.max(this.person.amount - this.person.block - this.person.training, 0),
-  //       training: this.calcNumTraining(),
-  //       blocks: Math.max(this.person.block, 0),
-  //     };
-  //     if (this.remainingTrainingTime < 0) {
-  //       clearInterval(this.remainInterval);
-  //     }
-  //   }, 1000);
-  // }
-
-  /**
-   *
-   */
-  // calcNumTraining() {
-  //   if (this.person.training <= 0) return 0;
-
-  //   const elapsedSeconds = Math.floor(Math.abs(Date.now() + 5000 - new Date(this.person.updatedAt).getTime()) / 1000);
-  //   const addedValue = Math.min(Math.floor(elapsedSeconds / (this.peopleType?.time || 1)), this.person.training);
-
-  //   return this.person.training - addedValue;
-  // }
 
   /**
    *

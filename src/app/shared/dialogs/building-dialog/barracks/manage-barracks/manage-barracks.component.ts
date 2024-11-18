@@ -45,7 +45,8 @@ export class ManageBarracksComponent {
       this.people =
         this.villageService
           .selectedVillage()
-          ?.people.filter((x) => x.peopleTypesId !== this.peopleTypes.find((y) => y.name === 'settler')?.id) ?? [];
+          ?.people.filter((x) => x.peopleTypesId !== this.peopleTypes.find((y) => y.name === 'settler')?.id)
+          .sort((a, b) => a.peopleTypesId - b.peopleTypesId) ?? [];
     });
   }
 

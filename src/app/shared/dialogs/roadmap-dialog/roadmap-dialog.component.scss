@@ -41,6 +41,9 @@
     top: 5.75rem;
   }
 
+  ::ng-deep .p-timeline {
+    direction: ltr;
+  }
   ::ng-deep .p-timeline-event {
     display: grid;
     grid-template-columns: 20px 20px 1fr;

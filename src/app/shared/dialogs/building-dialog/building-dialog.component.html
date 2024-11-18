@@ -18,6 +18,14 @@
           <p-tabPanel [header]="'page.village.buildings.menu.benefits' | translate">
             <pr-building-benefits-tab />
           </p-tabPanel>
+
+          <!-- storage tab  -->
+          @if (['farm', 'granary', 'sawmill', 'blacksmith', 'bakery', 'mine'].includes(buildingName)) {
+            <p-tabPanel [header]="'page.village.buildings.storage' | translate">
+              <pr-building-storage />
+            </p-tabPanel>
+          }
+
           <!-- barracks management tab  -->
           @if (buildingName === 'barracks') {
             <p-tabPanel [header]="'page.village.buildings.menu.recruit' | translate">
@@ -34,7 +42,7 @@
 
             <!-- palace management tab -->
             <p-tabPanel [header]="'page.village.buildings.menu.recruit' | translate" [disabled]="building.level === 1">
-              <pr-manage-palace [vilId]="building.villageId"></pr-manage-palace>
+              <pr-palace-recruit [vilId]="building.villageId"></pr-palace-recruit>
             </p-tabPanel>
           }
           <p-tabPanel [header]="getUpgradeTitle()">

@@ -9,19 +9,18 @@ import { AccordionModule } from 'primeng/accordion';
 import { DividerModule } from 'primeng/divider';
 import { GreenButtonComponent } from '../../../../components/green-button/green-button.component';
 import { BuildingDialogService } from '../../building-dialog.service';
-import { ResourceFixTypes } from '../../../../models/resource.model';
 import { GeneralService } from '../../../../services/general.service';
 import { UserService } from '../../../../services/user.service';
 import { IPeople } from '../../../../models/people.model';
 
 @Component({
-  selector: 'pr-manage-palace',
+  selector: 'pr-palace-recruit',
   standalone: true,
   imports: [CommonModule, FormsModule, TranslateModule, GreenButtonComponent, DividerModule, AccordionModule],
-  templateUrl: './manage-palace.component.html',
-  styleUrl: './manage-palace.component.scss',
+  templateUrl: './palace-recruit.component.html',
+  styleUrl: './palace-recruit.component.scss',
 })
-export class ManagePalaceComponent {
+export class PalaceRecruitComponent {
   @Input() vilId: number = 0;
 
   settler?: IPeople;

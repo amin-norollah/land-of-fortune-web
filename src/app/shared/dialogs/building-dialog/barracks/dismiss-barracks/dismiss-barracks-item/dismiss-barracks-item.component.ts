@@ -28,8 +28,22 @@ import { IPeople } from '../../../../../models/people.model';
 export class DismissBarracksItemComponent {
   isLoading: boolean = true;
 
+  private _person!: IPeople;
+  @Input()
+  get person(): IPeople {
+    return this._person;
+  }
+  set person(value: IPeople) {
+    this._person = value;
+
+    this.checkMaxNum();
+    this.disableControl = false;
+    this.error = false;
+    this.vilId = value.villageId;
+  }
+
   @Input() peopleType?: IPeopleType;
-  @Input() person!: IPeople;
+
   num: number = 0;
   maxNum: number = 0;
   disableControl: boolean = false;
@@ -43,11 +57,6 @@ export class DismissBarracksItemComponent {
   ) {}
 
   ngAfterViewInit(): void {
-    this.checkMaxNum();
-    this.disableControl = false;
-    this.error = false;
-    this.vilId = this.person.villageId;
-
     this.cdr.detectChanges();
   }
 

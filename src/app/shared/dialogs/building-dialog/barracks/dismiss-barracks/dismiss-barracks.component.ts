@@ -32,7 +32,13 @@ export class DismissBarracksComponent {
   ) {
     //signal
     effect(() => {
-      this.people = this.villageService.selectedVillage()?.people ?? [];
+      this.people =
+        this.villageService
+          .selectedVillage()
+          ?.people.filter(
+            (x) => x.amount > 0 && x.peopleTypesId !== this.peopleTypes.find((y) => y.name === 'settler')?.id
+          )
+          .sort((a, b) => a.peopleTypesId - b.peopleTypesId) ?? [];
       this.peopleTypes = this.configService.peopleTypesSignal() || [];
     });
   }

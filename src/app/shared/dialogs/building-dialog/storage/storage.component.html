@@ -1,0 +1,88 @@
+<main class="pr-building-main-tab">
+  <!-- resource storages -->
+  <div class="pr-building-main-tab-storages">
+    <!-- wood -->
+    <span class="storages">
+      <div class="storages-percent">
+        <h4>
+          {{ getPercents('wood') }}
+        </h4>
+      </div>
+
+      <section class="storages-container">
+        <div class="storages-balance">
+          <img src="assets/icons/h-wood.png" alt="wood icon" />
+          <h4>{{ generalService.formatFloats(dSrv.woodSignal?.amount, 1) }}</h4>
+        </div>
+
+        <div class="storages-max">
+          <small>{{ 'page.village.max' | translate }}</small>
+          <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.wood, 1) }}</h4>
+        </div>
+      </section>
+    </span>
+
+    <!-- iron -->
+    <span class="storages">
+      <div class="storages-percent">
+        <h4>
+          {{ getPercents('iron') }}
+        </h4>
+      </div>
+
+      <section class="storages-container">
+        <div class="storages-balance">
+          <img src="assets/icons/h-iron.png" alt="iron icon" />
+          <h4>{{ generalService.formatFloats(dSrv.ironSignal?.amount, 1) }}</h4>
+        </div>
+
+        <div class="storages-max">
+          <small>{{ 'page.village.max' | translate }}</small>
+          <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.iron, 1) }}</h4>
+        </div>
+      </section>
+    </span>
+
+    <!-- stone -->
+    <span class="storages">
+      <div class="storages-percent">
+        <h4>
+          {{ getPercents('stone') }}
+        </h4>
+      </div>
+
+      <section class="storages-container">
+        <div class="storages-balance">
+          <img src="assets/icons/h-stone.png" alt="stone icon" />
+          <h4>{{ generalService.formatFloats(dSrv.stoneSignal?.amount, 1) }}</h4>
+        </div>
+
+        <div class="storages-max">
+          <small>{{ 'page.village.max' | translate }}</small>
+          <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.stone, 1) }}</h4>
+        </div>
+      </section>
+    </span>
+
+    <!-- food -->
+    <span class="storages">
+      <div class="storages-percent">
+        <h4>
+          {{ getPercents('food') }}
+        </h4>
+      </div>
+
+      <section class="storages-container">
+        <div class="storages-balance">
+          <img src="assets/icons/h-food.png" alt="food icon" />
+          <h4>{{ generalService.formatFloats(dSrv.foodSignal?.amount, 1) }}</h4>
+        </div>
+
+        <div class="storages-max">
+          <small>{{ 'page.village.max' | translate }}</small>
+          <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.food, 1) }}</h4>
+        </div>
+      </section>
+    </span>
+  </div>
+</main>
