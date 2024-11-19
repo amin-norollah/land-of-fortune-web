@@ -45,6 +45,7 @@
     justify-content: space-between;
     border-radius: 1rem;
     direction: ltr;
+    position: relative;
 
     & > h2 {
       margin-top: 0.5rem;
@@ -104,6 +105,13 @@
         text-align: center;
         margin-right: 2ch;
       }
+    }
+
+    .warning {
+      position: absolute;
+      top: 12px;
+      left: 9px;
+      width: 12px;
     }
   }
 }

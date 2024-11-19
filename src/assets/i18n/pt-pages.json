@@ -181,8 +181,17 @@
           "max-wood": "Armazenamento máximo de madeira:",
           "max-stone": "Armazenamento máximo de pedra:",
           "max-iron": "Armazenamento máximo de ferro:",
-          "max-food": "Armazenamento máximo de comida:",
-          "storage": "${1}% cheio"
+          "max-food": "Armazenamento máximo de comida:"
+        },
+        "storage-tab": {
+          "empty": "vazio",
+          "full": "${1}% cheio",
+          "capacity": "Capacidade",
+          "rate": "Taxa",
+          "descriptions": {
+            "granary": "Aqui você pode ver todas as opções de armazenamento, incluindo o armazenamento local nos edifícios desta vila. Para aumentar sua capacidade, você pode atualizar este edifício ou qualquer edifício relacionado aos recursos que deseja aumentar!",
+            "non-granary": "O armazenamento local mantém os recursos temporariamente antes de serem transferidos para o armazenamento principal na vila. Para mais detalhes, visite o edifício 'Granary'."
+          }
         },
         "manage-barracks": {
           "command": "ao seu comando",

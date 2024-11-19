@@ -183,8 +183,18 @@
           "max-wood": "Maximale Holzlagerung:",
           "max-stone": "Maximale Steinlagerung:",
           "max-iron": "Maximale Eisenlagerung:",
-          "max-food": "Maximale Nahrungsversorgung:",
-          "storage": "${1}% voll"
+          "max-food": "Maximale Nahrungsversorgung:"
+        },
+
+        "storage-tab": {
+          "empty": "leer",
+          "full": "${1}% voll",
+          "capacity": "Kapazität",
+          "rate": "Rate",
+          "descriptions": {
+            "granary": "Hier können Sie alle Speicheroptionen sehen, einschließlich lokaler Speicher in den Gebäuden dieses Dorfes. Um Ihre Kapazität zu erhöhen, können Sie dieses Gebäude oder alle mit den Ressourcen verbundenen Gebäude, die Sie erweitern möchten, aufrüsten!",
+            "non-granary": "Lokaler Speicher hält Ressourcen vorübergehend, bevor sie in den Hauptspeicher des Dorfes übertragen werden. Für weitere Details besuchen Sie das Gebäude 'Granary'."
+          }
         },
 
         "manage-barracks": {

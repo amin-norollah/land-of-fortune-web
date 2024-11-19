@@ -184,8 +184,18 @@
           "max-wood": "Capacidad máxima de madera:",
           "max-stone": "Capacidad máxima de piedra:",
           "max-iron": "Capacidad máxima de hierro:",
-          "max-food": "Capacidad máxima de comida:",
-          "storage": "${1}% lleno"
+          "max-food": "Capacidad máxima de comida:"
+        },
+
+        "storage-tab": {
+          "empty": "vacío",
+          "full": "${1}% lleno",
+          "capacity": "Capacidad",
+          "rate": "Tasa",
+          "descriptions": {
+            "granary": "Aquí puedes ver todas las opciones de almacenamiento, incluyendo el almacenamiento local en los edificios de esta aldea. ¡Para aumentar tu capacidad, puedes mejorar este edificio o cualquier edificio relacionado con los recursos que deseas aumentar!",
+            "non-granary": "El almacenamiento local retiene temporalmente los recursos antes de transferirlos al almacenamiento principal en la aldea. Para obtener más detalles, visita el edificio 'Granary'."
+          }
         },
 
         "manage-barracks": {

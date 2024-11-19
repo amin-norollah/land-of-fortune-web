@@ -5,7 +5,7 @@
       {{ 'building-types.' + buildingName | translate }} {{ 'general.level' | translate }}
       {{ building.level || 0 }}
     </h3>
-    <small class="pr-builing-dialog--description" [style.height]="activeIndex === 0 ? '4.5rem' : '0px'">{{
+    <small class="pr-builing-dialog--description" [style.height]="activeIndex === 0 ? descriptionMargin : '0px'">{{
       'page.village.buildings.' + buildingName | translate
     }}</small>
 
@@ -24,7 +24,7 @@
             <p-tabPanel
               [header]="'page.village.buildings.storage' | translate"
               [disabled]="
-                ['farm', 'sawmill', 'blacksmith', 'bakery', 'mine'].includes(buildingName) && building.level == 0
+                ['farm', 'sawmill', 'blacksmith', 'bakery', 'mine'].includes(buildingName) && building.level === 0
               "
             >
               <pr-building-storage />

@@ -183,10 +183,18 @@
           "max-wood": "Max wood storage:",
           "max-stone": "Max stone storage:",
           "max-iron": "Max iron storage:",
-          "max-food": "Max food storage:",
-          "storage": "${1}% full",
+          "max-food": "Max food storage:"
+        },
+
+        "storage-tab": {
+          "empty": "empty",
+          "full": "${1}% full",
           "capacity": "Capacity",
-          "rate": "Rate"
+          "rate": "Rate",
+          "descriptions": {
+            "granary": "Here you can see all the storage options, including local storage in the buildings of this village. To boost your capacity, you can upgrade this building or any buildings related to the resources you want to increase!",
+            "non-granary": "Local storage temporarily holds resources before they are transferred to the main storage in the village. For additional details, visit the 'Granary' building."
+          }
         },
 
         "manage-barracks": {

@@ -183,8 +183,18 @@
           "max-wood": "Max träförråd:",
           "max-stone": "Max stenförråd:",
           "max-iron": "Max järnförråd:",
-          "max-food": "Max matförråd:",
-          "storage": "${1}% fullt"
+          "max-food": "Max matförråd:"
+        },
+
+        "storage-tab": {
+          "empty": "tom",
+          "full": "${1}% fullt",
+          "capacity": "Kapacitet",
+          "rate": "Hastighet",
+          "descriptions": {
+            "granary": "Här kan du se alla lagringsalternativ, inklusive lokal lagring i byggnaderna i denna by. För att öka din kapacitet kan du uppgradera denna byggnad eller någon byggnad som är relaterad till de resurser du vill öka!",
+            "non-granary": "Lokal lagring håller resurserna tillfälligt innan de överförs till huvudlagret i byn. För mer information, besök byggnaden 'Granary'."
+          }
         },
 
         "manage-barracks": {

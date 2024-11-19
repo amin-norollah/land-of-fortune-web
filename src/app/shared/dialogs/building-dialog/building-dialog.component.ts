@@ -83,6 +83,7 @@ export class BuildingDialogComponent {
     return this._building;
   }
   @Input() people: IPeople[] = [];
+  @Input() descriptionMargin: string = '4.5rem';
   @Output() visibleChange = new EventEmitter<boolean>();
 
   get imageSrc(): string {

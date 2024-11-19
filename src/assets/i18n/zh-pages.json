@@ -183,8 +183,18 @@
           "max-wood": "最大木材储存：",
           "max-stone": "最大石材储存：",
           "max-iron": "最大铁储存：",
-          "max-food": "最大食物储存：",
-          "storage": "已满 ${1}%"
+          "max-food": "最大食物储存："
+        },
+
+        "storage-tab": {
+          "empty": "空的",
+          "full": "已满 ${1}%",
+          "capacity": "容量",
+          "rate": "速率",
+          "descriptions": {
+            "granary": "在这里，您可以看到所有的存储选项，包括本村建筑中的本地存储。要提升容量，您可以升级此建筑或与您想要增加的资源相关的任何建筑！",
+            "non-granary": "本地存储会临时存放资源，然后将其转移到村庄的主存储中。欲了解更多详情，请访问 'Granary' 建筑。"
+          }
         },
 
         "manage-barracks": {
