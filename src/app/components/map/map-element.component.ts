@@ -25,7 +25,7 @@ import { InfoButtonComponent } from '../../shared/components/info-button/info-bu
     SpinnerComponent,
     InternalErrorMessageComponent,
     MapBlockCanvasComponent,
-    InfoButtonComponent
+    InfoButtonComponent,
   ],
   templateUrl: './map-element.component.html',
   styleUrl: './map-element.component.scss',

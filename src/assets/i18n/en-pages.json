@@ -184,7 +184,9 @@
           "max-stone": "Max stone storage:",
           "max-iron": "Max iron storage:",
           "max-food": "Max food storage:",
-          "storage": "${1}% full"
+          "storage": "${1}% full",
+          "capacity": "Capacity",
+          "rate": "Rate"
         },
 
         "manage-barracks": {

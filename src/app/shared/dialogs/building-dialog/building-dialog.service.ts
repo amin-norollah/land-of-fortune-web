@@ -164,6 +164,8 @@ export class BuildingDialogService {
    * Run each time dialog shows
    */
   setData(building: IBuildingsWithUpdateRequests, buildingName: string, people: IPeople[]) {
+    this.currentFeatures = {};
+
     this.building = building;
 
     this.buildingReq = this.buildingReqsSignal?.filter((x) => x.buildingTypesId === building.buildingTypeId);
@@ -365,16 +367,60 @@ export class BuildingDialogService {
       defense: this.calculateOtherGift('defense', currentLevel, 'all'),
       traps: this.calculateOtherGift('traps', currentLevel, 'all'),
       maxPeople: this.calculateOtherGift('maxPeople', currentLevel, 'all'),
-      maxResource:
-        this.buildingType.name === 'granary'
-          ? {
-              wood: this.resourceService.woodSignal()?.maximum || 0,
-              iron: this.resourceService.ironSignal()?.maximum || 0,
-              stone: this.resourceService.stoneSignal()?.maximum || 0,
-              food: this.resourceService.foodSignal()?.maximum || 0,
-            }
-          : undefined,
     };
+    switch (this.buildingType.name) {
+      case 'granary':
+      // this.currentFeatures.maxResource = {
+      //   wood: this.resourceService.woodSignal()?.maximum || 0,
+      //   iron: this.resourceService.ironSignal()?.maximum || 0,
+      //   stone: this.resourceService.stoneSignal()?.maximum || 0,
+      //   food: this.resourceService.foodSignal()?.maximum || 0,
+      // };
+      // break;
+      case 'farm':
+      // this.currentFeatures.maxResource = {
+      //   wood: 0,
+      //   iron: 0,
+      //   stone: 0,
+      //   food: this.resourceService.foodSignal()?.maximum || 0,
+      // };
+      // break;
+      case 'sawmill':
+      // this.currentFeatures.maxResource = {
+      //   wood: this.resourceService.woodSignal()?.maximum || 0,
+      //   iron: 0,
+      //   stone: 0,
+      //   food: 0,
+      // };
+      // break;
+      case 'blacksmith':
+      // this.currentFeatures.maxResource = {
+      //   wood: 0,
+      //   iron: this.resourceService.ironSignal()?.maximum || 0,
+      //   stone: 0,
+      //   food: 0,
+      // };
+      // break;
+      case 'bakery':
+      // this.currentFeatures.maxResource = {
+      //   wood: 0,
+      //   iron: 0,
+      //   stone: 0,
+      //   food: this.resourceService.foodSignal()?.maximum || 0,
+      // };
+      // break;
+      case 'mine':
+        // this.currentFeatures.maxResource = {
+        //   wood: 0,
+        //   iron: this.resourceService.ironSignal()?.maximum || 0,
+        //   stone: this.resourceService.stoneSignal()?.maximum || 0,
+        //   food: 0,
+        // };
+        this.currentFeatures.maxResource = this.calculateMaxResource(currentLevel, 'all');
+        break;
+    }
+
+    console.log(this.currentFeatures.maxResource);
   }
 
   /**
@@ -576,6 +622,47 @@ export class BuildingDialogService {
         output += this.getReqValue(otherGifts?.value, i) || 0;
       }
       return output;
+    }
+  }
+
+  private calculateMaxResource(currentLevel: number, mode: 'all' | 'new' = 'new') {
+    const maxResources = this.buildingGift?.filter((req) => req.type === 'maxResource');
+
+    const maxWood = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'wood')?.id
+    )?.value;
+    const maxIron = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'iron')?.id
+    )?.value;
+    const maxStone = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'stone')?.id
+    )?.value;
+    const maxFood = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'food')?.id
+    )?.value;
+
+    const func = (value: number | undefined) => {
+      let output = 0;
+      for (let i = 1; i <= currentLevel; i++) {
+        output += this.getReqValue(value, i) || 0;
+      }
+      return output;
+    };
+
+    if (mode === 'new') {
+      return {
+        wood: this.getReqValue(maxWood, currentLevel) || 0,
+        iron: this.getReqValue(maxIron, currentLevel) || 0,
+        stone: this.getReqValue(maxStone, currentLevel) || 0,
+        food: this.getReqValue(maxFood, currentLevel) || 0,
+      };
+    } else {
+      return {
+        wood: func(maxWood) || 0,
+        iron: func(maxIron) || 0,
+        stone: func(maxStone) || 0,
+        food: func(maxFood) || 0,
+      };
     }
   }
 

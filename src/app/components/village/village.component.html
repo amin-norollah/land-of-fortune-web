@@ -3,48 +3,53 @@
   } @else {
     <!-- general info -->
     <section class="pr-village-info">
-      <pr-village-aspects [reloadActive]="isReloadPeople"  [peopleTypesSignal]="peopleTypesSignal" [selectedVillage]="selectedVillage" (reloadClicked)="reloadPeople()"/>
+      <pr-village-aspects
+        [reloadActive]="isReloadPeople"
+        [peopleTypesSignal]="peopleTypesSignal"
+        [selectedVillage]="selectedVillage"
+        (reloadClicked)="reloadPeople()"
+      />
     </section>
 
     <!------------------------>
     <!-- indoor map -->
     <section class="pr-village-indoor">
-       <!-- select village dropdown -->
-       <p-dropdown
-       class="pr-village-indoor-selector"
-       appendTo="body"
-       [options]="villageSignal!"
-       [(ngModel)]="selectedVillage"
-       (onChange)="selectVillage()"
-     >
-       <ng-template pTemplate="selectedItem">
-         @if (selectedVillage) {
-           <div class="pr-village-indoor-selector-item">
-             <p>{{ selectedVillage.level }}</p>
-             <p>{{ selectedVillage.title }}</p>
-             @if (selectedVillage.capital) {
-               <img src="assets/icons/star.svg" alt="star"/>
-             }
-           </div>
-         }
-       </ng-template>
-       <ng-template let-village pTemplate="item">
-         <div class="pr-village-indoor-selector-item">
-           <p>{{ village.level }}</p>
-           <p>{{ village.title }}</p>
-           @if (village.capital) {
-             <img src="assets/icons/star.svg" alt="star"/>
-           }
-         </div>
-       </ng-template>
-     </p-dropdown>
-     
+      <!-- select village dropdown -->
+      <p-dropdown
+        class="pr-village-indoor-selector"
+        appendTo="body"
+        [options]="villageSignal!"
+        [(ngModel)]="selectedVillage"
+        (onChange)="selectVillage()"
+      >
+        <ng-template pTemplate="selectedItem">
+          @if (selectedVillage) {
+            <div class="pr-village-indoor-selector-item">
+              <p>{{ selectedVillage.level }}</p>
+              <p>{{ selectedVillage.title }}</p>
+              @if (selectedVillage.capital) {
+                <img src="assets/icons/star.svg" alt="star" />
+              }
+            </div>
+          }
+        </ng-template>
+        <ng-template let-village pTemplate="item">
+          <div class="pr-village-indoor-selector-item">
+            <p>{{ village.level }}</p>
+            <p>{{ village.title }}</p>
+            @if (village.capital) {
+              <img src="assets/icons/star.svg" alt="star" />
+            }
+          </div>
+        </ng-template>
+      </p-dropdown>
+
       <!-- bakery -->
       <div>
         @let bakery = getBuilding('bakery');
         @if ((bakery?.level || 0) > 0) {
           <pr-buildings
-            [name]="'building-types.bakery'|translate"
+            [name]="'building-types.bakery' | translate"
             [building]="bakery"
             image="bakery"
             [imageSize]="40 * backFactor"
@@ -55,7 +60,7 @@
           />
         } @else {
           <pr-buildings
-            [name]="'building-types.bakery'|translate"
+            [name]="'building-types.bakery' | translate"
             [building]="bakery"
             image="half-vertical"
             [imageSize]="40 * backFactor"
@@ -72,7 +77,7 @@
         @let fortress = getBuilding('fortress');
         @if ((fortress?.level || 0) > 0) {
           <pr-buildings
-            [name]="'building-types.fortress'|translate"
+            [name]="'building-types.fortress' | translate"
             [building]="fortress"
             image="fortress"
             [imageSize]="65 * backFactor"
@@ -83,7 +88,7 @@
           />
         } @else {
           <pr-buildings
-            [name]="'building-types.fortress'|translate"
+            [name]="'building-types.fortress' | translate"
             [building]="fortress"
             image="half-vertical"
             [imageSize]="50 * backFactor"
@@ -100,7 +105,7 @@
         @let sawmill = getBuilding('sawmill');
         @if ((sawmill?.level || 0) > 0) {
           <pr-buildings
-            [name]="'building-types.sawmill'|translate"
+            [name]="'building-types.sawmill' | translate"
             [building]="sawmill"
             image="sawmill"
             [imageSize]="48 * backFactor"
@@ -111,7 +116,7 @@
           />
         } @else {
           <pr-buildings
-            [name]="'building-types.sawmill'|translate"
+            [name]="'building-types.sawmill' | translate"
             [building]="sawmill"
             image="half-horizontal"
             [imageSize]="44 * backFactor"
@@ -129,7 +134,7 @@
         @let barracks = getBuilding('barracks');
         @if ((barracks?.level || 0) > 0) {
           <pr-buildings
-            [name]="'building-types.barracks'|translate"
+            [name]="'building-types.barracks' | translate"
             [building]="barracks"
             image="barracks"
             [imageSize]="82 * backFactor"
@@ -140,7 +145,7 @@
           />
         } @else {
           <pr-buildings
-            [name]="'building-types.barracks'|translate"
+            [name]="'building-types.barracks' | translate"
             [building]="barracks"
             image="half"
             [imageSize]="65 * backFactor"
@@ -157,7 +162,7 @@
         @let prison = getBuilding('prison');
         @if ((prison?.level || 0) > 0) {
           <pr-buildings
-            [name]="'building-types.prison'|translate"
+            [name]="'building-types.prison' | translate"
             [building]="prison"
             image="prison"
             [imageSize]="65 * backFactor"
@@ -168,7 +173,7 @@
           />
         } @else {
           <pr-buildings
-            [name]="'building-types.prison'|translate"
+            [name]="'building-types.prison' | translate"
             [building]="prison"
             image="half"
             [imageSize]="62 * backFactor"
@@ -185,7 +190,7 @@
         @let granary = getBuilding('granary');
         @if ((granary?.level || 0) > 0) {
           <pr-buildings
-            [name]="'building-types.granary'|translate"
+            [name]="'building-types.granary' | translate"
             [building]="granary"
             image="granary"
             [imageSize]="70 * backFactor"
@@ -196,7 +201,7 @@
           />
         } @else {
           <pr-buildings
-            [name]="'building-types.granary'|translate"
+            [name]="'building-types.granary' | translate"
             [building]="granary"
             image="half"
             [imageSize]="50 * backFactor"
@@ -213,7 +218,7 @@
         @let blacksmith = getBuilding('blacksmith');
         @if ((blacksmith?.level || 0) > 0) {
           <pr-buildings
-            [name]="'building-types.blacksmith'|translate"
+            [name]="'building-types.blacksmith' | translate"
             [building]="blacksmith"
             image="blacksmith"
             [imageSize]="70 * backFactor"
@@ -224,7 +229,7 @@
           />
         } @else {
           <pr-buildings
-            [name]="'building-types.blacksmith'|translate"
+            [name]="'building-types.blacksmith' | translate"
             [building]="blacksmith"
             image="half"
             [imageSize]="55 * backFactor"
@@ -241,28 +246,27 @@
         @let embassy = getBuilding('embassy');
         @if ((embassy?.level || 0) > 0) {
           <pr-buildings
-          [name]="'building-types.embassy'|translate"
-          [building]="embassy"
-          image="embassy"
-          [imageSize]="65 * backFactor"
-          [zIndex]="3"
-          [right]="56 * backFactor + 'px'"
-          [top]="172 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'embassy')"
-        />
+            [name]="'building-types.embassy' | translate"
+            [building]="embassy"
+            image="embassy"
+            [imageSize]="65 * backFactor"
+            [zIndex]="3"
+            [right]="56 * backFactor + 'px'"
+            [top]="172 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'embassy')"
+          />
         } @else {
           <pr-buildings
-          [name]="'building-types.embassy'|translate"
-          [building]="embassy"
-          image="half-vertical"
-          [imageSize]="58 * backFactor"
-          [zIndex]="3"
-          [right]="66 * backFactor + 'px'"
-          [top]="179 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'embassy')"
-        />
+            [name]="'building-types.embassy' | translate"
+            [building]="embassy"
+            image="half-vertical"
+            [imageSize]="58 * backFactor"
+            [zIndex]="3"
+            [right]="66 * backFactor + 'px'"
+            [top]="179 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'embassy')"
+          />
         }
-        
       </div>
 
       <!-- farm house -->
@@ -270,28 +274,27 @@
         @let farm = getBuilding('farm');
         @if ((farm?.level || 0) > 0) {
           <pr-buildings
-          [name]="'building-types.farm'|translate"
-          [building]="farm"
-          image="farm"
-          [imageSize]="60 * backFactor"
-          [zIndex]="4"
-          [right]="18 * backFactor + 'px'"
-          [top]="235 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'farm')"
-        />
+            [name]="'building-types.farm' | translate"
+            [building]="farm"
+            image="farm"
+            [imageSize]="60 * backFactor"
+            [zIndex]="4"
+            [right]="18 * backFactor + 'px'"
+            [top]="235 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'farm')"
+          />
         } @else {
           <pr-buildings
-          [name]="'building-types.farm'|translate"
-          [building]="farm"
-          image="half"
-          [imageSize]="40 * backFactor"
-          [zIndex]="4"
-          [right]="29 * backFactor + 'px'"
-          [top]="238 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'farm')"
-        />
+            [name]="'building-types.farm' | translate"
+            [building]="farm"
+            image="half"
+            [imageSize]="40 * backFactor"
+            [zIndex]="4"
+            [right]="29 * backFactor + 'px'"
+            [top]="238 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'farm')"
+          />
         }
-       
       </div>
 
       <!-- palace capital -->
@@ -299,28 +302,27 @@
       <div>
         @if ((palace?.level || 0) > 0) {
           <pr-buildings
-          [name]="'building-types.palace'|translate"
-          [building]="palace"
-          image="palace"
-          [imageSize]="92 * backFactor"
-          [zIndex]="5"
-          [right]="120 * backFactor + 'px'"
-          [top]="138 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'palace')"
-        />
+            [name]="'building-types.palace' | translate"
+            [building]="palace"
+            image="palace"
+            [imageSize]="92 * backFactor"
+            [zIndex]="5"
+            [right]="120 * backFactor + 'px'"
+            [top]="138 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'palace')"
+          />
         } @else {
           <pr-buildings
-          [name]="'building-types.palace'|translate"
-          [building]="palace"
-          image="half"
-          [imageSize]="75 * backFactor"
-          [zIndex]="5"
-          [right]="138 * backFactor + 'px'"
-          [top]="180 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'palace')"
-        />
+            [name]="'building-types.palace' | translate"
+            [building]="palace"
+            image="half"
+            [imageSize]="75 * backFactor"
+            [zIndex]="5"
+            [right]="138 * backFactor + 'px'"
+            [top]="180 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'palace')"
+          />
         }
-      
       </div>
 
       @if (selectedVillage?.capital && (palace?.level || 0) > 0) {
@@ -345,10 +347,10 @@
       }
 
       <!-- walls -->
-       @let walls = getBuilding('walls');
+      @let walls = getBuilding('walls');
       <div>
         <pr-buildings
-          [name]="'building-types.walls'|translate"
+          [name]="'building-types.walls' | translate"
           [building]="walls"
           image="empty"
           [imageSize]="40 * backFactor"
@@ -364,34 +366,37 @@
         @let mine = getBuilding('mine');
         @if ((mine?.level || 0) > 0) {
           <pr-buildings
-          [name]="'building-types.mine'|translate"
-          [building]="mine"
-          image="mine"
-          [imageSize]="70 * backFactor"
-          [zIndex]="7"
-          [right]="10 * backFactor + 'px'"
-          [bottom]="115 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'mine')"
-        />
+            [name]="'building-types.mine' | translate"
+            [building]="mine"
+            image="mine"
+            [imageSize]="70 * backFactor"
+            [zIndex]="7"
+            [right]="10 * backFactor + 'px'"
+            [bottom]="115 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'mine')"
+          />
         } @else {
           <pr-buildings
-          [name]="'building-types.mine'|translate"
-          [building]="mine"
-          image="half-vertical"
-          [imageSize]="58 * backFactor"
-          [zIndex]="7"
-          [right]="13 * backFactor + 'px'"
-          [bottom]="115 * backFactor + 'px'"
-          (onClick)="openDialog($event, 'mine')"
-        />
+            [name]="'building-types.mine' | translate"
+            [building]="mine"
+            image="half-vertical"
+            [imageSize]="58 * backFactor"
+            [zIndex]="7"
+            [right]="13 * backFactor + 'px'"
+            [bottom]="115 * backFactor + 'px'"
+            (onClick)="openDialog($event, 'mine')"
+          />
         }
-     
       </div>
 
       <!-- main background -->
-      <img #back [src]="'assets/village/bg'+((walls?.level||0)>0?1:0)+'.jpg'" alt="main background of village" />
+      <img
+        #back
+        [src]="'assets/village/bg' + ((walls?.level || 0) > 0 ? 1 : 0) + '.jpg'"
+        alt="main background of village"
+      />
 
-      <pr-village-animation class="pr-village-indoor--animation"/>
+      <pr-village-animation class="pr-village-indoor--animation" />
     </section>
 
     <!-- building dialog  -->

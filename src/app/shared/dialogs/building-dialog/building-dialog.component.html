@@ -21,7 +21,12 @@
 
           <!-- storage tab  -->
           @if (['farm', 'granary', 'sawmill', 'blacksmith', 'bakery', 'mine'].includes(buildingName)) {
-            <p-tabPanel [header]="'page.village.buildings.storage' | translate">
+            <p-tabPanel
+              [header]="'page.village.buildings.storage' | translate"
+              [disabled]="
+                ['farm', 'sawmill', 'blacksmith', 'bakery', 'mine'].includes(buildingName) && building.level == 0
+              "
+            >
               <pr-building-storage />
             </p-tabPanel>
           }

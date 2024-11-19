@@ -46,7 +46,7 @@ export interface IUpgradeReq {
     DismissBarracksComponent,
     PalaceRecruitComponent,
     TreasuryComponent,
-    StorageComponent
+    StorageComponent,
   ],
   templateUrl: './building-dialog.component.html',
   styleUrl: './building-dialog.component.scss',

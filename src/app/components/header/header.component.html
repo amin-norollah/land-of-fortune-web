@@ -4,10 +4,10 @@
     <div>
       @let notification = notificationCount();
 
-      <h4> {{ 'general.level' | translate }} {{ level }} - {{ 'level-prefix.' + slogan | translate }}</h4>
-      @if (notification!==0) {
+      <h4>{{ 'general.level' | translate }} {{ level }} - {{ 'level-prefix.' + slogan | translate }}</h4>
+      @if (notification !== 0) {
         <i class="pi pi-bell" pBadge [value]="notification" (click)="openNewsPage()"></i>
-      }@else {
+      } @else {
         <i class="pi pi-bell" (click)="openNewsPage()"></i>
       }
       <i class="pi pi-bars" (click)="menuClick.emit()"></i>
@@ -21,7 +21,7 @@
 <section class="pr-header--resource" [style.height]="show ? '2.2rem' : '0'">
   <!-- wood -->
   <span pTooltip="{{ 'comp.header.wood' | translate }}" tooltipPosition="right" showDelay="1000" hideDelay="1300">
-    <img src="assets/icons/h-wood.png" alt="wood image"/>
+    <img src="assets/icons/h-wood.png" alt="wood image" />
     <div>
       <h4>{{ generalService.formatFloats(wood?.amount) }}</h4>
       <h4>+{{ getResourceProduction('wood') }}</h4>
@@ -29,7 +29,7 @@
   </span>
   <!-- stone -->
   <span pTooltip="{{ 'comp.header.stone' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
-    <img src="assets/icons/h-stone.png" alt="stone image"/>
+    <img src="assets/icons/h-stone.png" alt="stone image" />
     <div>
       <h4>{{ generalService.formatFloats(stone?.amount) }}</h4>
       <h4>+{{ getResourceProduction('stone') }}</h4>
@@ -37,15 +37,15 @@
   </span>
   <!-- iron -->
   <span pTooltip="{{ 'comp.header.iron' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
-    <img src="assets/icons/h-iron.png" alt="iron image"/>
+    <img src="assets/icons/h-iron.png" alt="iron image" />
     <div>
       <h4>{{ generalService.formatFloats(iron?.amount) }}</h4>
       <h4>+{{ getResourceProduction('iron') }}</h4>
     </div>
   </span>
-   <!-- food -->
-   <span pTooltip="{{ 'comp.header.food' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
-    <img src="assets/icons/h-food.png" alt="food image"/>
+  <!-- food -->
+  <span pTooltip="{{ 'comp.header.food' | translate }}" tooltipPosition="bottom" showDelay="1000" hideDelay="1300">
+    <img src="assets/icons/h-food.png" alt="food image" />
     <div>
       <h4>{{ generalService.formatFloats(food?.amount) }}</h4>
       <h4>+{{ getResourceProduction('food') }}</h4>
