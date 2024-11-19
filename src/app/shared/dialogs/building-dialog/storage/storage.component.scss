@@ -112,6 +112,18 @@
       top: 12px;
       left: 9px;
       width: 12px;
+      // opacity: 0;
+      animation: scaleAnimation 1s infinite linear;
     }
+  }
+}
+
+@keyframes scaleAnimation {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.15;
   }
 }
