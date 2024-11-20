@@ -1,0 +1,96 @@
+{
+  "comp": {
+    "header": {
+      "wood": "Taux de production horaire de bois",
+      "food": "Taux de production horaire de nourriture",
+      "stone": "Taux de production horaire de pierre",
+      "iron": "Taux de production horaire de fer",
+      "coin": "Taux de production horaire de pièces"
+    },
+    "navigation": {
+      "user": "Utilisateur",
+      "resource": "Ressource",
+      "friends": "Amis",
+      "tasks": "Tâches"
+    },
+    "balance": {
+      "title": "Solde total"
+    },
+    "farming": {
+      "title": "Récompense de l'agriculture",
+      "subtitle": "Améliorez votre village pour gagner plus de récompenses agricoles par heure.",
+      "claim": "Réclamer des pièces"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "Réclamer",
+          "failed": "Débloquer l'armée"
+        },
+        "result": {
+          "title": "Résultat",
+          "captured": "Capturé",
+          "destroyed": "Détruit",
+          "raided": "Pillé",
+          "failed": "Échec",
+          "upcoming": "À venir"
+        },
+        "accordion": {
+          "ongoing": "Détails de l'armée",
+          "attacker": "Rapport de bataille de l'attaquant",
+          "defender": "Rapport de bataille du défenseur",
+          "scores": "Scores",
+          "involved": "Forces",
+          "attacker-captives": "Esclaves",
+          "defender-captives": "Prisonniers",
+          "loots": "Butins",
+          "dead": "Morts",
+          "empty": "Vide"
+        }
+      },
+      "tabs": {
+        "active": "En cours",
+        "news": "Actualités",
+        "history-src": "Attaques",
+        "history-des": "Défense"
+      },
+      "empties": {
+        "active": "Aucune attaque active vers ou depuis vos villages ou territoires.",
+        "news": "Aucune nouvelle de vos voisins ; tout est paisible.",
+        "history": "Aucun historique de bataille impliquant vos villages et territoires."
+      },
+      "news": {
+        "CA": {
+          "title": "Territoire Conquis",
+          "description": "L'attaquant a réussi à capturer un nouveau territoire de l'adversaire avec un score d'attaque de ${1}%."
+        },
+        "RA_S": {
+          "title": "Échec du Raid de Village",
+          "description": "Le défenseur n'a pas pu protéger son village du raid, entraînant la perte de ressources et de troupes avec un score de défense de ${1}%."
+        },
+        "RA_F": {
+          "title": "Échec de la Tentative de Raid",
+          "description": "L'attaquant a échoué dans son raid contre l'adversaire avec un score d'attaque de ${1}%, subissant des pertes importantes au combat, et de nombreux soldats ont été faits prisonniers."
+        },
+        "RO_K": {
+          "title": "Tragédie de la Famille Royale",
+          "description": "Une tragédie a frappé la famille royale, entraînant la mort d'un membre par un autre. Cet événement a affaibli la royauté du royaume et a rendu ses villages vulnérables aux attaques."
+        },
+        "RO_S": {
+          "title": "Réussite Royale",
+          "description": "Une nouvelle réussite a eu lieu au sein de la famille royale, entraînant une amélioration temporaire des défenses dans tous les villages du royaume."
+        },
+        "RO_F": {
+          "title": "Vulnérabilité Royale",
+          "description": "Les récents événements malheureux dans la famille royale ont rendu ce royaume vulnérable aux attaques."
+        }
+      }
+    },
+    "user-profile": {
+      "ranking": "Classement",
+      "overall": "Score global",
+      "attack": "Score d'attaque",
+      "defense": "Score de défense"
+    }
+  }
+}

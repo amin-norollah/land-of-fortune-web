@@ -6,19 +6,13 @@ export interface ILoginToken {
   refreshToken: string;
 }
 
-export interface IUSerData {
-  username: string;
-  isPremium: boolean;
-}
-
-export interface IUserScores {
-  rank: number;
-  attack: number;
-  defense: number;
-}
-
 export interface IUserConfig {
   id: number;
+  sourceType: 'own' | 'google' | 'telegram';
+  isPremium: boolean;
+  email: string;
+  emailVerified: boolean;
+  hasPassword: boolean;
   prefix: UserPrefix;
   name: string;
   image: string;
@@ -28,12 +22,18 @@ export interface IUserConfig {
   color: string;
   happiness: number;
   conquered: number;
-  usersId: string;
+  lastTryChance?: Date;
+  notification: {
+    count: number;
+    lastCheck: Date;
+  };
+  scores: { rank: number; attack: number; defense: number };
 }
 
 export interface IDecodedToken {
-  sub: string;
-  username: string;
+  id: string;
+  type: 'own' | 'google' | 'telegram';
+  name: string;
   configId: number;
   lang: string;
   iat: number;
@@ -46,4 +46,12 @@ export interface IUpdateUserConfig {
   image?: string;
   lang?: string;
   refCode?: string;
+}
+
+export interface IRivalConfig {
+  image: string;
+  prefix: string;
+  name: string;
+  level: string;
+  scores: { rank: number; overall: number };
 }

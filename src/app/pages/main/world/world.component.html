@@ -9,7 +9,7 @@
       <div class="pr-world--main">
         @switch (mode) {
           @case ('map') {
-            <pr-map-element [userMap]="targetMapId" [userCoordinate]="targetCoordinate" />
+            <pr-map-element [userMap]="targetMapId" [userCoordinate]="targetCoordinate" [userTile]="targetTile" />
             <!-- <pr-map-v2></pr-map-v2> -->
           }
           @case ('village') {
@@ -17,6 +17,12 @@
           }
           @case ('report') {
             <pr-battle-report style="height: 100%; overflow: auto" />
+          }
+          @case ('royal') {
+            <pr-royal-family></pr-royal-family>
+          }
+          @case ('squad') {
+            <pr-squad></pr-squad>
           }
         }
       </div>

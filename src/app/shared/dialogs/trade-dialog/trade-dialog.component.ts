@@ -234,11 +234,11 @@ export class TradeDialogComponent {
 
     this.trade.prices.end = newPrice;
     this.trade.coin.value = worth;
-    this.trade.target.value = numItemInTrade;
+    this.trade.coin.valid = this.mode === 'sell' || this.coinSignal.amount >= worth;
+    this.trade.target.value = Math.floor(numItemInTrade);
     this.trade.valid =
       ((this.mode === 'sell' && numItemInTrade > 100) || (this.mode === 'buy' && numItemInTrade > 0)) &&
-      this.coinSignal.amount >= worth;
-    this.trade.coin.valid = this.coinSignal.amount >= worth;
+      this.trade.coin.valid;
   }
 
   sendTrade() {

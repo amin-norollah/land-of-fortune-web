@@ -32,7 +32,9 @@
   }
 
   &--price {
-    height: 3rem;
+    display: flex;
+    flex-direction: column;
+    height: 2rem;
   }
 
   &--estimate {
@@ -66,7 +68,7 @@
   &--control {
     display: flex;
     gap: 0.5rem;
-    margin-top: 4rem;
+    margin-top: 2rem;
   }
 }
 

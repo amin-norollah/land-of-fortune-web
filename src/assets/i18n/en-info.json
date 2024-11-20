@@ -1,5 +1,65 @@
 {
   "info": {
+    "terms-of-service": {
+      "title": "Terms of Service for Land of Fortune",
+      "descriptions": [
+        "By playing the game, you agree to follow the rules and guidelines set forth by the game developers and administrators to ensure a fair and enjoyable experience for all players.",
+        "You are responsible for any actions taken with your account. Misuse, cheating, or abusive behavior may result in the suspension or termination of your account.",
+        "The in-game currency and items are tied to real-world value through the TON blockchain. Please be aware of the risks involved with cryptocurrency, and manage your assets responsibly.",
+        "We reserve the right to modify these terms at any time. Any changes will be communicated to users through the game platform or official channels.",
+        "By continuing to use Land of Fortune, you acknowledge that you have read, understood, and agree to these terms."
+      ]
+    },
+    "road-map": {
+      "title": "Land of Fortune Roadmap",
+      "description": "This roadmap reflects our commitment to creating a thriving and engaging experience for Land of Fortune players. By sharing it, we aim to maintain transparency and build trust within our community.",
+      "items": [
+        {
+          "title": "Development and Initial Launch",
+          "deadline": "2024-10-15T12:00:00.000Z",
+          "descriptions": [
+            "Complete core game development, including design, mechanics, and initial features.",
+            "Conduct internal testing to ensure game stability and a smooth player experience.",
+            "Launch the beta version of *Land of Fortune* for early access players to gather feedback and identify bugs.",
+            "Roll out key game features such as empire-building, resource management, and initial in-game rewards."
+          ]
+        },
+        {
+          "title": "Partnerships and Collaborations",
+          "deadline": "2025-02-01T12:00:00.000Z",
+          "descriptions": [
+            "Forge strategic partnerships with other games or platforms to enable cross-promotions within the TON ecosystem.",
+            "Work with influencers and key community members to boost visibility and attract new players to the game."
+          ]
+        },
+        {
+          "title": "Continuous Improvement",
+          "deadline": "2025-06-15T12:00:00.000Z",
+          "descriptions": [
+            "Release regular updates featuring new content, gameplay enhancements, and fixes to maintain the game's quality.",
+            "Ensure consistent support and maintenance to address any player issues or concerns swiftly."
+          ]
+        },
+        {
+          "title": "Token Generation Event (TGE)",
+          "deadline": "",
+          "descriptions": [
+            "Hold the Token Generation Event (TGE) to introduce Land of Fortune's native cryptocurrency within the TON ecosystem.",
+            "The token will be used for in-game purchases, player rewards, and other game-related activities."
+          ]
+        },
+        {
+          "title": "Staking and Growth Initiatives",
+          "deadline": "",
+          "descriptions": [
+            "Implement a staking system where players can earn incentives by holding and staking the native token.",
+            "Launch reward initiatives to encourage long-term player involvement and loyalty.",
+            "Invest TGE proceeds into further game development, feature improvements, and team expansion.",
+            "Prioritize marketing efforts and form strategic partnerships to grow the player community and strengthen the game's position in the TON ecosystem."
+          ]
+        }
+      ]
+    },
     "farming": {
       "title": "Farming Rewards",
       "descriptions": [
@@ -53,6 +113,43 @@
       "descriptions": [
         "Invite your friends to the game and unlock a world of rewards! Every time your invited friends engage with the game, you earn exclusive bonuses that boost your progress.",
         "By inviting friends, you gain 10% of the coins they collect per hour, giving you a continuous stream of rewards as they play. Additionally, you'll receive 5% of the coins from any friends they refer."
+      ]
+    },
+    "village-aspects": {
+      "title": "Village Strengths",
+      "descriptions": [
+        "This section calculates the total attack and defense strength of the village.",
+        "The attack strength indicates the maximum force this village can exert when attacking other villages or territories.",
+        "Defense strength is crucial for protecting your village from enemy attacks. It's important to continuously improve this value, as it directly affects your village's ability to defend against attackers."
+      ]
+    },
+    "village-warriors": {
+      "title": "Village Warriors",
+      "descriptions": [
+        "This section provides detailed information about the warriors currently available in the village.",
+        "It includes the total number of warriors ready for battle, and number of block units.",
+        "Warriors are essential for both defending the village and launching attacks on enemy villages or lands. Ensure they are well-trained and equipped for the best combat outcomes.",
+        "You can also manage the recruitment and training of new warriors to strengthen your village's military power."
+      ]
+    },
+    "chance-machine": {
+      "title": "Chance Machine",
+      "descriptions": [
+        "Step into the Chance Machine, where luck meets opportunity! This thrilling game is your gateway to unlocking amazing rewards with just the spin of the wheel.",
+        "The mechanics are simple but exhilarating, just like a classic cherry chance machine. Every spin is a chance to win, and the more shapes you match, the bigger your reward!",
+        "Here's how it works: if no shapes are repeated, you'll still walk away with 500 coins. If you match two shapes, you'll earn 1000 coins. Matching three shapes gives you 5000 coins, four shapes get you 20000 coins, and five matching shapes reward a whopping 80000 coins. Hit the jackpot by matching all the shapes, and you'll win an incredible 150000 coins!",
+        "But that's not all! The more you play and level up, the bigger your rewards grow. As your level increases, so does the potential for even larger prizes with every spin."
+      ]
+    },
+    "map-overall": {
+      "title": "Map Overview",
+      "descriptions": [
+        "Welcome to map page! Here, you can manage your territory and connect with fellow players.",
+        "Want to expand? Just double-click on the empty hexagons next to your borders to buy new territory.",
+        "Boost your lands by maximizing their production! Developing your territory can increase resource output by 2 to 5 times.",
+        "Build outposts to keep your land safe from attacks! These will help your territory stand strong against enemies, and you can upgrade them to make them even tougher.",
+        "Feeling adventurous? Double-click on enemy tiles to launch an attack. You can raid their villages or claim/destroy their lands, but watch out for their strongholds and outposts — make sure to take those out first!",
+        "You can also send a friendly invitation for your squad!"
       ]
     }
   }

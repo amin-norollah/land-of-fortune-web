@@ -1,0 +1,326 @@
+{
+  "page": {
+    "sign-in": {
+      "title": "Entrar na sua conta",
+      "title-signup": "Criar nova conta",
+      "inputs": {
+        "email": "Email",
+        "password": "Senha",
+        "confirm-password": "Confirmar Senha"
+      },
+      "placeholders": {
+        "email": "Digite seu email",
+        "password": "Digite sua senha",
+        "confirm-password": "Digite sua senha novamente"
+      },
+      "buttons": {
+        "sign-in": "Entrar",
+        "signup": "Novo por aqui? Registrar",
+        "back": "Tem uma conta? Entrar"
+      },
+      "other": "ou continuar com",
+      "errors": {
+        "email": {
+          "req": "Email é obrigatório.",
+          "invalid": "Por favor, insira um endereço de email válido.",
+          "exist": "Por favor, use um endereço de email diferente."
+        },
+        "password": {
+          "req": "Senha é obrigatória.",
+          "invalid": "A senha deve ter pelo menos 6 caracteres."
+        },
+        "confirm-password": {
+          "req": "Confirmar senha é obrigatório.",
+          "invalid": "As senhas não coincidem."
+        },
+        "server": {
+          "credential": "Credenciais inválidas",
+          "block": "Os privilégios de acesso do usuário foram revogados devido a uma violação de política."
+        },
+        "google": {
+          "req": "O token do Google é obrigatório.",
+          "invalid": "O token do Google não é válido."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Escolha uma senha",
+        "weakLabel": "Muito simples",
+        "mediumLabel": "Complexidade média",
+        "strongLabel": "Senha complexa",
+        "min-req": "Mínimo de 6 caracteres"
+      }
+    },
+    "signup": {
+      "avatar": {
+        "title": "Avatar",
+        "subtitle": "Escolha um avatar para representá-lo:"
+      },
+      "name": {
+        "title": "Seu Nome Preferido",
+        "subtitle": "Qual nome você gostaria que usássemos para chamá-lo?"
+      },
+      "prefix": {
+        "title": "Prefixo",
+        "subtitle": "Escolha um prefixo para sua conta ou mantenha a opção padrão:"
+      },
+      "language": {
+        "title": "Idioma",
+        "subtitle": "Selecione o idioma que você gostaria de usar:"
+      },
+      "welcome": {
+        "title": "Bem-vindo ao Land of Fortune!",
+        "respect": "Respeitamos qualquer escolha que você faça e apreciamos seu apoio.",
+        "first": {
+          "bold": "Jogue ativamente",
+          "message": "você pode jogar ativamente reunindo recursos, melhorando sua vila e até mesmo invadindo outros jogadores para coletar seus recursos e moedas."
+        },
+        "second": {
+          "bold": "Verifique o jogo diariamente",
+          "message": "se preferir uma abordagem mais passiva, você pode simplesmente fazer login diariamente para reivindicar suas moedas e concluir quaisquer tarefas disponíveis para ganhar mais."
+        },
+        "or": "OU",
+        "button": "Crie sua conta"
+      },
+      "gift": {
+        "title": "Sua Jornada Começa Aqui!",
+        "description": "Estamos muito felizes em tê-lo conosco! Como uma recepção especial, fornecemos colonos para ajudá-lo a iniciar sua jornada.",
+        "gift-text": "Eles vêm equipados com:",
+        "proceed-text": "Aguardando suas ordens para construir o império!",
+        "button": "⚔️ Avançar ⚔️"
+      }
+    },
+    "resource": {
+      "title": "Armazenamento e Mercado",
+      "stone": "Pedra por hora",
+      "wood": "Madeira por hora",
+      "food": "Comida por hora",
+      "iron": "Ferro por hora",
+      "buy": "Comprar",
+      "sell": "Vender",
+      "dialog": {
+        "description1": "Quantos baldes de ${1} você gostaria de comprar?",
+        "description2": "Cada balde contém 250 unidades de ${1}.",
+        "current": "Recursos Atuais",
+        "price": "Preço",
+        "price-text1": "Preço por unidade de ${1}: ${2}, de ${3} a ${4} moedas",
+        "price-text2": "Preço por unidade de ${1}: ${3}",
+        "increased": "aumentou",
+        "decreased": "diminuiu",
+        "commission": "Comissão por unidade de ${1}: 0,02 moeda",
+        "estimate": "Estimativa",
+        "requires": "Requer",
+        "receives": "Recebe"
+      }
+    },
+    "friends": {
+      "total": "Recompensas Totais",
+      "referrals": "Indicações",
+      "invitation": "Seu Link de Convite",
+      "copied": "Copiado!",
+      "friends": "Seus Amigos",
+      "level": "Nível",
+      "name": "Nome",
+      "reward": "Recompensa",
+      "no-friends": "Nenhum amigo adicionado ainda? Copie o link acima e compartilhe com sua turma."
+    },
+    "world": {
+      "world": "Mundo",
+      "village": "Vilas",
+      "map": "Mapa",
+      "report": "Relatórios",
+      "squad": "Esquadrão",
+      "royal": "Família Real"
+    },
+    "village": {
+      "information": "Informações da Vila",
+      "aspects": "Aspectos",
+      "people": "Pessoas",
+      "warriors": "Guerreiros",
+      "total": "Total",
+      "max": "Máximo",
+      "rate": "Taxa",
+      "strength": "Força",
+      "unemployed": "Desempregado",
+      "available": "Disponível",
+      "training": "Treinamento",
+      "blocked": "Em Batalha",
+      "buildings": {
+        "palace": "O centro do seu império, o Palácio serve como o assento do seu poder. Melhore-o para desbloquear avanços para sua civilização.",
+        "farm": "As fazendas produzem a comida que sustenta sua população. Expanda e melhore suas fazendas para aumentar o suprimento de alimentos do seu império.",
+        "barracks": "No Quartel, você treina novos guerreiros para defender suas terras. Melhore o Quartel para recrutar soldados mais poderosos.",
+        "granary": "O Celeiro armazena as reservas de recursos do seu império, protegendo seus suprimentos da escassez. Expanda o Celeiro para armazenar mais recursos.",
+        "sawmill": "A Serraria fornece os recursos de madeira necessários para construção e progresso tecnológico. Melhore a Serraria para aumentar a produção de madeira.",
+        "blacksmith": "Na Ferraria, você pode pesquisar novas tecnologias de armas e armaduras para equipar seu exército com maior poder militar. Melhore a Ferraria para aumentar a produção de ferro.",
+        "embassy": "A Embaixada facilita as relações diplomáticas e negociações com civilizações rivais. Melhore-a para desbloquear novas opções diplomáticas e aumentar a taxa populacional.",
+        "bakery": "A Padaria converte seus estoques de grãos em pão, proporcionando uma fonte constante de alimentos para o seu povo. Expanda a Padaria para alimentar mais pessoas.",
+        "fortress": "Sua Fortaleza é uma estrutura fortificada que pode resistir a ataques inimigos. Melhore a Fortaleza para fortalecer suas capacidades defensivas.",
+        "prison": "A Prisão mantém soldados inimigos e espiões capturados. Expanda a Prisão para deter mais prisioneiros de guerra.",
+        "walls": "As Muralhas defensivas da sua cidade protegem contra forças invasoras. Fortaleça as Muralhas para tornar sua vila mais difícil de invadir.",
+        "mine": "A Mina extrai pedra e minério de ferro valiosos, um recurso crucial para criar armas e armaduras. Melhore a Mina para aumentar sua produção de ferro e fortalecer seu exército.",
+        "menu": {
+          "benefits": "Benefícios",
+          "recruit": "Recrutar",
+          "treasury": "Tesouro",
+          "dismiss": "Dispensar",
+          "upgrade": "Melhorar para Nível",
+          "performance": "Desempenho atual"
+        },
+        "error": "Recursos insuficientes para esta melhoria.",
+        "claim": "Reivindicar Presentes",
+        "benefits": "Benefícios",
+        "requirements": "Requisitos",
+        "in-progress": "Melhoria em Progresso",
+        "not-upgraded-msg": "Para desbloquear ainda mais recursos incríveis, você pode melhorar este edifício para um nível superior!",
+        "storage": "Capacidade de Armazenamento",
+
+        "items": {
+          "defense": "Defesa da Vila:",
+          "defense-enhance": "Defesa aprimorada da vila:",
+          "trap": "Núm. de Armadilhas:",
+          "max-people": "Pessoas Máximas:",
+          "max-wood": "Armazenamento máximo de madeira:",
+          "max-stone": "Armazenamento máximo de pedra:",
+          "max-iron": "Armazenamento máximo de ferro:",
+          "max-food": "Armazenamento máximo de comida:"
+        },
+        "storage-tab": {
+          "empty": "vazio",
+          "full": "${1}% cheio",
+          "capacity": "Capacidade",
+          "rate": "Taxa",
+          "descriptions": {
+            "granary": "Aqui você pode ver todas as opções de armazenamento, incluindo o armazenamento local nos edifícios desta vila. Para aumentar sua capacidade, você pode atualizar este edifício ou qualquer edifício relacionado aos recursos que deseja aumentar!",
+            "non-granary": "O armazenamento local mantém os recursos temporariamente antes de serem transferidos para o armazenamento principal na vila. Para mais detalhes, visite o edifício 'Granary'."
+          }
+        },
+        "settler": {
+          "title": "Seus colonos estão prontos!",
+          "description1": "Sua aldeia tem um grupo de colonos ansiosos para começar uma nova aldeia! Para começar, vá para a página do mapa, clique duas vezes na terra conquistada e vazia, e use seus colonos para criar sua nova aldeia.",
+          "description2": "Apenas um lembrete—seus colonos podem ser vulneráveis a ataques, então use-os rapidamente antes que os inimigos tenham a chance de atacar!"
+        },
+        "manage-barracks": {
+          "command": "ao seu comando",
+          "battle": "em batalha",
+          "training": "treinando",
+          "train": "Treinar",
+          "attack": "Ataque",
+          "defense": "Defesa",
+          "speed": "Velocidade",
+          "level": "Nível do Quartel",
+          "error": {
+            "coin": "Moedas insuficientes!",
+            "resource": "Recursos insuficientes!",
+            "food-rate": "Taxa de comida insuficiente!",
+            "barracks-level": "Nível do quartel insuficiente!",
+            "unemployed-people": "Pessoas desempregadas insuficientes!",
+            "server": "Algo deu errado com sua solicitação."
+          },
+          "accordion1": "Características da Unidade",
+          "accordion2": "Requisitos de Treinamento"
+        },
+        "dismiss-barracks": {
+          "dismiss": "Dispensar",
+          "warning": "Uma vez dispensada uma unidade, você não poderá recuperá-la.",
+          "message": "Precisa liberar sua população ou mudar o tipo de unidade? Use a opção dispensar. Lembre-se, esta ação é permanente."
+        },
+        "manage-palace": {
+          "command": "ao seu comando (use na seção de mapa)",
+          "training": "treinando",
+          "error": {
+            "server": "Algo deu errado com sua solicitação",
+            "exist": "Você só pode treinar um colono por vez.",
+            "resource": "Não há recursos suficientes para treinar esta unidade."
+          },
+          "treasury": {
+            "deposit": "Depositar",
+            "withdraw": "Retirar",
+            "description": "O tesouro mantém suas moedas seguras, protegendo-as de ataques de outros jogadores.",
+            "balance": "Saldo Atual",
+            "upgrade": "Atualize para expandir a capacidade em ${1} moedas.",
+            "create": "Construir tesouro",
+            "errors": {
+              "coin": "Moedas insuficientes!",
+              "bank": "O tesouro já existe!",
+              "no-bank": "O usuário não possui um tesouro!",
+              "space": "O tesouro não tem espaço suficiente",
+              "fund": "Fundos insuficientes no tesouro!"
+            }
+          }
+        }
+      }
+    },
+    "map": {
+      "error": {
+        "title": "Ops, Problema no Mapa!",
+        "message": "A página do mapa não está funcionando no momento. Você poderia verificar sua internet e tentar novamente mais tarde? Tenho certeza de que estará funcionando em breve!"
+      },
+      "dialogs": {
+        "titles": {
+          "village": "Sua Vila",
+          "battle-village": "Vila Rival",
+          "battle-land": "Território Rival",
+          "no-territory": "Reivindicar Território",
+          "not-developed": "Aprimorar Posse",
+          "desert": "Paisagens Áridas",
+          "forestry": "Gestão Florestal",
+          "mining": "Extração Mineral",
+          "agriculture": "Cultivo de Culturas e Pecuária",
+          "fishing": "Pesca Marinha",
+          "outpost_1": "Posto Avançado Padrão",
+          "outpost_2": "Bastião Estratégico",
+          "outpost_3": "Base de Vigia",
+          "outpost_4": "Fortaleza Impenetrável"
+        },
+        "description": {
+          "village": "A vila sob sua liderança cresceu e prosperou. Os aldeões trabalharam incansavelmente para cultivar a terra, construir estruturas robustas e estabelecer uma comunidade vibrante. Como líder, você se orgulha das conquistas do seu povo e está determinado a garantir seu bem-estar e crescimento contínuos.",
+          "no-territory": "Seu povo prosperou sob sua liderança, e chegou a hora de reivindicar novas terras. Reúna seus exploradores mais experientes e prepare-se para expandir as fronteiras do seu domínio.",
+          "not-developed": "As terras que você reivindicou são ricas em potencial, mas você sente que não estão sendo aproveitadas ao máximo. Revise seus recursos e crie um plano para extrair cada gota de lucro de suas posses existentes.",
+          "desert": "Os desertos áridos escondem reservas inexploradas de metais e minerais preciosos que podem aumentar sua riqueza.",
+          "forestry": "Florestas densas escondem uma abundância de madeira e recursos de fauna para apoiar sua população crescente.",
+          "mining": "Cadeias de montanhas prometem abundantes veios de minérios valiosos e pedras para alimentar seu poder industrial.",
+          "agriculture": "Vales e planícies férteis oferecem a oportunidade de colheitas abundantes para alimentar seu povo.",
+          "fishing": "Regiões costeiras repletas de cardumes podem fornecer uma fonte confiável de alimentos para o seu domínio.",
+          "outpost_1": "Um posto avançado básico que fornece defesa mínima para o seu território. Considere melhorá-lo para fortalecer sua posição contra ameaças potenciais.",
+          "outpost_2": "Um bastião bem posicionado que aprimora suas capacidades de defesa. Melhore este posto avançado para fortificar ainda mais suas defesas e dissuadir inimigos.",
+          "outpost_3": "Equipado com torres de observação, esta base oferece vigilância e defesa aprimoradas. Faça upgrades para proteção reforçada e alerta antecipado contra ataques.",
+          "outpost_4": "Uma fortaleza formidável projetada para suportar ataques significativos. Este posto avançado está no nível máximo e não requer mais melhorias."
+        },
+        "resource": {
+          "no-territory": "Recursos Disponíveis",
+          "territory": "Recursos Atribuídos"
+        },
+        "icons": {
+          "forestry": "Silvicultura",
+          "mining": "Mineração",
+          "agriculture": "Agricultura",
+          "fishing": "Pesca",
+          "outpost": "Posto Avançado",
+          "settler": "Nova Vila",
+          "claim": "Reivindicar",
+          "level-up": "Subir de Nível",
+          "erase": "Apagar",
+          "raid": "Invasão",
+          "capture": "Capturar",
+          "destroy": "Destruir",
+          "alliance": "Aliança"
+        },
+        "settler": {
+          "title": "Nome da Nova Vila"
+        },
+        "army": {
+          "title": "Escolha o número de guerreiros para enviar para a batalha",
+          "available-defense": "Defesa Extra",
+          "select-warriors": "Selecione a vila e os guerreiros a enviar:",
+          "select-village": "Selecione uma vila",
+          "stat-title": "Seu exército está indo para a batalha...",
+          "stat-description": "Esses dados são estimativas e podem mudar.",
+          "stat-time": "Duração",
+          "stat-defense": "Defesa Estimada",
+          "stat-chance": "Probabilidade de Vitória",
+          "stat-ambush": "Perdas em Emboscada",
+          "stat-battle": "Perdas em Batalha"
+        }
+      }
+    }
+  }
+}

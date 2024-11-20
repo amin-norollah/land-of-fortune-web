@@ -13,6 +13,7 @@ import { VillageService } from '../../../services/village.service';
 import { BuildingDialogService } from '../building-dialog.service';
 import { ResourceService } from '../../../services/resource.service';
 import { forkJoin } from 'rxjs';
+import { BorderButtonComponent } from '../../../components/border-button/border-button.component';
 
 @Component({
   selector: 'pr-building-upgrade',
@@ -27,6 +28,7 @@ import { forkJoin } from 'rxjs';
     InputNumberModule,
     DividerModule,
     KnobModule,
+    BorderButtonComponent,
   ],
   templateUrl: './upgrade.component.html',
   styleUrl: './upgrade.component.scss',
@@ -46,7 +48,9 @@ export class UpgradeComponent {
     protected dSrv: BuildingDialogService,
     private villageService: VillageService,
     private resourceService: ResourceService
-  ) {}
+  ) {
+    this.dSrv.checkPurchase();
+  }
 
   /**
    *
@@ -70,55 +74,21 @@ export class UpgradeComponent {
   /**
    *
    */
-  claimGift() {
+  claimGift(purchase: boolean = false) {
     this.isLoading = true;
-    this.villageService.claimBuildingGifts(this.dSrv.building.villageId, this.dSrv.building.id).subscribe(() => {
-      this.onUpgradeClaim.emit();
+    this.villageService
+      .claimBuildingGifts(this.dSrv.building.villageId, this.dSrv.building.id, purchase)
+      .subscribe(() => {
+        this.onUpgradeClaim.emit();
 
-      //load data again to sync
-      forkJoin([
-        this.villageService.getVillages(false),
-        this.resourceService.getResources(false),
-        this.resourceService.getCoins(false),
-      ]).subscribe(() => {
-        this.isLoading = false;
+        //load data again to sync
+        forkJoin([
+          this.villageService.getVillages(false),
+          this.resourceService.getResources(false),
+          this.resourceService.getCoins(false),
+        ]).subscribe(() => {
+          this.isLoading = false;
+        });
       });
-    });
   }
-
-  // updateResourcesAfterAdd() {
-  //   if (this.dSrv.coinSignal) {
-  //     this.dSrv.coinSignal.amount -= this.dSrv.upgradeReq.coin.value || 0;
-  //   }
-
-  //   if (this.dSrv.woodSignal) {
-  //     this.dSrv.woodSignal.amount -= this.dSrv.upgradeReq.wood.value || 0;
-  //   }
-
-  //   if (this.dSrv.stoneSignal) {
-  //     this.dSrv.stoneSignal.amount -= this.dSrv.upgradeReq.stone.value || 0;
-  //   }
-
-  //   if (this.dSrv.ironSignal) {
-  //     this.dSrv.ironSignal.amount -= this.dSrv.upgradeReq.iron.value || 0;
-  //   }
-
-  //   if (this.dSrv.foodSignal) {
-  //     this.dSrv.foodSignal.amount -= this.dSrv.upgradeReq.food.value || 0;
-  //   }
-
-  //   const people =
-  //     mode === 'req'
-  //       ? this.buildingReq?.find((x) => x.type === 'people')
-  //       : this.buildingGift?.find((x) => x.type === 'people');
-
-  //   const peopleType = this.peopleTypes?.find((x) => x.id === people?.peopleTypesId);
-
-  //   if (unemployedType) {
-  //     this.villageService.changePeopleInVillage(this.vilId, unemployedType.id, 'sub', this.num);
-  //   }
-  //   if (workerType) {
-  //     this.villageService.changePeopleInVillage(this.vilId, workerType.id, 'add', this.num);
-  //   }
-  // }
 }

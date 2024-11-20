@@ -1,13 +1,13 @@
-import { Component, EventEmitter, Input, Output, effect } from '@angular/core';
+import { Component, EventEmitter, Output, effect } from '@angular/core';
 import { GeneralService } from '../../shared/services/general.service';
 import { DecimalPipe } from '@angular/common';
-import { IResource } from '../../shared/models/resource.model';
 import { ResourceService } from '../../shared/services/resource.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'pr-farming-container',
   standalone: true,
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, TranslateModule],
   templateUrl: './farming-container.component.html',
   styleUrl: './farming-container.component.scss',
 })

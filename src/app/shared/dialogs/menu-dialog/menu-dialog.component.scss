@@ -4,8 +4,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100%;
   justify-content: space-evenly;
+  gap: 0.5rem;
+  height: 100%;
 
   & > span {
     display: grid;
@@ -23,6 +24,20 @@
     text-align: justify;
     margin-bottom: 0.5rem;
     font-size: 0.8 * $font-size-base;
+  }
+
+  &--links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  #version {
+    position: fixed;
+    bottom: 0.7rem;
+    left: 1.8rem;
   }
 
   ::ng-deep .p-dropdown-trigger {

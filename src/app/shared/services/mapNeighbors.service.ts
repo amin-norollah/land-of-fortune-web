@@ -21,7 +21,6 @@ export class MapNeighborsService {
       map((blocks: IMapBlockTiles[]) => {
         //find all neighbors addresses
         const addresses = this.findNeighborsTileAddresses(blockCo, tileId);
-
         const [targetBlock, ...neighborsBlocks] = blocks;
         return { targetBlock, neighborsBlocks, addresses } as IMapNeighborsBlocks;
       })
@@ -232,8 +231,8 @@ export class MapNeighborsService {
         blockAt(0, 0, tileId - 7),
         blockAt(0, 0, tileId - 6),
         blockAt(0, 0, tileId + 1),
-        blockAt(0, -1, tileId - 30),
-        blockAt(0, -1, tileId - 29),
+        blockAt(0, 1, tileId - 31),
+        blockAt(0, 1, tileId - 30),
       ];
     }
 

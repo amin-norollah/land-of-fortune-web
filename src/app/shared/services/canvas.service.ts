@@ -97,6 +97,7 @@ export class CanvasService {
       title: string;
     }
   ) {
+    ctx.direction = 'ltr';
     ctx.fillStyle = '#ffffffa0';
     ctx.beginPath();
     ctx.moveTo(rec.x + rec.radius, rec.y);
@@ -145,6 +146,7 @@ export class CanvasService {
       isGradient: boolean;
     }
   ) {
+    // gradient
     if (rec.isGradient) {
       const gradient = ctx.createLinearGradient(rec.x, rec.y, rec.x, rec.y + rec.height);
 
@@ -154,7 +156,9 @@ export class CanvasService {
       gradient.addColorStop(1, rec.color);
 
       ctx.fillStyle = gradient;
-    } else ctx.fillStyle = rec.color;
+    } else {
+      ctx.fillStyle = rec.color;
+    }
     ctx.beginPath();
 
     //external hexagon path (outer border)

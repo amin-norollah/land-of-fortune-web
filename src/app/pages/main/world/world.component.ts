@@ -7,13 +7,16 @@ import { CommonModule } from '@angular/common';
 import { UserService } from '../../../shared/services/user.service';
 import { fadeAnimation } from '../../../shared/animations/fadeAnimation';
 import { VillageService } from '../../../shared/services/village.service';
-import { forkJoin, tap } from 'rxjs';
+import { finalize, forkJoin, tap } from 'rxjs';
 import { ConfigService } from '../../../shared/services/config.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { BattleReportComponent } from '../../../components/battle-report/battle-report.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { WorldItemComponent } from './world-item/world-item.component';
 import { InternalErrorMessageComponent } from '../../../components/internal-error-message/internal-error-message.component';
+import { AttackService } from '../../../shared/services/attack.service';
+import { RoyalFamilyComponent } from '../../../components/royal-family/royal-family.component';
+import { SquadComponent } from '../../../components/squad/squad.component';
 
 export type WorldMode = 'village' | 'map' | 'report' | 'squad' | 'royal';
 
@@ -29,6 +32,8 @@ export type WorldMode = 'village' | 'map' | 'report' | 'squad' | 'royal';
     VillageComponent,
     BattleReportComponent,
     WorldItemComponent,
+    RoyalFamilyComponent,
+    SquadComponent,
   ],
   templateUrl: './world.component.html',
   styleUrl: './world.component.scss',
@@ -41,9 +46,11 @@ export class WorldComponent {
 
   targetCoordinate: IMapCoordinate | null = null;
   targetMapId: number = 1;
+  targetTile: number = 9;
 
   constructor(
     private userService: UserService,
+    private attackService: AttackService,
     private villageService: VillageService,
     private configService: ConfigService,
     private activatedRoute: ActivatedRoute,
@@ -59,27 +66,30 @@ export class WorldComponent {
     this.isLoading = true;
     this.isError = false;
 
-    forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
-      .pipe(
-        tap(([villages, user]) => {
-          //find capital and use its data for map
-          const capital = villages.find((x) => x.capital);
-          if (capital) {
-            const temp = capital.coordinate.split(',');
-            this.targetCoordinate = { x: +temp[0], y: +temp[1] };
-            this.targetMapId = capital.mapId;
-          }
-        })
-      )
-      .subscribe({
-        next: () => {
-          this.isLoading = false;
-        },
-        error: () => {
-          this.isLoading = false;
-          this.isError = true;
-        },
-      });
+    //first get attacks to calculate changes in villages
+    this.attackService.getAttacks().subscribe(() => {
+      //then get all related data in parallel
+      forkJoin([this.villageService.getVillages(), this.userService.getUserConfig(), this.configService.getConfigs()])
+        .pipe(
+          tap(([villages, userConfig]) => {
+            const capital = villages.find((village) => village.capital);
+            if (capital) {
+              const [x, y] = capital.coordinate.split(',').map(Number);
+              this.targetCoordinate = { x, y };
+              this.targetMapId = capital.mapId;
+              this.targetTile = capital.tileId;
+            }
+          }),
+          finalize(() => {
+            this.isLoading = false;
+          })
+        )
+        .subscribe({
+          error: () => {
+            this.isError = true;
+          },
+        });
+    });
   }
 
   changeMode(mode: WorldMode) {

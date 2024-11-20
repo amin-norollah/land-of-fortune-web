@@ -2,10 +2,10 @@ import { Component, Input, effect } from '@angular/core';
 import { SpinnerComponent } from '../../../../../components/spinner/spinner.component';
 import { IBuildingsWithUpdateRequests } from '../../../../models/building.model';
 import { IPeopleType, IPeopleReq, IResourceType } from '../../../../models/config.model';
-import { IPeopleWithQueues } from '../../../../models/people.model';
 import { ConfigService } from '../../../../services/config.service';
-import { PeopleService } from '../../../../services/people.service';
 import { ManageBarracksItemComponent } from './manage-barracks-item/manage-barracks-item.component';
+import { IPeople } from '../../../../models/people.model';
+import { VillageService } from '../../../../services/village.service';
 
 @Component({
   selector: 'pr-manage-barracks',
@@ -17,18 +17,13 @@ import { ManageBarracksItemComponent } from './manage-barracks-item/manage-barra
 export class ManageBarracksComponent {
   _barracksBuilding?: IBuildingsWithUpdateRequests;
   @Input() set barracksBuilding(value: IBuildingsWithUpdateRequests) {
-    this.isLoading = false;
-    this.peopleService.getPeopleWithQueues(value.villageId).subscribe((people: IPeopleWithQueues[]) => {
-      this.people = people;
-      this.isLoading = true;
-    });
+    this._barracksBuilding = value;
   }
   get barracksBuilding(): IBuildingsWithUpdateRequests | undefined {
     return this._barracksBuilding;
   }
 
-  isLoading: boolean = true;
-  people: IPeopleWithQueues[] = [];
+  people: IPeople[] = [];
   peopleTypes: IPeopleType[] = [];
   peopleReq: IPeopleReq[] = [];
   resourceTypes: IResourceType[] = [];
@@ -36,13 +31,22 @@ export class ManageBarracksComponent {
 
   constructor(
     private configService: ConfigService,
-    private peopleService: PeopleService
+    protected villageService: VillageService
   ) {
+    //update villages data without cache
+    this.villageService.getVillages(false).subscribe(() => {});
+
     //signals
     effect(() => {
-      this.peopleTypes = this.configService.peopleTypesSignal() || [];
-      this.peopleReq = this.configService.peopleReqsSignal() || [];
-      this.resourceTypes = this.configService.resourceTypesSignal() || [];
+      this.peopleTypes = this.configService.peopleTypesSignal() ?? [];
+      this.peopleReq = this.configService.peopleReqsSignal() ?? [];
+      this.resourceTypes = this.configService.resourceTypesSignal() ?? [];
+
+      this.people =
+        this.villageService
+          .selectedVillage()
+          ?.people.filter((x) => x.peopleTypesId !== this.peopleTypes.find((y) => y.name === 'settler')?.id)
+          .sort((a, b) => a.peopleTypesId - b.peopleTypesId) ?? [];
     });
   }
 

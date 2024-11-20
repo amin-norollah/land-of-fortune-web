@@ -14,6 +14,8 @@ import { ConfigService } from '../../services/config.service';
 import { GeneralService } from '../../services/general.service';
 import { ResourceService } from '../../services/resource.service';
 import { IPeople } from '../../models/people.model';
+import { IVillageWithBuildingAndPeople } from '../../models/village.model';
+import { VillageService } from '../../services/village.service';
 
 export interface IUpgradeReq {
   valid: boolean;
@@ -39,6 +41,7 @@ export class BuildingDialogService {
   buildingGiftsSignal?: IBuildingGift[];
   buildingTypesSignal?: IBuildingType[];
   peopleTypes?: IPeopleType[];
+  selectedVillage?: IVillageWithBuildingAndPeople;
 
   buildingReq?: IBuildingReq[];
   buildingGift?: IBuildingGift[];
@@ -96,6 +99,13 @@ export class BuildingDialogService {
       food: number;
     };
   } = {};
+  purchase: {
+    active: boolean;
+    cost: number;
+  } = {
+    active: false,
+    cost: 1000,
+  };
   currentFeatures: {
     coin?: number;
     wood?: number;
@@ -127,7 +137,8 @@ export class BuildingDialogService {
   constructor(
     protected generalService: GeneralService,
     private configService: ConfigService,
-    private resourceService: ResourceService
+    private resourceService: ResourceService,
+    private villageService: VillageService
   ) {
     //effects
     effect(() => {
@@ -144,6 +155,8 @@ export class BuildingDialogService {
       this.buildingTypesSignal = this.configService.buildingTypesSignal();
 
       this.peopleTypes = this.configService.peopleTypesSignal();
+
+      this.selectedVillage = this.villageService.selectedVillage();
     });
   }
 
@@ -151,6 +164,8 @@ export class BuildingDialogService {
    * Run each time dialog shows
    */
   setData(building: IBuildingsWithUpdateRequests, buildingName: string, people: IPeople[]) {
+    this.currentFeatures = {};
+
     this.building = building;
 
     this.buildingReq = this.buildingReqsSignal?.filter((x) => x.buildingTypesId === building.buildingTypeId);
@@ -225,6 +240,29 @@ export class BuildingDialogService {
    *
    */
   checkValidUpgrade() {
+    //reset
+    this.upgradeReq = {
+      coin: {
+        valid: false,
+      },
+      wood: {
+        valid: false,
+      },
+      stone: {
+        valid: false,
+      },
+      iron: {
+        valid: false,
+      },
+      food: {
+        valid: false,
+      },
+      time: 0,
+      people: {
+        valid: false,
+      },
+    };
+
     const nextLevel = this.building.level + 1;
 
     if (nextLevel === 0) return;
@@ -261,11 +299,14 @@ export class BuildingDialogService {
     //people
     //find target people
     const peo = this.buildingReq?.find((x) => x.type === 'people');
-    const targetPeople = this.people.find((p) => p.peopleTypesId === peo?.peopleTypesId);
-    this.upgradeReq.people.value = this.calculatePeopleRequirement(nextLevel);
-    this.upgradeReq.people.valid =
-      (targetPeople && this.upgradeReq.people.value && this.upgradeReq.people.value <= targetPeople.amount) || false;
-
+    if (peo) {
+      const targetPeople = this.people.find((p) => p.peopleTypesId === peo?.peopleTypesId);
+      this.upgradeReq.people.value = this.calculatePeopleRequirement(nextLevel);
+      this.upgradeReq.people.valid =
+        (targetPeople && this.upgradeReq.people.value && this.upgradeReq.people.value <= targetPeople.amount) || false;
+    } else {
+      this.upgradeReq.people.valid = true;
+    }
     //check if need to have error
     this.inSufficientError =
       !this.upgradeReq.coin.valid ||
@@ -275,6 +316,15 @@ export class BuildingDialogService {
       !this.upgradeReq.wood.valid ||
       !this.upgradeReq.people.valid;
     this.upgradeValid = !this.inSufficientError;
+  }
+
+  /**
+   *
+   */
+  checkPurchase() {
+    //cost for when user wants to purchase upgrade
+    this.purchase.cost = (this.building.level + 1) * 1000;
+    this.purchase.active = this.purchase.cost < (this.coinSignal?.amount || 0);
   }
 
   /**
@@ -317,16 +367,78 @@ export class BuildingDialogService {
       defense: this.calculateOtherGift('defense', currentLevel, 'all'),
       traps: this.calculateOtherGift('traps', currentLevel, 'all'),
       maxPeople: this.calculateOtherGift('maxPeople', currentLevel, 'all'),
-      maxResource:
-        this.buildingType.name === 'granary'
-          ? {
-              wood: this.resourceService.woodSignal()?.maximum || 0,
-              iron: this.resourceService.ironSignal()?.maximum || 0,
-              stone: this.resourceService.stoneSignal()?.maximum || 0,
-              food: this.resourceService.foodSignal()?.maximum || 0,
-            }
-          : undefined,
     };
+    switch (this.buildingType.name) {
+      case 'granary':
+      // this.currentFeatures.maxResource = {
+      //   wood: this.resourceService.woodSignal()?.maximum || 0,
+      //   iron: this.resourceService.ironSignal()?.maximum || 0,
+      //   stone: this.resourceService.stoneSignal()?.maximum || 0,
+      //   food: this.resourceService.foodSignal()?.maximum || 0,
+      // };
+      // break;
+      case 'farm':
+      // this.currentFeatures.maxResource = {
+      //   wood: 0,
+      //   iron: 0,
+      //   stone: 0,
+      //   food: this.resourceService.foodSignal()?.maximum || 0,
+      // };
+      // break;
+      case 'sawmill':
+      // this.currentFeatures.maxResource = {
+      //   wood: this.resourceService.woodSignal()?.maximum || 0,
+      //   iron: 0,
+      //   stone: 0,
+      //   food: 0,
+      // };
+      // break;
+      case 'blacksmith':
+      // this.currentFeatures.maxResource = {
+      //   wood: 0,
+      //   iron: this.resourceService.ironSignal()?.maximum || 0,
+      //   stone: 0,
+      //   food: 0,
+      // };
+      // break;
+      case 'bakery':
+      // this.currentFeatures.maxResource = {
+      //   wood: 0,
+      //   iron: 0,
+      //   stone: 0,
+      //   food: this.resourceService.foodSignal()?.maximum || 0,
+      // };
+      // break;
+      case 'mine':
+        // this.currentFeatures.maxResource = {
+        //   wood: 0,
+        //   iron: this.resourceService.ironSignal()?.maximum || 0,
+        //   stone: this.resourceService.stoneSignal()?.maximum || 0,
+        //   food: 0,
+        // };
+        this.currentFeatures.maxResource = this.calculateMaxResource(currentLevel, 'all');
+        break;
+    }
+
+    console.log(this.currentFeatures.maxResource);
+  }
+
+  /**
+   *
+   */
+  getAvailableUnemployed() {
+    if (!this.selectedVillage) return 0;
+
+    const allPeople = this.selectedVillage.people;
+    return this.selectedVillage.maxPeople - allPeople.reduce((acc, p) => acc + p.amount, 0);
+  }
+
+  /**
+   *
+   */
+  getPeople() {
+    if (!this.selectedVillage) return null;
+    return this.selectedVillage.people;
   }
 
   /**
@@ -342,43 +454,37 @@ export class BuildingDialogService {
 
     let img = '';
     switch (peopleType?.name) {
-      case 'unemployed':
-        img = 'assets/icons/wo-people.png';
-        break;
-      case 'worker':
-        img = 'assets/icons/p-worker.png';
-        break;
       case 'settler':
-        img = 'assets/icons/p-settler.png';
+        img = 'assets/icons/p-settler.svg';
         break;
       case 'scout':
-        img = 'assets/icons/p-scout.png';
+        img = 'assets/icons/p-scout.svg';
         break;
       case 'swordsman':
-        img = 'assets/icons/p-swordsman.png';
+        img = 'assets/icons/p-swordsman.svg';
         break;
       case 'archer':
-        img = 'assets/icons/p-archer.png';
+        img = 'assets/icons/p-archer.svg';
         break;
       case 'axeman':
-        img = 'assets/icons/p-axe-man.png';
+        img = 'assets/icons/p-axeman.svg';
         break;
       case 'spearman':
-        img = 'assets/icons/p-spearman.png';
+        img = 'assets/icons/p-spearman.svg';
         break;
       case 'cavalry':
-        img = 'assets/icons/p-cavalry.png';
+        img = 'assets/icons/p-cavalry.svg';
         break;
       case 'heavy cavalry':
-        img = 'assets/icons/p-heavy-cavalry.png';
+        img = 'assets/icons/p-heavy-cavalry.svg';
         break;
       default:
-        img = 'assets/icons/wo-people.png';
+        img = 'assets/icons/p-unemployed.svg';
         break;
     }
 
     return {
-      name: peopleType?.name === 'unemployed' ? undefined : peopleType?.name,
+      name: peopleType?.name ?? 'unemployed',
       img: img,
     };
   }
@@ -507,11 +613,52 @@ export class BuildingDialogService {
     }
   }
 
+  private calculateMaxResource(currentLevel: number, mode: 'all' | 'new' = 'new') {
+    const maxResources = this.buildingGift?.filter((req) => req.type === 'maxResource');
+
+    const maxWood = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'wood')?.id
+    )?.value;
+    const maxIron = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'iron')?.id
+    )?.value;
+    const maxStone = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'stone')?.id
+    )?.value;
+    const maxFood = maxResources?.find(
+      (x) => x.resourceTypesId === this.resourceTypesSignal?.find((y) => y.name === 'food')?.id
+    )?.value;
+
+    const func = (value: number | undefined) => {
+      let output = 0;
+      for (let i = 1; i <= currentLevel; i++) {
+        output += this.getReqValue(value, i) || 0;
+      }
+      return output;
+    };
+
+    if (mode === 'new') {
+      return {
+        wood: this.getReqValue(maxWood, currentLevel) || 0,
+        iron: this.getReqValue(maxIron, currentLevel) || 0,
+        stone: this.getReqValue(maxStone, currentLevel) || 0,
+        food: this.getReqValue(maxFood, currentLevel) || 0,
+      };
+    } else {
+      return {
+        wood: func(maxWood) || 0,
+        iron: func(maxIron) || 0,
+        stone: func(maxStone) || 0,
+        food: func(maxFood) || 0,
+      };
+    }
+  }
+
   ////////////////////////////////////////////////////
   ////////////////////////////////////////////////////
   ////////////////////////////////////////////////////
   private getReqValue(value: number | undefined, level: number) {
     if (!value) return undefined;
-    return Math.floor(level > 1 ? value * level + value * Math.pow(1.1, level) : value * level);
+    return Math.floor(level > 1 ? value * (level - 1) + value * Math.pow(1.1, level) : value * level);
   }
 }

@@ -1,0 +1,331 @@
+{
+  "page": {
+    "sign-in": {
+      "title": "Connectez-vous à votre compte",
+      "title-signup": "Créer un nouveau compte",
+      "inputs": {
+        "email": "Email",
+        "password": "Mot de passe",
+        "confirm-password": "Confirmez le mot de passe"
+      },
+      "placeholders": {
+        "email": "Entrez votre email",
+        "password": "Entrez votre mot de passe",
+        "confirm-password": "Entrez à nouveau votre mot de passe"
+      },
+      "buttons": {
+        "sign-in": "Se connecter",
+        "signup": "Nouveau ici ? S'inscrire",
+        "back": "Vous avez un compte ? Connectez-vous"
+      },
+      "other": "ou continuez avec",
+      "errors": {
+        "email": {
+          "req": "Email requis.",
+          "invalid": "Veuillez entrer une adresse email valide.",
+          "exist": "Veuillez utiliser une autre adresse email."
+        },
+        "password": {
+          "req": "Mot de passe requis.",
+          "invalid": "Le mot de passe doit comporter au moins 6 caractères."
+        },
+        "confirm-password": {
+          "req": "La confirmation du mot de passe est requise.",
+          "invalid": "Les mots de passe ne correspondent pas."
+        },
+        "server": {
+          "credential": "Identifiants invalides",
+          "block": "Les privilèges d'accès de l'utilisateur ont été révoqués en raison d'une violation de la politique."
+        },
+        "google": {
+          "req": "Le jeton Google est requis.",
+          "invalid": "Le jeton Google n'est pas valide."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Choisissez un mot de passe",
+        "weakLabel": "Trop simple",
+        "mediumLabel": "Complexité moyenne",
+        "strongLabel": "Mot de passe complexe",
+        "min-req": "Minimum 6 caractères"
+      }
+    },
+    "signup": {
+      "avatar": {
+        "title": "Avatar",
+        "subtitle": "Choisissez un avatar pour vous représenter :"
+      },
+      "name": {
+        "title": "Votre nom préféré",
+        "subtitle": "Quel nom aimeriez-vous que nous utilisions pour vous appeler ?"
+      },
+      "prefix": {
+        "title": "Préfixe",
+        "subtitle": "Choisissez un préfixe pour votre compte ou conservez l'option par défaut :"
+      },
+      "language": {
+        "title": "Langue",
+        "subtitle": "Sélectionnez la langue que vous souhaitez utiliser :"
+      },
+      "welcome": {
+        "title": "Bienvenue dans le Pays de la Fortune !",
+        "respect": "Nous respectons votre choix, quel qu'il soit, et nous apprécions votre soutien.",
+        "first": {
+          "bold": "Jouez activement",
+          "message": "vous pouvez jouer activement en collectant des ressources, en améliorant votre village et même en pillant d'autres joueurs pour récupérer leurs ressources et leurs pièces."
+        },
+        "second": {
+          "bold": "Vérifiez le jeu quotidiennement",
+          "message": "si vous préférez une approche plus passive, vous pouvez simplement vous connecter chaque jour pour récupérer vos pièces et accomplir les tâches disponibles afin de gagner plus."
+        },
+        "or": "OU",
+        "button": "Créer votre compte"
+      },
+      "gift": {
+        "title": "Votre voyage commence ici !",
+        "description": "Nous sommes ravis de vous accueillir ! En guise de bienvenue spéciale, nous vous avons fourni des colons pour lancer votre aventure.",
+        "gift-text": "Ils viennent équipés de :",
+        "proceed-text": "En attente de vos ordres pour construire l'empire !",
+        "button": "⚔️ Continuer ⚔️"
+      }
+    },
+    "resource": {
+      "title": "Stockage et Marché",
+      "stone": "Pierre par heure",
+      "wood": "Bois par heure",
+      "food": "Nourriture par heure",
+      "iron": "Fer par heure",
+      "buy": "Acheter",
+      "sell": "Vendre",
+      "dialog": {
+        "description1": "Combien de seaux de ${1} souhaitez-vous acheter ?",
+        "description2": "Chaque seau contient 250 unités de ${1}.",
+        "current": "Ressources actuelles",
+        "price": "Prix",
+        "price-text1": "Prix par unité de ${1} : ${2}, de ${3} à ${4} pièces",
+        "price-text2": "Prix par unité de ${1} : ${3}",
+        "increased": "augmenté",
+        "decreased": "diminué",
+        "commission": "Commission de ${1} par unité : 0,02 pièce",
+        "estimate": "Estimation",
+        "requires": "Nécessite",
+        "receives": "Reçoit"
+      }
+    },
+    "friends": {
+      "total": "Récompenses totales",
+      "referrals": "Références",
+      "invitation": "Votre lien d'invitation",
+      "copied": "Copié !",
+      "friends": "Vos amis",
+      "level": "Niveau",
+      "name": "Nom",
+      "reward": "Récompense",
+      "no-friends": "Pas encore d'amis ajoutés ? Copiez le lien ci-dessus et partagez-le avec vos amis."
+    },
+    "world": {
+      "world": "Monde",
+      "village": "Villages",
+      "map": "Carte",
+      "report": "Rapports",
+      "squad": "Équipe",
+      "royal": "Famille Royale"
+    },
+    "village": {
+      "information": "Informations sur le village",
+      "aspects": "Aspects",
+      "people": "Habitants",
+      "warriors": "Guerriers",
+      "total": "Total",
+      "max": "Maximum",
+      "rate": "Taux",
+      "strength": "Force",
+      "unemployed": "Sans emploi",
+      "available": "Disponible",
+      "training": "Entraînement",
+      "blocked": "En bataille",
+      "buildings": {
+        "palace": "Le centre de votre empire, le Palais sert de siège de votre pouvoir. Améliorez-le pour débloquer des avancées pour votre civilisation.",
+        "farm": "Les fermes produisent la nourriture qui soutient votre population. Agrandissez et améliorez vos fermes pour accroître les réserves de nourriture de votre empire.",
+        "barracks": "Dans les Casernes, vous entraînez de nouveaux guerriers pour défendre vos terres. Améliorez les Casernes pour recruter des soldats plus puissants.",
+        "granary": "Le Grenier stocke les réserves de ressources de votre empire, protégeant vos fournitures de l'épuisement. Agrandissez le Grenier pour stocker davantage de ressources.",
+        "sawmill": "La Scierie fournit les ressources en bois nécessaires pour la construction et les progrès technologiques. Améliorez la Scierie pour augmenter la production de bois.",
+        "blacksmith": "À la Forge, vous pouvez rechercher de nouvelles technologies d'armes et d'armures pour équiper votre armée d'une puissance militaire accrue. Améliorez la Forge pour augmenter la production de fer.",
+        "embassy": "L'Ambassade facilite les relations diplomatiques et les négociations de traités avec les civilisations rivales. Améliorez-la pour débloquer de nouvelles options diplomatiques et augmenter le taux de population.",
+        "bakery": "La Boulangerie convertit vos réserves de grains en pain, fournissant une source de nourriture stable pour votre peuple. Agrandissez la Boulangerie pour nourrir davantage de personnes.",
+        "fortress": "Votre Forteresse est une structure fortement fortifiée pouvant résister aux attaques ennemies. Améliorez la Forteresse pour renforcer vos capacités de défense.",
+        "prison": "La Prison détient les soldats ennemis et les espions capturés. Agrandissez la Prison pour détenir davantage de prisonniers de guerre.",
+        "walls": "Les Murs défensifs de votre ville protègent contre les forces envahissantes. Renforcez les Murs pour rendre votre établissement plus difficile à percer.",
+        "mine": "La Mine extrait des pierres et des minerais de fer précieux, une ressource cruciale pour forger des armes et des armures. Améliorez la Mine pour augmenter votre production de fer et renforcer votre armée.",
+
+        "menu": {
+          "benefits": "Avantages",
+          "recruit": "Recruter",
+          "treasury": "Trésorerie",
+          "dismiss": "Renvoyer",
+          "upgrade": "Améliorer au niveau",
+          "performance": "Performance actuelle"
+        },
+
+        "error": "Ressources insuffisantes pour cette amélioration.",
+        "claim": "Réclamer les cadeaux",
+        "benefits": "Avantages",
+        "requirements": "Exigences",
+        "in-progress": "Amélioration en cours",
+        "not-upgraded-msg": "Pour débloquer encore plus de fonctionnalités étonnantes, vous pouvez améliorer ce bâtiment à un niveau supérieur !",
+        "storage": "Capacité de stockage",
+
+        "items": {
+          "defense": "Défense du village :",
+          "defense-enhance": "Amélioration de la défense du village :",
+          "trap": "Nombre de pièges :",
+          "max-people": "Nombre maximum de personnes :",
+          "max-wood": "Capacité maximale de stockage de bois :",
+          "max-stone": "Capacité maximale de stockage de pierre :",
+          "max-iron": "Capacité maximale de stockage de fer :",
+          "max-food": "Capacité maximale de stockage de nourriture :"
+        },
+
+        "storage-tab": {
+          "empty": "vide",
+          "full": "${1}% plein",
+          "capacity": "Capacité",
+          "rate": "Taux",
+          "descriptions": {
+            "granary": "Ici, vous pouvez voir toutes les options de stockage, y compris le stockage local dans les bâtiments de ce village. Pour augmenter votre capacité, vous pouvez améliorer ce bâtiment ou tout bâtiment lié aux ressources que vous souhaitez augmenter !",
+            "non-granary": "Le stockage local retient temporairement les ressources avant qu'elles ne soient transférées au stockage principal dans le village. Pour plus de détails, visitez le bâtiment 'Granary'."
+          }
+        },
+
+        "settler": {
+          "title": "Vos colons sont prêts !",
+          "description1": "Votre village a un groupe de colons impatients de commencer un nouveau village ! Pour commencer, allez à la page de la carte, double-cliquez sur la terre conquise et vide, et utilisez vos colons pour créer votre nouveau village.",
+          "description2": "Petit rappel—vos colons peuvent être vulnérables aux attaques, alors assurez-vous de les utiliser rapidement avant que des ennemis n'aient la chance de frapper !"
+        },
+
+        "manage-barracks": {
+          "command": "à vos ordres",
+          "battle": "en bataille",
+          "training": "en formation",
+          "train": "Entraîner",
+          "attack": "Attaque",
+          "defense": "Défense",
+          "speed": "Vitesse",
+          "level": "Niveau des Casernes",
+          "error": {
+            "coin": "Pas assez de pièces !",
+            "resource": "Pas assez de ressources !",
+            "food-rate": "Pas assez de taux de nourriture !",
+            "barracks-level": "Niveau des casernes insuffisant !",
+            "unemployed-people": "Pas assez de personnes sans emploi !",
+            "server": "Un problème est survenu avec votre demande."
+          },
+          "accordion1": "Caractéristiques de l'unité",
+          "accordion2": "Exigences de formation"
+        },
+        "dismiss-barracks": {
+          "dismiss": "Renvoyer",
+          "warning": "Une fois qu'une unité est renvoyée, vous ne pouvez pas la récupérer.",
+          "message": "Besoin de libérer votre population ou de changer de types d'unités ? Utilisez l'option de renvoi. Rappelez-vous, cette action est permanente."
+        },
+        "manage-palace": {
+          "command": "à vos ordres (utilisez-le dans la section de la carte)",
+          "training": "en formation",
+          "error": {
+            "server": "Un problème est survenu avec votre demande",
+            "exist": "Vous ne pouvez entraîner qu'un seul colon à la fois.",
+            "resource": "Ressources insuffisantes pour former cette unité."
+          },
+          "treasury": {
+            "deposit": "Déposer",
+            "withdraw": "Retirer",
+            "description": "Le trésor protège vos pièces, les mettant à l'abri des attaques d'autres joueurs.",
+            "balance": "Solde actuel",
+            "upgrade": "Améliorez pour augmenter la capacité de ${1} pièces.",
+            "create": "Construire un trésor",
+            "errors": {
+              "coin": "Pas assez de pièces !",
+              "bank": "Le trésor existe déjà !",
+              "no-bank": "L'utilisateur n'a pas de trésor !",
+              "space": "Le trésor n'a pas assez d'espace",
+              "fund": "Fonds du trésor insuffisants !"
+            }
+          }
+        }
+      }
+    },
+    "map": {
+      "error": {
+        "title": "Oups, Problème de Carte !",
+        "message": "La page de la carte ne fonctionne pas pour le moment. Pourriez-vous vérifier votre connexion internet et réessayer plus tard ? Je suis sûr qu'elle sera opérationnelle bientôt !"
+      },
+      "dialogs": {
+        "titles": {
+          "village": "Votre Village",
+          "battle-village": "Village Rival",
+          "battle-land": "Terre Rivale",
+          "no-territory": "Réclamer des Terres",
+          "not-developed": "Améliorer la Possession",
+          "desert": "Paysages Arides",
+          "forestry": "Gestion Forestière",
+          "mining": "Extraction de Minéraux",
+          "agriculture": "Culture et Élevage",
+          "fishing": "Pêche Maritime",
+          "outpost_1": "Avant-poste Standard",
+          "outpost_2": "Bastion Stratégique",
+          "outpost_3": "Base de Surveillance",
+          "outpost_4": "Forteresse Impénétrable"
+        },
+        "description": {
+          "village": "Le village sous votre direction a grandi et prospéré. Les villageois ont travaillé sans relâche pour cultiver les terres, construire des structures solides et établir une communauté dynamique. En tant que leader, vous êtes fier des réalisations de votre peuple et déterminé à assurer leur bien-être et leur croissance continus.",
+          "no-territory": "Votre peuple a prospéré sous votre direction, et le moment est venu de revendiquer de nouvelles terres. Rassemblez vos explorateurs les plus chevronnés et préparez-vous à étendre les frontières de votre domaine.",
+          "not-developed": "Les terres que vous avez revendiquées regorgent de potentiel, mais vous sentez qu'elles ne sont pas pleinement exploitées. Passez en revue vos ressources et établissez un plan pour tirer profit au maximum de vos possessions actuelles.",
+          "desert": "Les déserts arides recèlent des réserves inexplorées de métaux précieux et de minéraux qui pourraient accroître votre richesse.",
+          "forestry": "Les forêts denses cachent une richesse en bois et en ressources fauniques pour soutenir votre population croissante.",
+          "mining": "Les chaînes de montagnes promettent des veines abondantes de minerais et de pierres précieuses pour soutenir votre industrie.",
+          "agriculture": "Les vallées et plaines fertiles offrent l'opportunité de récoltes abondantes pour nourrir votre peuple.",
+          "fishing": "Les régions côtières regorgeant de bancs de poissons peuvent fournir une source de nourriture fiable pour votre domaine.",
+          "outpost_1": "Un avant-poste de base offrant une défense minimale pour votre territoire. Pensez à le renforcer pour améliorer votre position face aux menaces potentielles.",
+          "outpost_2": "Un bastion bien placé qui améliore vos capacités de défense. Améliorez cet avant-poste pour fortifier encore davantage vos défenses et dissuader les ennemis.",
+          "outpost_3": "Équipée de tours de surveillance, cette base offre une meilleure surveillance et défense. Améliorez-la pour une protection renforcée et un avertissement anticipé contre les attaques.",
+          "outpost_4": "Une forteresse imposante conçue pour résister à des assauts importants. Cet avant-poste est à son niveau maximum et ne nécessite plus d'améliorations."
+        },
+        "resource": {
+          "no-territory": "Ressources Disponibles",
+          "territory": "Ressources Assignées"
+        },
+        "icons": {
+          "forestry": "Sylviculture",
+          "mining": "Extraction",
+          "agriculture": "Agriculture",
+          "fishing": "Pêche",
+          "outpost": "Avant-poste",
+          "settler": "Nouveau Village",
+          "claim": "Revendiquer",
+          "level-up": "Améliorer",
+          "erase": "Effacer",
+          "raid": "Raid",
+          "capture": "Capturer",
+          "destroy": "Détruire",
+          "alliance": "Alliance"
+        },
+        "settler": {
+          "title": "Nom du Nouveau Village"
+        },
+        "army": {
+          "title": "Choisissez le nombre de guerriers à envoyer au combat",
+          "available-defense": "Défense Supplémentaire",
+          "select-warriors": "Sélectionnez le village et les guerriers à envoyer :",
+          "select-village": "Sélectionnez un village",
+          "stat-title": "Votre armée part au combat...",
+          "stat-description": "Ces données sont des estimations et peuvent varier.",
+          "stat-time": "Durée",
+          "stat-defense": "Défense Estimée",
+          "stat-chance": "Probabilité de Victoire",
+          "stat-ambush": "Pertes dues aux Embuscades",
+          "stat-battle": "Pertes en Bataille"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "info": {
+    "terms-of-service": {
+      "title": "Términos de Servicio para Tierra de la Fortuna",
+      "descriptions": [
+        "Al jugar el juego, aceptas seguir las reglas y directrices establecidas por los desarrolladores y administradores del juego para asegurar una experiencia justa y agradable para todos los jugadores.",
+        "Eres responsable de cualquier acción realizada con tu cuenta. El mal uso, trampas o comportamiento abusivo pueden resultar en la suspensión o terminación de tu cuenta.",
+        "La moneda y los objetos del juego están vinculados al valor del mundo real a través de la blockchain TON. Por favor, sé consciente de los riesgos asociados con las criptomonedas y administra tus activos de forma responsable.",
+        "Nos reservamos el derecho de modificar estos términos en cualquier momento. Cualquier cambio será comunicado a los usuarios a través de la plataforma del juego o de los canales oficiales.",
+        "Al continuar usando Tierra de la Fortuna, reconoces que has leído, entendido y aceptado estos términos."
+      ]
+    },
+    "road-map": {
+      "title": "Hoja de Ruta de Tierra de la Fortuna",
+      "description": "Esta hoja de ruta refleja nuestro compromiso de crear una experiencia próspera y atractiva para los jugadores de Tierra de la Fortuna. Al compartirla, nuestro objetivo es mantener la transparencia y construir confianza en nuestra comunidad.",
+      "items": [
+        {
+          "title": "Desarrollo y Lanzamiento Inicial",
+          "deadline": "2024-10-15T12:00:00.000Z",
+          "descriptions": [
+            "Completar el desarrollo central del juego, incluyendo diseño, mecánicas y características iniciales.",
+            "Realizar pruebas internas para asegurar la estabilidad del juego y una experiencia fluida para el jugador.",
+            "Lanzar la versión beta de *Tierra de la Fortuna* para los jugadores de acceso anticipado, recopilando comentarios e identificando errores.",
+            "Implementar características clave del juego como la construcción de imperios, gestión de recursos y recompensas iniciales en el juego."
+          ]
+        },
+        {
+          "title": "Colaboraciones y Alianzas",
+          "deadline": "2025-02-01T12:00:00.000Z",
+          "descriptions": [
+            "Forjar alianzas estratégicas con otros juegos o plataformas para permitir promociones cruzadas dentro del ecosistema TON.",
+            "Trabajar con influencers y miembros clave de la comunidad para aumentar la visibilidad y atraer nuevos jugadores al juego."
+          ]
+        },
+        {
+          "title": "Mejora Continua",
+          "deadline": "2025-06-15T12:00:00.000Z",
+          "descriptions": [
+            "Lanzar actualizaciones regulares con nuevo contenido, mejoras de jugabilidad y correcciones para mantener la calidad del juego.",
+            "Asegurar un soporte y mantenimiento constantes para abordar cualquier problema o preocupación de los jugadores de manera rápida."
+          ]
+        },
+        {
+          "title": "Evento de Generación de Token (TGE)",
+          "deadline": "",
+          "descriptions": [
+            "Llevar a cabo el Evento de Generación de Token (TGE) para introducir la criptomoneda nativa de Tierra de la Fortuna en el ecosistema TON.",
+            "El token se utilizará para compras dentro del juego, recompensas para jugadores y otras actividades relacionadas con el juego."
+          ]
+        },
+        {
+          "title": "Iniciativas de Staking y Crecimiento",
+          "deadline": "",
+          "descriptions": [
+            "Implementar un sistema de staking donde los jugadores puedan ganar incentivos al mantener y hacer staking con el token nativo.",
+            "Lanzar iniciativas de recompensa para fomentar la participación a largo plazo y la lealtad de los jugadores.",
+            "Invertir los ingresos del TGE en el desarrollo continuo del juego, mejoras de características y expansión del equipo.",
+            "Priorizar los esfuerzos de marketing y formar alianzas estratégicas para hacer crecer la comunidad de jugadores y fortalecer la posición del juego en el ecosistema TON."
+          ]
+        }
+      ]
+    },
+    "farming": {
+      "title": "Recompensas de Agricultura",
+      "descriptions": [
+        "La recompensa de agricultura muestra la cantidad total de monedas que puedes recolectar como impuestos de tus aldeanos. Es importante reclamar tus impuestos regularmente y transferirlos al palacio principal de cada aldea para su seguridad.",
+        "Los aldeanos pueden recolectar monedas por un máximo de 12 horas; después de eso, ya no podrán recolectar más.",
+        "¡Asegúrate de reclamar tus monedas antes de que se alcance este límite de tiempo!"
+      ]
+    },
+    "trade-stone": {
+      "title": "Almacenamiento de Piedra",
+      "descriptions": [
+        "La piedra es esencial para entrenar a tu ejército y mejorar los edificios. Puedes obtener más piedra mejorando tu edificio de 'mina' y reclamando y desarrollando nuevas tierras alrededor de tu aldea.",
+        "Además, atacar las aldeas de otros jugadores puede producir más piedra.",
+        "Para una forma más segura y eficiente de obtener piedra, puedes comerciar en la página de recursos. Allí, puedes comprar o vender piedra para obtener suficiente para tus necesidades o ganar dinero."
+      ]
+    },
+    "trade-iron": {
+      "title": "Almacenamiento de Hierro",
+      "descriptions": [
+        "El hierro es crucial para entrenar tropas y construir edificios. Puedes recolectar más hierro mejorando tu 'mina de hierro' y reclamando y desarrollando nuevas tierras alrededor de tu aldea.",
+        "También puedes obtener hierro lanzando ataques contra las aldeas de otros jugadores.",
+        "Para una forma más segura y eficiente de obtener hierro, considera comerciar en la página de recursos, donde puedes comprar o vender hierro para ganar dinero o asegurarte de tener suficiente para tus necesidades."
+      ]
+    },
+    "trade-food": {
+      "title": "Almacenamiento de Alimentos",
+      "descriptions": [
+        "El alimento es vital para mantener a tu ejército y apoyar a tu población. Puedes aumentar tu suministro de alimentos mejorando tu 'granja' y reclamando y desarrollando nuevas tierras.",
+        "Otra forma de recolectar alimentos es saqueando las aldeas de otros jugadores.",
+        "Para obtener alimentos de manera segura y eficiente, puedes usar la página de recursos para comerciar, lo que te permitirá comprar o vender alimentos según tus necesidades."
+      ]
+    },
+    "trade-wood": {
+      "title": "Almacenamiento de Madera",
+      "descriptions": [
+        "La madera es importante para construir estructuras y fabricar artículos. Puedes recolectar más madera mejorando tu 'aserradero' y reclamando y desarrollando nuevas tierras alrededor de tu aldea.",
+        "Atacar las aldeas de otros jugadores también puede proporcionar madera adicional.",
+        "Para un método más seguro de adquirir madera, comercia en la página de recursos, donde puedes comprar o vender madera para ganar dinero o reunir suficiente para tus proyectos."
+      ]
+    },
+    "friend-coins": {
+      "title": "Recompensas Totales",
+      "descriptions": [
+        "Invita a amigos para ganar recompensas adicionales. Por cada amigo que invites, recibirás el 10% de las monedas que ganen por hora, y el 5% de las monedas que recolecten de sus propios amigos.",
+        "Este sistema de recompensas funciona en varios niveles. Si tus amigos invitados refieren a otros, seguirás ganando un porcentaje de las monedas recolectadas por todos los miembros dentro de tu red de referidos.",
+        "Cuantos más amigos invites, y cuanto más activa sea tu red, más monedas acumularás. Tus recompensas totales crecen exponencialmente a medida que se expande tu cadena de referidos."
+      ]
+    },
+    "friend-benefits": {
+      "title": "Beneficios de Invitar Amigos",
+      "descriptions": [
+        "¡Invita a tus amigos al juego y desbloquea un mundo de recompensas! Cada vez que tus amigos invitados interactúan con el juego, ganas bonos exclusivos que impulsan tu progreso.",
+        "Al invitar a amigos, obtienes el 10% de las monedas que recolectan por hora, brindándote un flujo continuo de recompensas mientras juegan. Además, recibirás el 5% de las monedas de los amigos que ellos refieran."
+      ]
+    },
+    "village-aspects": {
+      "title": "Fortalezas de la Aldea",
+      "descriptions": [
+        "Esta sección calcula la fuerza total de ataque y defensa de la aldea.",
+        "La fuerza de ataque indica la fuerza máxima que esta aldea puede ejercer al atacar otras aldeas o territorios.",
+        "La fuerza de defensa es crucial para proteger tu aldea de ataques enemigos. Es importante mejorar continuamente este valor, ya que afecta directamente la capacidad de tu aldea para defenderse contra atacantes."
+      ]
+    },
+    "village-warriors": {
+      "title": "Guerreros de la Aldea",
+      "descriptions": [
+        "Esta sección proporciona información detallada sobre los guerreros disponibles actualmente en la aldea.",
+        "Incluye el número total de guerreros listos para la batalla y el número de unidades bloqueadas.",
+        "Los guerreros son esenciales tanto para defender la aldea como para lanzar ataques contra aldeas o tierras enemigas. Asegúrate de que estén bien entrenados y equipados para obtener los mejores resultados en combate.",
+        "También puedes gestionar el reclutamiento y entrenamiento de nuevos guerreros para fortalecer el poder militar de tu aldea."
+      ]
+    },
+    "chance-machine": {
+      "title": "Máquina de la Suerte",
+      "descriptions": [
+        "¡Entra en la Máquina de la Suerte, donde la suerte se encuentra con la oportunidad! Este emocionante juego es tu puerta de entrada a increíbles recompensas con solo girar la rueda.",
+        "La mecánica es simple pero emocionante, como una clásica máquina de cerezas. Cada giro es una oportunidad de ganar, y cuantos más símbolos coincidas, ¡mayor será tu recompensa!",
+        "Así es como funciona: si no hay símbolos repetidos, obtendrás 500 monedas. Si coinciden dos símbolos, ganarás 1000 monedas. Tres símbolos te dan 5000 monedas, cuatro símbolos 20000 monedas y cinco símbolos coincidentes recompensan con 80000 monedas. ¡Consigue el premio mayor al coincidir todos los símbolos y ganarás increíbles 150000 monedas!",
+        "¡Pero eso no es todo! Cuanto más juegas y subes de nivel, mayores son tus recompensas. A medida que subes de nivel, aumentan las probabilidades de premios aún mayores en cada giro."
+      ]
+    },
+    "map-overall": {
+      "title": "Resumen del Mapa",
+      "descriptions": [
+        "¡Bienvenido a la página del mapa! Aquí puedes gestionar tu territorio y conectarte con otros jugadores.",
+        "¿Quieres expandirte? Haz doble clic en los hexágonos vacíos junto a tus fronteras para comprar nuevo territorio.",
+        "¡Potencia tus tierras maximizando su producción! Desarrollar tu territorio puede aumentar la producción de recursos de 2 a 5 veces.",
+        "¡Construye puestos de avanzada para mantener tu tierra segura contra ataques! Estos ayudarán a tu territorio a resistir frente a enemigos, y puedes mejorarlos para hacerlos aún más resistentes.",
+        "¿Te sientes aventurero? Haz doble clic en los azulejos enemigos para lanzar un ataque. Puedes saquear sus aldeas o reclamar/destruir sus tierras, pero ten cuidado con sus fortalezas y puestos de avanzada: ¡asegúrate de eliminarlos primero!",
+        "También puedes enviar una invitación amistosa para tu escuadrón."
+      ]
+    }
+  }
+}

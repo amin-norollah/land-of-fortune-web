@@ -1,0 +1,208 @@
+{
+  "buttons": {
+    "add": "追加",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "create": "作成",
+    "back": "戻る",
+    "next": "次へ",
+    "attack": "攻撃",
+    "raiding": "襲撃",
+    "capture": "捕獲",
+    "destroy": "破壊",
+    "alliance": "同盟",
+    "start": "開始",
+    "claim": "請求",
+    "update": "更新",
+    "max": "最大"
+  },
+  "general": {
+    "per-hour": "毎時",
+    "coin": "コイン",
+    "coins": "コイン",
+    "wood": "木材",
+    "iron": "鉄",
+    "stone": "石",
+    "food": "食料",
+    "woods": "木材",
+    "irons": "鉄",
+    "stones": "石",
+    "foods": "食料",
+    "people": "人々",
+    "time": "時間",
+    "level": "レベル",
+    "of": "の",
+    "upgrade": "アップグレード",
+    "village": "村",
+    "hours": "時間",
+    "today": "今日",
+    "yesterday": "昨日"
+  },
+  "user-prefix": {
+    "king": "王",
+    "queen": "女王",
+    "monarch": "君主",
+    "overlord": "支配者"
+  },
+  "level-prefix": {
+    "beginner": "初心者",
+    "novice": "初級",
+    "adept": "中級",
+    "proficient": "熟練",
+    "skilled": "スキルあり",
+    "expert": "専門家",
+    "master": "達人",
+    "luminary": "著名人",
+    "authority": "権威",
+    "eminence": "名誉",
+    "grandmaster": "大達人"
+  },
+  "building-types": {
+    "palace": "宮殿",
+    "farm": "農場",
+    "barracks": "兵舎",
+    "granary": "穀物倉庫",
+    "sawmill": "製材所",
+    "blacksmith": "鍛冶屋",
+    "embassy": "大使館",
+    "bakery": "ベーカリー",
+    "fortress": "要塞",
+    "prison": "刑務所",
+    "mine": "鉱山",
+    "walls": "城壁"
+  },
+  "people-types": {
+    "unemployed": {
+      "name": "失業者",
+      "plural": "失業者",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "worker": {
+      "name": "労働者",
+      "plural": "労働者",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "settler": {
+      "name": "入植者",
+      "plural": "入植者",
+      "description": "あなたの文明の基盤。入植者は新しい村を設立し、領土を拡大します。",
+      "strengths": "拡張に必須。",
+      "weaknesses": "戦闘で弱く、敵の部隊に簡単に敗北します。"
+    },
+    "scout": {
+      "name": "斥候",
+      "plural": "斥候",
+      "description": "速く機敏で、敵の領土を偵察し情報を収集するのに最適。",
+      "strengths": "高い速度でマップを迅速に移動できます。",
+      "weaknesses": "攻撃力と防御力が低く、敵の部隊に対して脆弱です。"
+    },
+    "archer": {
+      "name": "弓兵",
+      "plural": "弓兵",
+      "description": "遠距離攻撃が可能で、敵を追撃したり、歩兵に対して防御したりするのに適しています。",
+      "strengths": "良い射程を持ち、距離を取って攻撃可能。",
+      "weaknesses": "防御力が低く、近接攻撃に対して脆弱です。"
+    },
+    "swordsman": {
+      "name": "剣士",
+      "plural": "剣士",
+      "description": "強力で汎用性のある歩兵で、攻撃と防御の両方に効果的です。",
+      "strengths": "攻撃と防御のバランスが良い。",
+      "weaknesses": "遅く、遠距離攻撃に対して脆弱です。"
+    },
+    "axeman": {
+      "name": "斧兵",
+      "plural": "斧兵",
+      "description": "高い攻撃力を持つ強力な近接ユニットで、敵の防御を突破するのに最適です。",
+      "strengths": "攻撃力が高く、敵の陣形を突破するのに適しています。",
+      "weaknesses": "遠距離攻撃に対して脆弱です。"
+    },
+    "spearman": {
+      "name": "槍兵",
+      "plural": "槍兵",
+      "description": "安価で数が多く、序盤の防御と攻撃に適しています。",
+      "strengths": "騎兵に対する防御に優れています。",
+      "weaknesses": "攻撃力が低く、強力な歩兵ユニットに対して脆弱です。"
+    },
+    "cavalry": {
+      "name": "騎兵",
+      "plural": "騎兵",
+      "description": "速く機動力があり、敵を包囲したり攻撃したりするのに適しています。",
+      "strengths": "高い速度で弱いユニットを包囲し攻撃するのに適しています。",
+      "weaknesses": "槍兵ユニットに対して脆弱です。"
+    },
+    "heavy cavalry": {
+      "name": "重騎兵",
+      "plural": "重騎兵",
+      "description": "強力で耐久性のある騎兵ユニットで、突撃を先導し、敵の陣形を突破するのに適しています。",
+      "strengths": "高い攻撃力と防御力を持ち、突撃を先導するのに適しています。",
+      "weaknesses": "訓練に高コストがかかり、槍兵ユニットに対して脆弱です。"
+    }
+  },
+  "tasks": {
+    "tabs": {
+      "main": "メイン",
+      "referrals": "紹介",
+      "special": "特別",
+      "tutorial": "チュートリアル"
+    },
+    "game": {
+      "resource": {
+        "title": "${1} ${2}を収集",
+        "description": "${1}単位の${2}リソースを集める"
+      }
+    },
+    "referral": {
+      "title": "${1}人の友達を招待",
+      "description": "${1}人の友達をゲームに招待する"
+    },
+    "tutorial": {
+      "1": {
+        "title": "チュートリアルを完了",
+        "description": "ゲーム内のチュートリアルを終了する"
+      }
+    },
+    "social_media": {
+      "x": {
+        "title": "私たちのXチャンネルに参加",
+        "description": "詳細はチャンネルをフォロー"
+      },
+      "telegram": {
+        "title": "私たちのTelegramチャンネルに参加",
+        "description": "詳細はチャンネルをフォロー"
+      },
+      "youtube": {
+        "title": "私たちのYoutubeチャンネルに参加",
+        "description": "詳細はチャンネルをフォロー"
+      }
+    }
+  },
+  "menu": {
+    "title": "設定",
+    "description": "基本情報をカスタマイズできます。",
+    "name": "表示名",
+    "language": "言語",
+    "prefix": "接頭辞",
+    "roadmap": "プロジェクトロードマップ",
+    "terms": "利用規約"
+  },
+  "others": {
+    "reward": "あなたの努力と献身が報われました！これらのコインを賢く使い、ゲームプレイを強化し、帝国を強化しましょう。"
+  },
+  "internal-errors": {
+    "title": "おっと、${1}の問題！",
+    "description": "${1}ページが現在機能していません。インターネット接続を確認して、後でもう一度お試しください。すぐに復旧するはずです！"
+  },
+  "chance-machine": {
+    "name": "チャンスマシン",
+    "ready": "プレイの準備ができました！",
+    "subtitle1": "勝利のチャンスを求めて回そう！",
+    "subtitle2": "12時間ごとに無料で回せます。",
+    "dialog-subtitle": "チャンスマシンで運を試してコインを稼ごう。",
+    "dialog-error": "チャンスを試しました。12時間後に再試行してください！"
+  }
+}

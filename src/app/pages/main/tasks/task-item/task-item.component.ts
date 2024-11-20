@@ -76,9 +76,6 @@ export class TaskItemComponent {
           //get resource title
           const firstKey = Object.keys(condition)[0];
           const resource = this.resources?.find((x) => x.name === firstKey);
-          // if (firstKey === 'iron') {
-          //   console.log(condition, resource);
-          // }
           return (resource?.data.amount || 0) >= condition[firstKey];
       }
     }

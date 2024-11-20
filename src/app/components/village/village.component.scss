@@ -31,8 +31,9 @@
     &-selector {
       position: absolute;
       z-index: $z-index-2;
-      top: 5px;
-      left: 5px;
+      top: 0;
+      // left: 5px;
+      margin: 0.3rem;
       width: 21ch;
 
       ::ng-deep .p-dropdown {
@@ -76,6 +77,15 @@
           height: 1rem;
         }
       }
+    }
+
+    &--animation {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      z-index: 0;
     }
   }
 }

@@ -1,0 +1,96 @@
+{
+  "comp": {
+    "header": {
+      "wood": "每小时木材生产率",
+      "food": "每小时食物生产率",
+      "stone": "每小时石头生产率",
+      "iron": "每小时铁矿生产率",
+      "coin": "每小时金币生产率"
+    },
+    "navigation": {
+      "user": "用户",
+      "resource": "资源",
+      "friends": "好友",
+      "tasks": "任务"
+    },
+    "balance": {
+      "title": "总余额"
+    },
+    "farming": {
+      "title": "农作物奖励",
+      "subtitle": "升级你的村庄，每小时获得更高的农作物奖励。",
+      "claim": "领取金币"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "领取",
+          "failed": "解锁军队"
+        },
+        "result": {
+          "title": "结果",
+          "captured": "已占领",
+          "destroyed": "已摧毁",
+          "raided": "已突袭",
+          "failed": "失败",
+          "upcoming": "即将到来"
+        },
+        "accordion": {
+          "ongoing": "军队详情",
+          "attacker": "攻击方战报",
+          "defender": "防御方战报",
+          "scores": "分数",
+          "involved": "参与部队",
+          "attacker-captives": "俘虏",
+          "defender-captives": "囚犯",
+          "loots": "战利品",
+          "dead": "阵亡",
+          "empty": "空"
+        }
+      },
+      "tabs": {
+        "active": "进行中",
+        "news": "新闻",
+        "history-src": "攻击历史",
+        "history-des": "防御历史"
+      },
+      "empties": {
+        "active": "目前没有对你的村庄或领土的进攻。",
+        "news": "邻居没有任何新闻，一切都很平静。",
+        "history": "你的村庄和领土没有战斗历史。"
+      },
+      "news": {
+        "CA": {
+          "title": "领土被占领",
+          "description": "攻击者成功从对手手中夺取了新领土，攻击得分为 ${1}%。"
+        },
+        "RA_S": {
+          "title": "村庄突袭失败",
+          "description": "防御者未能保护村庄免受突袭，失去了资源和部队，防御得分为 ${1}%。"
+        },
+        "RA_F": {
+          "title": "突袭尝试失败",
+          "description": "攻击者突袭对手失败，攻击得分为 ${1}%，在战斗中遭受重大损失，许多人被俘。"
+        },
+        "RO_K": {
+          "title": "王室悲剧",
+          "description": "王室发生悲剧，一名成员杀死了另一名成员。这一事件削弱了王国的王室地位，使村庄容易受到攻击。"
+        },
+        "RO_S": {
+          "title": "王室成就",
+          "description": "王室取得新成就，导致整个王国的村庄防御力暂时提升。"
+        },
+        "RO_F": {
+          "title": "王室脆弱",
+          "description": "王室最近的不幸事件让这个王国容易受到攻击。"
+        }
+      }
+    },
+    "user-profile": {
+      "ranking": "排名",
+      "overall": "总体得分",
+      "attack": "攻击得分",
+      "defense": "防御得分"
+    }
+  }
+}

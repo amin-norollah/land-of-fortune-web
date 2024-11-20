@@ -1,0 +1,11 @@
+<div class="pr-battle-score">
+  <div class="pr-battle-score--progress">
+    <div class="pr-battle-score--progress-container" [style.width]="progress + '%'">
+      <div class="animation-left" [style.backgroundImage]="getImageUrl('left')"></div>
+    </div>
+
+    <div class="pr-battle-score--progress-container" [style.width]="100 - progress + '%'">
+      <div class="animation-right" [style.backgroundImage]="getImageUrl('right')"></div>
+    </div>
+  </div>
+</div>

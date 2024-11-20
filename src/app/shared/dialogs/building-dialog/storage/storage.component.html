@@ -1,0 +1,227 @@
+  <!-- description -->
+  <div class="pr-building-storages-description">
+    <small>{{ 'page.village.buildings.storage-tab.descriptions.'+ (dSrv.buildingType.name === 'granary'? '' : 'non-') +'granary' | translate }}</small>
+    
+  </div>
+
+<main class="pr-building-storages">
+  <!-- wood -->
+  @if (['granary', 'sawmill'].includes(dSrv.buildingType.name)) {
+    <span class="storages background-wood">
+      <!-- information -->
+      <h2>{{ 'general.wood' | translate }}</h2>
+
+      @let wood = getPercents('wood');
+      @if (wood.isFull) {
+        <img class="warning" src="assets/icons/waring.svg" alt="warning">
+      }
+      <div class="storages-info">
+        <!-- capacity -->
+        <span>
+          <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.capacity' | translate }}:</h4>
+          <h4>
+            {{ wood.text }}
+          </h4>
+        </span>
+        <!-- rate -->
+        @if (dSrv.buildingType.name === 'granary') {
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
+            <h4>{{ generalService.formatIntegers(wood.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+          </span>
+        }
+        <!-- max -->
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
+            <h4>{{ generalService.formatFloats(wood.maximum, 3) }}</h4>
+          </span>
+        
+      </div>
+
+      <!-- @if (dSrv.buildingType.name === 'granary') { -->
+      <section class="storages-container">
+        <div
+          class="storages-balance"
+          [style.background]="
+            'linear-gradient(to right, #fff 0%, #fff ' +
+            wood.percent +
+            '%, #ffffff99 ' +
+            wood.percent +
+            '%, #ffffff99 100%)'
+          "
+        >
+          <img src="assets/icons/h-wood.png" alt="wood icon" />
+          <h4>{{ generalService.formatFloats(wood.amount, 3) }}</h4>
+        </div>
+      </section>
+      <!-- }@else {
+        <div style="height: 1rem;"></div>
+      } -->
+    </span>
+  }
+
+  <!-- stone -->
+  @if (['granary', 'mine'].includes(dSrv.buildingType.name)) {
+    <span class="storages background-stone">
+      <!-- information -->
+      <h2>{{ 'general.stone' | translate }}</h2>
+
+      @let stone = getPercents('stone');
+      @if (stone.isFull) {
+        <img class="warning" src="assets/icons/waring.svg" alt="warning">
+      }
+      <div class="storages-info">
+        <!-- capacity -->
+        <span>
+          <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.capacity' | translate }}:</h4>
+          <h4>
+            {{ stone.text }}
+          </h4>
+        </span>
+        <!-- rate -->
+        @if (dSrv.buildingType.name === 'granary') {
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
+            <h4>{{ generalService.formatIntegers(stone.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+          </span>
+        }
+        <!-- max -->
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
+            <h4>{{ generalService.formatFloats(stone.maximum, 3) }}</h4>
+          </span>
+        
+      </div>
+
+      <!-- @if (dSrv.buildingType.name === 'granary') { -->
+      <section class="storages-container">
+        <div
+          class="storages-balance"
+          [style.background]="
+            'linear-gradient(to right, #fff 0%, #fff ' +
+            stone.percent +
+            '%, #ffffff99 ' +
+            stone.percent +
+            '%, #ffffff99 100%)'
+          "
+        >
+          <img src="assets/icons/h-stone.png" alt="stone icon" />
+          <h4>{{ generalService.formatFloats(stone.amount,3) }}</h4>
+        </div>
+      </section>
+      <!-- }@else {
+        <div style="height: 1rem;"></div>
+      } -->
+    </span>
+  }
+
+  <!-- iron -->
+  @if (['granary', 'mine', 'blacksmith'].includes(dSrv.buildingType.name)) {
+    <span class="storages background-iron">
+      <!-- information -->
+      <h2>{{ 'general.iron' | translate }}</h2>
+
+      @let iron = getPercents('iron');
+      @if (iron.isFull) {
+        <img class="warning" src="assets/icons/waring.svg" alt="warning">
+      }
+      <div class="storages-info">
+        <!-- capacity -->
+        <span>
+          <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.capacity' | translate }}:</h4>
+          <h4>
+            {{ iron.text }}
+          </h4>
+        </span>
+        <!-- rate -->
+        @if (dSrv.buildingType.name === 'granary') {
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
+            <h4>{{ generalService.formatIntegers(iron.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+          </span>
+        }
+        <!-- max -->
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
+            <h4>{{ generalService.formatFloats(iron.maximum, 3) }}</h4>
+          </span>
+       
+      </div>
+
+      <!-- @if (dSrv.buildingType.name === 'granary') { -->
+      <section class="storages-container">
+        <div
+          class="storages-balance"
+          [style.background]="
+            'linear-gradient(to right, #fff 0%, #fff ' +
+            iron.percent +
+            '%, #ffffff99 ' +
+            iron.percent +
+            '%, #ffffff99 100%)'
+          "
+        >
+          <img src="assets/icons/h-iron.png" alt="iron icon" />
+          <h4>{{ generalService.formatFloats(iron.amount, 3) }}</h4>
+        </div>
+      </section>
+      <!-- }@else {
+        <div style="height: 1rem;"></div>
+      } -->
+    </span>
+  }
+
+  <!-- food -->
+  @if (['granary', 'bakery','farm'].includes(dSrv.buildingType.name)) {
+    <span class="storages background-food">
+      <!-- information -->
+      <h2>{{ 'general.food' | translate }}</h2>
+
+      @let food = getPercents('food');
+      @if (food.isFull) {
+        <img class="warning" src="assets/icons/waring.svg" alt="warning">
+      }
+      <div class="storages-info">
+        <!-- capacity -->
+        <span>
+          <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.capacity' | translate }}:</h4>
+          <h4>
+            {{ food.text }}
+          </h4>
+        </span>
+        <!-- rate -->
+        @if (dSrv.buildingType.name === 'granary') {
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
+            <h4>{{ generalService.formatIntegers(food.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+          </span>
+        }
+        <!-- max -->
+          <span>
+            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
+            <h4>{{ generalService.formatFloats(food.maximum, 3) }}</h4>
+          </span>
+        
+      </div>
+
+      <!-- @if (dSrv.buildingType.name === 'granary') { -->
+      <section class="storages-container">
+        <div
+          class="storages-balance"
+          [style.background]="
+            'linear-gradient(to right, #fff 0%, #fff ' +
+            food.percent +
+            '%, #ffffff99 ' +
+            food.percent +
+            '%, #ffffff99 100%)'
+          "
+        >
+          <img src="assets/icons/h-food.png" alt="food icon" />
+          <h4>{{ generalService.formatFloats(food.amount,3) }}</h4>
+        </div>
+      </section>
+      <!-- }@else {
+        <div style="height: 1rem;"></div>
+      } -->
+    </span>
+  }
+</main>

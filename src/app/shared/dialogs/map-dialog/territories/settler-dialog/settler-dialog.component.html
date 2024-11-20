@@ -1,7 +1,7 @@
 <p-dialog
   [modal]="true"
   [(visible)]="visible"
-  position="top"
+  position="center"
   [dismissableMask]="true"
   [style]="{ width: '90%', 'max-width': '500px', height: '200px', 'margin-bottom': '1rem' }"
   (onHide)="onHidden()"
@@ -14,7 +14,14 @@
       <h4 style="text-align: center">{{ 'page.map.dialogs.settler.title' | translate }}</h4>
 
       <!-- input -->
-      <input type="text" pInputText [placeholder]="placeholder" [(ngModel)]="name" maxlength="20" />
+      <input
+        type="text"
+        pInputText
+        [placeholder]="placeholder"
+        [(ngModel)]="name"
+        maxlength="20"
+        (keydown)="closeKeyboardOnReturn($event)"
+      />
 
       <!-- control -->
       <span>

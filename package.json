@@ -12,7 +12,8 @@
     "prettier:fix": "prettier --write \"src/**/*.{js,ts,css,scss,html}",
     "docker:build": "docker build -t pr_frontend .",
     "docker:up": "docker run --name pr_frontend_container -d -p 4210:80 pr_frontend",
-    "docker:down": "docker stop pr_frontend_container && docker rm pr_frontend_container"
+    "docker:down": "docker stop pr_frontend_container && docker rm pr_frontend_container",
+    "lint": "ng lint"
   },
   "private": true,
   "dependencies": {
@@ -28,7 +29,9 @@
     "@ngx-pwa/local-storage": "^18.0.0",
     "@ngx-translate/core": "^15.0.0",
     "@ngx-translate/http-loader": "^8.0.0",
+    "@types/canvas-confetti": "^1.6.4",
     "@zakarliuka/ng-telegram-webapp": "^1.0.6",
+    "canvas-confetti": "^1.9.3",
     "prettier": "^4.0.0-alpha.9",
     "primeicons": "^7.0.0",
     "primeng": "^17.18.5",
@@ -43,12 +46,20 @@
     "@angular/cli": "^18.2.3",
     "@angular/compiler-cli": "^18.2.3",
     "@types/jasmine": "~5.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.9.0",
+    "@typescript-eslint/parser": "^8.9.0",
+    "angular-eslint": "18.3.1",
+    "eslint": "^9.12.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsdoc": "^50.4.1",
+    "eslint-plugin-prefer-arrow": "^1.2.3",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.4.2"
+    "typescript": "~5.4.2",
+    "typescript-eslint": "8.2.0"
   }
 }

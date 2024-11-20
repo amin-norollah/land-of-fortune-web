@@ -1,5 +1,55 @@
 {
   "page": {
+    "sign-in": {
+      "title": "Sign In to Your Account",
+      "title-signup": "Create New Account",
+      "inputs": {
+        "email": "Email",
+        "password": "Password",
+        "confirm-password": "Confirm Password"
+      },
+      "placeholders": {
+        "email": "Enter your email",
+        "password": "Enter your password",
+        "confirm-password": "Enter your password again"
+      },
+      "buttons": {
+        "sign-in": "Sign in",
+        "signup": "new here? Register",
+        "back": "have an account? Login"
+      },
+      "other": "or continue with",
+      "errors": {
+        "email": {
+          "req": "Email is required.",
+          "invalid": "Please enter a valid email address.",
+          "exist": "Please use a different email address."
+        },
+        "password": {
+          "req": "Password is required.",
+          "invalid": "Password must be at least 6 characters long."
+        },
+        "confirm-password": {
+          "req": "Confirm Password is required.",
+          "invalid": "Passwords do not match."
+        },
+        "server": {
+          "credential": "Invalid credentials",
+          "block": "The user's access privileges have been revoked due to a policy violation."
+        },
+        "google": {
+          "req": "Google token is required.",
+          "invalid": "Google token is not valid."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Choose a password",
+        "weakLabel": "Too simple",
+        "mediumLabel": "Average complexity",
+        "strongLabel": "Complex password",
+        "min-req": "Minimum 6 characters"
+      }
+    },
     "signup": {
       "avatar": {
         "title": "Avatar",
@@ -82,16 +132,17 @@
       "royal": "Royal Family"
     },
     "village": {
+      "information": "Village Information",
       "aspects": "Aspects",
-      "warriors": "Warriors",
       "people": "People",
-      "resource": "Available Resource",
+      "warriors": "Warriors",
       "total": "Total",
       "max": "Maximum",
       "rate": "Rate",
-      "attack": "Attack Strength",
-      "defense": "Defense Strength",
+      "strength": "Strength",
       "unemployed": "Unemployed",
+      "available": "Available",
+      "training": "Training",
       "blocked": "In Battle",
       "buildings": {
         "palace": "The center of your empire, the Palace serves as the seat of your power. Upgrade it to unlock advancements for your civilization.",
@@ -110,8 +161,10 @@
         "menu": {
           "benefits": "Benefits",
           "recruit": "Recruit",
+          "treasury": "Treasury",
           "dismiss": "Dismiss",
-          "upgrade": "Upgrade to Level"
+          "upgrade": "Upgrade to Level",
+          "performance": "Current performance"
         },
 
         "error": "Insufficient resources for this upgrade.",
@@ -120,6 +173,7 @@
         "requirements": "Requirements",
         "in-progress": "Upgrade in Progress",
         "not-upgraded-msg": "To unlock even more amazing features, you can upgrade this building to a higher level!",
+        "storage": "Storage Capability",
 
         "items": {
           "defense": "Village Defense:",
@@ -130,6 +184,23 @@
           "max-stone": "Max stone storage:",
           "max-iron": "Max iron storage:",
           "max-food": "Max food storage:"
+        },
+
+        "storage-tab": {
+          "empty": "empty",
+          "full": "${1}% full",
+          "capacity": "Capacity",
+          "rate": "Rate",
+          "descriptions": {
+            "granary": "Here you can see all the storage options, including local storage in the buildings of this village. To boost your capacity, you can upgrade this building or any buildings related to the resources you want to increase!",
+            "non-granary": "Local storage temporarily holds resources before they are transferred to the main storage in the village. For additional details, visit the 'Granary' building."
+          }
+        },
+
+        "settler": {
+          "title": "Your Settlers Are Ready!",
+          "description1": "Your village has a group of settlers eager to start a new village! To begin, go to the map page, double-click on the conquered and empty land, and use your settlers to create your new village.",
+          "description2": " Just a reminder—your settlers can be vulnerable to attacks, so be sure to use them quickly before any enemies get the chance to strike!"
         },
 
         "manage-barracks": {
@@ -148,7 +219,9 @@
             "barracks-level": "Not enough barracks level!",
             "unemployed-people": "Not enough unemployed people!",
             "server": "Something went wrong with your request."
-          }
+          },
+          "accordion1": "Unit Characteristics",
+          "accordion2": "Training Requirements"
         },
         "dismiss-barracks": {
           "dismiss": "Dismiss",
@@ -162,6 +235,21 @@
             "server": "Something went wrong with your request",
             "exist": "You can only train one settler at a time.",
             "resource": "Don't have enough resources to train this unit."
+          },
+          "treasury": {
+            "deposit": "Deposit",
+            "withdraw": "Withdraw",
+            "description": "The treasury keeps your coins safe, shielding them from any attacks by other players.",
+            "balance": "Current Balance",
+            "upgrade": "Upgrade to expand capacity by ${1} coins.",
+            "create": "Build treasury",
+            "errors": {
+              "coin": "Not enough coins!",
+              "bank": "Treasury already exists!",
+              "no-bank": "User has no treasury!",
+              "space": "Treasury does not have enough space",
+              "fund": "Insufficient treasury funds!"
+            }
           }
         }
       }
@@ -227,7 +315,8 @@
         "army": {
           "title": "Choose the number of warriors to send to battle",
           "available-defense": "Extra Defense",
-
+          "select-warriors": "Select the village and warriors to send:",
+          "select-village": "Select a village",
           "stat-title": "Your army is heading to battle...",
           "stat-description": "These data are estimates and may change.",
           "stat-time": "Duration",

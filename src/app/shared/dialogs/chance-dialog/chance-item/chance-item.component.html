@@ -1,0 +1,19 @@
+<div class="chance-item-overlay"></div>
+<div class="chance-item">
+  @for (item of items; track $index) {
+    <div
+      class="chance-item-image"
+      [style.transform]="'translateY(' + item.y + 'px)'"
+      [style.opacity]="item.opacity"
+      [style.transition]="'transform ' + transitionTime + 'ms linear'"
+    >
+      <img
+        [src]="item.image"
+        [alt]="item.order"
+        [style.boxShadow]="
+          highlight && selectedId === item.id ? '0 0 3px 1px rgb(101 0 0), 0 0 10px 2px rgb(255 0 0)' : ''
+        "
+      />
+    </div>
+  }
+</div>

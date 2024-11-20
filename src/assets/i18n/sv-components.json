@@ -1,0 +1,96 @@
+{
+  "comp": {
+    "header": {
+      "wood": "Timproduktion per timme",
+      "food": "Matproduktion per timme",
+      "stone": "Stenproduktion per timme",
+      "iron": "Järnproduktion per timme",
+      "coin": "Myntproduktion per timme"
+    },
+    "navigation": {
+      "user": "Användare",
+      "resource": "Resurs",
+      "friends": "Vänner",
+      "tasks": "Uppgifter"
+    },
+    "balance": {
+      "title": "Total Balans"
+    },
+    "farming": {
+      "title": "Jordbruksbelöning",
+      "subtitle": "Uppgradera din by för att få högre jordbruksbelöningar per timme.",
+      "claim": "Hämta mynt"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "Hämta",
+          "failed": "Lås upp armé"
+        },
+        "result": {
+          "title": "Resultat",
+          "captured": "Fångat",
+          "destroyed": "Förstört",
+          "raided": "Rovtaget",
+          "failed": "Misslyckades",
+          "upcoming": "Kommande"
+        },
+        "accordion": {
+          "ongoing": "Detaljer om armén",
+          "attacker": "Anfallarens stridsrapport",
+          "defender": "Försvararens stridsrapport",
+          "scores": "Poäng",
+          "involved": "Styrkor",
+          "attacker-captives": "Förslavade",
+          "defender-captives": "Fångar",
+          "loots": "Byten",
+          "dead": "Döda",
+          "empty": "Tom"
+        }
+      },
+      "tabs": {
+        "active": "Pågående",
+        "news": "Nyheter",
+        "history-src": "Attacker",
+        "history-des": "Försvar"
+      },
+      "empties": {
+        "active": "Det finns inga aktiva attacker till eller från dina byar eller territorier.",
+        "news": "Inga nyheter från dina grannar; allt är lugnt.",
+        "history": "Det finns inga stridshistorier som involverar dina byar och territorier."
+      },
+      "news": {
+        "CA": {
+          "title": "Territorium Övertaget",
+          "description": "Anfallaren lyckades fånga nytt territorium från motståndaren med en anfallspoäng på ${1}%."
+        },
+        "RA_S": {
+          "title": "Misslyckad byraid",
+          "description": "Försvararen misslyckades med att skydda sin by från raiden, vilket resulterade i förlust av resurser och trupper med en försvarspoäng på ${1}%."
+        },
+        "RA_F": {
+          "title": "Misslyckat raidanfall",
+          "description": "Anfallaren misslyckades med att raida motståndaren med en anfallspoäng på ${1}%, och led betydande förluster i striden, många togs till fånga."
+        },
+        "RO_K": {
+          "title": "Tragedi i den kungliga familjen",
+          "description": "En tragedi drabbade den kungliga familjen, vilket ledde till att en medlem dödade en annan. Denna händelse har försvagat kungarikets kungligheter och gjort byarna sårbara för attacker."
+        },
+        "RO_S": {
+          "title": "Kunglig Framgång",
+          "description": "En ny framgång har uppnåtts inom den kungliga familjen, vilket har lett till temporärt förbättrat försvar över alla byar i kungariket."
+        },
+        "RO_F": {
+          "title": "Kunglig Sårbarhet",
+          "description": "Nyliga olyckliga händelser inom den kungliga familjen har gjort detta kungarike sårbart för attacker."
+        }
+      }
+    },
+    "user-profile": {
+      "ranking": "Ranking",
+      "overall": "Total Poäng",
+      "attack": "Anfallspoäng",
+      "defense": "Försvarspoäng"
+    }
+  }
+}

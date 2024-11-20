@@ -1,7 +1,7 @@
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IMapCoordinate, IMapTileUpgradeQueues, IMapTiles, MapConquerTypes } from '../../../models/map.model';
 import { GeneralService } from '../../../services/general.service';
 import { MapDialogService } from '../map-dialog.service';
@@ -86,10 +86,14 @@ export class TerritoriesComponent {
   //settler dialog
   settlerDialogVisible = false;
 
+  //
+  hoursTranslated: string = '';
+
   constructor(
     protected generalService: GeneralService,
     protected mapService: MapService,
-    protected mapDialogService: MapDialogService
+    protected mapDialogService: MapDialogService,
+    private translateService: TranslateService
   ) {}
 
   ngAfterViewInit(): void {
@@ -110,7 +114,7 @@ export class TerritoriesComponent {
     setTimeout(() => {
       //check isClaimable or not
       if (this.landState === 'no-territory') {
-        if (this.mapId && this.block && this.tile && this.tile.id) {
+        if (this.mapId != null && this.block && this.tile && this.tile.id != null) {
           this.wait4API = true;
           this.mapDialogService
             .canClaimOrCaptureLand(this.mapId, this.block, this.tile.id)
@@ -146,7 +150,7 @@ export class TerritoriesComponent {
 
       //check if the tile is developing
       this.mapService.getAndUpdateMapTileQueues().subscribe((queues) => {
-        if (this.mapId && this.block && this.tile && this.tile.id) {
+        if (this.mapId != null && this.block && this.tile && this.tile.id != null) {
           this.queue = queues.find(
             (x) =>
               x.mapId === this.mapId &&
@@ -160,6 +164,8 @@ export class TerritoriesComponent {
         this.isLoading = false;
       });
     }, 100);
+
+    this.hoursTranslated = this.translateService.instant('general.hours');
   }
 
   ngOnDestroy(): void {
@@ -183,7 +189,7 @@ export class TerritoriesComponent {
    *
    */
   conquerNewLand() {
-    if (this.mapId && this.block && this.tile && this.tile.id) {
+    if (this.mapId != null && this.block && this.tile && this.tile.id != null) {
       this.wait4API = true;
       this.mapService
         .conquerNewLand({
@@ -202,7 +208,7 @@ export class TerritoriesComponent {
    *
    */
   developLand(type: MapConquerTypes) {
-    if (this.mapId && this.block && this.tile && this.tile.id) {
+    if (this.mapId != null && this.block && this.tile && this.tile.id != null) {
       this.wait4API = true;
       this.mapService
         .developLand({

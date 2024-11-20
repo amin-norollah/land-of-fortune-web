@@ -12,10 +12,11 @@ import { TranslateModule } from '@ngx-translate/core';
 import { fadeAnimation } from '../../shared/animations/fadeAnimation';
 import { IPeople } from '../../shared/models/people.model';
 import { CommonModule } from '@angular/common';
-import { forkJoin, timer } from 'rxjs';
+import { Subscription, forkJoin, interval, takeWhile, timer } from 'rxjs';
 import { InfoButtonComponent } from '../../shared/components/info-button/info-button.component';
 import { GeneralService } from '../../shared/services/general.service';
 import { VillageAspectsComponent } from './village-aspects/village-aspects.component';
+import { VillageAnimationComponent } from './village-animation/village-animation.component';
 
 @Component({
   selector: 'pr-village',
@@ -29,6 +30,7 @@ import { VillageAspectsComponent } from './village-aspects/village-aspects.compo
     DropdownModule,
     InfoButtonComponent,
     VillageAspectsComponent,
+    VillageAnimationComponent,
   ],
   templateUrl: './village.component.html',
   styleUrl: './village.component.scss',
@@ -64,6 +66,9 @@ export class VillageComponent {
   @ViewChild('back', { static: false }) backImage!: ElementRef<HTMLImageElement>;
   backFactor: number = 1;
 
+  //for adding new unemployed dynamically
+  subscription?: Subscription;
+
   constructor(
     protected generalService: GeneralService,
     private configService: ConfigService,
@@ -73,7 +78,12 @@ export class VillageComponent {
     effect(() => {
       this.buildingTypesSignal = this.configService.buildingTypesSignal();
       this.villageSignal = this.villageService.villageSignal();
-      if (this.villageSignal) this.selectedVillage = this.villageSignal[0];
+      if (this.villageSignal) {
+        this.selectedVillage = this.villageSignal[0];
+        setTimeout(() => {
+          this.villageService.selectedVillage.set(this.selectedVillage);
+        }, 100);
+      }
       this.peopleTypesSignal = this.configService.peopleTypesSignal();
 
       //general info
@@ -83,6 +93,11 @@ export class VillageComponent {
         setTimeout(() => {
           this.getBackgroundSize();
         }, 0);
+
+        const selectedVillageId = localStorage.getItem('pr_selected_village');
+        if (selectedVillageId) {
+          this.selectedVillage = this.villageSignal?.find((x) => x.id === +selectedVillageId);
+        }
       }
     });
   }
@@ -90,6 +105,12 @@ export class VillageComponent {
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     this.getBackgroundSize();
+  }
+
+  ngOnDestroy(): void {
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+    }
   }
 
   getBackgroundSize() {
@@ -118,6 +139,17 @@ export class VillageComponent {
     this.dialog.buildingName = buildingType;
     this.dialog.people = this.selectedVillage?.people || [];
 
+    //if the building is automatically upgraded and the user clicks on it, update the data to ensure that there is no upgraded sign displayed at the front
+    if (building.isUpdated) {
+      const buildingIndex = this.selectedVillage?.buildings.findIndex((x) => x.id === building.id);
+      if (buildingIndex && buildingIndex >= 0 && this.villageSignal) {
+        const vilIndex = this.villageSignal.findIndex((x) => x.id === this.selectedVillage?.id);
+        if (vilIndex >= 0) {
+          this.villageSignal[vilIndex].buildings[buildingIndex].isUpdated = undefined;
+        }
+      }
+    }
+
     setTimeout(() => {
       this.dialog.visible = true;
     }, 0);
@@ -130,5 +162,17 @@ export class VillageComponent {
     forkJoin([this.villageService.getVillages(false), timer(4000)]).subscribe(() => {
       this.isReloadPeople = false;
     });
+  }
+
+  /**
+   * set selected village to signal to let other component(buildings) find it
+   */
+  selectVillage() {
+    setTimeout(() => {
+      this.villageService.selectedVillage.set(this.selectedVillage);
+      if (this.selectedVillage) {
+        localStorage.setItem('pr_selected_village', this.selectedVillage.id.toString());
+      }
+    }, 250);
   }
 }

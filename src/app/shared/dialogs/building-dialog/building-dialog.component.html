@@ -1,11 +1,11 @@
-<pr-base-dialog [(visible)]="visible" [image]="imageSrc" height="92%" (onShow)="onShow()" (onHide)="onHide()">
+<pr-base-dialog [(visible)]="visible" height="85%" [image]="imageSrc" (onShow)="onShow()" (onHide)="onHide()">
   <div class="pr-builing-dialog">
     <!-- title and description -->
     <h3>
       {{ 'building-types.' + buildingName | translate }} {{ 'general.level' | translate }}
       {{ building.level || 0 }}
     </h3>
-    <small style="margin-bottom: 8px; text-align: justify">{{
+    <small class="pr-builing-dialog--description" [style.height]="activeIndex === 0 ? descriptionMargin : '0px'">{{
       'page.village.buildings.' + buildingName | translate
     }}</small>
 
@@ -14,10 +14,23 @@
       @if (isLoading) {
         <pr-spinner></pr-spinner>
       } @else {
-        <p-tabView>
+        <p-tabView [(activeIndex)]="activeIndex">
           <p-tabPanel [header]="'page.village.buildings.menu.benefits' | translate">
-            <pr-building-main-Tab />
+            <pr-building-benefits-tab />
           </p-tabPanel>
+
+          <!-- storage tab  -->
+          @if (['farm', 'granary', 'sawmill', 'blacksmith', 'bakery', 'mine'].includes(buildingName)) {
+            <p-tabPanel
+              [header]="'page.village.buildings.storage' | translate"
+              [disabled]="
+                ['farm', 'sawmill', 'blacksmith', 'bakery', 'mine'].includes(buildingName) && building.level === 0
+              "
+            >
+              <pr-building-storage />
+            </p-tabPanel>
+          }
+
           <!-- barracks management tab  -->
           @if (buildingName === 'barracks') {
             <p-tabPanel [header]="'page.village.buildings.menu.recruit' | translate">
@@ -27,9 +40,14 @@
               <pr-dismiss-barracks [barracksBuilding]="building" />
             </p-tabPanel>
           } @else if (buildingName === 'palace' && capital) {
+            <!-- palace treasury tab -->
+            <p-tabPanel [header]="'page.village.buildings.menu.treasury' | translate" [disabled]="building.level === 1">
+              <pr-palace-treasury></pr-palace-treasury>
+            </p-tabPanel>
+
             <!-- palace management tab -->
-            <p-tabPanel [header]="'page.village.buildings.menu.recruit' | translate" [disabled]="building.level === 0">
-              <pr-manage-palace [vilId]="building.villageId"></pr-manage-palace>
+            <p-tabPanel [header]="'page.village.buildings.menu.recruit' | translate" [disabled]="building.level === 1">
+              <pr-palace-recruit [vilId]="building.villageId"></pr-palace-recruit>
             </p-tabPanel>
           }
           <p-tabPanel [header]="getUpgradeTitle()">

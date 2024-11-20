@@ -1,0 +1,119 @@
+<!-- description -->
+<div class="pr-building-palace-treasury-description">
+  <small>{{ 'page.village.buildings.manage-palace.treasury.description' | translate }}</small>
+</div>
+
+@if (this.treasurySignal) {
+  <main class="pr-building-palace-treasury" @fadeAnimation>
+    <!-- image  -->
+    <div class="treasury-building" [style.height]="buildingFloors.length * 15 + 60 + 'px'">
+      <img
+        src="assets/dialogs/buildings/treasury/roof.png"
+        alt="treasury roof level"
+        width="75px"
+        [style.bottom.px]="buildingFloors.length > 2 ? buildingFloors.length * 15 + 30 : 45"
+        style="left: 0"
+        [style.zIndex]="0"
+      />
+      @for (item of buildingFloors; track item; let index = $index) {
+        <img
+          src="assets/dialogs/buildings/treasury/floor.png"
+          alt="treasury mid level"
+          width="75px"
+          [style.bottom.px]="index * 15 + 37"
+          style="left: 0"
+          [style.zIndex]="buildingFloors.length - 2 - $index"
+        />
+      }
+      <img
+        src="assets/dialogs/buildings/treasury/ground.png"
+        alt="treasury ground level"
+        width="75px"
+        style="bottom: 0; left: 0"
+        [style.zIndex]="buildingFloors.length"
+      />
+    </div>
+
+    <!-- main part -->
+    <div class="treasury-main">
+      <div class="treasury-main--container">
+        <!-- account -->
+        <h4>{{ 'page.village.buildings.manage-palace.treasury.balance' | translate }}</h4>
+        <span class="treasury-main--account">
+          <div class="treasury-main--account-balance">
+            <img src="assets/icons/h-coin.png" alt="coin icon" />
+            <h3>{{ generalService.formatFloats(treasurySignal.amount, 1) }}</h3>
+          </div>
+
+          <div class="treasury-main--account-max">
+            <small>{{ 'page.village.max' | translate }}</small>
+            <h4>{{ generalService.formatFloats(treasurySignal.max, 3) }}</h4>
+          </div>
+        </span>
+
+        <!-- control buttons -->
+        <span class="treasury-main--control">
+          <img
+            [style.opacity]="disableWithdraw ? 0.5 : 1"
+            src="assets/dialogs/buildings/treasury/withdraw.png"
+            alt="withdraw icon"
+            width="55px"
+            (click)="withdrawal()"
+          />
+          <img
+            [style.opacity]="disableDeposit ? 0.5 : 1"
+            src="assets/dialogs/buildings/treasury/deposit.png"
+            alt="deposit icon"
+            width="55px"
+            (click)="deposit()"
+          />
+        </span>
+      </div>
+
+      <!-- upgrade -->
+      <span class="treasury-main--upgrade">
+        <p-divider align="center">
+          <b>{{ 'general.upgrade' | translate }}</b>
+        </p-divider>
+        <small>{{ textUpgradeDescription() }}</small>
+        <pr-border-button
+          label="{{ generalService.formatFloats(nextLevelMax, 3) }}"
+          image="assets/icons/h-coin.png"
+          (onClicked)="upgrade()"
+          [disabled]="disableUpgrade"
+          [loading]="loading"
+        />
+      </span>
+    </div>
+  </main>
+
+  @if (error !== '') {
+    <p class="error-paragraph">{{ 'page.village.buildings.manage-palace.treasury.errors.' + error | translate }}</p>
+  }
+
+  @if (dialog.visible) {
+    <pr-manage-treasury-dialog
+      [(visible)]="dialog.visible"
+      [type]="dialog.type"
+      [treasury]="treasurySignal"
+      [coin]="coinSignal"
+      (valueChange)="manage('normal', $event)"
+      (maximum)="manage('max')"
+    ></pr-manage-treasury-dialog>
+  }
+} @else {
+  <div class="pr-building-palace-treasury-create" @fadeAnimation>
+    <h4>{{ 'page.village.buildings.manage-palace.treasury.create' | translate }}</h4>
+    <pr-border-button
+      label="{{ 1000 }}"
+      image="assets/icons/h-coin.png"
+      (onClicked)="create()"
+      [disabled]="disableCreate"
+      [loading]="loading"
+    />
+
+    @if (error !== '') {
+      <p class="error-paragraph">{{ 'page.village.buildings.manage-palace.treasury.errors.' + error | translate }}</p>
+    }
+  </div>
+}

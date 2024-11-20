@@ -16,8 +16,8 @@
     <h4>{{ 'page.friends.invitation' | translate }}</h4>
     <div class="pr-friends--invite-link">
       <input type="text" pInputText [readOnly]="true" [ngModel]="invitationLink" (click)="copyInviteLink()" />
-      <img src="assets/icons/telegram.svg" width="26px" (click)="onInvite()" />
-      <img src="assets/icons/share.svg" width="26px" (click)="onShared()" />
+      <img src="assets/icons/telegram.svg" alt="telegram icon" width="26px" (click)="onInvite()" />
+      <img src="assets/icons/share.svg" alt="share icon" width="26px" (click)="onShared()" />
 
       @if (showInvitationMsg) {
         <p id="msg-copied">{{ 'page.friends.copied' | translate }}</p>
@@ -28,27 +28,31 @@
     <h4>{{ getFriendsInvitationMessage() }}</h4>
 
     <div class="pr-friends--invite-lst">
-      @if (friends.length > 0) {
-        <div class="pr-friends--invite-lst-header">
-          <div>{{ 'page.friends.level' | translate }}</div>
-          <div></div>
-          <div>{{ 'page.friends.name' | translate }}</div>
-          <div>{{ 'page.friends.reward' | translate }}</div>
-        </div>
-        @for (friend of friends; track friend) {
-          <div class="pr-friends--invite-lst-item">
-            <p>{{ friend.level }}</p>
+      @if (isLoading) {
+        <pr-spinner />
+      } @else {
+        @if (friends.length > 0) {
+          <div class="pr-friends--invite-lst-header" [@fadeAnimation]>
+            <div>{{ 'page.friends.level' | translate }}</div>
+            <div></div>
+            <div>{{ 'page.friends.name' | translate }}</div>
+            <div>{{ 'page.friends.reward' | translate }}</div>
+          </div>
+          @for (friend of friends; track friend) {
+            <div class="pr-friends--invite-lst-item" [@fadeAnimation]>
+              <p>{{ friend.level }}</p>
 
-            <img [src]="'assets/avatars/small/' + friend.image + '.png'" [width]="42" />
-            <p>{{ friend.name }}</p>
-            <p>+{{ friend.rate | number: '1.2-2' }} Coin</p>
+              <img [src]="'assets/avatars/png/small/' + friend.image + '.png'" alt="friends avatars" width="40" />
+              <p>{{ friend.name }}</p>
+              <p>+{{ friend.rate | number: '1.2-2' }} {{ 'general.coin' | translate }}</p>
+            </div>
+          }
+        } @else {
+          <div class="pr-friends--invite-no-friends" [@fadeAnimation]>
+            <img src="assets/imgs/no-friends.png" alt="no friends image" />
+            <small>{{ 'page.friends.no-friends' | translate }}</small>
           </div>
         }
-      } @else {
-        <div class="pr-friends--invite-no-friends">
-          <img src="assets/imgs/no-friends.png" />
-          <p>{{ 'page.friends.no-friends' | translate }}</p>
-        </div>
       }
     </div>
 

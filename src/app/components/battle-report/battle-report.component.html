@@ -1,21 +1,33 @@
 <div class="pr-battle-report" [@fadeAnimation]>
   <p-tabView [(activeIndex)]="activeIndex">
     <!-- active battles -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.active' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 0 }">{{ 'comp.battle-report.tabs.active' | translate }}</h4>
+          @if (badge.ongoing > 0) {
+            <p-badge [value]="badge.ongoing" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 0) {
+        @if (isLoading) {
+          <pr-spinner />
+        }
+
         @for (item of attacks; track $index) {
           <pr-battle-report-item
-            [@fadeAnimation]
             mode="ongoing"
             [username]="userConfig?.name || ''"
             [attack]="item"
             [peopleTypes]="peopleTypes"
-            (refresh)="refreshData(false)"
+            (completed)="refreshData(false)"
           />
         }
 
         <!-- empty message -->
-        @if (attacks.length === 0) {
+        @if (!isLoading && attacks.length === 0) {
           <small class="empty-message" [@fadeAnimation]>{{ 'comp.battle-report.empties.active' | translate }}</small>
         }
 
@@ -25,21 +37,27 @@
     </p-tabPanel>
 
     <!-- news -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.news' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 1 }">{{ 'comp.battle-report.tabs.news' | translate }}</h4>
+          @if (badge.news > 0) {
+            <p-badge [value]="badge.news" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 1) {
+        @if (isLoading) {
+          <pr-spinner />
+        }
+
         @for (item of newsReports; track $index) {
-          <!-- TODO: -->
-          <!-- <pr-battle-report-item
-            [@fadeAnimation]
-            mode="ongoing"
-            [username]="userConfig?.name || ''"
-            [attack]="item"
-            [peopleTypes]="peopleTypes"
-          /> -->
+          <pr-battle-news [news]="item" />
         }
 
         <!-- empty message -->
-        @if (newsReports.length === 0) {
+        @if (!isLoading && newsReports.length === 0) {
           <small class="empty-message" [@fadeAnimation]>{{ 'comp.battle-report.empties.news' | translate }}</small>
         }
 
@@ -49,23 +67,37 @@
     </p-tabPanel>
 
     <!-- attack battle reports -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.history-src' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 2 }">
+            {{ 'comp.battle-report.tabs.history-src' | translate }}
+          </h4>
+          @if (badge.attacks > 0) {
+            <p-badge [value]="badge.attacks" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 2) {
+        @if (isLoading) {
+          <pr-spinner />
+        }
+
         @for (item of srcHistoryReports; track $index) {
           <pr-battle-report-item
-            [@fadeAnimation]
             mode="history"
             [username]="userConfig?.name || ''"
             [history]="item"
             [peopleTypes]="peopleTypes"
             [resourceTypes]="resourceTypes"
-            (refresh)="refreshData(false)"
+            (completed)="refreshData(false)"
             (claim)="claim($event)"
           />
         }
 
         <!-- empty message -->
-        @if (srcHistoryReports.length === 0) {
+        @if (!isLoading && srcHistoryReports.length === 0) {
           <small class="empty-message" [@fadeAnimation]>{{ 'comp.battle-report.empties.history' | translate }}</small>
         }
 
@@ -75,17 +107,27 @@
     </p-tabPanel>
 
     <!-- defense battle reports -->
-    <p-tabPanel [header]="'comp.battle-report.tabs.history-des' | translate">
+    <p-tabPanel>
+      <ng-template pTemplate="header">
+        <div class="pr-battle-report--header">
+          <h4 [ngClass]="{ 'active-header': activeIndex === 3 }">
+            {{ 'comp.battle-report.tabs.history-des' | translate }}
+          </h4>
+          @if (badge.defense > 0) {
+            <p-badge [value]="badge.defense" />
+          }
+        </div>
+      </ng-template>
+
       @if (activeIndex === 3) {
         @for (item of desHistoryReports; track $index) {
           <pr-battle-report-item
-            [@fadeAnimation]
             mode="history"
             [username]="userConfig?.name || ''"
             [history]="item"
             [peopleTypes]="peopleTypes"
             [resourceTypes]="resourceTypes"
-            (refresh)="refreshData(false)"
+            (completed)="refreshData(false)"
           />
         }
         <!-- empty message -->

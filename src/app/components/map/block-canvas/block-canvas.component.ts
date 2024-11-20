@@ -39,6 +39,8 @@ export class MapBlockCanvasComponent {
     this.initial();
   }
 
+  @Input() userConfigId: number = 0;
+
   //to rerender after user click on one item
   private _selectedItem: {
     blockCoordinate: IMapCoordinate;
@@ -64,7 +66,7 @@ export class MapBlockCanvasComponent {
         const extra = column % 2 === 0 ? 60 : 0; //extra move to connect
         this.selectedTilePosition = {
           left: (row % 6) * 120 + extra,
-          top: column * 69,
+          top: column * 68,
         };
       }
     });
@@ -116,7 +118,7 @@ export class MapBlockCanvasComponent {
             break;
 
           case 'agriculture':
-            if (item.extra.resource && item.extra.resource.length > 0 && item.extra.resource[0].rate >= 10) {
+            if (item.extra.resource && item.extra.resource.length > 0 && item.extra.resource[0].rate >= 6) {
               image = `/assets/textures/${item.extra.conquer.type}.png`;
             } else {
               image = `/assets/textures/${item.extra.conquer.type}-no.png`;
@@ -136,7 +138,7 @@ export class MapBlockCanvasComponent {
         }
       } else image = `/assets/textures/${item.code}.png`;
 
-      this.drawHexagon(canvas, (row % 6) * 120 + extra, column * 69, image, overlay, item);
+      this.drawHexagon(canvas, (row % 6) * 120 + extra, column * 68, image, overlay, item);
     }
   }
 
@@ -165,6 +167,12 @@ export class MapBlockCanvasComponent {
       return;
     }
 
+    // Set brightness filter for out territory only
+    if (item.extra && item.extra.conquer && item.extra.conquer.userConfigId === this.userConfigId) {
+      this.context.filter = `brightness(1.15)`;
+    } else {
+      this.context.filter = `brightness(0.8)`;
+    }
     this.context.drawImage(img, x, y, this.tileSize.width, this.tileSize.height);
 
     //add overlay if exist
@@ -176,6 +184,8 @@ export class MapBlockCanvasComponent {
 
       this.context.drawImage(overlay, x, y, this.tileSize.width, this.tileSize.height);
     }
+    //reset filter
+    this.context.filter = 'none';
 
     //adding conquer path
     if (item.extra && item.extra.conquer) {
@@ -184,7 +194,7 @@ export class MapBlockCanvasComponent {
         y: y + 13,
         width: this.tileSize.width - 8,
         height: this.tileSize.height - 19,
-        color: item.extra?.conquer.color + '90', //adding 70 for opacity
+        color: item.extra?.conquer.color + '90', //adding 90 for opacity
         isGradient:
           this.tilesNeedGradient.includes(item.code.substring(0, 2)) || item.extra.conquer.type.startsWith('outpost'),
       });

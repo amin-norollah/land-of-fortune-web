@@ -11,6 +11,7 @@ import { IResource } from '../../../shared/models/resource.model';
 import { ConfigService } from '../../../shared/services/config.service';
 import { IResourceType } from '../../../shared/models/config.model';
 import { RewardDialogComponent } from '../../../shared/dialogs/reward-dialog/reward-dialog.component';
+import confetti from 'canvas-confetti';
 
 @Component({
   selector: 'pr-tasks',
@@ -76,5 +77,36 @@ export class TasksComponent {
   onClaim(task: ITasks) {
     this.rewardDialog.reward = task.reward;
     this.rewardDialog.visible = true;
+
+    //congrats animation
+    setTimeout(() => {
+      confetti({
+        particleCount: 350,
+        spread: 70,
+        scalar: 0.85,
+        startVelocity: 60,
+        origin: { y: 0.9, x: 0 },
+        zIndex: 100000,
+      });
+
+      confetti({
+        particleCount: 150,
+        spread: 90,
+        scalar: 0.85,
+        gravity: 0.6,
+        startVelocity: 80,
+        origin: { y: 1.05 },
+        zIndex: 100000,
+      });
+
+      confetti({
+        particleCount: 350,
+        spread: 70,
+        scalar: 0.85,
+        startVelocity: 60,
+        origin: { y: 0.9, x: 1 },
+        zIndex: 100000,
+      });
+    }, 250);
   }
 }

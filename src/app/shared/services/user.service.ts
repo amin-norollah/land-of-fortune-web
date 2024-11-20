@@ -1,32 +1,27 @@
 import { Injectable, WritableSignal, signal } from '@angular/core';
 import { HttpService } from './http.service';
 import { Observable, catchError, map, of, shareReplay, switchMap, throwError } from 'rxjs';
-import { ILoginToken, IUSerData, IUpdateUserConfig, IUserConfig, IUserScores } from '../models/user.model';
+import { ILoginToken, IRivalConfig, IUpdateUserConfig, IUserConfig } from '../models/user.model';
 import { JwtService } from './jwt.service';
 import { IResponse } from '../models/response.model';
-import { TranslateService } from '@ngx-translate/core';
-
-export interface IUserConfigResponse {
-  user: IUSerData;
-  config: IUserConfig;
-  scores: IUserScores;
-}
+import { IChanceMachine } from '../models/chanceMachine.model';
+import { ResourceService } from './resource.service';
+import { GeneralService } from './general.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
   private readonly cacheExpirationInMinutes = 30;
-  private userConfigCache?: IUserConfigResponse;
+  private userConfigCache?: IUserConfig;
   private lastFetchTimestamp?: number;
-  scoresSignal: WritableSignal<IUserScores | undefined> = signal(undefined);
   configSignal: WritableSignal<IUserConfig | undefined> = signal(undefined);
-  userSignal: WritableSignal<IUSerData | undefined> = signal(undefined);
 
   constructor(
     private httpService: HttpService,
     private jwtService: JwtService,
-    private translateService: TranslateService
+    private resourceService: ResourceService,
+    private generalService: GeneralService
   ) {}
 
   /**
@@ -42,17 +37,53 @@ export class UserService {
    * @param telObj - The login credentials object.
    * @returns An Observable that emits the login token.
    */
-  login(telObj: any): Observable<string> {
-    return this.httpService.post('auth/login', telObj).pipe(
+  loginUsingTelegram(telObj: any): Observable<string> {
+    return this.httpService.post('auth/login/telegram', telObj).pipe(
       switchMap((response: IResponse<ILoginToken>) => {
         return this.jwtService
           .setToken(response.data!.accessToken, response.data!.refreshToken)
           .pipe(map(() => (response.data!.new ? 'new' : 'exist')));
-      }),
-      catchError((error: any) => {
-        throw error;
       })
     );
+  }
+
+  /**
+   * Logs the user in and returns the login token.
+   */
+  loginUsingGoogle(token: string): Observable<string> {
+    return this.httpService.post('auth/login/google', { token }).pipe(
+      switchMap((response: IResponse<ILoginToken>) => {
+        return this.jwtService
+          .setToken(response.data!.accessToken, response.data!.refreshToken)
+          .pipe(map(() => (response.data!.new ? 'new' : 'exist')));
+      })
+    );
+  }
+
+  /**
+   * Logs the user in and returns the login token.
+   */
+  createManually(email: string, password: string): Observable<string> {
+    return this.httpService.post('auth/manual/signup', { email, password }).pipe(
+      switchMap((response: IResponse<ILoginToken>) => {
+        return this.jwtService
+          .setToken(response.data!.accessToken, response.data!.refreshToken)
+          .pipe(map(() => (response.data!.new ? 'new' : 'exist')));
+      })
+    );
+  }
+
+  /**
+   * Logs the user in and returns the login token.
+   */
+  loginManually(email: string, password: string): Observable<void> {
+    return this.httpService
+      .post('auth/manual/login', { email, password })
+      .pipe(
+        switchMap((response: IResponse<ILoginToken>) =>
+          this.jwtService.setToken(response.data!.accessToken, response.data!.refreshToken)
+        )
+      );
   }
 
   /**
@@ -65,12 +96,7 @@ export class UserService {
       return throwError(() => new Error('Refresh token is null'));
     }
 
-    return this.httpService.post('auth/refresh', { refreshToken }).pipe(
-      map((response) => response.data.accessToken),
-      catchError((error) => {
-        throw error;
-      })
-    );
+    return this.httpService.post('auth/refresh', { refreshToken }).pipe(map((response) => response.data.accessToken));
   }
 
   /**
@@ -81,7 +107,13 @@ export class UserService {
   createUserConfig(config: IUpdateUserConfig): Observable<void> {
     return this.httpService.post('users/config', config).pipe(
       map((response) => {
-        this.storeData(response.data);
+        this.userConfigCache = response.data;
+        this.configSignal.set(response.data);
+        this.lastFetchTimestamp = Date.now();
+
+        //change language
+        localStorage.setItem('def_lang', response.data.lang);
+        this.generalService.langSignal.set(response.data.lang);
       })
     );
   }
@@ -95,22 +127,59 @@ export class UserService {
     return this.httpService.put('users/config', config).pipe(
       map((response: IResponse<IUserConfig>) => {
         if (this.userConfigCache && response.data) {
-          this.userConfigCache.config = response.data;
-          this.configSignal.set(response.data);
+          this.userConfigCache = {
+            ...response.data,
+            sourceType: this.userConfigCache.sourceType,
+            isPremium: this.userConfigCache.isPremium,
+            email: this.userConfigCache.email,
+            emailVerified: this.userConfigCache.emailVerified,
+            hasPassword: this.userConfigCache.hasPassword,
+          };
+          this.configSignal.set(this.userConfigCache);
 
           //change language
-          localStorage.setItem('def_lang', response.data.lang);
-          this.translateService.use(response.data.lang);
+          localStorage.setItem('def_lang', this.userConfigCache.lang);
+          this.generalService.langSignal.set(this.userConfigCache.lang);
         }
       })
     );
   }
 
   /**
+   * Refreshes the access token using the refresh token.
+   * @param refreshToken - The refresh token.
+   * @returns An Observable that emits the new access token.
+   */
+  updateUserAvatar(code: string): Observable<void> {
+    return this.httpService
+      .put('users/config/avatar', {
+        code: code,
+      })
+      .pipe(
+        map((response: IResponse<IUserConfig>) => {
+          if (this.userConfigCache && response.data) {
+            this.userConfigCache = {
+              ...response.data,
+              sourceType: this.userConfigCache.sourceType,
+              isPremium: this.userConfigCache.isPremium,
+              email: this.userConfigCache.email,
+              emailVerified: this.userConfigCache.emailVerified,
+              hasPassword: this.userConfigCache.hasPassword,
+            };
+            this.configSignal.set(this.userConfigCache);
+
+            //update coin
+            this.resourceService.getCoins(false).subscribe(() => {});
+          }
+        })
+      );
+  }
+
+  /**
    *
    * @returns
    */
-  getUserConfig(firstCache: boolean = true): Observable<IUserConfigResponse> {
+  getUserConfig(firstCache: boolean = true): Observable<IUserConfig> {
     //check if the cache is valid
     if (firstCache && this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
       return of(this.userConfigCache);
@@ -123,34 +192,82 @@ export class UserService {
   }
 
   /**
-   * used to update coin from map dialog
+   *
+   * @returns
    */
-  internalSetNewUserConfig(config: IUserConfig) {
-    if (this.userConfigCache) {
-      this.userConfigCache.config = config;
-      this.configSignal.set(config);
-    }
-  }
-
-  private fetchUserConfig(): Observable<IUserConfigResponse> {
-    return this.httpService.get('users/config').pipe(
-      map((response) => {
-        this.storeData(response.data);
-        return response.data;
+  clearNotification(): Observable<void> {
+    return this.httpService.post('users/notification/reset', null).pipe(
+      map((response: IResponse<Date>) => {
+        if (response.data && this.userConfigCache && this.lastFetchTimestamp && this.isCacheValid()) {
+          this.userConfigCache.notification = { count: 0, lastCheck: new Date(response.data) };
+          this.lastFetchTimestamp = Date.now();
+          this.configSignal.set(this.userConfigCache);
+        }
       })
     );
   }
 
-  private storeData(data: any) {
-    this.userConfigCache = data;
-    this.scoresSignal.set(data.scores);
-    this.configSignal.set(data.config);
-    this.userSignal.set(data.user);
-    this.lastFetchTimestamp = Date.now();
+  /**
+   *
+   */
+  tryChance(): Observable<IChanceMachine> {
+    return this.httpService.get('users/chance').pipe(
+      map((response: IResponse<IChanceMachine>) => {
+        if (this.userConfigCache && response.data) {
+          this.userConfigCache = {
+            ...response.data.config,
+            sourceType: this.userConfigCache.sourceType,
+            isPremium: this.userConfigCache.isPremium,
+            email: this.userConfigCache.email,
+            emailVerified: this.userConfigCache.emailVerified,
+            hasPassword: this.userConfigCache.hasPassword,
+          };
+          this.configSignal.set(this.userConfigCache);
 
-    //change language
-    localStorage.setItem('def_lang', data.config.lang);
-    this.translateService.use(data.config.lang);
+          //set new coin
+          this.resourceService.internalSetNewCoin(response.data.coin);
+        }
+
+        return response.data!;
+      })
+    );
+  }
+
+  /**
+   * used to update coin from map dialog
+   */
+  internalSetNewUserConfig(config: IUserConfig) {
+    if (this.userConfigCache) {
+      this.userConfigCache = config;
+      this.configSignal.set(config);
+    }
+  }
+
+  /**
+   *
+   */
+  rivalUserConfig(configId: number): Observable<IRivalConfig> {
+    return this.httpService.get('users/config/rival/' + configId).pipe(
+      map((response: IResponse<IRivalConfig>) => {
+        return response.data!;
+      })
+    );
+  }
+
+  private fetchUserConfig(): Observable<IUserConfig> {
+    return this.httpService.get('users/config').pipe(
+      map((response) => {
+        this.userConfigCache = response.data;
+        this.configSignal.set(response.data);
+        this.lastFetchTimestamp = Date.now();
+
+        //change language
+        localStorage.setItem('def_lang', response.data.lang);
+        this.generalService.langSignal.set(response.data.lang);
+
+        return response.data;
+      })
+    );
   }
 
   private isCacheValid(): boolean {

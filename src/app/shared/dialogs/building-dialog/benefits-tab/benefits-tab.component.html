@@ -1,0 +1,74 @@
+<main class="pr-building-main-tab">
+  <div class="pr-building-main-tab-features-container" [style.background]="'#f4d5af'">
+    @if (dSrv.building.level > 0) {
+      <h4>{{ 'page.village.buildings.menu.performance' | translate }}</h4>
+      <div class="pr-building-main-tab-features">
+        @if (dSrv.currentFeatures.coin) {
+          <span class="resource-item">
+            <img src="assets/icons/h-coin.png" />
+            <p>+{{ generalService.formatFloats(dSrv.currentFeatures.coin) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.wood) {
+          <span class="resource-item">
+            <img src="assets/icons/h-wood.png" />
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.wood) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.stone) {
+          <span class="resource-item">
+            <img src="assets/icons/h-stone.png" />
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.stone) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.iron) {
+          <span class="resource-item">
+            <img src="assets/icons/h-iron.png" />
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.iron) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.food) {
+          <span class="resource-item">
+            <img src="assets/icons/h-food.png" />
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.food) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.people) {
+          <span class="resource-item">
+            <img [src]="peopleView.img" />
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.people) }}</p>
+            <p>({{ 'general.per-hour' | translate }})</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.defense) {
+          <!-- defense -->
+          <span class="resource-item">
+            <p>{{ 'page.village.buildings.items.defense-enhance' | translate }}</p>
+            <p>{{ generalService.formatIntegers(dSrv.currentFeatures.defense) }}</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.traps) {
+          <!-- traps -->
+          <span class="resource-item">
+            <p>{{ 'page.village.buildings.items.trap' | translate }}</p>
+            <p>{{ generalService.formatIntegers(dSrv.currentFeatures.traps) }}</p>
+          </span>
+        }
+        @if (dSrv.currentFeatures.maxPeople) {
+          <!-- max people -->
+          <span class="resource-item">
+            <p>{{ 'page.village.buildings.items.max-people' | translate }}</p>
+            <p>+{{ generalService.formatIntegers(dSrv.currentFeatures.maxPeople) }}</p>
+          </span>
+        }
+      </div>
+    } @else {
+      <p class="no-upgrade">{{ 'page.village.buildings.not-upgraded-msg' | translate }}</p>
+    }
+  </div>
+</main>

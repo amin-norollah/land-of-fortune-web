@@ -1,12 +1,26 @@
 <section class="pr-navbar">
   <!-- user section -->
-  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 0 }" (click)="onClicked(0)">
-    <img src="assets/icons/nav-user.png" />
+  <div
+    class="pr-navbar--item"
+    [ngClass]="{ active: selectedPageIndex === 0 }"
+    (click)="onClicked(0)"
+    (keyup.enter)="onClicked(0)"
+    tabindex="0"
+    role="button"
+  >
+    <img src="assets/icons/nav-user.svg" alt="user page" />
     <h4>{{ 'comp.navigation.user' | translate }}</h4>
   </div>
   <!-- mining section -->
-  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 1 }" (click)="onClicked(1)">
-    <img src="assets/icons/nav-mining.png" />
+  <div
+    class="pr-navbar--item"
+    [ngClass]="{ active: selectedPageIndex === 1 }"
+    (click)="onClicked(1)"
+    (keyup.enter)="onClicked(1)"
+    tabindex="0"
+    role="button"
+  >
+    <img src="assets/icons/nav-res.svg" alt="resource page" />
     <h4>{{ 'comp.navigation.resource' | translate }}</h4>
   </div>
   <!-- world section -->
@@ -17,17 +31,34 @@
       transform: selectedPageIndex === 2 ? 'translateY(12px)' : '',
     }"
     (click)="onClicked(2)"
+    (keyup.enter)="onClicked(2)"
+    tabindex="0"
+    role="button"
   >
-    <img src="assets/icons/nav-world.png" />
+    <img src="assets/icons/nav-wo.png" alt="world page" />
   </div>
   <!-- friends section -->
-  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 3 }" (click)="onClicked(3)">
-    <img src="assets/icons/nav-friends.png" />
+  <div
+    class="pr-navbar--item"
+    [ngClass]="{ active: selectedPageIndex === 3 }"
+    (click)="onClicked(3)"
+    (keyup.enter)="onClicked(3)"
+    tabindex="0"
+    role="button"
+  >
+    <img src="assets/icons/nav-fri.svg" alt="friend page" />
     <h4>{{ 'comp.navigation.friends' | translate }}</h4>
   </div>
   <!-- tasks section -->
-  <div class="pr-navbar--item" [ngClass]="{ active: selectedPageIndex === 4 }" (click)="onClicked(4)">
-    <img src="assets/icons/nav-airdrop.png" />
+  <div
+    class="pr-navbar--item"
+    [ngClass]="{ active: selectedPageIndex === 4 }"
+    (click)="onClicked(4)"
+    (keyup.enter)="onClicked(4)"
+    tabindex="0"
+    role="button"
+  >
+    <img src="assets/icons/nav-tas.svg" alt="tasks page" />
     <h4>{{ 'comp.navigation.tasks' | translate }}</h4>
   </div>
 </section>

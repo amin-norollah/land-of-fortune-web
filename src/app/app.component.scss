@@ -12,6 +12,20 @@
   min-width: 10vw;
   padding: 2px 5px;
   border-radius: $border-radius;
+
+  &:disabled {
+    border-image: url('/assets/other/btn-border-disable.png') 30/30px !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+
+    & > span {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+  }
+}
+
+::ng-deep .p-disabled,
+.p-component:disabled {
+  opacity: 0.6;
 }
 
 ::ng-deep .p-button.p-button-icon-only.p-button-rounded {
@@ -62,20 +76,24 @@
   }
 
   & p {
-    font-size: 0.8 * $font-size-base;
+    font-size: 0.75 * $font-size-base;
   }
 
   & small {
     color: #7e643f;
-    font-size: 0.7 * $font-size-base;
+    font-size: 0.65 * $font-size-base;
   }
 
   & label {
-    font-size: 0.8 * $font-size-base;
+    font-size: 0.75 * $font-size-base;
   }
 
   & strong {
     color: darken($color-accent, 10%);
+  }
+
+  & h4 {
+    font-size: 0.8 * $font-size-base;
   }
 
   ::ng-deep .p-button {
@@ -91,34 +109,50 @@
     color: #502204;
   }
 
-  ::ng-deep .p-inputtext {
+  ::ng-deep .p-dropdown > .p-inputtext {
     text-align: center;
     font-size: $font-size-base;
     background-color: #f1c998;
     border-image: url('/assets/other/img-border.png') 40 / 40px round;
+    // height: 28px;
   }
 
   ::ng-deep input {
     text-align: center;
-    font-size: $font-size-base;
-    background-color: #f4d5af;
-    border-image: url('/assets/other/img-border.png') 40 / 40px round;
-    height: 33px;
+    font-size: 0.9 * $font-size-base;
+    font-weight: normal;
+    height: 1.8rem;
     color: darken($color-accent, 10%);
+    border-radius: 2 * $border-radius;
+    border: 1px solid $color-accent;
+    background-color: #ffdeb6;
 
+    transition: all 0.5s;
+
+    &:hover {
+      border-color: #000;
+      background-color: #fff2e1;
+    }
+
+    &:focus,
     &:focus-visible {
+      border-color: #000;
       outline: none;
-      background-color: #ffdeb6;
+      background-color: #fff2e1;
     }
   }
 
+  ::ng-deep .p-inputtext:enabled:focus {
+    box-shadow: none;
+  }
+
   ::ng-deep .p-divider {
-    width: 300px;
+    width: 270px;
   }
 
   ::ng-deep .p-button:disabled {
     .p-button-label {
-      color: rgba(255, 255, 255, 0.38) !important;
+      color: rgba(0, 0, 0, 0.8) !important;
     }
 
     spinnericon {
@@ -137,7 +171,7 @@
   }
 
   ::ng-deep .p-divider.p-divider-horizontal {
-    margin: 0.25rem 0;
+    margin: 0;
   }
 
   ::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
@@ -186,7 +220,7 @@
 
 ::ng-deep .p-divider .p-divider-content {
   background-color: #f1c998;
-  padding: 0.5rem;
+  padding: 0.1rem;
 }
 
 ::ng-deep .p-dropdown-panel .p-dropdown-items .p-dropdown-item {
@@ -218,10 +252,11 @@
 
 //progressbar
 ::ng-deep .p-progressbar .p-progressbar-value {
-  background: $color-tertiary;
+  background: $color-accent;
 }
 ::ng-deep .p-progressbar {
-  background: rgba($color-tertiary, 0.3);
+  background: rgba($color-accent, 0.3);
+  box-shadow: 0px 1px 1px $back-color-1;
 }
 
 //

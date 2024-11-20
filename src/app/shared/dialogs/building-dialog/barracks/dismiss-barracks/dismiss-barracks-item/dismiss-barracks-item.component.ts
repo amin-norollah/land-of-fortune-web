@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { DividerModule } from 'primeng/divider';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { DialogButtonComponent } from '../../../../../components/dialog-button/dialog-button.component';
 import { RedButtonComponent } from '../../../../../components/red-button/red-button.component';
-import { IPeopleWithQueues } from '../../../../../models/people.model';
 import { PeopleService } from '../../../../../services/people.service';
 import { IPeopleType } from '../../../../../models/config.model';
+import { IPeople } from '../../../../../models/people.model';
 
 @Component({
   selector: 'pr-dismiss-barracks-item',
@@ -28,8 +28,22 @@ import { IPeopleType } from '../../../../../models/config.model';
 export class DismissBarracksItemComponent {
   isLoading: boolean = true;
 
+  private _person!: IPeople;
+  @Input()
+  get person(): IPeople {
+    return this._person;
+  }
+  set person(value: IPeople) {
+    this._person = value;
+
+    this.checkMaxNum();
+    this.disableControl = false;
+    this.error = false;
+    this.vilId = value.villageId;
+  }
+
   @Input() peopleType?: IPeopleType;
-  @Input() person!: IPeopleWithQueues;
+
   num: number = 0;
   maxNum: number = 0;
   disableControl: boolean = false;
@@ -37,17 +51,17 @@ export class DismissBarracksItemComponent {
 
   vilId: number = 0;
 
-  constructor(private peopleService: PeopleService) {}
+  constructor(
+    private peopleService: PeopleService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngAfterViewInit(): void {
-    this.checkMaxNum();
-    this.disableControl = false;
-    this.error = false;
-    this.vilId = this.person.villageId;
+    this.cdr.detectChanges();
   }
 
   checkMaxNum() {
-    this.maxNum = this.person.amount - this.person.block;
+    this.maxNum = this.person.amount - this.person.block - this.person.training;
   }
 
   sendRequest() {

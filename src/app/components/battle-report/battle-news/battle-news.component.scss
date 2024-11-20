@@ -1,0 +1,54 @@
+@import '../../../../assets/scss/variables';
+@import '../../../../assets/scss/mixin';
+
+.pr-ba-item {
+  @include card-style();
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 2 * $gap;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  margin-bottom: $gap;
+
+  position: relative;
+
+  & h4 {
+    margin-bottom: 5px;
+    color: $color-tertiary;
+    font-weight: bold;
+  }
+
+  &-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 6px;
+    padding-left: 6px;
+    border-left: 2px solid $color-tertiary;
+
+    & p,
+    & small {
+      color: $color-tertiary;
+      margin: 0;
+      font-weight: normal;
+    }
+
+    #date {
+      color: $text-color;
+    }
+  }
+
+  &-message {
+    text-align: justify;
+    text-indent: 15px;
+    font-size: 0.8 * $font-size-base;
+    margin: 12px 0 6px 0;
+  }
+
+  &-goto {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+  }
+}

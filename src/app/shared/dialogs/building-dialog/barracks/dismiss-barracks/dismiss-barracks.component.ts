@@ -1,12 +1,12 @@
 import { Component, Input, effect } from '@angular/core';
 import { SpinnerComponent } from '../../../../../components/spinner/spinner.component';
 import { IBuildingsWithUpdateRequests } from '../../../../models/building.model';
-import { IPeopleType, IPeopleReq, IResourceType } from '../../../../models/config.model';
-import { IPeopleWithQueues } from '../../../../models/people.model';
+import { IPeopleType } from '../../../../models/config.model';
 import { ConfigService } from '../../../../services/config.service';
-import { PeopleService } from '../../../../services/people.service';
 import { DismissBarracksItemComponent } from './dismiss-barracks-item/dismiss-barracks-item.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { VillageService } from '../../../../services/village.service';
+import { IPeople } from '../../../../models/people.model';
 
 @Component({
   selector: 'pr-dismiss-barracks',
@@ -17,28 +17,28 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class DismissBarracksComponent {
   _barracksBuilding?: IBuildingsWithUpdateRequests;
-  @Input() set barracksBuilding(value: IBuildingsWithUpdateRequests) {
-    this.isLoading = false;
-    this.peopleService.getPeopleWithQueues(value.villageId).subscribe((people: IPeopleWithQueues[]) => {
-      this.people = people;
-      this.isLoading = true;
-    });
-  }
+  @Input() set barracksBuilding(value: IBuildingsWithUpdateRequests) {}
   get barracksBuilding(): IBuildingsWithUpdateRequests | undefined {
     return this._barracksBuilding;
   }
 
-  isLoading: boolean = true;
-  people: IPeopleWithQueues[] = [];
+  people: IPeople[] = [];
   peopleTypes: IPeopleType[] = [];
   num: number = 0;
 
   constructor(
     private configService: ConfigService,
-    private peopleService: PeopleService
+    protected villageService: VillageService
   ) {
     //signal
     effect(() => {
+      this.people =
+        this.villageService
+          .selectedVillage()
+          ?.people.filter(
+            (x) => x.amount > 0 && x.peopleTypesId !== this.peopleTypes.find((y) => y.name === 'settler')?.id
+          )
+          .sort((a, b) => a.peopleTypesId - b.peopleTypesId) ?? [];
       this.peopleTypes = this.configService.peopleTypesSignal() || [];
     });
   }

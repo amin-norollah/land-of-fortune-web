@@ -9,7 +9,7 @@
   <div class="pr-card pr-overview--coin">
     <h3>{{ 'comp.farming.title' | translate }}</h3>
     <small>{{ 'comp.farming.subtitle' | translate }}</small>
-    <!-- <div class="pr-overview--coin-farm"> -->
+
     <pr-farming-container (claimable)="claimable = $event" />
     <pr-border-button
       label="{{ 'comp.farming.claim' | translate }}"
@@ -20,4 +20,13 @@
     <!-- info -->
     <pr-info-button image="coin-farm" translateKey="farming" />
   </div>
+
+  <!-- chance machine -->
+  <pr-chance-machine />
 </section>
+
+<!-- ------------- -->
+<!-- reward dialog -->
+@if (rewardDialog.visible) {
+  <pr-reward-dialog [(visible)]="rewardDialog.visible" [reward]="rewardDialog.reward" />
+}

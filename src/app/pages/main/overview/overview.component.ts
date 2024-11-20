@@ -9,6 +9,10 @@ import { InfoButtonComponent } from '../../../shared/components/info-button/info
 import { ResourceService } from '../../../shared/services/resource.service';
 import { BorderButtonComponent } from '../../../shared/components/border-button/border-button.component';
 import { TranslateModule } from '@ngx-translate/core';
+import { RewardDialogComponent } from '../../../shared/dialogs/reward-dialog/reward-dialog.component';
+import { ChanceDialogComponent } from '../../../shared/dialogs/chance-dialog/chance-dialog.component';
+import { ChanceMachineComponent } from './overview-chance-machine/overview-chance-machine.component';
+import confetti from 'canvas-confetti';
 
 @Component({
   selector: 'pr-overview',
@@ -22,6 +26,9 @@ import { TranslateModule } from '@ngx-translate/core';
     UserProfileComponent,
     BorderButtonComponent,
     TranslateModule,
+    RewardDialogComponent,
+    ChanceDialogComponent,
+    ChanceMachineComponent,
   ],
   templateUrl: './overview.component.html',
   styleUrl: './overview.component.scss',
@@ -33,6 +40,10 @@ export class OverviewComponent {
   imageRotation = 'rotate(0)';
 
   claimable: boolean = false;
+  rewardDialog: { visible: boolean; reward: number } = {
+    visible: false,
+    reward: 0,
+  };
 
   constructor(private resourceService: ResourceService) {}
 
@@ -93,6 +104,45 @@ export class OverviewComponent {
    *
    */
   claimCoins() {
-    this.resourceService.claimCoins().subscribe((res) => {});
+    this.resourceService.claimCoins().subscribe({
+      next: (reward: number) => {
+        this.rewardDialog.reward = reward;
+        this.rewardDialog.visible = true;
+
+        //congrats animation
+        setTimeout(() => {
+          confetti({
+            particleCount: 350,
+            spread: 70,
+            scalar: 0.85,
+            startVelocity: 60,
+            origin: { y: 0.9, x: 0 },
+            zIndex: 100000,
+          });
+
+          confetti({
+            particleCount: 150,
+            spread: 90,
+            scalar: 0.85,
+            gravity: 0.6,
+            startVelocity: 80,
+            origin: { y: 1.05 },
+            zIndex: 100000,
+          });
+
+          confetti({
+            particleCount: 350,
+            spread: 70,
+            scalar: 0.85,
+            startVelocity: 60,
+            origin: { y: 0.9, x: 1 },
+            zIndex: 100000,
+          });
+        }, 250);
+      },
+      error: () => {
+        //TODO:
+      },
+    });
   }
 }

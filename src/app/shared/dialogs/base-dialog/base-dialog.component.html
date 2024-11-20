@@ -3,25 +3,22 @@
   [(visible)]="visible"
   [position]="position"
   [dismissableMask]="true"
-  [style]="{ width: '90%', 'max-width': '500px', height: height, 'max-height': '1100px', 'margin-bottom': '1rem' }"
+  [style]="{ width: '95%', 'max-width': '550px', height: height, 'max-height': '92%', 'margin-bottom': '1.5rem' }"
   [closable]="closable"
   (onHide)="onHidden()"
   (onShow)="onShown()"
-  transitionOptions="300ms cubic-bezier(0, 0, 0.2, 1)"
+  transitionOptions="400ms cubic-bezier(0, 0, 0.2, 1)"
 >
-  >
   <ng-template pTemplate="headless">
     <section class="pr-dialog">
+      <div class="pr-dialog--border"></div>
+
       <!-- close button -->
       <img *ngIf="closable" class="pr-dialog--close" src="assets/icons/close.svg" (click)="onHidden()" />
 
       <!-- background image  -->
       @if (image !== '') {
         <pr-img-border [image]="image" />
-        <!-- <div class="pr-dialog--image">
-        <img [src]="image" />
-        <div></div>
-      </div> -->
       }
 
       <!-- main body -->

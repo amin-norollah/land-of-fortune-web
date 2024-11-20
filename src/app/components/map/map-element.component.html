@@ -16,6 +16,7 @@
     >
       @for (block of blocks; track block) {
         <pr-block-canvas
+          [userConfigId]="userConfigId"
           [block]="block"
           [style.left.px]="block.position?.x"
           [style.top.px]="block.position?.y"
@@ -27,22 +28,18 @@
     </main>
 
     <div class="pr-map--zoom">
-      <p-button
-        styleClass="pr-map--zoom-button"
-        [rounded]="true"
-        [text]="true"
-        (onClick)="zoomIn()"
-        [disabled]="scaleFactor >= 1"
-      >
-        <img src="assets/icons/zoom_in.svg" />
-      </p-button>
-      <p-button styleClass="pr-map--zoom-button" (onClick)="zoomOut()" [disabled]="scaleFactor <= 0.5">
-        <img src="assets/icons/zoom_out.svg" />
-      </p-button>
-      <p-button styleClass="pr-map--zoom-button" (onClick)="goToUserLocation()">
-        <img src="assets/icons/location.svg" />
-      </p-button>
+      <button class="pr-map--zoom-button" (click)="zoomIn()" [disabled]="scaleFactor >= 1">
+        <img src="assets/icons/zoom_in.svg" alt="zoom in icon" />
+      </button>
+      <button class="pr-map--zoom-button" (click)="zoomOut()" [disabled]="scaleFactor <= 0.375">
+        <img src="assets/icons/zoom_out.svg" alt="zoom out icon" />
+      </button>
+      <button class="pr-map--zoom-button" (click)="goToUserLocation()">
+        <img src="assets/icons/location.svg" alt="your location icon" />
+      </button>
     </div>
+
+    <pr-info-button translateKey="map-overall" />
   }
 
   <!-- map dialog -->

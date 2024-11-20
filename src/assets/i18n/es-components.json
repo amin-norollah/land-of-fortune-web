@@ -1,0 +1,96 @@
+{
+  "comp": {
+    "header": {
+      "wood": "Tasa de producción de madera por hora",
+      "food": "Tasa de producción de alimentos por hora",
+      "stone": "Tasa de producción de piedra por hora",
+      "iron": "Tasa de producción de hierro por hora",
+      "coin": "Tasa de producción de monedas por hora"
+    },
+    "navigation": {
+      "user": "Usuario",
+      "resource": "Recurso",
+      "friends": "Amigos",
+      "tasks": "Tareas"
+    },
+    "balance": {
+      "title": "Saldo Total"
+    },
+    "farming": {
+      "title": "Recompensa de Agricultura",
+      "subtitle": "Mejora tu aldea para obtener mayores recompensas de agricultura por hora.",
+      "claim": "Reclamar monedas"
+    },
+    "battle-report": {
+      "items": {
+        "buttons": {
+          "victory": "Reclamar",
+          "failed": "Desbloquear Ejército"
+        },
+        "result": {
+          "title": "Resultado",
+          "captured": "Capturado",
+          "destroyed": "Destruido",
+          "raided": "Asaltado",
+          "failed": "Fallido",
+          "upcoming": "Próximamente"
+        },
+        "accordion": {
+          "ongoing": "Detalles del Ejército",
+          "attacker": "Informe de Batalla del Atacante",
+          "defender": "Informe de Batalla del Defensor",
+          "scores": "Puntuaciones",
+          "involved": "Fuerzas",
+          "attacker-captives": "Esclavizados",
+          "defender-captives": "Prisioneros",
+          "loots": "Botines",
+          "dead": "Muertos",
+          "empty": "Vacío"
+        }
+      },
+      "tabs": {
+        "active": "En Proceso",
+        "news": "Noticias",
+        "history-src": "Ataques",
+        "history-des": "Defensa"
+      },
+      "empties": {
+        "active": "No hay ataques activos hacia o desde tus aldeas o territorios.",
+        "news": "No hay noticias de tus vecinos; todo está en paz.",
+        "history": "No hay historiales de batalla que involucren a tus aldeas y territorios."
+      },
+      "news": {
+        "CA": {
+          "title": "Territorio Capturado",
+          "description": "El atacante capturó con éxito un nuevo territorio del oponente con una puntuación de ataque de ${1}%."
+        },
+        "RA_S": {
+          "title": "Fallo en el Asalto a la Aldea",
+          "description": "El defensor no pudo proteger su aldea del asalto, lo que resultó en la pérdida de recursos y tropas con una puntuación de defensa de ${1}%."
+        },
+        "RA_F": {
+          "title": "Intento de Asalto Fallido",
+          "description": "El atacante no logró asaltar al oponente, con una puntuación de ataque de ${1}%, sufriendo grandes pérdidas en la batalla y muchos fueron tomados prisioneros."
+        },
+        "RO_K": {
+          "title": "Tragedia en la Familia Real",
+          "description": "Una tragedia golpeó a la familia real, resultando en que un miembro matara a otro. Este incidente ha disminuido la realeza del reino y ha dejado sus aldeas vulnerables a ataques."
+        },
+        "RO_S": {
+          "title": "Logro Real",
+          "description": "Un nuevo logro ocurrió dentro de la familia real, lo que resultó en una mejora temporal de las defensas en todas las aldeas del reino."
+        },
+        "RO_F": {
+          "title": "Vulnerabilidad Real",
+          "description": "Recientes eventos desafortunados en la familia real han dejado a este reino vulnerable a ataques."
+        }
+      }
+    },
+    "user-profile": {
+      "ranking": "Clasificación",
+      "overall": "Puntuación General",
+      "attack": "Puntuación de Ataque",
+      "defense": "Puntuación de Defensa"
+    }
+  }
+}

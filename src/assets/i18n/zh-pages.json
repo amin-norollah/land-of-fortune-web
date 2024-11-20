@@ -1,0 +1,331 @@
+{
+  "page": {
+    "sign-in": {
+      "title": "登录您的帐户",
+      "title-signup": "创建新帐户",
+      "inputs": {
+        "email": "电子邮件",
+        "password": "密码",
+        "confirm-password": "确认密码"
+      },
+      "placeholders": {
+        "email": "输入您的电子邮件",
+        "password": "输入您的密码",
+        "confirm-password": "再次输入您的密码"
+      },
+      "buttons": {
+        "sign-in": "登录",
+        "signup": "新用户？ 注册",
+        "back": "已有账户？ 登录"
+      },
+      "other": "或继续使用",
+      "errors": {
+        "email": {
+          "req": "电子邮件是必填项。",
+          "invalid": "请输入有效的电子邮件地址。",
+          "exist": "请使用其他电子邮件地址。"
+        },
+        "password": {
+          "req": "密码是必填项。",
+          "invalid": "密码必须至少包含6个字符。"
+        },
+        "confirm-password": {
+          "req": "确认密码是必填项。",
+          "invalid": "密码不匹配。"
+        },
+        "server": {
+          "credential": "凭证无效",
+          "block": "用户的访问权限因违反政策而被撤销。"
+        },
+        "google": {
+          "req": "需要Google令牌。",
+          "invalid": "Google令牌无效。"
+        }
+      },
+      "password-temp": {
+        "promptLabel": "选择一个密码",
+        "weakLabel": "太简单",
+        "mediumLabel": "复杂度适中",
+        "strongLabel": "复杂密码",
+        "min-req": "最少6个字符"
+      }
+    },
+    "signup": {
+      "avatar": {
+        "title": "头像",
+        "subtitle": "选择一个头像代表你："
+      },
+      "name": {
+        "title": "你的昵称",
+        "subtitle": "你希望我们称呼你什么？"
+      },
+      "prefix": {
+        "title": "前缀",
+        "subtitle": "为你的账户选择一个前缀或使用默认选项："
+      },
+      "language": {
+        "title": "语言",
+        "subtitle": "选择你想使用的语言："
+      },
+      "welcome": {
+        "title": "欢迎来到《财富之地》！",
+        "respect": "无论你做出什么选择，我们都尊重并感谢你的支持。",
+        "first": {
+          "bold": "积极玩游戏",
+          "message": "你可以通过收集资源、升级村庄，甚至突袭其他玩家以获取他们的资源和金币，积极地参与游戏。"
+        },
+        "second": {
+          "bold": "每日登录游戏",
+          "message": "如果你喜欢更被动的方式，你可以每天登录领取金币并完成可用任务来赚取更多奖励。"
+        },
+        "or": "或",
+        "button": "创建账户"
+      },
+      "gift": {
+        "title": "你的旅程从这里开始！",
+        "description": "我们很高兴你加入我们！作为特别欢迎，我们为你提供了定居者来帮助开启你的旅程。",
+        "gift-text": "他们装备了：",
+        "proceed-text": "等待你的指令来建设帝国！",
+        "button": "⚔️ 继续 ⚔️"
+      }
+    },
+    "resource": {
+      "title": "储存和市场",
+      "stone": "每小时石头",
+      "wood": "每小时木材",
+      "food": "每小时食物",
+      "iron": "每小时铁",
+      "buy": "购买",
+      "sell": "出售",
+      "dialog": {
+        "description1": "你想购买多少桶${1}？",
+        "description2": "每桶包含250单位的${1}。",
+        "current": "当前资源",
+        "price": "价格",
+        "price-text1": "${1}每单位价格：${2}，从${3}到${4}金币",
+        "price-text2": "${1}每单位价格：${3}",
+        "increased": "增加",
+        "decreased": "减少",
+        "commission": "${1}每单位手续费：0.02金币",
+        "estimate": "估计",
+        "requires": "需求",
+        "receives": "收到"
+      }
+    },
+    "friends": {
+      "total": "总奖励",
+      "referrals": "推荐",
+      "invitation": "你的邀请链接",
+      "copied": "已复制！",
+      "friends": "你的朋友",
+      "level": "等级",
+      "name": "名字",
+      "reward": "奖励",
+      "no-friends": "还没有添加朋友？复制上方链接并分享给你的团队。"
+    },
+    "world": {
+      "world": "世界",
+      "village": "村庄",
+      "map": "地图",
+      "report": "报告",
+      "squad": "小队",
+      "royal": "皇室"
+    },
+    "village": {
+      "information": "村庄信息",
+      "aspects": "方面",
+      "people": "人口",
+      "warriors": "战士",
+      "total": "总计",
+      "max": "最大值",
+      "rate": "速率",
+      "strength": "力量",
+      "unemployed": "失业",
+      "available": "可用",
+      "training": "训练",
+      "blocked": "战斗中",
+      "buildings": {
+        "palace": "帝国的中心，宫殿是你权力的象征。升级它以解锁你的文明进步。",
+        "farm": "农场生产维持你人口的食物。扩展并升级农场以增加帝国的食物供应。",
+        "barracks": "在兵营中，你可以训练新的战士来保卫你的领土。升级兵营以招募更强大的士兵。",
+        "granary": "粮仓储存你的帝国资源，保护供应。扩展粮仓以存储更多资源。",
+        "sawmill": "锯木厂提供建设和技术进步所需的木材资源。升级锯木厂以增加木材生产。",
+        "blacksmith": "在铁匠铺，你可以研究新武器和装甲技术，增强军队的战斗力。升级铁匠铺以增加铁产量。",
+        "embassy": "大使馆促进与敌对文明的外交关系和条约谈判。升级大使馆以解锁新的外交选项并增加人口增长率。",
+        "bakery": "面包房将粮食储备转化为面包，为人们提供稳定的食物来源。扩展面包房以养活更多人。",
+        "fortress": "你的要塞是坚固的防御工事，可以抵御敌人攻击。升级要塞以增强防御能力。",
+        "prison": "监狱关押被捕的敌方士兵和间谍。扩展监狱以容纳更多的战俘。",
+        "walls": "城市防御墙保护你的定居点免受入侵者的袭击。加强防御墙使其更难突破。",
+        "mine": "矿山开采宝贵的石头和铁矿石，这些是制造武器和装甲的关键资源。升级矿山以增加铁产量，增强军队。",
+
+        "menu": {
+          "benefits": "福利",
+          "recruit": "招募",
+          "treasury": "财政部",
+          "dismiss": "解散",
+          "upgrade": "升级到等级",
+          "performance": "当前性能"
+        },
+
+        "error": "资源不足，无法升级。",
+        "claim": "领取礼物",
+        "benefits": "福利",
+        "requirements": "要求",
+        "in-progress": "升级中",
+        "not-upgraded-msg": "要解锁更多精彩功能，可以将此建筑升级到更高的等级！",
+        "storage": "存储容量",
+
+        "items": {
+          "defense": "村庄防御：",
+          "defense-enhance": "增强村庄防御：",
+          "trap": "陷阱数量：",
+          "max-people": "最大人口：",
+          "max-wood": "最大木材储存：",
+          "max-stone": "最大石材储存：",
+          "max-iron": "最大铁储存：",
+          "max-food": "最大食物储存："
+        },
+
+        "storage-tab": {
+          "empty": "空的",
+          "full": "已满 ${1}%",
+          "capacity": "容量",
+          "rate": "速率",
+          "descriptions": {
+            "granary": "在这里，您可以看到所有的存储选项，包括本村建筑中的本地存储。要提升容量，您可以升级此建筑或与您想要增加的资源相关的任何建筑！",
+            "non-granary": "本地存储会临时存放资源，然后将其转移到村庄的主存储中。欲了解更多详情，请访问 'Granary' 建筑。"
+          }
+        },
+
+        "settler": {
+          "title": "您的移民已准备好！",
+          "description1": "您的村庄有一群渴望开始新村庄的移民！开始时，进入地图页面，双击已征服的空地，然后使用您的移民建立新村庄。",
+          "description2": "提醒一下——您的移民可能容易受到攻击，因此请务必在敌人有机会攻击之前快速使用他们！"
+        },
+
+        "manage-barracks": {
+          "command": "在你的指挥下",
+          "battle": "在战斗中",
+          "training": "训练中",
+          "train": "训练",
+          "attack": "攻击",
+          "defense": "防御",
+          "speed": "速度",
+          "level": "兵营等级",
+          "error": {
+            "coin": "金币不足！",
+            "resource": "资源不足！",
+            "food-rate": "食物速率不足！",
+            "barracks-level": "兵营等级不足！",
+            "unemployed-people": "失业人口不足！",
+            "server": "请求出错。"
+          },
+          "accordion1": "单位特征",
+          "accordion2": "训练要求"
+        },
+        "dismiss-barracks": {
+          "dismiss": "解散",
+          "warning": "一旦解散单位，将无法恢复。",
+          "message": "需要释放人口或更换单位类型？使用解散选项。请记住，此操作不可撤销。"
+        },
+        "manage-palace": {
+          "command": "在你的指挥下（在地图部分使用）",
+          "training": "训练中",
+          "error": {
+            "server": "请求出错",
+            "exist": "一次只能训练一个定居者。",
+            "resource": "没有足够资源来训练此单位。"
+          },
+          "treasury": {
+            "deposit": "存款",
+            "withdraw": "取款",
+            "description": "金库保护您的金币，使其免受其他玩家的任何攻击。",
+            "balance": "当前余额",
+            "upgrade": "升级以扩展容量 ${1} 个金币。",
+            "create": "建造金库",
+            "errors": {
+              "coin": "金币不足！",
+              "bank": "金库已存在！",
+              "no-bank": "用户没有金库！",
+              "space": "金库没有足够的空间",
+              "fund": "金库资金不足！"
+            }
+          }
+        }
+      }
+    },
+    "map": {
+      "error": {
+        "title": "哎呀，地图出问题了！",
+        "message": "地图页面当前无法使用。请检查网络连接稍后再试！相信它很快会恢复！"
+      },
+      "dialogs": {
+        "titles": {
+          "village": "你的村庄",
+          "battle-village": "敌方村庄",
+          "battle-land": "敌方领地",
+          "no-territory": "占领土地",
+          "not-developed": "开发持有地",
+          "desert": "干旱的土地",
+          "forestry": "林业管理",
+          "mining": "矿物开采",
+          "agriculture": "农作物和牲畜养殖",
+          "fishing": "海洋采集",
+          "outpost_1": "标准哨所",
+          "outpost_2": "战略要塞",
+          "outpost_3": "瞭望塔基地",
+          "outpost_4": "坚不可摧的堡垒"
+        },
+        "description": {
+          "village": "在你的领导下，村庄已经发展壮大。村民们辛勤耕作，建造了坚固的建筑，并建立了一个充满活力的社区。作为领袖，你对人民的成就感到自豪，并决心确保他们的持续繁荣和成长。",
+          "no-territory": "在你的领导下，你的人民蓬勃发展，是时候占领新土地了。召集最有经验的探险者，准备扩展你的疆域。",
+          "not-developed": "你占领的土地潜力丰富，但感觉尚未被充分利用。查看你的资源并制定计划，从现有的土地中榨取最大利益。",
+          "desert": "干旱的沙漠蕴藏着未开发的贵金属和矿物，可以增加你的财富。",
+          "forestry": "茂密的森林隐藏着丰富的木材和野生资源，以支持你不断增长的人口。",
+          "mining": "山脉中有丰富的矿石和石头，能够推动你的工业实力。",
+          "agriculture": "肥沃的山谷和平原为丰收的作物提供了机会，可以养活你的人民。",
+          "fishing": "沿海地区鱼类丰富，为你的领地提供了可靠的食物来源。",
+          "outpost_1": "一个提供最低限度防御的基本哨所。考虑升级以增强防御能力。",
+          "outpost_2": "一个精心布置的堡垒，增强了防御能力。升级此哨所以进一步巩固防御，防止敌人入侵。",
+          "outpost_3": "配备瞭望塔的基地，提供更好的监视和防御。升级以加强防护，及早预警攻击。",
+          "outpost_4": "一个强大的堡垒，能够承受重大攻击。该哨所已达到最高等级，不需要进一步升级。"
+        },
+        "resource": {
+          "no-territory": "可用资源",
+          "territory": "分配的资源"
+        },
+        "icons": {
+          "forestry": "林业",
+          "mining": "采矿",
+          "agriculture": "农业",
+          "fishing": "渔业",
+          "outpost": "哨所",
+          "settler": "新村庄",
+          "claim": "占领",
+          "level-up": "升级",
+          "erase": "删除",
+          "raid": "突袭",
+          "capture": "占领",
+          "destroy": "摧毁",
+          "alliance": "联盟"
+        },
+        "settler": {
+          "title": "新村庄名称"
+        },
+        "army": {
+          "title": "选择要派往战斗的战士数量",
+          "available-defense": "额外防御",
+          "select-warriors": "选择要派出的村庄和战士：",
+          "select-village": "选择一个村庄",
+          "stat-title": "你的军队即将出发作战……",
+          "stat-description": "这些数据是估算值，可能会有所变化。",
+          "stat-time": "持续时间",
+          "stat-defense": "预计防御",
+          "stat-chance": "胜率",
+          "stat-ambush": "埋伏损失",
+          "stat-battle": "战斗损失"
+        }
+      }
+    }
+  }
+}

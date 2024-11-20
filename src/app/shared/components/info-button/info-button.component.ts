@@ -15,12 +15,12 @@ export class InfoButtonComponent {
 
   @Input() image: string = '';
   @Input() translateKey: string = '';
-  @Output() click = new EventEmitter<void>();
+  @Output() click = new EventEmitter<MouseEvent>();
 
   dialogVisible = false;
 
-  onClicked() {
-    this.click.emit();
+  onClicked(event: MouseEvent) {
+    this.click.emit(event);
     this.dialogVisible = true;
   }
 }

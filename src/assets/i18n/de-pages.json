@@ -1,0 +1,331 @@
+{
+  "page": {
+    "sign-in": {
+      "title": "Melden Sie sich bei Ihrem Konto an",
+      "title-signup": "Neues Konto erstellen",
+      "inputs": {
+        "email": "E-Mail",
+        "password": "Passwort",
+        "confirm-password": "Passwort bestätigen"
+      },
+      "placeholders": {
+        "email": "Geben Sie Ihre E-Mail ein",
+        "password": "Geben Sie Ihr Passwort ein",
+        "confirm-password": "Geben Sie Ihr Passwort erneut ein"
+      },
+      "buttons": {
+        "sign-in": "Anmelden",
+        "signup": "Neu hier? Registrieren",
+        "back": "Haben Sie ein Konto? Einloggen"
+      },
+      "other": "oder weiter mit",
+      "errors": {
+        "email": {
+          "req": "E-Mail ist erforderlich.",
+          "invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+          "exist": "Bitte verwenden Sie eine andere E-Mail-Adresse."
+        },
+        "password": {
+          "req": "Passwort ist erforderlich.",
+          "invalid": "Das Passwort muss mindestens 6 Zeichen lang sein."
+        },
+        "confirm-password": {
+          "req": "Passwortbestätigung ist erforderlich.",
+          "invalid": "Passwörter stimmen nicht überein."
+        },
+        "server": {
+          "credential": "Ungültige Anmeldeinformationen",
+          "block": "Die Zugriffsrechte des Benutzers wurden aufgrund eines Richtlinienverstoßes widerrufen."
+        },
+        "google": {
+          "req": "Google-Token ist erforderlich.",
+          "invalid": "Google-Token ist nicht gültig."
+        }
+      },
+      "password-temp": {
+        "promptLabel": "Wählen Sie ein Passwort",
+        "weakLabel": "Zu einfach",
+        "mediumLabel": "Mittlere Komplexität",
+        "strongLabel": "Komplexes Passwort",
+        "min-req": "Mindestens 6 Zeichen"
+      }
+    },
+    "signup": {
+      "avatar": {
+        "title": "Avatar",
+        "subtitle": "Wähle ein Avatar, das dich repräsentiert:"
+      },
+      "name": {
+        "title": "Dein Bevorzugter Name",
+        "subtitle": "Wie sollen wir dich nennen?"
+      },
+      "prefix": {
+        "title": "Präfix",
+        "subtitle": "Wähle ein Präfix für dein Konto oder bleibe bei der Standardoption:"
+      },
+      "language": {
+        "title": "Sprache",
+        "subtitle": "Wähle die Sprache, die du verwenden möchtest:"
+      },
+      "welcome": {
+        "title": "Willkommen im Land des Glücks!",
+        "respect": "Wir respektieren jede Wahl, die du triffst, und schätzen deine Unterstützung.",
+        "first": {
+          "bold": "Spiele aktiv",
+          "message": "Du kannst aktiv spielen, indem du Ressourcen sammelst, dein Dorf aufrüstest und sogar andere Spieler überfällst, um ihre Ressourcen und Münzen zu sammeln."
+        },
+        "second": {
+          "bold": "Überprüfe das Spiel täglich",
+          "message": "Falls du eine ruhigere Herangehensweise bevorzugst, kannst du dich einfach täglich anmelden, um deine Münzen zu beanspruchen und verfügbare Aufgaben zu erledigen."
+        },
+        "or": "ODER",
+        "button": "Erstelle dein Konto"
+      },
+      "gift": {
+        "title": "Deine Reise beginnt hier!",
+        "description": "Wir freuen uns sehr, dass du dabei bist! Als besonderes Willkommensgeschenk haben wir dir Siedler bereitgestellt, um deine Reise zu starten.",
+        "gift-text": "Sie sind ausgestattet mit:",
+        "proceed-text": "Warten auf deine Befehle, um das Imperium zu errichten!",
+        "button": "⚔️ Weiter ⚔️"
+      }
+    },
+    "resource": {
+      "title": "Lager und Markt",
+      "stone": "Stein pro Stunde",
+      "wood": "Holz pro Stunde",
+      "food": "Nahrung pro Stunde",
+      "iron": "Eisen pro Stunde",
+      "buy": "Kaufen",
+      "sell": "Verkaufen",
+      "dialog": {
+        "description1": "Wie viele ${1}-Eimer möchtest du kaufen?",
+        "description2": "Jeder Eimer enthält 250 Einheiten ${1}.",
+        "current": "Aktuelle Ressourcen",
+        "price": "Preis",
+        "price-text1": "${1}-Preis pro Einheit: ${2} von ${3} bis ${4} Münzen",
+        "price-text2": "${1}-Preis pro Einheit: ${3}",
+        "increased": "erhöht",
+        "decreased": "verringert",
+        "commission": "${1}-Provision pro Einheit: 0,02 Münzen",
+        "estimate": "Schätzung",
+        "requires": "Erforderlich",
+        "receives": "Erhält"
+      }
+    },
+    "friends": {
+      "total": "Gesamtbelohnungen",
+      "referrals": "Empfehlungen",
+      "invitation": "Dein Einladungslink",
+      "copied": "Kopiert!",
+      "friends": "Deine Freunde",
+      "level": "Stufe",
+      "name": "Name",
+      "reward": "Belohnung",
+      "no-friends": "Noch keine Freunde hinzugefügt? Kopiere den obigen Link und teile ihn mit deinem Team."
+    },
+    "world": {
+      "world": "Welt",
+      "village": "Dörfer",
+      "map": "Karte",
+      "report": "Berichte",
+      "squad": "Trupp",
+      "royal": "Königsfamilie"
+    },
+    "village": {
+      "information": "Dorf Informationen",
+      "aspects": "Aspekte",
+      "people": "Bewohner",
+      "warriors": "Krieger",
+      "total": "Gesamt",
+      "max": "Maximum",
+      "rate": "Rate",
+      "strength": "Stärke",
+      "unemployed": "Arbeitslos",
+      "available": "Verfügbar",
+      "training": "Ausbildung",
+      "blocked": "Im Kampf",
+      "buildings": {
+        "palace": "Das Zentrum deines Reiches, der Palast dient als Sitz deiner Macht. Rüste ihn auf, um Fortschritte für deine Zivilisation freizuschalten.",
+        "farm": "Die Bauernhöfe produzieren das Essen, das deine Bevölkerung versorgt. Erweitere und verbessere deine Bauernhöfe, um die Nahrungsversorgung deines Reiches zu steigern.",
+        "barracks": "In der Kaserne trainierst du neue Krieger, um dein Land zu verteidigen. Rüste die Kaserne auf, um mächtigere Soldaten zu rekrutieren.",
+        "granary": "Das Lagerhaus bewahrt die Ressourcenreserven deines Reiches und schützt deine Vorräte vor Erschöpfung. Erweitere das Lagerhaus, um mehr Ressourcen zu speichern.",
+        "sawmill": "Die Sägewerk liefert das Holz, das für den Bau und den technologischen Fortschritt benötigt wird. Rüste das Sägewerk auf, um die Holzproduktion zu steigern.",
+        "blacksmith": "In der Schmiede kannst du neue Waffen- und Rüstungstechnologien erforschen, um deine Armee mit stärkeren militärischen Fähigkeiten auszurüsten. Rüste die Schmiede auf, um die Eisenproduktion zu erhöhen.",
+        "embassy": "Die Botschaft fördert diplomatische Beziehungen und Verhandlungen mit rivalisierenden Zivilisationen. Rüste sie auf, um neue diplomatische Optionen freizuschalten und die Bevölkerungsrate zu erhöhen.",
+        "bakery": "Die Bäckerei wandelt deine Getreidevorräte in Brot um und versorgt dein Volk kontinuierlich mit Nahrung. Erweitere die Bäckerei, um mehr Menschen zu ernähren.",
+        "fortress": "Deine Festung ist eine stark befestigte Struktur, die feindlichen Angriffen standhalten kann. Rüste die Festung auf, um deine Verteidigungsfähigkeiten zu stärken.",
+        "prison": "Das Gefängnis beherbergt gefangene feindliche Soldaten und Spione. Erweitere das Gefängnis, um mehr Kriegsgefangene festzuhalten.",
+        "walls": "Die Verteidigungsmauern deiner Stadt schützen vor einfallenden Kräften. Stärke die Mauern, um deine Siedlung schwerer einzunehmen.",
+        "mine": "Die Mine fördert wertvollen Stein und Eisenerz, eine wichtige Ressource zur Herstellung von Waffen und Rüstungen. Rüste die Mine auf, um die Eisenproduktion zu erhöhen und deine Armee zu stärken.",
+
+        "menu": {
+          "benefits": "Vorteile",
+          "recruit": "Rekrutieren",
+          "treasury": "Schatzamt",
+          "dismiss": "Entlassen",
+          "upgrade": "Upgrade auf Stufe",
+          "performance": "Aktuelle Leistung"
+        },
+
+        "error": "Unzureichende Ressourcen für dieses Upgrade.",
+        "claim": "Geschenke beanspruchen",
+        "benefits": "Vorteile",
+        "requirements": "Anforderungen",
+        "in-progress": "Upgrade im Gange",
+        "not-upgraded-msg": "Um noch mehr tolle Funktionen freizuschalten, kannst du dieses Gebäude auf eine höhere Stufe aufrüsten!",
+        "storage": "Speicherkapazität",
+
+        "items": {
+          "defense": "Dorfsverteidigung:",
+          "defense-enhance": "Verstärkte Verteidigung des Dorfes:",
+          "trap": "Anzahl der Fallen:",
+          "max-people": "Maximale Personenanzahl:",
+          "max-wood": "Maximale Holzlagerung:",
+          "max-stone": "Maximale Steinlagerung:",
+          "max-iron": "Maximale Eisenlagerung:",
+          "max-food": "Maximale Nahrungsversorgung:"
+        },
+
+        "storage-tab": {
+          "empty": "leer",
+          "full": "${1}% voll",
+          "capacity": "Kapazität",
+          "rate": "Rate",
+          "descriptions": {
+            "granary": "Hier können Sie alle Speicheroptionen sehen, einschließlich lokaler Speicher in den Gebäuden dieses Dorfes. Um Ihre Kapazität zu erhöhen, können Sie dieses Gebäude oder alle mit den Ressourcen verbundenen Gebäude, die Sie erweitern möchten, aufrüsten!",
+            "non-granary": "Lokaler Speicher hält Ressourcen vorübergehend, bevor sie in den Hauptspeicher des Dorfes übertragen werden. Für weitere Details besuchen Sie das Gebäude 'Granary'."
+          }
+        },
+
+        "settler": {
+          "title": "Ihre Siedler sind bereit!",
+          "description1": "Ihr Dorf hat eine Gruppe von Siedlern, die darauf brennen, ein neues Dorf zu gründen! Um zu beginnen, gehen Sie zur Karten-Seite, doppelklicken Sie auf das eroberte und leere Land, und verwenden Sie Ihre Siedler, um Ihr neues Dorf zu errichten.",
+          "description2": "Nur eine Erinnerung—Ihre Siedler können anfällig für Angriffe sein, also verwenden Sie sie schnell, bevor Feinde die Chance haben, zuzuschlagen!"
+        },
+
+        "manage-barracks": {
+          "command": "zu deinem Befehl",
+          "battle": "im Kampf",
+          "training": "Ausbildung",
+          "train": "Ausbilden",
+          "attack": "Angriff",
+          "defense": "Verteidigung",
+          "speed": "Geschwindigkeit",
+          "level": "Kasernenstufe",
+          "error": {
+            "coin": "Nicht genug Münzen!",
+            "resource": "Nicht genug Ressourcen!",
+            "food-rate": "Nicht genug Nahrungsrate!",
+            "barracks-level": "Nicht genug Kasernenstufe!",
+            "unemployed-people": "Nicht genug Arbeitslose!",
+            "server": "Etwas ist bei deiner Anfrage schiefgelaufen."
+          },
+          "accordion1": "Einheitsmerkmale",
+          "accordion2": "Ausbildungsanforderungen"
+        },
+        "dismiss-barracks": {
+          "dismiss": "Entlassen",
+          "warning": "Sobald du eine Einheit entlässt, kannst du sie nicht zurückbekommen.",
+          "message": "Musst du deine Bevölkerung entlasten oder die Einheitentypen wechseln? Verwende die Entlassungsoption. Denke daran, dass dieser Schritt dauerhaft ist."
+        },
+        "manage-palace": {
+          "command": "zu deinem Befehl (im Kartenabschnitt verwenden)",
+          "training": "Ausbildung",
+          "error": {
+            "server": "Etwas ist bei deiner Anfrage schiefgelaufen",
+            "exist": "Du kannst nur einen Siedler gleichzeitig ausbilden.",
+            "resource": "Nicht genug Ressourcen, um diese Einheit auszubilden."
+          },
+          "treasury": {
+            "deposit": "Einzahlen",
+            "withdraw": "Abheben",
+            "description": "Der Tresor schützt Ihre Münzen und bewahrt sie vor Angriffen anderer Spieler.",
+            "balance": "Aktueller Kontostand",
+            "upgrade": "Erweitern Sie die Kapazität um ${1} Münzen.",
+            "create": "Tresor bauen",
+            "errors": {
+              "coin": "Nicht genug Münzen!",
+              "bank": "Tresor existiert bereits!",
+              "no-bank": "Benutzer hat keinen Tresor!",
+              "space": "Tresor hat nicht genug Platz",
+              "fund": "Nicht genügend Tresormittel!"
+            }
+          }
+        }
+      }
+    },
+    "map": {
+      "error": {
+        "title": "Ups, Kartenproblem!",
+        "message": "Die Karten-Seite funktioniert momentan nicht. Überprüfe bitte deine Internetverbindung und versuche es später erneut. Ich bin sicher, sie wird bald wieder verfügbar sein!"
+      },
+      "dialogs": {
+        "titles": {
+          "village": "Dein Dorf",
+          "battle-village": "Rivalisierendes Dorf",
+          "battle-land": "Rivalisierendes Land",
+          "no-territory": "Land beanspruchen",
+          "not-developed": "Besitz verbessern",
+          "desert": "Wüstenlandschaften",
+          "forestry": "Waldmanagement",
+          "mining": "Mineralienextraktion",
+          "agriculture": "Anbau von Feldfrüchten und Viehzucht",
+          "fishing": "Fischerei",
+          "outpost_1": "Standard-Außenposten",
+          "outpost_2": "Strategische Bastion",
+          "outpost_3": "Wachturm-Basis",
+          "outpost_4": "Uneinnehmbare Festung"
+        },
+        "description": {
+          "village": "Das Dorf unter deiner Führung ist gewachsen und hat sich entwickelt. Die Dorfbewohner haben hart gearbeitet, um das Land zu bebauen, stabile Strukturen zu errichten und eine lebendige Gemeinschaft aufzubauen. Als Anführer bist du stolz auf die Errungenschaften deines Volkes und entschlossen, ihr Wohl und Wachstum weiterhin sicherzustellen.",
+          "no-territory": "Dein Volk hat unter deiner Führung floriert, und es ist an der Zeit, neue Gebiete zu beanspruchen. Sammle deine erfahrensten Entdecker und bereite dich darauf vor, die Grenzen deines Reiches zu erweitern.",
+          "not-developed": "Die Gebiete, die du beansprucht hast, sind reich an Potenzial, aber du merkst, dass sie nicht vollständig genutzt werden. Überprüfe deine Ressourcen und entwickle einen Plan, um das Maximum aus deinen bestehenden Besitzungen herauszuholen.",
+          "desert": "Die trockenen Wüsten enthalten ungenutzte Reserven an wertvollen Metallen und Mineralien, die deinen Reichtum steigern könnten.",
+          "forestry": "Dichte Wälder verbergen eine Fülle an Holz- und Wildressourcen, um deine wachsende Bevölkerung zu unterstützen.",
+          "mining": "Bergketten versprechen reiche Adern wertvoller Erze und Steine, um deine industrielle Stärke zu fördern.",
+          "agriculture": "Fruchtbare Täler und Ebenen bieten die Möglichkeit für eine reichhaltige Ernte, um dein Volk zu ernähren.",
+          "fishing": "Küstenregionen mit fischreichen Gewässern können eine verlässliche Nahrungsquelle für dein Reich bieten.",
+          "outpost_1": "Ein einfacher Außenposten, der minimalen Schutz für dein Gebiet bietet. Erwäge ein Upgrade, um deine Position gegen potenzielle Bedrohungen zu stärken.",
+          "outpost_2": "Eine gut platzierte Bastion, die deine Verteidigungsfähigkeiten verbessert. Rüste diesen Außenposten auf, um deine Verteidigung weiter zu stärken und Feinde abzuschrecken.",
+          "outpost_3": "Ausgestattet mit Wachtürmen bietet diese Basis verbesserte Überwachung und Verteidigung. Rüste für besseren Schutz und frühzeitige Warnung vor Angriffen auf.",
+          "outpost_4": "Eine mächtige Festung, die für erhebliche Angriffe ausgelegt ist. Dieser Außenposten hat die höchste Stufe erreicht und erfordert keine weiteren Upgrades."
+        },
+        "resource": {
+          "no-territory": "Verfügbare Ressourcen",
+          "territory": "Zugewiesene Ressourcen"
+        },
+        "icons": {
+          "forestry": "Forstwirtschaft",
+          "mining": "Bergbau",
+          "agriculture": "Landwirtschaft",
+          "fishing": "Fischerei",
+          "outpost": "Außenposten",
+          "settler": "Neues Dorf",
+          "claim": "Beanspruchen",
+          "level-up": "Stufe erhöhen",
+          "erase": "Löschen",
+          "raid": "Überfall",
+          "capture": "Erobern",
+          "destroy": "Zerstören",
+          "alliance": "Allianz"
+        },
+        "settler": {
+          "title": "Neuer Dorfname"
+        },
+        "army": {
+          "title": "Wähle die Anzahl der Krieger für den Kampf",
+          "available-defense": "Zusätzliche Verteidigung",
+          "select-warriors": "Wähle das Dorf und die Krieger, die du schicken möchtest:",
+          "select-village": "Wähle ein Dorf",
+          "stat-title": "Deine Armee ist auf dem Weg in die Schlacht...",
+          "stat-description": "Diese Daten sind Schätzungen und können sich ändern.",
+          "stat-time": "Dauer",
+          "stat-defense": "Geschätzte Verteidigung",
+          "stat-chance": "Wahrscheinlichkeit zu gewinnen",
+          "stat-ambush": "Verluste durch Hinterhalt",
+          "stat-battle": "Verluste in der Schlacht"
+        }
+      }
+    }
+  }
+}

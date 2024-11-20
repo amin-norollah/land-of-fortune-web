@@ -1,0 +1,41 @@
+<span class="pr-people-detail" (click)="changeMode()" (keyup.enter)="changeMode()" tabindex="0" role="button">
+  <small>{{ title }}</small>
+
+  <div class="pr-people-detail--info">
+    <img [src]="'assets/icons/' + image + '.svg'" [alt]="image + ' unit'" height="28px" />
+    <div>
+      <span>
+        @if (mode === 'data') {
+          <div style="display: flex; gap: 5px">
+            <img src="assets/icons/p-available.svg" alt="available" width="10px" />
+            <h4>{{ data.available }}</h4>
+          </div>
+        } @else {
+          <h4 style="color: rgb(0, 255, 55)">{{ 'page.village.available' | translate }}</h4>
+        }
+      </span>
+      <span>
+        @if (mode === 'data') {
+          <div style="display: flex; gap: 5px">
+            <img src="assets/icons/p-training.svg" alt="training" width="10px" />
+            <h4>{{ data.training }}</h4>
+          </div>
+        } @else {
+          <h4 style="color: rgb(255, 251, 0)">{{ 'page.village.training' | translate }}</h4>
+        }
+      </span>
+      @if (!isSettler) {
+        <span>
+          @if (mode === 'data') {
+            <div style="display: flex; gap: 5px">
+              <img src="assets/icons/p-blocks.svg" alt="blocks" width="10px" />
+              <h4>{{ data.blocks }}</h4>
+            </div>
+          } @else {
+            <h4 style="color: rgb(255, 46, 19)">{{ 'page.village.blocked' | translate }}</h4>
+          }
+        </span>
+      }
+    </div>
+  </div>
+</span>

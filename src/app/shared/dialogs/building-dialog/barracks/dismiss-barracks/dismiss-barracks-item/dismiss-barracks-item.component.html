@@ -1,14 +1,24 @@
 <div class="pr-barracks-item">
   <!-- info -->
   <div class="item-info">
-    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" />
+    <img [src]="'assets/people/' + peopleType?.name + '.jpg'" width="70px" alt="people type image" />
     <div>
       <!-- general information -->
       <p-divider align="center">
-        <h4>{{ 'people-types.' + peopleType?.name + '.name' | translate }}</h4>
+        <div class="item-title">
+          <img
+            [src]="'assets/icons/p-' + peopleType?.name?.replace(' ', '-') + '.svg'"
+            [alt]="peopleType?.name"
+            width="20px"
+          />
+          <h4>{{ 'people-types.' + peopleType?.name + '.name' | translate }}</h4>
+        </div>
       </p-divider>
       <div class="item-info-general">
-        <p>{{ person.amount - person.block }} ~ {{ 'page.village.buildings.manage-barracks.command' | translate }}</p>
+        <p>
+          {{ person.amount - person.block - person.training }} ~
+          {{ 'page.village.buildings.manage-barracks.command' | translate }}
+        </p>
         <p>{{ person.block }} ~ {{ 'page.village.buildings.manage-barracks.battle' | translate }}</p>
       </div>
     </div>

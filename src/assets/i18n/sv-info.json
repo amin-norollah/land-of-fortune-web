@@ -1,0 +1,156 @@
+{
+  "info": {
+    "terms-of-service": {
+      "title": "Användarvillkor för Land of Fortune",
+      "descriptions": [
+        "Genom att spela spelet godkänner du att följa regler och riktlinjer som fastställts av spelutvecklarna och administratörerna för att säkerställa en rättvis och trevlig upplevelse för alla spelare.",
+        "Du är ansvarig för alla handlingar som görs med ditt konto. Missbruk, fusk eller kränkande beteende kan leda till avstängning eller avslutning av ditt konto.",
+        "Spelets valuta och föremål är kopplade till verkligt värde genom TON-blockkedjan. Var medveten om riskerna med kryptovalutor och hantera dina tillgångar ansvarsfullt.",
+        "Vi förbehåller oss rätten att ändra dessa villkor när som helst. Eventuella ändringar kommer att meddelas användare via spelplattformen eller officiella kanaler.",
+        "Genom att fortsätta använda Land of Fortune bekräftar du att du har läst, förstått och godkänner dessa villkor."
+      ]
+    },
+    "road-map": {
+      "title": "Land of Fortune Roadmap",
+      "description": "Denna färdplan återspeglar vårt engagemang för att skapa en levande och engagerande upplevelse för spelare av Land of Fortune. Genom att dela den vill vi upprätthålla transparens och bygga förtroende inom vår gemenskap.",
+      "items": [
+        {
+          "title": "Utveckling och initial lansering",
+          "deadline": "2024-10-15T12:00:00.000Z",
+          "descriptions": [
+            "Färdigställ kärnutveckling för spelet, inklusive design, mekanik och initiala funktioner.",
+            "Genomför interna tester för att säkerställa spelstabilitet och en smidig spelupplevelse.",
+            "Lansera betaversionen av *Land of Fortune* för tidig åtkomst till spelare för att samla feedback och identifiera buggar.",
+            "Rulla ut viktiga spelelement som imperiebyggande, resursförvaltning och initiala belöningar i spelet."
+          ]
+        },
+        {
+          "title": "Partnerskap och samarbeten",
+          "deadline": "2025-02-01T12:00:00.000Z",
+          "descriptions": [
+            "Etablera strategiska partnerskap med andra spel eller plattformar för att möjliggöra korspromotioner inom TON-ekosystemet.",
+            "Arbeta med influencers och viktiga gemenskapsmedlemmar för att öka synligheten och locka nya spelare till spelet."
+          ]
+        },
+        {
+          "title": "Kontinuerlig förbättring",
+          "deadline": "2025-06-15T12:00:00.000Z",
+          "descriptions": [
+            "Släpp regelbundna uppdateringar med nytt innehåll, förbättringar av spelupplevelsen och åtgärder för att upprätthålla spelkvalitet.",
+            "Säkerställ konsekvent support och underhåll för att snabbt hantera spelarnas problem eller bekymmer."
+          ]
+        },
+        {
+          "title": "Token Generation Event (TGE)",
+          "deadline": "",
+          "descriptions": [
+            "Genomför Token Generation Event (TGE) för att introducera Land of Fortunes inhemska kryptovaluta inom TON-ekosystemet.",
+            "Tokenen kommer att användas för köp i spelet, spelarbelöningar och andra spelrelaterade aktiviteter."
+          ]
+        },
+        {
+          "title": "Staking och tillväxtinitiativ",
+          "deadline": "",
+          "descriptions": [
+            "Implementera ett staking-system där spelare kan tjäna incitament genom att hålla och staka den inhemska tokenen.",
+            "Starta belöningsinitiativ för att uppmuntra långsiktigt spelarengagemang och lojalitet.",
+            "Investera intäkter från TGE i ytterligare spelutveckling, funktionsförbättringar och teamexpansion.",
+            "Prioritera marknadsföringsinsatser och bilda strategiska partnerskap för att växa spelarens gemenskap och stärka spelets position i TON-ekosystemet."
+          ]
+        }
+      ]
+    },
+    "farming": {
+      "title": "Jordbruksbelöningar",
+      "descriptions": [
+        "Jordbruksbelöningen visar det totala antalet mynt du kan samla in som skatt från dina bybor. Det är viktigt att regelbundet hämta dina skatter och överföra dem till huvudpalatset i varje by för säker förvaring.",
+        "Byborna kan samla mynt i högst 12 timmar; efter det kommer de inte längre att kunna samla mer.",
+        "Se till att hämta dina mynt innan denna tidsgräns är nådd!"
+      ]
+    },
+    "trade-stone": {
+      "title": "Stenförråd",
+      "descriptions": [
+        "Sten är nödvändig för att träna din armé och uppgradera byggnader. Du kan skaffa mer sten genom att uppgradera din 'gruva' och genom att kräva och utveckla nya landområden runt din by.",
+        "Att attackera andra spelares byar kan också ge mer sten.",
+        "För ett säkrare och mer effektivt sätt att skaffa sten kan du handla på resurssidan. Där kan du köpa eller sälja stenar för att få tillräckligt med sten för dina behov eller tjäna pengar."
+      ]
+    },
+    "trade-iron": {
+      "title": "Järnförråd",
+      "descriptions": [
+        "Järn är avgörande för att träna trupper och bygga byggnader. Du kan samla mer järn genom att uppgradera din 'järngruva' och genom att kräva och utveckla nya landområden runt din by.",
+        "Du kan också skaffa järn genom att lansera attacker mot andra spelares byar.",
+        "För ett säkrare och mer effektivt sätt att skaffa järn kan du handla på resurssidan, där du kan köpa eller sälja järn för att tjäna pengar eller säkra tillräckligt med järn för dina behov."
+      ]
+    },
+    "trade-food": {
+      "title": "Matförråd",
+      "descriptions": [
+        "Mat är avgörande för att upprätthålla din armé och stödja din befolkning. Du kan öka din matförsörjning genom att uppgradera din 'gård' och genom att kräva och utveckla nya landområden.",
+        "Ett annat sätt att samla mat är att genomföra räder på andra spelares byar.",
+        "För att skaffa mat på ett säkert och effektivt sätt kan du använda resurssidan för att handla, vilket gör att du kan köpa eller sälja mat för att möta dina behov."
+      ]
+    },
+    "trade-wood": {
+      "title": "Träförråd",
+      "descriptions": [
+        "Trä är viktigt för att bygga strukturer och skapa föremål. Du kan samla mer trä genom att uppgradera din 'sågverk' och genom att kräva och utveckla nya landområden runt din by.",
+        "Att attackera andra spelares byar kan också ge ytterligare trä.",
+        "För ett säkrare sätt att skaffa trä kan du handla på resurssidan, där du kan köpa eller sälja trä för att tjäna pengar eller samla tillräckligt med trä för dina projekt."
+      ]
+    },
+    "friend-coins": {
+      "title": "Totala Belöningar",
+      "descriptions": [
+        "Bjud in vänner för att tjäna extra belöningar. För varje vän du bjuder in får du 10% av mynten de tjänar per timme och 5% av mynten de samlar in från sina egna vänner.",
+        "Detta belöningssystem fungerar över flera nivåer. Om dina inbjudna vänner hänvisar andra fortsätter du att tjäna en procentandel av de mynt som samlas in av alla medlemmar inom ditt referensnätverk.",
+        "Ju fler vänner du bjuder in och ju mer aktivt ditt nätverk är, desto fler mynt kommer du att samla. Dina totala belöningar växer exponentiellt när din referenskedja expanderar."
+      ]
+    },
+    "friend-benefits": {
+      "title": "Fördelar med att bjuda in vänner",
+      "descriptions": [
+        "Bjud in dina vänner till spelet och lås upp en värld av belöningar! Varje gång dina inbjudna vänner engagerar sig i spelet tjänar du exklusiva bonusar som förbättrar dina framsteg.",
+        "Genom att bjuda in vänner får du 10% av mynten de samlar in per timme, vilket ger dig en kontinuerlig ström av belöningar när de spelar. Dessutom får du 5% av mynten från de vänner de hänvisar."
+      ]
+    },
+    "village-aspects": {
+      "title": "Bystyrkor",
+      "descriptions": [
+        "Detta avsnitt beräknar byns totala attack- och försvarsstyrka.",
+        "Attackstyrkan indikerar den maximala kraft som denna by kan utöva när den attackerar andra byar eller territorier.",
+        "Försvarsstyrka är avgörande för att skydda din by från fiendeattacker. Det är viktigt att kontinuerligt förbättra detta värde, eftersom det direkt påverkar byns förmåga att försvara sig mot angripare."
+      ]
+    },
+    "village-warriors": {
+      "title": "Bykrigare",
+      "descriptions": [
+        "Detta avsnitt ger detaljerad information om krigarna som för närvarande är tillgängliga i byn.",
+        "Det inkluderar det totala antalet krigare redo för strid och antal blockenheter.",
+        "Krigare är viktiga både för att försvara byn och för att inleda attacker på fiendens byar eller länder. Se till att de är vältränade och utrustade för bästa möjliga stridsresultat.",
+        "Du kan också hantera rekrytering och träning av nya krigare för att stärka byns militära kraft."
+      ]
+    },
+    "chance-machine": {
+      "title": "Chansmaskinen",
+      "descriptions": [
+        "Gå in i Chansmaskinen, där tur möter möjlighet! Detta spännande spel är din port till att låsa upp fantastiska belöningar med bara ett snurr på hjulet.",
+        "Mekanismerna är enkla men spännande, precis som en klassisk körsbärsmaskin. Varje snurr är en chans att vinna, och ju fler former du matchar, desto större är din belöning!",
+        "Så här fungerar det: om inga former upprepas får du fortfarande med dig 500 mynt. Om du matchar två former tjänar du 1000 mynt. Tre matchade former ger dig 5000 mynt, fyra former ger 20000 mynt och fem matchade former ger en fantastisk belöning på 80000 mynt. Få jackpotten genom att matcha alla former och du vinner otroliga 150000 mynt!",
+        "Men det är inte allt! Ju mer du spelar och stiger i nivå, desto större blir dina belöningar. När din nivå ökar ökar också potentialen för ännu större priser med varje snurr."
+      ]
+    },
+    "map-overall": {
+      "title": "Kartöversikt",
+      "descriptions": [
+        "Välkommen till kartan! Här kan du hantera ditt territorium och ansluta till andra spelare.",
+        "Vill du expandera? Dubbelklicka bara på de tomma hexagonerna nära dina gränser för att köpa nytt territorium.",
+        "Maximera produktionen på dina marker! Genom att utveckla ditt territorium kan du öka resursproduktionen med 2 till 5 gånger.",
+        "Bygg utposter för att skydda dina marker från attacker! Dessa kommer att hjälpa ditt territorium att stå emot fiender, och du kan uppgradera dem för att göra dem ännu starkare.",
+        "Känner du dig äventyrlig? Dubbelklicka på fiendens rutor för att starta en attack. Du kan genomföra räder på deras byar eller kräva/förstöra deras marker, men se upp för deras förstärkningar och utposter - se till att ta bort dem först!",
+        "Du kan också skicka en vänlig inbjudan för ditt lag!"
+      ]
+    }
+  }
+}

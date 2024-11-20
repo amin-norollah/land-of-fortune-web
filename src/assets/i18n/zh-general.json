@@ -1,0 +1,208 @@
+{
+  "buttons": {
+    "add": "添加",
+    "close": "关闭",
+    "cancel": "取消",
+    "create": "创建",
+    "back": "返回",
+    "next": "下一步",
+    "attack": "攻击",
+    "raiding": "突袭",
+    "capture": "占领",
+    "destroy": "摧毁",
+    "alliance": "联盟",
+    "start": "开始",
+    "claim": "领取",
+    "update": "更新",
+    "max": "最大"
+  },
+  "general": {
+    "per-hour": "每小时",
+    "coin": "金币",
+    "coins": "金币",
+    "wood": "木材",
+    "iron": "铁",
+    "stone": "石头",
+    "food": "食物",
+    "woods": "木材",
+    "irons": "铁",
+    "stones": "石头",
+    "foods": "食物",
+    "people": "人口",
+    "time": "时间",
+    "level": "等级",
+    "of": "的",
+    "upgrade": "升级",
+    "village": "村庄",
+    "hours": "小时",
+    "today": "今天",
+    "yesterday": "昨天"
+  },
+  "user-prefix": {
+    "king": "国王",
+    "queen": "王后",
+    "monarch": "君主",
+    "overlord": "霸主"
+  },
+  "level-prefix": {
+    "beginner": "初学者",
+    "novice": "新手",
+    "adept": "熟练",
+    "proficient": "精通",
+    "skilled": "技能",
+    "expert": "专家",
+    "master": "大师",
+    "luminary": "杰出",
+    "authority": "权威",
+    "eminence": "显赫",
+    "grandmaster": "宗师"
+  },
+  "building-types": {
+    "palace": "宫殿",
+    "farm": "农场",
+    "barracks": "兵营",
+    "granary": "粮仓",
+    "sawmill": "锯木厂",
+    "blacksmith": "铁匠铺",
+    "embassy": "大使馆",
+    "bakery": "面包房",
+    "fortress": "堡垒",
+    "prison": "监狱",
+    "mine": "矿场",
+    "walls": "城墙"
+  },
+  "people-types": {
+    "unemployed": {
+      "name": "失业者",
+      "plural": "失业者",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "worker": {
+      "name": "工人",
+      "plural": "工人",
+      "description": "",
+      "strengths": "",
+      "weaknesses": ""
+    },
+    "settler": {
+      "name": "定居者",
+      "plural": "定居者",
+      "description": "你的文明的基础。定居者建立新村庄并扩展你的领土。",
+      "strengths": "扩展所需。",
+      "weaknesses": "战斗中较弱，容易被敌人击败。"
+    },
+    "scout": {
+      "name": "侦察兵",
+      "plural": "侦察兵",
+      "description": "快速敏捷，适合侦察敌方领地和收集信息。",
+      "strengths": "速度快，能够迅速移动。",
+      "weaknesses": "攻击和防御低，容易被敌人击败。"
+    },
+    "archer": {
+      "name": "弓箭手",
+      "plural": "弓箭手",
+      "description": "远程单位，可以从远处攻击，适合骚扰敌人和防御步兵。",
+      "strengths": "射程远，可远程攻击。",
+      "weaknesses": "防御低，易受近战攻击。"
+    },
+    "swordsman": {
+      "name": "剑士",
+      "plural": "剑士",
+      "description": "强大而多才多艺的步兵单位，适合攻击和防御。",
+      "strengths": "攻防平衡。",
+      "weaknesses": "移动较慢，易受远程攻击。"
+    },
+    "axeman": {
+      "name": "斧兵",
+      "plural": "斧兵",
+      "description": "高攻击力的近战单位，适合突破敌人防线。",
+      "strengths": "高攻击力，适合突破敌人。",
+      "weaknesses": "易受远程攻击。"
+    },
+    "spearman": {
+      "name": "长矛兵",
+      "plural": "长矛兵",
+      "description": "便宜且数量多，适合游戏初期的防御和进攻。",
+      "strengths": "适合防御骑兵。",
+      "weaknesses": "攻击力低，易受更强步兵攻击。"
+    },
+    "cavalry": {
+      "name": "骑兵",
+      "plural": "骑兵",
+      "description": "速度快且灵活，适合包围和骚扰敌人。",
+      "strengths": "速度快，适合包围和攻击较弱单位。",
+      "weaknesses": "易受长矛兵攻击。"
+    },
+    "heavy cavalry": {
+      "name": "重骑兵",
+      "plural": "重骑兵",
+      "description": "强大而有力的骑兵单位，适合冲锋和突破敌人。",
+      "strengths": "高攻击和防御，适合冲锋。",
+      "weaknesses": "训练昂贵，易受长矛兵攻击。"
+    }
+  },
+  "tasks": {
+    "tabs": {
+      "main": "主要",
+      "referrals": "推荐",
+      "special": "特别",
+      "tutorial": "教程"
+    },
+    "game": {
+      "resource": {
+        "title": "收集 ${1} ${2}",
+        "description": "收集 ${1} 单位的 ${2} 资源"
+      }
+    },
+    "referral": {
+      "title": "邀请 ${1} 位朋友",
+      "description": "邀请 ${1} 位朋友加入游戏"
+    },
+    "tutorial": {
+      "1": {
+        "title": "完成教程",
+        "description": "完成游戏内教程"
+      }
+    },
+    "social_media": {
+      "x": {
+        "title": "加入我们的 X 频道",
+        "description": "关注我们的频道了解更多信息"
+      },
+      "telegram": {
+        "title": "加入我们的 Telegram 频道",
+        "description": "关注我们的频道了解更多信息"
+      },
+      "youtube": {
+        "title": "加入我们的 Youtube 频道",
+        "description": "关注我们的频道了解更多信息"
+      }
+    }
+  },
+  "menu": {
+    "title": "设置",
+    "description": "您可以自定义您的基本信息。",
+    "name": "显示名称",
+    "language": "语言",
+    "prefix": "前缀",
+    "roadmap": "项目路线图",
+    "terms": "服务条款"
+  },
+  "others": {
+    "reward": "您已付出了努力，现在收获成果！明智地使用这些金币来提升您的游戏体验并加强您的帝国。"
+  },
+  "internal-errors": {
+    "title": "哦，${1} 问题！",
+    "description": " ${1} 页面现在无法正常工作。请检查您的网络并稍后再试！我们相信它很快会恢复。"
+  },
+  "chance-machine": {
+    "name": "机会机",
+    "ready": "准备好玩！",
+    "subtitle1": "转一转，赢取奖励！",
+    "subtitle2": "每 12 小时可免费尝试一次。",
+    "dialog-subtitle": "尝试一下您的运气，赢取金币。",
+    "dialog-error": "您已经尝试过了。请 12 小时后再试！"
+  }
+}

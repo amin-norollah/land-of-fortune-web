@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angu
 import { IMapCoordinate, IMapTiles, MapConquerTypes } from '../../../models/map.model';
 import { CommonModule, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { StepperModule } from 'primeng/stepper';
 import { IconOptionsComponent } from '../icon-options/icon-options.component';
 import { ArmyOptionsComponent } from './army-options/army-options.component';
@@ -16,6 +16,9 @@ import { GreenButtonComponent } from '../../../components/green-button/green-but
 import { GeneralService } from '../../../services/general.service';
 import { AttackService } from '../../../services/attack.service';
 import { AttackType, ICreateAttack } from '../../../models/attack.model';
+import { UserService } from '../../../services/user.service';
+import { IRivalConfig } from '../../../models/user.model';
+import { SpinnerComponent } from '../../../../components/spinner/spinner.component';
 
 @Component({
   selector: 'pr-map-dialog-battles',
@@ -32,6 +35,7 @@ import { AttackType, ICreateAttack } from '../../../models/attack.model';
     DialogButtonComponent,
     GreenButtonComponent,
     AddArmyDialogComponent,
+    SpinnerComponent,
   ],
   templateUrl: './battles.component.html',
   styleUrl: './battles.component.scss',
@@ -82,11 +86,16 @@ export class BattlesComponent {
   //tile defense
   defense: number = 0;
 
+  //rivalUserConfig
+  rivalUserConfig?: IRivalConfig;
+
   constructor(
     private cdr: ChangeDetectorRef,
     protected mapDialogService: MapDialogService,
     protected generalService: GeneralService,
-    private attackService: AttackService
+    private attackService: AttackService,
+    private userService: UserService,
+    private translateService: TranslateService
   ) {}
 
   ngAfterViewInit(): void {
@@ -110,6 +119,14 @@ export class BattlesComponent {
         tile?.extra?.properties
           ?.filter((x) => x.type === 'defense' && x.userConfigId === tile.extra?.conquer?.userConfigId)
           .reduce((acc, x) => acc + x.value, 0) || 0;
+
+      //fetch rival user config
+      const rivalConfigId = tile?.extra?.conquer?.userConfigId;
+      if (rivalConfigId) {
+        this.userService.rivalUserConfig(rivalConfigId).subscribe((config) => {
+          this.rivalUserConfig = config;
+        });
+      }
     }, 100);
   }
 
@@ -192,10 +209,10 @@ export class BattlesComponent {
   sendAttackRequest(type: AttackType) {
     if (
       !this.selectedVillage ||
-      !this.mapId ||
+      this.mapId == null ||
       !this.block ||
       !this.tile ||
-      !this.tile.id ||
+      this.tile.id == null ||
       !this.tile.extra ||
       !this.tile.extra.conquer
     )
@@ -235,5 +252,11 @@ export class BattlesComponent {
         this.errorMessage = 'This attack cannot be executed!';
       }
     });
+  }
+
+  getPrefix() {
+    return this.rivalUserConfig
+      ? this.translateService.instant('user-prefix.' + this.rivalUserConfig?.prefix.toLowerCase())
+      : '';
   }
 }

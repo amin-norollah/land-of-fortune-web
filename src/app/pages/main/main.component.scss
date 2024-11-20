@@ -1,16 +1,17 @@
 @import '../../../assets/scss/variables';
 
 .pr-main {
-  background-image: url('/assets/imgs/main.jpg');
-  background-size: cover;
-  background-position: bottom;
+  background: url('/assets/imgs/back.jpg'), linear-gradient(to bottom, #25414e 45%, #000 55%);
+  background-size: contain, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
   height: 100%;
 
   &--container {
     display: grid;
     grid-template-rows: auto 1fr auto;
     height: 100%;
-    max-width: 800px;
+    max-width: 600px;
     margin: auto;
     gap: $gap;
     padding: 0.15rem 0.55rem;
@@ -33,11 +34,5 @@
     ::ng-deep .pr-dialog--body {
       height: 100%;
     }
-  }
-}
-
-@media (orientation: landscape) {
-  .pr-main {
-    background-image: url('/assets/imgs/main_landscape.jpg');
   }
 }
