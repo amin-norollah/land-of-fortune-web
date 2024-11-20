@@ -178,10 +178,10 @@
           "defense-enhance": "Defesa aprimorada da vila:",
           "trap": "Núm. de Armadilhas:",
           "max-people": "Pessoas Máximas:",
-          "max-wood": "Armazenamento máximo de madeira:",
-          "max-stone": "Armazenamento máximo de pedra:",
-          "max-iron": "Armazenamento máximo de ferro:",
-          "max-food": "Armazenamento máximo de comida:"
+          "max-wood": "Armazenamento de madeira:",
+          "max-stone": "Armazenamento de pedra:",
+          "max-iron": "Armazenamento de ferro:",
+          "max-food": "Armazenamento de comida:"
         },
         "storage-tab": {
           "empty": "vazio",

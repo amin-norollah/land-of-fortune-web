@@ -1,0 +1,14 @@
+<span class="item" [ngClass]="{ 'item-error': invalid }">
+  <img [src]="image" [alt]="alt" />
+  <div>
+    <p>
+      {{ input1 }}
+    </p>
+    @if (input2) {
+      <p>{{ input2 }}</p>
+    }
+  </div>
+  @if (invalid) {
+    <img class="warning" src="assets/icons/waring.svg" alt="warning" />
+  }
+</span>

@@ -181,10 +181,10 @@
           "defense-enhance": "Defensa mejorada de la aldea:",
           "trap": "Número de Trampas:",
           "max-people": "Máximo de personas:",
-          "max-wood": "Capacidad máxima de madera:",
-          "max-stone": "Capacidad máxima de piedra:",
-          "max-iron": "Capacidad máxima de hierro:",
-          "max-food": "Capacidad máxima de comida:"
+          "max-wood": "Almacenamiento de madera:",
+          "max-stone": "Almacenamiento de piedra:",
+          "max-iron": "Almacenamiento de hierro:",
+          "max-food": "Almacenamiento de comida:"
         },
 
         "storage-tab": {

@@ -22,36 +22,9 @@
     }
   }
 
-  .background-wood {
-    background-color: #963c00;
-    background: linear-gradient(to top, #963c00, lighten(#963c00, 15%));
-  }
-  .background-iron {
-    background-color: #005f96;
-    background: linear-gradient(to top, #005f96, lighten(#005f96, 15%));
-  }
-  .background-stone {
-    background-color: #626c75;
-    background: linear-gradient(to top, #626c75, lighten(#626c75, 15%));
-  }
-  .background-food {
-    background-color: #c9b961;
-    background: linear-gradient(to top, #806c00, lighten(#806c00, 15%));
-  }
-
   .storages {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-radius: 1rem;
-    direction: ltr;
-    position: relative;
-
-    & > h2 {
-      margin-top: 0.5rem;
-      text-align: center;
-      font-size: 0.85 * $font-size-base;
-      color: #fff;
+    * {
+      color: #eee;
     }
 
     & h4 {
@@ -67,9 +40,6 @@
       margin-top: 0.5rem;
       width: 100%;
 
-      * {
-        color: #eee;
-      }
       & > span {
         display: grid;
         grid-template-columns: 1fr 1.2fr;
@@ -91,7 +61,7 @@
       justify-content: center;
       gap: 5px;
       background-color: #eee;
-      border-radius: 1rem;
+      border-radius: 0.4rem;
       padding: 0 1ch;
       margin: 5px;
       min-width: 5ch;
@@ -104,6 +74,7 @@
       & > h4 {
         text-align: center;
         margin-right: 2ch;
+        color: $color-accent;
         font-size: 0.85 * $font-size-base;
         font-weight: bold;
       }

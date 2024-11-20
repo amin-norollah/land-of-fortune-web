@@ -180,10 +180,10 @@
           "defense-enhance": "Verstärkte Verteidigung des Dorfes:",
           "trap": "Anzahl der Fallen:",
           "max-people": "Maximale Personenanzahl:",
-          "max-wood": "Maximale Holzlagerung:",
-          "max-stone": "Maximale Steinlagerung:",
-          "max-iron": "Maximale Eisenlagerung:",
-          "max-food": "Maximale Nahrungsversorgung:"
+          "max-wood": "Holzlager:",
+          "max-stone": "Steinlager:",
+          "max-iron": "Eisenlager:",
+          "max-food": "Lebensmittellager:"
         },
 
         "storage-tab": {

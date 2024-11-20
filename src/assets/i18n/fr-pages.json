@@ -180,10 +180,10 @@
           "defense-enhance": "Amélioration de la défense du village :",
           "trap": "Nombre de pièges :",
           "max-people": "Nombre maximum de personnes :",
-          "max-wood": "Capacité maximale de stockage de bois :",
-          "max-stone": "Capacité maximale de stockage de pierre :",
-          "max-iron": "Capacité maximale de stockage de fer :",
-          "max-food": "Capacité maximale de stockage de nourriture :"
+          "max-wood": "Stockage de bois :",
+          "max-stone": "Stockage de pierre :",
+          "max-iron": "Stockage de fer :",
+          "max-food": "Stockage de nourriture :"
         },
 
         "storage-tab": {

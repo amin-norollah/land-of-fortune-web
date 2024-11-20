@@ -14,12 +14,12 @@
           <div class="user-config">
             @if (rivalUserConfig) {
               <div class="user-config--info">
-                <img
-                  [src]="'assets/avatars/jpg/medium/' + rivalUserConfig.image + '.jpg'"
-                  alt="user image"
-                  width="85px"
-                />
                 <div class="user-config--info-title">
+                  <img
+                    [src]="'assets/avatars/jpg/medium/' + rivalUserConfig.image + '.jpg'"
+                    alt="user image"
+                    width="65px"
+                  />
                   <div class="user-config--info-title-level">
                     <p>{{ rivalUserConfig.level }}</p>
                   </div>
@@ -56,12 +56,12 @@
                   [title]="'page.map.dialogs.icons.raid' | translate"
                   (clicked)="selectMode = 'raiding'; nextCallback.emit()"
                 />
-                <!-- alliance -->
+                <!-- alliance  (clicked)="selectMode = 'alliance'; nextCallback.emit()"-->
                 <pr-map-dialog-options
                   icon="alliance"
                   [width]="110"
                   [title]="'page.map.dialogs.icons.alliance' | translate"
-                  (clicked)="selectMode = 'alliance'; nextCallback.emit()"
+                  style="opacity: 0.5"
                 />
               </section>
             }

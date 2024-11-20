@@ -1,4 +1,4 @@
-import { CommonModule, TitleCasePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -6,7 +6,6 @@ import { DividerModule } from 'primeng/divider';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { KnobModule } from 'primeng/knob';
 import { GreenButtonComponent } from '../../../components/green-button/green-button.component';
-import { BaseDialogComponent } from '../../base-dialog/base-dialog.component';
 import { GeneralService } from '../../../services/general.service';
 
 import { VillageService } from '../../../services/village.service';
@@ -14,6 +13,8 @@ import { BuildingDialogService } from '../building-dialog.service';
 import { ResourceService } from '../../../services/resource.service';
 import { forkJoin } from 'rxjs';
 import { BorderButtonComponent } from '../../../components/border-button/border-button.component';
+import { FocusCardComponent } from '../../../components/focus-card/focus-card.component';
+import { UpgradeItemsComponent } from './upgrade-items/upgrade-items.component';
 
 @Component({
   selector: 'pr-building-upgrade',
@@ -21,14 +22,14 @@ import { BorderButtonComponent } from '../../../components/border-button/border-
   imports: [
     CommonModule,
     FormsModule,
-    TitleCasePipe,
     TranslateModule,
-    BaseDialogComponent,
     GreenButtonComponent,
     InputNumberModule,
     DividerModule,
     KnobModule,
     BorderButtonComponent,
+    FocusCardComponent,
+    UpgradeItemsComponent,
   ],
   templateUrl: './upgrade.component.html',
   styleUrl: './upgrade.component.scss',

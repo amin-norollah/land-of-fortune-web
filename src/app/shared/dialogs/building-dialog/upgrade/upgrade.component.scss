@@ -9,7 +9,8 @@
   padding: 0.25rem;
 
   &-sections {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0.6rem;
     width: 100%;
   }
@@ -21,31 +22,17 @@
   }
 
   &-main {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem 1rem;
-    width: 100%;
-
-    &-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 0.25rem 1rem 0.25rem;
-      margin: 0.25rem 0;
-      width: 100%;
-      border-radius: $border-radius;
-      box-shadow:
-        #32325d40 0px 2px 5px -1px,
-        #0000004d 0px 1px 3px -1px;
-
-      min-width: 7rem;
+    * {
+      color: #eee;
     }
 
-    .resource-item > p {
-      min-width: 6ch;
+    & h4 {
+      font-size: 0.63 * $font-size-base;
+      font-weight: normal;
+    }
+
+    &-items {
+      padding: 0.5rem 0.35rem;
     }
   }
 

@@ -178,10 +178,10 @@
           "defense-enhance": "村の防御力を強化:",
           "trap": "トラップ数:",
           "max-people": "最大人口:",
-          "max-wood": "最大木材保管量:",
-          "max-stone": "最大石材保管量:",
-          "max-iron": "最大鉄保管量:",
-          "max-food": "最大食料保管量:"
+          "max-wood": "木材の貯蔵:",
+          "max-stone": "石材の貯蔵:",
+          "max-iron": "鉄の貯蔵:",
+          "max-food": "食料の貯蔵:"
         },
 
         "storage-tab": {

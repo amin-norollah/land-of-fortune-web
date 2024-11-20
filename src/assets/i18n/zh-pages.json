@@ -180,10 +180,10 @@
           "defense-enhance": "增强村庄防御：",
           "trap": "陷阱数量：",
           "max-people": "最大人口：",
-          "max-wood": "最大木材储存：",
-          "max-stone": "最大石材储存：",
-          "max-iron": "最大铁储存：",
-          "max-food": "最大食物储存："
+          "max-wood": "木材存储：",
+          "max-stone": "石材存储：",
+          "max-iron": "铁存储：",
+          "max-food": "粮食存储："
         },
 
         "storage-tab": {

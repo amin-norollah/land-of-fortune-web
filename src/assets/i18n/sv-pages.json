@@ -180,10 +180,10 @@
           "defense-enhance": "Förstärkt byförsvar:",
           "trap": "Antal fällor:",
           "max-people": "Max antal människor:",
-          "max-wood": "Max träförråd:",
-          "max-stone": "Max stenförråd:",
-          "max-iron": "Max järnförråd:",
-          "max-food": "Max matförråd:"
+          "max-wood": "Trälager:",
+          "max-stone": "Stenlager:",
+          "max-iron": "Järnförvaring:",
+          "max-food": "Matlager:"
         },
 
         "storage-tab": {

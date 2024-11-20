@@ -1,0 +1,45 @@
+@import '../../../../../../assets/scss/variables';
+
+.item {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  background-color: #00000018;
+  margin: 0.25rem 0;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  position: relative;
+
+  & * {
+    color: #eee;
+  }
+
+  & > img {
+    width: 1.2rem;
+  }
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & > small {
+    font-size: 0.55 * $font-size-base;
+  }
+
+  &-error {
+    background-image: url('/assets/icons/invalid.svg');
+    background-size: 32px 32px;
+    background-repeat: repeat;
+    background-color: #6c0000;
+  }
+
+  .warning {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 12px;
+  }
+}

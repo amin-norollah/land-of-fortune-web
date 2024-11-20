@@ -7,10 +7,7 @@
 <main class="pr-building-storages">
   <!-- wood -->
   @if (['granary', 'sawmill'].includes(dSrv.buildingType.name)) {
-    <span class="storages background-wood">
-      <!-- information -->
-      <h2>{{ 'general.wood' | translate }}</h2>
-
+    <pr-focus-card class="storages" [header]="'general.wood' | translate" [background]="['#963c00','#cf6925']">
       @let wood = getPercents('wood');
       @if (wood.isFull) {
         <img class="warning" src="assets/icons/waring.svg" alt="warning">
@@ -38,7 +35,6 @@
         
       </div>
 
-      <!-- @if (dSrv.buildingType.name === 'granary') { -->
       <section class="storages-container">
         <div
           class="storages-balance"
@@ -54,18 +50,13 @@
           <h4>{{ generalService.formatFloats(wood.amount, 3) }}</h4>
         </div>
       </section>
-      <!-- }@else {
-        <div style="height: 1rem;"></div>
-      } -->
-    </span>
+    </pr-focus-card>
+    
   }
 
   <!-- stone -->
   @if (['granary', 'mine'].includes(dSrv.buildingType.name)) {
-    <span class="storages background-stone">
-      <!-- information -->
-      <h2>{{ 'general.stone' | translate }}</h2>
-
+    <pr-focus-card class="storages" [header]="'general.stone' | translate" [background]="['#626c75','#97a7b5']">
       @let stone = getPercents('stone');
       @if (stone.isFull) {
         <img class="warning" src="assets/icons/waring.svg" alt="warning">
@@ -112,15 +103,12 @@
       <!-- }@else {
         <div style="height: 1rem;"></div>
       } -->
-    </span>
+    </pr-focus-card>
   }
 
   <!-- iron -->
   @if (['granary', 'mine', 'blacksmith'].includes(dSrv.buildingType.name)) {
-    <span class="storages background-iron">
-      <!-- information -->
-      <h2>{{ 'general.iron' | translate }}</h2>
-
+    <pr-focus-card class="storages" [header]="'general.iron' | translate" [background]="['#005f96','#3294cd']">
       @let iron = getPercents('iron');
       @if (iron.isFull) {
         <img class="warning" src="assets/icons/waring.svg" alt="warning">
@@ -167,15 +155,12 @@
       <!-- }@else {
         <div style="height: 1rem;"></div>
       } -->
-    </span>
+    </pr-focus-card>
   }
 
   <!-- food -->
   @if (['granary', 'bakery','farm'].includes(dSrv.buildingType.name)) {
-    <span class="storages background-food">
-      <!-- information -->
-      <h2>{{ 'general.food' | translate }}</h2>
-
+    <pr-focus-card class="storages" [header]="'general.food' | translate" [background]="['#806c00','#b29b1d']">
       @let food = getPercents('food');
       @if (food.isFull) {
         <img class="warning" src="assets/icons/waring.svg" alt="warning">
@@ -222,6 +207,6 @@
       <!-- }@else {
         <div style="height: 1rem;"></div>
       } -->
-    </span>
+    </pr-focus-card>
   }
 </main>

@@ -4,11 +4,12 @@ import { BuildingDialogService } from '../building-dialog.service';
 import { GeneralService } from '../../../services/general.service';
 import { CommonModule } from '@angular/common';
 import { ILocalVillageResource, VillageStorageService } from '../villageStorage.service';
+import { FocusCardComponent } from '../../../components/focus-card/focus-card.component';
 
 @Component({
   selector: 'pr-building-storage',
   standalone: true,
-  imports: [TranslateModule, CommonModule],
+  imports: [TranslateModule, CommonModule, FocusCardComponent],
   templateUrl: './storage.component.html',
   styleUrl: './storage.component.scss',
 })

@@ -1,0 +1,22 @@
+@import '../../../../assets/scss/variables';
+
+.pr-focus {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  border-radius: 0.5rem;
+  box-shadow:
+    #32325d40 0px 2px 5px -1px,
+    #0000004d 0px 1px 3px -1px;
+
+  &-header {
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.85 * $font-size-base;
+    color: #fff;
+  }
+
+  &-body {
+  }
+}

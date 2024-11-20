@@ -13,175 +13,184 @@
     <!----------------------------------->
     <!-- Upgrade Benefits -->
     <div class="pr-building-upgrade-sections">
-      <div class="pr-building-upgrade-main-container" [style.background]="'#8ae0003a'">
-        <h4>
-          {{ 'general.level' | translate }} {{ dSrv.building.level + 1 }}
-          {{ 'page.village.buildings.benefits' | translate }}
-        </h4>
-
-        <div class="pr-building-upgrade-main">
+      <pr-focus-card
+        class="pr-building-upgrade-main"
+        header="{{ 'general.level' | translate }} {{ dSrv.building.level + 1 }}
+      {{ 'page.village.buildings.benefits' | translate }}"
+        [background]="['#63a000', '#84bd29']"
+      >
+        <div class="pr-building-upgrade-main-items">
           @if (dSrv.upgradeGift.coin) {
-            <span class="resource-item">
-              <img src="assets/icons/h-coin.png" />
-              <p>+{{ generalService.formatFloats(dSrv.upgradeGift.coin) }}</p>
-              <p>({{ 'general.per-hour' | translate }})</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-coin.png"
+              alt="coin"
+              input1="+{{ generalService.formatFloats(dSrv.upgradeGift.coin) }}"
+              input2="({{ 'general.per-hour' | translate }})"
+            />
           }
           @if (dSrv.upgradeGift.wood) {
-            <span class="resource-item">
-              <img src="assets/icons/h-wood.png" />
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.wood) }}</p>
-              <p>({{ 'general.per-hour' | translate }})</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-wood.png"
+              alt="wood"
+              input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.wood) }}"
+              input2="({{ 'general.per-hour' | translate }})"
+            />
           }
           @if (dSrv.upgradeGift.stone) {
-            <span class="resource-item">
-              <img src="assets/icons/h-stone.png" />
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.stone) }}</p>
-              <p>({{ 'general.per-hour' | translate }})</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-stone.png"
+              alt="stone"
+              input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.stone) }}"
+              input2="({{ 'general.per-hour' | translate }})"
+            />
           }
           @if (dSrv.upgradeGift.iron) {
-            <span class="resource-item">
-              <img src="assets/icons/h-iron.png" />
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.iron) }}</p>
-              <p>({{ 'general.per-hour' | translate }})</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-iron.png"
+              alt="iron"
+              input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.iron) }}"
+              input2="({{ 'general.per-hour' | translate }})"
+            />
           }
           @if (dSrv.upgradeGift.food) {
-            <span class="resource-item">
-              <img src="assets/icons/h-food.png" />
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.food) }}</p>
-              <p>({{ 'general.per-hour' | translate }})</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-food.png"
+              alt="food"
+              input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.food) }}"
+              input2="({{ 'general.per-hour' | translate }})"
+            />
           }
           @if (dSrv.upgradeGift.people) {
-            <span class="resource-item">
-              <img [src]="this.dSrv.getPeopleImg('gift').img" />
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.people) }}</p>
-              <p>({{ 'general.per-hour' | translate }})</p>
-            </span>
+            <pr-upgrade-items
+              [image]="this.dSrv.getPeopleImg('gift').img"
+              alt="people"
+              input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.people) }}"
+              input2="({{ 'general.per-hour' | translate }})"
+            />
           }
           @if (dSrv.upgradeGift.defense) {
-            <!-- defense -->
-            <span class="resource-item">
-              <p>{{ 'page.village.buildings.items.defense' | translate }}</p>
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.defense) }}</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-defense.png"
+              alt="defense"
+              input1="{{ 'page.village.buildings.items.defense' | translate }}"
+              input2="+{{ generalService.formatIntegers(dSrv.upgradeGift.defense) }}"
+            />
           }
           @if (dSrv.upgradeGift.traps) {
-            <!-- traps -->
-            <span class="resource-item">
-              <p>{{ 'page.village.buildings.items.trap' | translate }}</p>
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.traps) }}</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-defense.png"
+              alt="traps"
+              input1="{{ 'page.village.buildings.items.trap' | translate }}"
+              input2="+{{ generalService.formatIntegers(dSrv.upgradeGift.traps) }}"
+            />
           }
           @if (dSrv.upgradeGift.maxPeople) {
-            <!-- max people -->
-            <span class="resource-item">
-              <p>{{ 'page.village.buildings.items.max-people' | translate }}</p>
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.maxPeople) }}</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-defense.png"
+              alt="max people"
+              input1="{{ 'page.village.buildings.items.max-people' | translate }}"
+              input2="+{{ generalService.formatIntegers(dSrv.upgradeGift.maxPeople) }}"
+            />
           }
           @if (dSrv.upgradeGift.maxResource?.wood) {
-            <!-- Max wood storage -->
-            <span class="resource-item">
-              <img src="assets/icons/h-wood-strg.png" />
-              <p>{{ 'page.village.buildings.items.max-wood' | translate }}</p>
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.wood) }}</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-wood-strg.png"
+              alt="wood storage"
+              input1="{{ 'page.village.buildings.items.max-wood' | translate }}"
+              input2="+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.wood) }}"
+            />
           }
           @if (dSrv.upgradeGift.maxResource?.stone) {
-            <!-- Max stone storage -->
-            <span class="resource-item">
-              <img src="assets/icons/h-stone-strg.png" />
-              <p>{{ 'page.village.buildings.items.max-stone' | translate }}</p>
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.stone) }}</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-stone-strg.png"
+              alt="stone storage"
+              input1="{{ 'page.village.buildings.items.max-stone' | translate }}"
+              input2="+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.stone) }}"
+            />
           }
           @if (dSrv.upgradeGift.maxResource?.iron) {
-            <!-- Max iron storage -->
-            <span class="resource-item">
-              <img src="assets/icons/h-iron-strg.png" />
-              <p>{{ 'page.village.buildings.items.max-iron' | translate }}</p>
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.iron) }}</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-iron-strg.png"
+              alt="iron storage"
+              input1="{{ 'page.village.buildings.items.max-iron' | translate }}"
+              input2="+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.iron) }}"
+            />
           }
           @if (dSrv.upgradeGift.maxResource?.food) {
-            <!-- Max food storage -->
-            <span class="resource-item">
-              <img src="assets/icons/h-food-strg.png" />
-              <p>{{ 'page.village.buildings.items.max-food' | translate }}</p>
-              <p>+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.food) }}</p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-food-strg.png"
+              alt="food storage"
+              input1="{{ 'page.village.buildings.items.max-food' | translate }}"
+              input2="+{{ generalService.formatIntegers(dSrv.upgradeGift.maxResource!.food) }}"
+            />
           }
         </div>
-      </div>
+      </pr-focus-card>
 
       <!-- Upgrade Requirements -->
-      <div class="pr-building-upgrade-main-container" [style.background]="'#e000003a'">
-        <h4>
-          {{ 'general.level' | translate }}
-          {{ dSrv.building.level + 1 }} {{ 'page.village.buildings.requirements' | translate }}
-        </h4>
-        <div class="pr-building-upgrade-main">
+      <pr-focus-card
+        class="pr-building-upgrade-main"
+        header="  {{ 'general.level' | translate }}
+        {{ dSrv.building.level + 1 }} {{ 'page.village.buildings.requirements' | translate }}"
+        [background]="['#992400', '#c34119']"
+      >
+        <div class="pr-building-upgrade-main-items">
           @if (dSrv.upgradeReq.coin.value) {
-            <span class="resource-item">
-              <img src="assets/icons/h-coin.png" />
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.coin.valid }">
-                {{ generalService.formatFloats(dSrv.upgradeReq.coin.value) }}
-              </p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-coin.png"
+              alt="coin"
+              input1="{{ generalService.formatFloats(dSrv.upgradeReq.coin.value) }}"
+              [invalid]="!dSrv.upgradeReq.coin.valid"
+            />
           }
           @if (dSrv.upgradeReq.wood.value) {
-            <span class="resource-item">
-              <img src="assets/icons/h-wood.png" />
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.wood.valid }">
-                {{ generalService.formatIntegers(dSrv.upgradeReq.wood.value) }}
-              </p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-wood.png"
+              alt="wood"
+              input1="{{ generalService.formatIntegers(dSrv.upgradeReq.wood.value) }}"
+              [invalid]="!dSrv.upgradeReq.wood.valid"
+            />
           }
           @if (dSrv.upgradeReq.stone.value) {
-            <span class="resource-item">
-              <img src="assets/icons/h-stone.png" />
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.stone.valid }">
-                {{ generalService.formatIntegers(dSrv.upgradeReq.stone.value) }}
-              </p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-stone.png"
+              alt="stone"
+              input1="{{ generalService.formatIntegers(dSrv.upgradeReq.stone.value) }}"
+              [invalid]="!dSrv.upgradeReq.stone.valid"
+            />
           }
           @if (dSrv.upgradeReq.iron.value) {
-            <span class="resource-item">
-              <img src="assets/icons/h-iron.png" />
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.iron.valid }">
-                {{ generalService.formatIntegers(dSrv.upgradeReq.iron.value) }}
-              </p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-iron.png"
+              alt="iron"
+              input1="{{ generalService.formatIntegers(dSrv.upgradeReq.iron.value) }}"
+              [invalid]="!dSrv.upgradeReq.iron.valid"
+            />
           }
           @if (dSrv.upgradeReq.food.value) {
-            <span class="resource-item">
-              <img src="assets/icons/h-food.png" />
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.food.valid }">
-                {{ generalService.formatIntegers(dSrv.upgradeReq.food.value) }}
-              </p>
-            </span>
+            <pr-upgrade-items
+              image="assets/icons/h-food.png"
+              alt="food"
+              input1="{{ generalService.formatIntegers(dSrv.upgradeReq.food.value) }}"
+              [invalid]="!dSrv.upgradeReq.food.valid"
+            />
           }
           @if (dSrv.upgradeReq.people.value) {
-            <span class="resource-item">
-              <img [src]="this.dSrv.getPeopleImg('req').img" />
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }" style="min-width: auto">
-                {{ generalService.formatIntegers(dSrv.upgradeReq.people.value) }}
-              </p>
-              <p [ngClass]="{ 'error-paragraph': !dSrv.upgradeReq.people.valid }">
-                {{ 'people-types.' + this.dSrv.getPeopleImg('req').name + '.name' | translate }}
-              </p>
-            </span>
+            <pr-upgrade-items
+              [image]="this.dSrv.getPeopleImg('req').img"
+              alt="people"
+              input1="{{ 'people-types.' + this.dSrv.getPeopleImg('req').name + '.name' | translate }}"
+              input2="{{ generalService.formatIntegers(dSrv.upgradeReq.people.value) }}"
+              [invalid]="!dSrv.upgradeReq.people.valid"
+            />
           }
-          <span class="resource-item">
-            <img src="assets/icons/h-time.png" />
-            <p>{{ generalService.secondsToTimeFormat(dSrv.upgradeReq.time) }}</p>
-          </span>
+          <pr-upgrade-items
+            image="assets/icons/h-time.png"
+            alt="time"
+            input1="{{ generalService.secondsToTimeFormat(dSrv.upgradeReq.time) }}"
+          />
         </div>
-      </div>
+      </pr-focus-card>
     </div>
   }
 

@@ -180,10 +180,10 @@
           "defense-enhance": "Enhanced the village's defense:",
           "trap": "Num. of Traps:",
           "max-people": "Max people:",
-          "max-wood": "Max wood storage:",
-          "max-stone": "Max stone storage:",
-          "max-iron": "Max iron storage:",
-          "max-food": "Max food storage:"
+          "max-wood": "Wood storage:",
+          "max-stone": "Stone storage:",
+          "max-iron": "Iron storage:",
+          "max-food": "Food storage:"
         },
 
         "storage-tab": {
