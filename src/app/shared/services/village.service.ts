@@ -88,9 +88,8 @@ export class VillageService {
   useSettler(data: { title: string; mapId: number; coordinate: string; tileId: number }): Observable<boolean> {
     return this.httpService.post('villages/new', data).pipe(
       map((response: IResponse<IVillageWithBuildingAndPeople>) => {
-        //add village to villages
-        this.villageCache?.push(response.data!);
-        this.villageSignal.set(this.villageCache);
+        //get villages again
+        this.getVillages(false).subscribe(() => {});
 
         //update userConfig after level up
         this.userService.getUserConfig(false).subscribe(() => {});

@@ -41,7 +41,7 @@ export class PalaceRecruitComponent {
   settlerReq: IPeopleReq[] = [];
   resourceTypes: IResourceType[] = [];
   peopleTypes: IPeopleType[] = [];
-  userConquered: number = 1;
+  userVillageNum: number = 1;
 
   progress: { percent: number; time: number } = {
     percent: 0,
@@ -91,10 +91,7 @@ export class PalaceRecruitComponent {
         this.configService.peopleReqsSignal()?.filter((req) => req.peopleTypesId === this.settlerType?.id) || [];
       this.resourceTypes = this.configService.resourceTypesSignal() || [];
 
-      this.userConquered = this.userService.configSignal()?.conquered || 1;
-
-      //check
-      this.checkValid();
+      this.userVillageNum = this.villageService.villageSignal()?.length || 1;
 
       //settler
       this.settler = this.villageService
@@ -105,9 +102,12 @@ export class PalaceRecruitComponent {
         this.mode = this.settler.amount > 0 ? (this.settler.training > 0 ? 'train' : 'available') : 'add';
         this.calcRemainTrainingTime();
 
-        this.coinsForBuy = 12000 * this.userConquered;
+        this.coinsForBuy = 12000 * this.userVillageNum;
         this.disableBuySettler = (this.dSrv.coinSignal?.amount || 0) < this.coinsForBuy;
       }
+
+      //check
+      this.checkValid();
     });
   }
 
@@ -166,7 +166,7 @@ export class PalaceRecruitComponent {
       key: keyof typeof this.insufficient
     ): boolean => {
       const reqAmount =
-        (this.getPersonReq(resource === 'coin' ? 'coin' : 'resource', resource)?.value || 1) * this.userConquered;
+        (this.getPersonReq(resource === 'coin' ? 'coin' : 'resource', resource)?.value || 1) * this.userVillageNum;
       const availableAmount = this.dSrv[`${resource}Signal`]?.amount || 0;
 
       if (availableAmount < reqAmount) {
@@ -202,7 +202,7 @@ export class PalaceRecruitComponent {
     if (!this.settler) return;
 
     const updated = new Date(this.settler!.updatedAt).getTime() / 1000;
-    const needs = (this.settlerType?.time || 0) * this.settler!.training;
+    const needs = (this.settlerType?.time || 0) * this.settler!.training * this.userVillageNum;
     const elapsed = updated + needs;
     const elapsedSeconds = Math.floor(Math.abs(Date.now() / 1000 - elapsed));
     this.progress.time = elapsedSeconds;

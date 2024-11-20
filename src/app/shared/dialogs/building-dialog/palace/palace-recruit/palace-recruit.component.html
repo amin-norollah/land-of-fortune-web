@@ -28,13 +28,13 @@
           <div class="settler-info-req">
             <span class="resource-item">
               <img src="assets/icons/h-coin.png" />
-              <p [ngClass]="{ red: insufficient.coins }">{{ (getPersonReq('coin')?.value || 0) * userConquered }}</p>
+              <p [ngClass]="{ red: insufficient.coins }">{{ (getPersonReq('coin')?.value || 0) * userVillageNum }}</p>
             </span>
             @if (getPersonReq('resource', 'wood')) {
               <span class="resource-item">
                 <img src="assets/icons/h-wood.png" />
                 <p [ngClass]="{ red: insufficient.wood }">
-                  {{ (getPersonReq('resource', 'wood')?.value || 0) * userConquered }}
+                  {{ (getPersonReq('resource', 'wood')?.value || 0) * userVillageNum }}
                 </p>
               </span>
             }
@@ -42,7 +42,7 @@
               <span class="resource-item">
                 <img src="assets/icons/h-stone.png" />
                 <p [ngClass]="{ red: insufficient.stone }">
-                  {{ (getPersonReq('resource', 'stone')?.value || 0) * userConquered }}
+                  {{ (getPersonReq('resource', 'stone')?.value || 0) * userVillageNum }}
                 </p>
               </span>
             }
@@ -50,7 +50,7 @@
               <span class="resource-item">
                 <img src="assets/icons/h-iron.png" />
                 <p [ngClass]="{ red: insufficient.iron }">
-                  {{ (getPersonReq('resource', 'iron')?.value || 0) * userConquered }}
+                  {{ (getPersonReq('resource', 'iron')?.value || 0) * userVillageNum }}
                 </p>
               </span>
             }
@@ -58,7 +58,7 @@
               <span class="resource-item">
                 <img src="assets/icons/h-food.png" />
                 <p [ngClass]="{ red: insufficient.food }">
-                  {{ (getPersonReq('resource', 'food')?.value || 0) * userConquered }}
+                  {{ (getPersonReq('resource', 'food')?.value || 0) * userVillageNum }}
                 </p>
               </span>
             }
@@ -72,7 +72,7 @@
             </span>
             <span class="resource-item">
               <img src="assets/icons/h-time.png" />
-              <p>{{ generalService.secondsToTimeFormat((settlerType?.time || 0) * userConquered) }}</p>
+              <p>{{ generalService.secondsToTimeFormat((settlerType?.time || 0) * userVillageNum) }}</p>
             </span>
             @if (getPersonReq('building')) {
               <span class="resource-item">
