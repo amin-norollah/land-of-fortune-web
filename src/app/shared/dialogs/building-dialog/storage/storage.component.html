@@ -27,21 +27,15 @@
         @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
-            <h4>{{ generalService.formatIntegers(dSrv.woodSignal?.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+            <h4>{{ generalService.formatIntegers(wood.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
           </span>
         }
         <!-- max -->
-        @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.woodSignal?.maximum, 3) }}</h4>
+            <h4>{{ generalService.formatFloats(wood.maximum, 3) }}</h4>
           </span>
-        } @else {
-          <span>
-            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.wood, 3) }}</h4>
-          </span>
-        }
+        
       </div>
 
       <!-- @if (dSrv.buildingType.name === 'granary') { -->
@@ -88,21 +82,15 @@
         @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
-            <h4>{{ generalService.formatIntegers(dSrv.stoneSignal?.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+            <h4>{{ generalService.formatIntegers(stone.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
           </span>
         }
         <!-- max -->
-        @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.stoneSignal?.maximum, 3) }}</h4>
+            <h4>{{ generalService.formatFloats(stone.maximum, 3) }}</h4>
           </span>
-        } @else {
-          <span>
-            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.stone, 3) }}</h4>
-          </span>
-        }
+        
       </div>
 
       <!-- @if (dSrv.buildingType.name === 'granary') { -->
@@ -149,21 +137,15 @@
         @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
-            <h4>{{ generalService.formatIntegers(dSrv.ironSignal?.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+            <h4>{{ generalService.formatIntegers(iron.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
           </span>
         }
         <!-- max -->
-        @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.ironSignal?.maximum, 3) }}</h4>
+            <h4>{{ generalService.formatFloats(iron.maximum, 3) }}</h4>
           </span>
-        } @else {
-          <span>
-            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.iron, 3) }}</h4>
-          </span>
-        }
+       
       </div>
 
       <!-- @if (dSrv.buildingType.name === 'granary') { -->
@@ -189,7 +171,7 @@
   }
 
   <!-- food -->
-  @if (['granary', 'bakery'].includes(dSrv.buildingType.name)) {
+  @if (['granary', 'bakery','farm'].includes(dSrv.buildingType.name)) {
     <span class="storages background-food">
       <!-- information -->
       <h2>{{ 'general.food' | translate }}</h2>
@@ -210,21 +192,15 @@
         @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.buildings.storage-tab.rate' | translate }}:</h4>
-            <h4>{{ generalService.formatIntegers(dSrv.foodSignal?.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
+            <h4>{{ generalService.formatIntegers(food.rate) }} ( {{ 'general.per-hour' | translate }})</h4>
           </span>
         }
         <!-- max -->
-        @if (dSrv.buildingType.name === 'granary') {
           <span>
             <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.foodSignal?.maximum, 3) }}</h4>
+            <h4>{{ generalService.formatFloats(food.maximum, 3) }}</h4>
           </span>
-        } @else {
-          <span>
-            <h4 style="text-align: end">{{ 'page.village.max' | translate }}:</h4>
-            <h4>{{ generalService.formatFloats(dSrv.currentFeatures.maxResource?.food, 3) }}</h4>
-          </span>
-        }
+        
       </div>
 
       <!-- @if (dSrv.buildingType.name === 'granary') { -->
