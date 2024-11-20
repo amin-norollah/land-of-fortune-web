@@ -1,9 +1,14 @@
 <span class="item" [ngClass]="{ 'item-error': invalid }">
   <img [src]="image" [alt]="alt" />
   <div>
+    @if (small) {
+      <small>{{ small }}</small>
+    }
+
     <p>
       {{ input1 }}
     </p>
+
     @if (input2) {
       <p>{{ input2 }}</p>
     }

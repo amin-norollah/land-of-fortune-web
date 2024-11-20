@@ -101,15 +101,15 @@ export class BattleReportItemComponent {
   ) {}
 
   ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
+    if (this.subscription) this.subscription.unsubscribe();
   }
 
   /**
    *
    */
   reduceTimer(): void {
+    if (this.subscription) this.subscription.unsubscribe();
+
     this.subscription = interval(1000)
       .pipe(takeWhile(() => this.timer > 0))
       .subscribe(() => {

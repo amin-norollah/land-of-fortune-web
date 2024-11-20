@@ -13,5 +13,6 @@ export class UpgradeItemsComponent {
   @Input() alt: string = '';
   @Input() input1: string = '';
   @Input() input2: string = '';
+  @Input() small: string = '';
   @Input() invalid: boolean = false;
 }

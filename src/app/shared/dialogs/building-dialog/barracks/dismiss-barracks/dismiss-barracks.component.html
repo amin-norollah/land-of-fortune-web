@@ -5,10 +5,6 @@
     </p>
   </div>
 
-  @if (people.length === 0) {
-    <pr-spinner></pr-spinner>
-  }
-
   <!-- generate for each people -->
   @for (person of people; track $index) {
     <pr-dismiss-barracks-item

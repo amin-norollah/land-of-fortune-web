@@ -25,7 +25,7 @@
               image="assets/icons/h-coin.png"
               alt="coin"
               input1="+{{ generalService.formatFloats(dSrv.upgradeGift.coin) }}"
-              input2="({{ 'general.per-hour' | translate }})"
+              small="({{ 'general.per-hour' | translate }})"
             />
           }
           @if (dSrv.upgradeGift.wood) {
@@ -33,7 +33,7 @@
               image="assets/icons/h-wood.png"
               alt="wood"
               input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.wood) }}"
-              input2="({{ 'general.per-hour' | translate }})"
+              small="({{ 'general.per-hour' | translate }})"
             />
           }
           @if (dSrv.upgradeGift.stone) {
@@ -41,7 +41,7 @@
               image="assets/icons/h-stone.png"
               alt="stone"
               input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.stone) }}"
-              input2="({{ 'general.per-hour' | translate }})"
+              small="({{ 'general.per-hour' | translate }})"
             />
           }
           @if (dSrv.upgradeGift.iron) {
@@ -49,7 +49,7 @@
               image="assets/icons/h-iron.png"
               alt="iron"
               input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.iron) }}"
-              input2="({{ 'general.per-hour' | translate }})"
+              small="({{ 'general.per-hour' | translate }})"
             />
           }
           @if (dSrv.upgradeGift.food) {
@@ -57,7 +57,7 @@
               image="assets/icons/h-food.png"
               alt="food"
               input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.food) }}"
-              input2="({{ 'general.per-hour' | translate }})"
+              small="({{ 'general.per-hour' | translate }})"
             />
           }
           @if (dSrv.upgradeGift.people) {
@@ -65,7 +65,7 @@
               [image]="this.dSrv.getPeopleImg('gift').img"
               alt="people"
               input1="+{{ generalService.formatIntegers(dSrv.upgradeGift.people) }}"
-              input2="({{ 'general.per-hour' | translate }})"
+              small="({{ 'general.per-hour' | translate }})"
             />
           }
           @if (dSrv.upgradeGift.defense) {
