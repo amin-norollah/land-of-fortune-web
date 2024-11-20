@@ -197,6 +197,12 @@
           }
         },
 
+        "settler": {
+          "title": "Vos colons sont prêts !",
+          "description1": "Votre village a un groupe de colons impatients de commencer un nouveau village ! Pour commencer, allez à la page de la carte, double-cliquez sur la terre conquise et vide, et utilisez vos colons pour créer votre nouveau village.",
+          "description2": "Petit rappel—vos colons peuvent être vulnérables aux attaques, alors assurez-vous de les utiliser rapidement avant que des ennemis n'aient la chance de frapper !"
+        },
+
         "manage-barracks": {
           "command": "à vos ordres",
           "battle": "en bataille",

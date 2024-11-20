@@ -197,6 +197,12 @@
           }
         },
 
+        "settler": {
+          "title": "Ihre Siedler sind bereit!",
+          "description1": "Ihr Dorf hat eine Gruppe von Siedlern, die darauf brennen, ein neues Dorf zu gründen! Um zu beginnen, gehen Sie zur Karten-Seite, doppelklicken Sie auf das eroberte und leere Land, und verwenden Sie Ihre Siedler, um Ihr neues Dorf zu errichten.",
+          "description2": "Nur eine Erinnerung—Ihre Siedler können anfällig für Angriffe sein, also verwenden Sie sie schnell, bevor Feinde die Chance haben, zuzuschlagen!"
+        },
+
         "manage-barracks": {
           "command": "zu deinem Befehl",
           "battle": "im Kampf",

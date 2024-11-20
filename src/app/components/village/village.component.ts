@@ -93,6 +93,11 @@ export class VillageComponent {
         setTimeout(() => {
           this.getBackgroundSize();
         }, 0);
+
+        const selectedVillageId = localStorage.getItem('pr_selected_village');
+        if (selectedVillageId) {
+          this.selectedVillage = this.villageSignal?.find((x) => x.id === +selectedVillageId);
+        }
       }
     });
   }
@@ -165,6 +170,9 @@ export class VillageComponent {
   selectVillage() {
     setTimeout(() => {
       this.villageService.selectedVillage.set(this.selectedVillage);
+      if (this.selectedVillage) {
+        localStorage.setItem('pr_selected_village', this.selectedVillage.id.toString());
+      }
     }, 250);
   }
 }

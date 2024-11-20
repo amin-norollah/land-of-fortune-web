@@ -197,6 +197,12 @@
           }
         },
 
+        "settler": {
+          "title": "Your Settlers Are Ready!",
+          "description1": "Your village has a group of settlers eager to start a new village! To begin, go to the map page, double-click on the conquered and empty land, and use your settlers to create your new village.",
+          "description2": " Just a reminder—your settlers can be vulnerable to attacks, so be sure to use them quickly before any enemies get the chance to strike!"
+        },
+
         "manage-barracks": {
           "command": "at your command",
           "battle": "in battle",

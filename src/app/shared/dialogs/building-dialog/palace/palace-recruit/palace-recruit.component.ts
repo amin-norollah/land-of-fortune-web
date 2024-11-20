@@ -12,28 +12,49 @@ import { BuildingDialogService } from '../../building-dialog.service';
 import { GeneralService } from '../../../../services/general.service';
 import { UserService } from '../../../../services/user.service';
 import { IPeople } from '../../../../models/people.model';
+import { VillageService } from '../../../../services/village.service';
+import { KnobModule } from 'primeng/knob';
+import { BorderButtonComponent } from '../../../../components/border-button/border-button.component';
 
 @Component({
   selector: 'pr-palace-recruit',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule, GreenButtonComponent, DividerModule, AccordionModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    TranslateModule,
+    GreenButtonComponent,
+    DividerModule,
+    AccordionModule,
+    KnobModule,
+    BorderButtonComponent,
+  ],
   templateUrl: './palace-recruit.component.html',
   styleUrl: './palace-recruit.component.scss',
 })
 export class PalaceRecruitComponent {
   @Input() vilId: number = 0;
 
+  mode: 'add' | 'train' | 'available' = 'add';
   settler?: IPeople;
   settlerType?: IPeopleType;
   settlerReq: IPeopleReq[] = [];
   resourceTypes: IResourceType[] = [];
-  userLevel: number = 1;
+  peopleTypes: IPeopleType[] = [];
+  userConquered: number = 1;
 
-  remainingTrainingTime: number = 0;
+  progress: { percent: number; time: number } = {
+    percent: 0,
+    time: 0,
+  };
   remainInterval: any;
 
   disableControl: boolean = false;
+  disableBuySettler: boolean = false;
   error: 'server' | 'exist' | 'resource' | 'none' = 'none';
+
+  //buy settler
+  coinsForBuy: number = 1000;
 
   insufficient: {
     coins: boolean;
@@ -59,20 +80,34 @@ export class PalaceRecruitComponent {
     private configService: ConfigService,
     private peopleService: PeopleService,
     protected dSrv: BuildingDialogService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    protected villageService: VillageService
   ) {
     //signals
     effect(() => {
+      this.peopleTypes = this.configService.peopleTypesSignal() ?? [];
       this.settlerType = this.configService.peopleTypesSignal()?.find((pe) => pe.name === 'settler');
       this.settlerReq =
         this.configService.peopleReqsSignal()?.filter((req) => req.peopleTypesId === this.settlerType?.id) || [];
       this.resourceTypes = this.configService.resourceTypesSignal() || [];
 
-      this.userLevel = this.userService.configSignal()?.level || 1;
+      this.userConquered = this.userService.configSignal()?.conquered || 1;
 
       //check
       this.checkValid();
-      this.calcRemainTrainingTime();
+
+      //settler
+      this.settler = this.villageService
+        .selectedVillage()
+        ?.people.find((x) => x.peopleTypesId === this.peopleTypes.find((y) => y.name === 'settler')?.id);
+
+      if (this.settler) {
+        this.mode = this.settler.amount > 0 ? (this.settler.training > 0 ? 'train' : 'available') : 'add';
+        this.calcRemainTrainingTime();
+
+        this.coinsForBuy = 12000 * this.userConquered;
+        this.disableBuySettler = (this.dSrv.coinSignal?.amount || 0) < this.coinsForBuy;
+      }
     });
   }
 
@@ -80,11 +115,6 @@ export class PalaceRecruitComponent {
    * calculate remaining time for training and check valid
    */
   ngAfterViewInit(): void {
-    const settler = this.dSrv.getSettler();
-    if (!settler) return;
-
-    this.settler = settler;
-
     this.disableControl = false;
     this.error = 'none';
 
@@ -136,7 +166,7 @@ export class PalaceRecruitComponent {
       key: keyof typeof this.insufficient
     ): boolean => {
       const reqAmount =
-        (this.getPersonReq(resource === 'coin' ? 'coin' : 'resource', resource)?.value || 1) * this.userLevel;
+        (this.getPersonReq(resource === 'coin' ? 'coin' : 'resource', resource)?.value || 1) * this.userConquered;
       const availableAmount = this.dSrv[`${resource}Signal`]?.amount || 0;
 
       if (availableAmount < reqAmount) {
@@ -165,55 +195,6 @@ export class PalaceRecruitComponent {
     }
   }
 
-  // checkValid() {
-  //   if (!this.settler || this.settler.amount > 0) {
-  //     this.disableControl = true;
-  //     this.error = 'exist';
-  //     return;
-  //   }
-
-  //   //check coins
-  //   const reqCoin = (this.getPersonReq('coin')?.value || 1) * this.userLevel;
-  //   if ((this.dSrv.coinSignal?.amount || 0) < reqCoin) {
-  //     this.disableControl = true;
-  //     this.error = 'resource';
-  //     return;
-  //   }
-
-  //   //check resources
-  //   const reqWood = (this.getPersonReq('resource', 'wood')?.value || 1) * this.userLevel;
-  //   if ((this.dSrv.woodSignal?.amount || 0) < reqWood) {
-  //     this.disableControl = true;
-  //     this.error = 'resource';
-  //     return;
-  //   }
-  //   const reqStone = (this.getPersonReq('resource', 'stone')?.value || 1) * this.userLevel;
-  //   if ((this.dSrv.stoneSignal?.amount || 0) < reqStone) {
-  //     this.disableControl = true;
-  //     this.error = 'resource';
-  //     return;
-  //   }
-  //   const reqIron = (this.getPersonReq('resource', 'iron')?.value || 1) * this.userLevel;
-  //   if ((this.dSrv.ironSignal?.amount || 0) < reqIron) {
-  //     this.disableControl = true;
-  //     this.error = 'resource';
-  //     return;
-  //   }
-  //   const reqFood = (this.getPersonReq('resource', 'food')?.value || 1) * this.userLevel;
-  //   if ((this.dSrv.foodSignal?.amount || 0) < reqFood) {
-  //     this.disableControl = true;
-  //     this.error = 'resource';
-  //     return;
-  //   }
-
-  //   //check unemployed people
-  //   if (this.dSrv.getAvailableUnemployed() <= 0) {
-  //     this.disableControl = true;
-  //     this.error = 'resource';
-  //     return;
-  //   }
-  // }
-
   /**
    *
    */
@@ -221,15 +202,17 @@ export class PalaceRecruitComponent {
     if (!this.settler) return;
 
     const updated = new Date(this.settler!.updatedAt).getTime() / 1000;
-    const elapsed = updated + (this.settlerType?.time || 0) * this.settler!.training;
+    const needs = (this.settlerType?.time || 0) * this.settler!.training;
+    const elapsed = updated + needs;
     const elapsedSeconds = Math.floor(Math.abs(Date.now() / 1000 - elapsed));
-    this.remainingTrainingTime = elapsedSeconds;
+    this.progress.time = elapsedSeconds;
+    this.progress.percent = Math.floor((Math.abs(Date.now() / 1000 - updated) / needs) * 100) / 100;
 
     //interval for clock
     clearInterval(this.remainInterval);
     this.remainInterval = setInterval(() => {
-      this.remainingTrainingTime--;
-      if (this.remainingTrainingTime < 0) {
+      this.progress.time--;
+      if (this.progress.time < 0) {
         clearInterval(this.remainInterval);
       }
     }, 1000);
@@ -249,12 +232,23 @@ export class PalaceRecruitComponent {
       .subscribe({
         next: () => {
           this.calcRemainTrainingTime();
-          this.disableControl = false;
         },
         error: () => {
           this.error = 'server';
           this.disableControl = false;
         },
       });
+  }
+
+  /**
+   *
+   */
+  buySettler() {
+    this.peopleService.buySettler(this.vilId).subscribe({
+      next: () => {},
+      error: () => {
+        //TODO: add error dialog for "train" mode
+      },
+    });
   }
 }

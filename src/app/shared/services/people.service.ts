@@ -52,6 +52,17 @@ export class PeopleService {
    *
    * @returns
    */
+  buySettler(vilId: number): Observable<void> {
+    return this.httpService.put('people/settler/complete/' + vilId, null).pipe(
+      switchMap(() => forkJoin([this.villageService.getVillages(false), this.resourceService.getCoins(false)])),
+      map(() => void 0) //ensures the observable returns void
+    );
+  }
+
+  /**
+   *
+   * @returns
+   */
   dismiss(body: { villageId: number; peopleId: number; num: number }): Observable<boolean> {
     return this.httpService.post('people/dismiss', body).pipe(
       switchMap(() =>

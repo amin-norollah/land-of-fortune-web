@@ -3,7 +3,7 @@
   <pr-avatar
     imageFormat="png"
     [imageCode]="configSignal?.image || 'm-1'"
-    imageWidth="6.5rem"
+    imageWidth="100px"
     [hasEditIcon]="true"
     [editAnimationTime]="1600"
     [needCoins]="true"
@@ -13,29 +13,41 @@
   <div class="pr-user-profile--info">
     <!-- username -->
     <h4>{{ 'user-prefix.' + configSignal?.prefix | translate }} {{ configSignal?.name | titlecase }}</h4>
-    <div class="pr-user-profile--info-scores">
-      <span class="pr-user-profile--info-score">
+    <div class="info">
+      <!-- score -->
+      <span class="info-score">
         <small>{{ 'comp.user-profile.ranking' | translate }}</small>
-        <h4>#{{ getRank() }}</h4>
-        <img src="assets/icons/ranking.png" alt="ranking" />
+        <div>
+          <img src="assets/icons/ranking.png" alt="ranking" />
+          <h4>#{{ getRank() }}</h4>
+        </div>
       </span>
 
-      <span class="pr-user-profile--info-score">
+      <!-- overall -->
+      <span class="info-score">
         <small>{{ 'comp.user-profile.overall' | translate }}</small>
-        <h4>{{ getScore('total') | number: '1.1-1' }} %</h4>
-        <img src="assets/icons/score-overall.png" alt="overall score" />
+        <div>
+          <img src="assets/icons/score-overall.png" alt="ranking" />
+          <h4>{{ getScore('total') | number: '1.1-1' }} %</h4>
+        </div>
       </span>
 
-      <span class="pr-user-profile--info-score">
+      <!-- attack -->
+      <span class="info-score">
         <small>{{ 'comp.user-profile.attack' | translate }}</small>
-        <h4>{{ getScore('attack') | number: '1.1-1' }}%</h4>
-        <img src="assets/icons/score-attack.png" alt="attack score" />
+        <div>
+          <img src="assets/icons/score-attack.png" alt="ranking" />
+          <h4>{{ getScore('attack') | number: '1.1-1' }}%</h4>
+        </div>
       </span>
 
-      <span class="pr-user-profile--info-score">
+      <!-- defense -->
+      <span class="info-score">
         <small>{{ 'comp.user-profile.defense' | translate }}</small>
-        <img src="assets/icons/score-defense.png" alt="defense score" />
-        <h4>{{ getScore('defense') | number: '1.1-1' }}%</h4>
+        <div>
+          <img src="assets/icons/score-defense.png" alt="ranking" />
+          <h4>{{ getScore('defense') | number: '1.1-1' }}%</h4>
+        </div>
       </span>
     </div>
   </div>

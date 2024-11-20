@@ -193,6 +193,11 @@
             "non-granary": "O armazenamento local mantém os recursos temporariamente antes de serem transferidos para o armazenamento principal na vila. Para mais detalhes, visite o edifício 'Granary'."
           }
         },
+        "settler": {
+          "title": "Seus colonos estão prontos!",
+          "description1": "Sua aldeia tem um grupo de colonos ansiosos para começar uma nova aldeia! Para começar, vá para a página do mapa, clique duas vezes na terra conquistada e vazia, e use seus colonos para criar sua nova aldeia.",
+          "description2": "Apenas um lembrete—seus colonos podem ser vulneráveis a ataques, então use-os rapidamente antes que os inimigos tenham a chance de atacar!"
+        },
         "manage-barracks": {
           "command": "ao seu comando",
           "battle": "em batalha",

@@ -12,7 +12,7 @@
       }
       <i class="pi pi-bars" (click)="menuClick.emit()"></i>
     </div>
-    <p-progressBar [value]="userConfig?.progress || 0" />
+    <p-progressBar [value]="(userConfig?.progress || 0)/10" />
   </div>
   <!-- settings -->
   <div></div>

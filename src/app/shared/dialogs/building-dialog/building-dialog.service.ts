@@ -442,18 +442,6 @@ export class BuildingDialogService {
   }
 
   /**
-   *
-   */
-  getSettler() {
-    if (!this.selectedVillage) return null;
-
-    const settlerType = this.peopleTypes?.find((x) => x.name === 'settler');
-    if (!settlerType) return null;
-
-    return this.selectedVillage.people.find((x) => x.peopleTypesId === settlerType.id);
-  }
-
-  /**
    * get the correct image of people to show in the html
    */
   getPeopleImg(mode: 'req' | 'gift') {

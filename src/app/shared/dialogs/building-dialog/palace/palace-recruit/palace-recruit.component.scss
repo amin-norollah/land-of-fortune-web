@@ -87,6 +87,38 @@
       }
     }
 
+    &-inprogress {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+
+      ::ng-deep .p-knob-text {
+        font-size: 0.9rem;
+      }
+    }
+
+    ::ng-deep .p-divider-content {
+      background-color: #f4d5af;
+    }
+
+    &-ready {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+
+      & > div {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        & > * {
+          margin-bottom: 1ch;
+          text-align: justify;
+        }
+      }
+    }
+
     .char-pros,
     .char-cons {
       border-radius: $border-radius;

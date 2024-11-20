@@ -197,7 +197,11 @@
             "non-granary": "El almacenamiento local retiene temporalmente los recursos antes de transferirlos al almacenamiento principal en la aldea. Para obtener más detalles, visita el edificio 'Granary'."
           }
         },
-
+        "settler": {
+          "title": "¡Tus colonos están listos!",
+          "description1": "¡Tu aldea tiene un grupo de colonos ansiosos por comenzar una nueva aldea! Para empezar, ve a la página del mapa, haz doble clic en la tierra conquistada y vacía, y utiliza a tus colonos para crear tu nueva aldea.",
+          "description2": "Solo un recordatorio: tus colonos pueden ser vulnerables a ataques, ¡así que asegúrate de utilizarlos rápidamente antes de que los enemigos tengan la oportunidad de atacar!"
+        },
         "manage-barracks": {
           "command": "a tu mando",
           "battle": "en batalla",

@@ -196,6 +196,11 @@
             "non-granary": "Lokal lagring håller resurserna tillfälligt innan de överförs till huvudlagret i byn. För mer information, besök byggnaden 'Granary'."
           }
         },
+        "settler": {
+          "title": "Dina nybyggare är redo!",
+          "description1": "Din by har en grupp nybyggare som är ivriga att starta en ny by! För att börja, gå till kartfliken, dubbelklicka på det erövrade och tomma området, och använd dina nybyggare för att skapa din nya by.",
+          "description2": "Bara en påminnelse—dina nybyggare kan vara sårbara för attacker, så se till att använda dem snabbt innan fiender får chansen att slå till!"
+        },
 
         "manage-barracks": {
           "command": "till ditt förfogande",

@@ -19,12 +19,34 @@
       margin-left: 0.25rem;
     }
 
-    &-scores {
+    .info {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
       gap: $gap;
       width: 100%;
+
+      &-score {
+        @include card-style();
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: calc($gap/2);
+
+        padding: 0.45rem 0.25rem;
+
+        & > small {
+          text-align: center;
+        }
+
+        & > div {
+          display: flex;
+          gap: 0.5rem;
+
+          & > img {
+            height: 1.25rem;
+          }
+        }
+      }
     }
 
     &-score {
@@ -33,7 +55,7 @@
       flex-direction: column;
       align-items: center;
       gap: calc($gap/2);
-      padding: 0.25rem 0.25rem 0.25rem 1.75rem;
+      padding: 0.25rem 0.25rem 0.25rem 2rem;
       width: 100%;
       position: relative;
 
@@ -41,7 +63,7 @@
         position: absolute;
         top: 0.6rem;
         left: 0.5rem;
-        height: 1.75rem;
+        height: 1.25rem;
       }
     }
   }
