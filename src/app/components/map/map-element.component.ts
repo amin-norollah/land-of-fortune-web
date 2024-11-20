@@ -313,7 +313,9 @@ export class MapElementComponent {
   }
 
   onMouseMove(event: MouseEvent) {
-    this.updatePositions(event.clientX, event.clientY);
+    if (!this.dialog.visible) {
+      this.updatePositions(event.clientX, event.clientY);
+    }
   }
 
   onMouseUp(event: MouseEvent) {
@@ -327,7 +329,9 @@ export class MapElementComponent {
   }
 
   onTouchMove(event: TouchEvent) {
-    this.updatePositions(event.touches[0].clientX, event.touches[0].clientY);
+    if (!this.dialog.visible) {
+      this.updatePositions(event.touches[0].clientX, event.touches[0].clientY);
+    }
   }
 
   onTouchEnd(event: TouchEvent) {

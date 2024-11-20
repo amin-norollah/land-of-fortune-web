@@ -127,6 +127,12 @@ export class BattlesComponent {
           this.rivalUserConfig = config;
         });
       }
+
+      //select first village by default
+      if (this.mapDialogService.villagesSignal && this.mapDialogService.villagesSignal.length > 0) {
+        this.selectedVillage = this.mapDialogService.villagesSignal[0];
+        this.selectVillage();
+      }
     }, 100);
   }
 
@@ -139,7 +145,7 @@ export class BattlesComponent {
       const found = this.selectedVillage?.people.find((x) => x.peopleTypesId === type?.id);
 
       if (found) {
-        item.available = found.amount - found.block;
+        item.available = found.amount - found.block - found.training;
         item.peopleId = found.id;
       } else {
         item.available = 0;
