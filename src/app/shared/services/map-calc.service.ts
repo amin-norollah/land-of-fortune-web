@@ -55,12 +55,27 @@ export class MapCalcService {
   /**
    *
    */
-  calcInitialPosition(coordinate: IMapCoordinate, center: IMapCoordinate, userTile: number) {
+  calcInitialPosition(
+    coordinate: IMapCoordinate,
+    center: IMapCoordinate,
+    userTile: number,
+    sumOfChangePosition: { x: number; y: number }
+  ) {
     //try to navigate on the user's capital city
     const initialMargin = { x: -240 + 120 * (userTile % 6), y: 180 };
     const tmp = {
-      x: (coordinate.x - center.x) * this.size.width + this.centerWindow.x - this.size.width / 2 - initialMargin.x,
-      y: (coordinate.y - center.y) * this.size.height + this.centerWindow.y - this.size.height / 2 - initialMargin.y,
+      x:
+        (coordinate.x - center.x) * this.size.width +
+        this.centerWindow.x -
+        this.size.width / 2 -
+        initialMargin.x +
+        sumOfChangePosition.x,
+      y:
+        (coordinate.y - center.y) * this.size.height +
+        this.centerWindow.y -
+        this.size.height / 2 -
+        initialMargin.y +
+        sumOfChangePosition.y,
     };
     return tmp;
   }

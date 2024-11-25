@@ -14,7 +14,7 @@
       <!-- if queue exist, then just show timer -->
       @if (queue) {
         <div class="inprogress">
-          <p-knob [ngModel]="progress.percent" valueTemplate="{value}%" />
+          <p-knob [ngModel]="progress.percent" valueTemplate="{value}%" [readonly]="true"/>
           <p>{{ generalService.secondsToTimeFormat(progress.time) }}</p>
           <small>{{ 'page.village.buildings.in-progress' | translate }}</small>
         </div>

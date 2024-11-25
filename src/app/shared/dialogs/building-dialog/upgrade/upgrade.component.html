@@ -4,7 +4,7 @@
   <!------------------------------------->
   @if (dSrv.mode === 'waiting' || dSrv.mode === 'claim') {
     <div class="pr-building-upgrade-inprogress">
-      <p-knob [ngModel]="dSrv.progress.percent" valueTemplate="{value}%" />
+      <p-knob [ngModel]="dSrv.progress.percent" valueTemplate="{value}%" [readonly]="true" />
       <p>{{ generalService.secondsToTimeFormat(dSrv.progress.time) }}</p>
       <small>{{ 'page.village.buildings.in-progress' | translate }}</small>
     </div>

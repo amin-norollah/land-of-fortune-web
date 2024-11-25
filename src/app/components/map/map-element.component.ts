@@ -87,6 +87,9 @@ export class MapElementComponent {
   //signals
   mapReloadSignal?: boolean;
 
+  //current location on map
+  sumOfChangePosition: { x: number; y: number } = { x: 0, y: 0 };
+
   constructor(
     private userService: UserService,
     private mapService: MapService,
@@ -165,7 +168,12 @@ export class MapElementComponent {
         .subscribe({
           next: (blocks) => {
             blocks.forEach((block) => {
-              block.position = this.calcService.calcInitialPosition(block.coordinate, coordinate, this.userTile);
+              block.position = this.calcService.calcInitialPosition(
+                block.coordinate,
+                coordinate,
+                this.userTile,
+                this.sumOfChangePosition
+              );
             });
             this.blocks = blocks;
 
@@ -351,6 +359,10 @@ export class MapElementComponent {
           block.position.y += this.dy * factor;
         }
       });
+
+      //save last position
+      this.sumOfChangePosition.x += this.dx * factor;
+      this.sumOfChangePosition.y += this.dy * factor;
 
       this.lastX = clientX - this.dx * factor;
       this.lastY = clientY - this.dy * factor;
