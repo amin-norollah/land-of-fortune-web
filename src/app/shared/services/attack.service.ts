@@ -116,45 +116,57 @@ export class AttackService {
     return this.fetchBattleNews().pipe(shareReplay(1));
   }
 
-  /**
-   *
-   */
-  claimRewards(reportId: number, type: AttackType): Observable<boolean> {
-    return this.httpService.put(`attacks/claim/${reportId}`, undefined).pipe(
-      map((_) => {
-        //update coin
-        this.resourceService.getCoins(false).subscribe(() => {});
+  // /**
+  //  *
+  //  */
+  // claimRewards(reportId: number, type: AttackType): Observable<boolean> {
+  //   return this.httpService.put(`attacks/claim/${reportId}`, undefined).pipe(
+  //     map((_) => {
+  //       //update coin
+  //       this.resourceService.getCoins(false).subscribe(() => {});
 
-        //update resources
-        this.resourceService.getResources(false).subscribe(() => {});
+  //       //update resources
+  //       this.resourceService.getResources(false).subscribe(() => {});
 
-        //update village
-        if (type === 'raiding') {
-          this.vilService.getVillages(false).subscribe(() => {});
-        }
+  //       //update village
+  //       if (type === 'raiding') {
+  //         this.vilService.getVillages(false).subscribe(() => {});
+  //       }
 
-        return true;
-      }),
-      catchError((error) => {
-        console.error('Error claim attack:', error);
-        return of(false);
-      })
-    );
-  }
+  //       return true;
+  //     }),
+  //     catchError((error) => {
+  //       console.error('Error claim attack:', error);
+  //       return of(false);
+  //     })
+  //   );
+  // }
 
   /**
    *
    */
   private fetchAttacks(): Observable<IAttacks[] | undefined> {
     return this.httpService.get('attacks').pipe(
-      map((response: IResponse<IAttacks[]>) => {
-        this.attackCache = response.data?.sort((a, b) => b.id - a.id);
+      map((response: IResponse<{ refresh: boolean; attacks: IAttacks[] }>) => {
+        this.attackCache = response.data?.attacks.sort((a, b) => b.id - a.id);
         this.lastAttackFetchTimestamp = Date.now();
 
         //signal
         this.attackSignal.set(this.attackCache!);
 
-        return response.data;
+        //refresh resources and coins
+        if (response.data?.refresh) {
+          //update coin
+          this.resourceService.getCoins(false).subscribe(() => {});
+
+          //update resources
+          this.resourceService.getResources(false).subscribe(() => {});
+
+          //update village
+          this.vilService.getVillages(false).subscribe(() => {});
+        }
+
+        return this.attackCache;
       })
     );
   }

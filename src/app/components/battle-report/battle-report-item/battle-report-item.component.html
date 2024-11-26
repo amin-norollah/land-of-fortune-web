@@ -15,23 +15,7 @@
         <small>{{ 'comp.battle-report.items.result.upcoming' | translate }}</small>
         <h3>{{ generalService.secondsToTimeFormat(timer) }}</h3>
       </div>
-    } @else if (history?.mode === 'src' && !history?.claim) {
-      <div class="information-claim">
-        @if (battleReportDetails?.result !== 'failed') {
-          <pr-green-button
-            [label]="'comp.battle-report.items.buttons.victory' | translate"
-            (onClicked)="onClaim()"
-            [loading]="isLoading"
-          />
-        } @else {
-          <pr-red-button
-            [label]="'comp.battle-report.items.buttons.failed' | translate"
-            (onClicked)="onClaim()"
-            [loading]="isLoading"
-          />
-        }
-      </div>
-    } @else {
+    }  @else {
       <!-- show summary result -->
       <div class="information-result">
         @if (isSucceeded) {

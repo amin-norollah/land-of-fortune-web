@@ -52,7 +52,6 @@ export interface IAttackPeoplesWithPeople {
 export interface IReceivedBattleReports {
   id: number;
   mode: 'src' | 'des';
-  claim: boolean;
   report: number[];
   members: string;
   srcUserConfigId: number;
@@ -62,7 +61,6 @@ export interface IReceivedBattleReports {
 export interface IBattleReports {
   id: number;
   mode: 'src' | 'des';
-  claim: boolean;
   report: IBattleReportDetails;
   members: string;
   srcUserConfigId: number;

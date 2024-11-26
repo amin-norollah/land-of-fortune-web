@@ -128,13 +128,4 @@ export class BattleReportComponent {
       },
     });
   }
-
-  /**
-   *
-   */
-  claim(event: { reportId: number; attackType: AttackType }) {
-    this.attackService.claimRewards(event.reportId, event.attackType).subscribe(() => {
-      this.refreshData(false);
-    });
-  }
 }

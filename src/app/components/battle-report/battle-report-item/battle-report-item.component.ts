@@ -77,7 +77,6 @@ export class BattleReportItemComponent {
     return this._attack;
   }
 
-  @Output() claim = new EventEmitter<{ reportId: number; attackType: AttackType }>();
   @Output() completed = new EventEmitter<void>();
 
   //members
@@ -131,17 +130,6 @@ export class BattleReportItemComponent {
    */
   getPeopleName(peopleTypeId: number): string {
     return this.peopleTypes.find((x) => x.id === peopleTypeId)?.name || 'worker';
-  }
-
-  /**
-   *
-   */
-  onClaim() {
-    if (this._history && this.battleReportDetails)
-      this.claim.emit({
-        reportId: this._history.id,
-        attackType: this.battleReportDetails.type as AttackType,
-      });
   }
 
   /**
