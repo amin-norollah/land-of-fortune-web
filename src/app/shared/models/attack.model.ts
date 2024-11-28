@@ -71,5 +71,6 @@ export interface IBattleReports {
 export interface IBattleNews {
   time: Date;
   coordinate: string;
+  tileId: number;
   report: IBattleNewsDetails;
 }

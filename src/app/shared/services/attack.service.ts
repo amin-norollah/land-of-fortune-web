@@ -197,7 +197,7 @@ export class AttackService {
    */
   private fetchBattleNews(): Observable<IBattleNews[] | undefined> {
     return this.httpService.get('attacks/news').pipe(
-      map((response: IResponse<{ time: Date; coordinate: string; report: number[] }[]>) => {
+      map((response: IResponse<{ time: Date; coordinate: string; tileId: number; report: number[] }[]>) => {
         this.lastNewsFetchTimestamp = Date.now();
         this.newsReportCache = response.data
           ?.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime())
@@ -205,6 +205,7 @@ export class AttackService {
             return {
               time: x.time,
               coordinate: x.coordinate,
+              tileId: x.tileId,
               report: this.newsProtobufService.decode(x.report),
             } as IBattleNews;
           });

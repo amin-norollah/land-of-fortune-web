@@ -196,7 +196,9 @@
 
   <!-- error -->
   @if (dSrv.inSufficientError) {
-    <p class="error-message">{{ 'page.village.buildings.error' | translate }}</p>
+    <p class="error-message">{{ 'page.village.buildings.errors.insufficient' | translate }}</p>
+  } @else if (errorType !== '') {
+    <p class="error-message">{{ 'page.village.buildings.errors.' + errorType | translate }}</p>
   }
 
   <!-- control -->

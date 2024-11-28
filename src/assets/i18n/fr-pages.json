@@ -167,7 +167,15 @@
           "performance": "Performance actuelle"
         },
 
-        "error": "Ressources insuffisantes pour cette amélioration.",
+        "errors": {
+          "insufficient": "Ressources insuffisantes pour cette amélioration.",
+          "village": "Le village demandé n'appartient pas à l'utilisateur.",
+          "building": "Le bâtiment est introuvable.",
+          "updated": "Le bâtiment est en cours de mise à jour.",
+          "no-coin": "Pièces utilisateur introuvables !",
+          "low-coin": "Pièces insuffisantes pour cette mise à jour.",
+          "low-people": "Population insuffisante pour cette mise à jour."
+        },
         "claim": "Réclamer les cadeaux",
         "benefits": "Avantages",
         "requirements": "Exigences",

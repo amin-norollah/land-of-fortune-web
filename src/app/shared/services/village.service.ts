@@ -121,18 +121,12 @@ export class VillageService {
   /**
    *
    */
-  upgradeBuilding(vilId: number, buildingId: number): Observable<boolean> {
+  upgradeBuilding(vilId: number, buildingId: number): Observable<void> {
     return this.httpService.post('buildings', { vilId, buildingId }).pipe(
       map((response: IResponse<IBuildingUpdate>) => {
         //update village data with new building update
         const building = this.villageCache?.find((x) => x.id === vilId)?.buildings.find((x) => x.id === buildingId);
         if (building) building.buildingUpdate = response.data;
-
-        return true;
-      }),
-      catchError((error) => {
-        console.error('Error upgrade building:', error);
-        return of(false);
       })
     );
   }

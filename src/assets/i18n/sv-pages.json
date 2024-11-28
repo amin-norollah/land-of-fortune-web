@@ -167,7 +167,15 @@
           "performance": "Nuvarande prestanda"
         },
 
-        "error": "Otillräckliga resurser för denna uppgradering.",
+        "errors": {
+          "insufficient": "Otillräckliga resurser för denna uppgradering.",
+          "village": "Den begärda byn tillhör inte användaren.",
+          "building": "Byggnaden hittades inte.",
+          "updated": "Byggnaden uppdateras för närvarande.",
+          "no-coin": "Användarens mynt hittades inte!",
+          "low-coin": "Otillräckliga mynt för denna uppdatering.",
+          "low-people": "Otillräckligt antal personer för denna uppdatering."
+        },
         "claim": "Hämta Gåvor",
         "benefits": "Fördelar",
         "requirements": "Krav",

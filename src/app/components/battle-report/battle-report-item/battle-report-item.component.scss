@@ -48,7 +48,7 @@
       justify-content: center;
       align-items: center;
       gap: $gap;
-      background-color: $highlight-color-transparent-2;
+      background-color: $highlight-color-transparent-3;
       border-radius: $border-radius;
       padding: 0.25rem 0.5rem;
       cursor: pointer;
@@ -104,7 +104,7 @@
     ::ng-deep .p-accordion .p-accordion-header .p-accordion-header-link {
       padding: 0.45rem 0.75rem;
       color: $text-color-2;
-      background: $highlight-color-transparent-2;
+      background: $highlight-color-transparent-3;
       transition: none;
 
       & span {
@@ -115,7 +115,7 @@
     ::ng-deep .p-accordion .p-accordion-content {
       padding: 0.45rem 0.75rem;
       color: $text-color-2;
-      background: $highlight-color-transparent-2;
+      background: $highlight-color-transparent-3;
     }
 
     &-items {

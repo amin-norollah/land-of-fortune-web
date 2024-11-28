@@ -167,7 +167,15 @@
           "performance": "Aktuelle Leistung"
         },
 
-        "error": "Unzureichende Ressourcen für dieses Upgrade.",
+        "errors": {
+          "insufficient": "Unzureichende Ressourcen für dieses Upgrade.",
+          "village": "Das angeforderte Dorf gehört nicht dem Benutzer.",
+          "building": "Das Gebäude wurde nicht gefunden.",
+          "updated": "Das Gebäude wird derzeit aktualisiert.",
+          "no-coin": "Benutzermünzen nicht gefunden!",
+          "low-coin": "Unzureichende Münzen für dieses Update.",
+          "low-people": "Unzureichende Bevölkerung für dieses Update."
+        },
         "claim": "Geschenke beanspruchen",
         "benefits": "Vorteile",
         "requirements": "Anforderungen",

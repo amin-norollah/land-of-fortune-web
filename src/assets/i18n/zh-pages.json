@@ -167,7 +167,15 @@
           "performance": "当前性能"
         },
 
-        "error": "资源不足，无法升级。",
+        "errors": {
+          "insufficient": "资源不足，无法升级。",
+          "village": "请求的村庄不属于用户。",
+          "building": "未找到建筑。",
+          "updated": "建筑正在升级中。",
+          "no-coin": "未找到用户金币！",
+          "low-coin": "金币不足，无法升级。",
+          "low-people": "人口不足，无法升级。"
+        },
         "claim": "领取礼物",
         "benefits": "福利",
         "requirements": "要求",

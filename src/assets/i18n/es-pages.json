@@ -168,7 +168,15 @@
           "performance": "Rendimiento Actual"
         },
 
-        "error": "Recursos insuficientes para esta mejora.",
+        "errors": {
+          "insufficient": "Recursos insuficientes para esta mejora.",
+          "village": "La aldea solicitada no pertenece al usuario.",
+          "building": "No se encontró el edificio.",
+          "updated": "El edificio se está actualizando actualmente.",
+          "no-coin": "¡No se encontraron monedas del usuario!",
+          "low-coin": "Monedas insuficientes para esta actualización.",
+          "low-people": "Población insuficiente para esta actualización."
+        },
         "claim": "Reclamar Regalos",
         "benefits": "Beneficios",
         "requirements": "Requisitos",

@@ -165,7 +165,15 @@
           "upgrade": "Melhorar para Nível",
           "performance": "Desempenho atual"
         },
-        "error": "Recursos insuficientes para esta melhoria.",
+        "errors": {
+          "insufficient": "Recursos insuficientes para este upgrade.",
+          "village": "A aldeia solicitada não pertence ao usuário.",
+          "building": "O edifício não foi encontrado.",
+          "updated": "O edifício está sendo atualizado no momento.",
+          "no-coin": "Moedas do usuário não encontradas!",
+          "low-coin": "Moedas insuficientes para esta atualização.",
+          "low-people": "Pessoas insuficientes para esta atualização."
+        },
         "claim": "Reivindicar Presentes",
         "benefits": "Benefícios",
         "requirements": "Requisitos",

@@ -69,7 +69,10 @@ export class GeneralService {
 
     const hours = this.getDifferenceInHours(new Date(Date.now()), new Date(res.updatedAt));
 
-    const value = Math.min(res.maximum, Math.round((res.amount + hours * res.rate) * 100) / 100);
+    const value = Math.min(
+      res.maximum,
+      Math.round((res.amount + hours * (res.rate - (res.consumption ?? 0))) * 100) / 100
+    );
 
     if (value !== res.amount) {
       res.updatedAt = new Date(Date.now());

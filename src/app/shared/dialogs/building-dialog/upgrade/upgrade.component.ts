@@ -44,6 +44,8 @@ export class UpgradeComponent {
   @Output() onUpgradeClaim = new EventEmitter<void>();
   @Output() onClockClicked = new EventEmitter<void>();
 
+  errorType: string = '';
+
   constructor(
     protected generalService: GeneralService,
     protected dSrv: BuildingDialogService,
@@ -58,17 +60,23 @@ export class UpgradeComponent {
    */
   sendUpgrade() {
     this.isLoading = true;
-    this.villageService.upgradeBuilding(this.dSrv.building.villageId, this.dSrv.building.id).subscribe(() => {
-      this.onUpgradeReq.emit();
+    this.villageService.upgradeBuilding(this.dSrv.building.villageId, this.dSrv.building.id).subscribe({
+      next: () => {
+        this.onUpgradeReq.emit();
 
-      //load data again to sync
-      forkJoin([
-        this.villageService.getVillages(false),
-        this.resourceService.getResources(false),
-        this.resourceService.getCoins(false),
-      ]).subscribe(() => {
+        //load data again to sync
+        forkJoin([
+          this.villageService.getVillages(false),
+          this.resourceService.getResources(false),
+          this.resourceService.getCoins(false),
+        ]).subscribe(() => {
+          this.isLoading = false;
+        });
+      },
+      error: (err) => {
+        this.errorType = err.error.message;
         this.isLoading = false;
-      });
+      },
     });
   }
 

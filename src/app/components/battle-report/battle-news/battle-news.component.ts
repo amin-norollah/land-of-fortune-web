@@ -42,11 +42,10 @@ export class BattleNewsComponent {
   goToMap() {
     const mode: WorldMode = 'map';
     //update query parameter without reloading
-    console.log(this.news.coordinate);
     this.router.navigate(['/main/world'], {
       queryParams: {
         mode: mode,
-        location: `${this.mapId},${this.news.coordinate},${15}`,
+        location: `${this.mapId},${this.news.coordinate},${this.news.tileId}`,
       },
     });
   }

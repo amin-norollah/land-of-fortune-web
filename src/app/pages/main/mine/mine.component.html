@@ -62,7 +62,11 @@
       <div class="pr-mine--resource-card-info">
         <img src="assets/icons/re-food.png" />
         <div>
-          <small>{{ 'page.resource.food' | translate }}: +{{ generalService.formatIntegers(food?.rate) }}</small>
+          <small
+            >{{ 'page.resource.food' | translate }}: +{{
+              generalService.formatIntegers((food?.rate || 0) - (food?.consumption || 0))
+            }}</small
+          >
           <div class="pr-mine--resource-storage">
             <h4>{{ generalService.formatFloats(food?.amount) }}</h4>
             <p>{{ 'general.of' | translate }}</p>

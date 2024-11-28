@@ -167,7 +167,15 @@
           "performance": "Current performance"
         },
 
-        "error": "Insufficient resources for this upgrade.",
+        "errors": {
+          "insufficient": "Insufficient resources for this upgrade.",
+          "village": "The requested village does not belong to the user.",
+          "building": "The building is not found.",
+          "updated": "The building is currently being updated.",
+          "no-coin": "User coins not found!",
+          "low-coin": "Insufficient coins for this update.",
+          "low-people": "Insufficient people for this update."
+        },
         "claim": "Claim Gifts",
         "benefits": "Benefits",
         "requirements": "Requirements",
