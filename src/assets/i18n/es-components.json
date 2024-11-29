@@ -62,15 +62,15 @@
       "news": {
         "CA": {
           "title": "Territorio Capturado",
-          "description": "El atacante capturó con éxito un nuevo territorio del oponente con una puntuación de ataque de ${1}%."
+          "description": "El atacante tomó con éxito el control de un nuevo territorio."
         },
         "RA_S": {
-          "title": "Fallo en el Asalto a la Aldea",
-          "description": "El defensor no pudo proteger su aldea del asalto, lo que resultó en la pérdida de recursos y tropas con una puntuación de defensa de ${1}%."
+          "title": "Aldea Saqueada",
+          "description": "El defensor no pudo evitar que su aldea fuera saqueada."
         },
         "RA_F": {
-          "title": "Intento de Asalto Fallido",
-          "description": "El atacante no logró asaltar al oponente, con una puntuación de ataque de ${1}%, sufriendo grandes pérdidas en la batalla y muchos fueron tomados prisioneros."
+          "title": "Saqueo Fallido",
+          "description": "El atacante no logró saquear a su oponente."
         },
         "RO_K": {
           "title": "Tragedia en la Familia Real",

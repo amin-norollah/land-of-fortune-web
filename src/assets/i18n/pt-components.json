@@ -61,16 +61,16 @@
       },
       "news": {
         "CA": {
-          "title": "Território Tomado",
-          "description": "O atacante capturou com sucesso um novo território do oponente com uma pontuação de ataque de ${1}%."
+          "title": "Território Capturado",
+          "description": "O atacante conseguiu tomar o controle de um novo território."
         },
         "RA_S": {
-          "title": "Falha na Incursão à Vila",
-          "description": "O defensor falhou em proteger sua vila do ataque, resultando na perda de recursos e tropas com uma pontuação de defesa de ${1}%."
+          "title": "Aldeia Saqueada",
+          "description": "O defensor não conseguiu impedir que sua aldeia fosse saqueada."
         },
         "RA_F": {
-          "title": "Tentativa de Incursão Mal Sucedida",
-          "description": "O atacante não conseguiu saquear o oponente com uma pontuação de ataque de ${1}%, sofrendo perdas significativas na batalha, e muitos foram feitos prisioneiros."
+          "title": "Saque Falhou",
+          "description": "O atacante falhou em saquear o oponente."
         },
         "RO_K": {
           "title": "Tragédia na Família Real",

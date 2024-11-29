@@ -61,16 +61,16 @@
       },
       "news": {
         "CA": {
-          "title": "Territorium Övertaget",
-          "description": "Anfallaren lyckades fånga nytt territorium från motståndaren med en anfallspoäng på ${1}%."
+          "title": "Territorium Erövrat",
+          "description": "Anfallaren tog framgångsrikt kontroll över ett nytt territorium."
         },
         "RA_S": {
-          "title": "Misslyckad byraid",
-          "description": "Försvararen misslyckades med att skydda sin by från raiden, vilket resulterade i förlust av resurser och trupper med en försvarspoäng på ${1}%."
+          "title": "By Plundrad",
+          "description": "Försvararen kunde inte hindra sin by från att bli plundrad."
         },
         "RA_F": {
-          "title": "Misslyckat raidanfall",
-          "description": "Anfallaren misslyckades med att raida motståndaren med en anfallspoäng på ${1}%, och led betydande förluster i striden, många togs till fånga."
+          "title": "Räd Misslyckades",
+          "description": "Anfallaren misslyckades med att plundra sin motståndare."
         },
         "RO_K": {
           "title": "Tragedi i den kungliga familjen",

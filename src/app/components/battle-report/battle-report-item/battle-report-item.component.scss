@@ -22,6 +22,7 @@
   & p,
   & small {
     color: $text-color;
+    font-weight: normal;
   }
 
   .resource-item > small {
@@ -67,11 +68,15 @@
   .information {
     grid-area: info;
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
     gap: $gap;
     width: 100%;
     z-index: $z-index-0;
+
+    & p {
+      font-size: 0.85 * $font-size-base;
+    }
 
     &-time {
       text-align: center;

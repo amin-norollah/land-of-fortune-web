@@ -61,16 +61,16 @@
       },
       "news": {
         "CA": {
-          "title": "Gebiet erobert",
-          "description": "Der Angreifer hat erfolgreich ein neues Gebiet vom Gegner erobert mit einem Angriffswert von ${1}%."
+          "title": "Territorium Erobert",
+          "description": "Der Angreifer hat erfolgreich ein neues Territorium übernommen."
         },
         "RA_S": {
-          "title": "Fehlschlag bei Dorfüberfall",
-          "description": "Der Verteidiger konnte sein Dorf nicht vor dem Überfall schützen, was zum Verlust von Ressourcen und Truppen führte, mit einem Verteidigungswert von ${1}%."
+          "title": "Dorf Geplündert",
+          "description": "Der Verteidiger konnte nicht verhindern, dass sein Dorf geplündert wurde."
         },
         "RA_F": {
-          "title": "Überfallversuch gescheitert",
-          "description": "Der Angreifer konnte den Gegner nicht überfallen, mit einem Angriffswert von ${1}%, erlitt erhebliche Verluste und viele wurden gefangen genommen."
+          "title": "Überfall Gescheitert",
+          "description": "Der Angreifer konnte seinen Gegner nicht plündern."
         },
         "RO_K": {
           "title": "Tragödie in der Königsfamilie",

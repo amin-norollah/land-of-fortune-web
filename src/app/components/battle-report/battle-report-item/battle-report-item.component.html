@@ -25,7 +25,10 @@
         }
         <p>{{ 'comp.battle-report.items.result.' + battleReportDetails?.result | translate }}</p>
       </div>
+      @if (history && history.createAt) {
+      <p>{{generalService.formatDateToString(history.createAt)}}</p>
     }
+  }
   </div>
 
   <!-- members and addresses  -->
@@ -94,7 +97,7 @@
               </span>
             }
             @if (involved.length === 0) {
-              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
+              <small>{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
@@ -116,7 +119,7 @@
               </span>
             }
             @if (loots.length === 0 && this.battleReportDetails?.attacker?.coins === 0) {
-              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
+              <small>{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
@@ -131,7 +134,7 @@
               </span>
             }
             @if (captives.length === 0) {
-              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
+              <small>{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
 
@@ -146,7 +149,7 @@
               </span>
             }
             @if (dead.length === 0) {
-              <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
+              <small>{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
             }
           </div>
         </div>
@@ -167,7 +170,7 @@
                 </span>
               }
               @if (prisoners.length === 0) {
-                <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
+                <small>{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
               }
             </div>
 
@@ -182,7 +185,7 @@
                 </span>
               }
               @if (dead2.length === 0) {
-                <small style="color: #555">{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
+                <small>{{ 'comp.battle-report.items.accordion.empty' | translate }}</small>
               }
             </div>
           </div>

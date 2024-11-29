@@ -3,6 +3,7 @@ import { IBattleNews } from '../../../shared/models/attack.model';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { WorldMode } from '../../../pages/main/world/world.component';
+import { GeneralService } from '../../../shared/services/general.service';
 
 @Component({
   selector: 'pr-battle-news',
@@ -17,7 +18,8 @@ export class BattleNewsComponent {
 
   constructor(
     private router: Router,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    protected generalService: GeneralService
   ) {}
 
   getPrefix() {
@@ -48,26 +50,5 @@ export class BattleNewsComponent {
         location: `${this.mapId},${this.news.coordinate},${this.news.tileId}`,
       },
     });
-  }
-
-  formatDate(_date: Date): string {
-    const date = new Date(_date);
-    const now = new Date();
-    const timeOptions: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
-    const formattedTime = date.toLocaleTimeString(this.translateService.defaultLang, timeOptions);
-
-    // Check if the date is today or yesterday
-    const isToday = date.toDateString() === now.toDateString();
-    const isYesterday = new Date(now.setDate(now.getDate() - 1)).toDateString() === date.toDateString();
-
-    if (isToday) {
-      return `${formattedTime} ${this.translateService.instant('general.today')}`;
-    } else if (isYesterday) {
-      return `${formattedTime} ${this.translateService.instant('general.yesterday')}`;
-    } else {
-      const dayOptions: Intl.DateTimeFormatOptions = { weekday: 'long' };
-      const dayName = date.toLocaleDateString(this.translateService.defaultLang, dayOptions);
-      return `${formattedTime} ${dayName}`;
-    }
   }
 }

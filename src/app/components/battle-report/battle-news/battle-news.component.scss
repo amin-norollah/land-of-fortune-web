@@ -4,13 +4,14 @@
 .pr-ba-item {
   @include card-style();
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 85px 1fr;
+  grid-template-areas: 'avatar title' 'desc desc';
   align-items: center;
   justify-items: center;
-  gap: 2 * $gap;
   width: 100%;
   padding: 0.5rem 1rem;
   margin-bottom: $gap;
+  direction: ltr;
 
   position: relative;
 
@@ -40,10 +41,13 @@
   }
 
   &-message {
+    grid-area: desc;
     text-align: justify;
     text-indent: 15px;
     font-size: 0.8 * $font-size-base;
-    margin: 12px 0 6px 0;
+    font-weight: normal;
+    margin-top: 8px;
+    margin-bottom: 3px;
   }
 
   &-goto {

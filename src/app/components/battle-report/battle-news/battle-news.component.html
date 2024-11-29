@@ -1,17 +1,21 @@
 <main class="pr-ba-item">
-  <img [src]="'assets/avatars/png/medium/' + news.report.profile.image + '.png'" alt="user image" width="85px" />
-  <div>
+  <img
+    style="grid-area: avatar"
+    [src]="'assets/avatars/png/medium/' + news.report.profile.image + '.png'"
+    alt="user image"
+    width="65px"
+  />
+  <div style="grid-area: title; min-width: 70%">
     <h4>{{ getTitle() }}</h4>
     <div class="pr-ba-item-info">
       <p>{{ getPrefix() }} {{ news.report.profile.name }}</p>
       @if (news.report.profile.village) {
         <small>{{ 'general.village' | translate }}: {{ news.report.profile.village }}</small>
       }
-      <small id="date">{{ formatDate(news.time) }}</small>
+      <small id="date">{{ generalService.formatDateToString(news.time) }}</small>
     </div>
-
-    <p class="pr-ba-item-message">{{ getMessage() }}</p>
   </div>
+  <p class="pr-ba-item-message">{{ getMessage() }}</p>
 
   <img class="pr-ba-item-goto" src="assets/icons/goTo.svg" alt="go to location" width="10px" (click)="goToMap()" />
 </main>

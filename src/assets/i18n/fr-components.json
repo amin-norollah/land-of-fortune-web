@@ -61,16 +61,16 @@
       },
       "news": {
         "CA": {
-          "title": "Territoire Conquis",
-          "description": "L'attaquant a réussi à capturer un nouveau territoire de l'adversaire avec un score d'attaque de ${1}%."
+          "title": "Territoire Capturé",
+          "description": "L'attaquant a réussi à prendre le contrôle d'un nouveau territoire."
         },
         "RA_S": {
-          "title": "Échec du Raid de Village",
-          "description": "Le défenseur n'a pas pu protéger son village du raid, entraînant la perte de ressources et de troupes avec un score de défense de ${1}%."
+          "title": "Village Pillé",
+          "description": "Le défenseur n'a pas pu empêcher que son village soit pillé."
         },
         "RA_F": {
-          "title": "Échec de la Tentative de Raid",
-          "description": "L'attaquant a échoué dans son raid contre l'adversaire avec un score d'attaque de ${1}%, subissant des pertes importantes au combat, et de nombreux soldats ont été faits prisonniers."
+          "title": "Raid Échoué",
+          "description": "L'attaquant a échoué à piller son adversaire."
         },
         "RO_K": {
           "title": "Tragédie de la Famille Royale",

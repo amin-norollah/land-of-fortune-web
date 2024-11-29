@@ -1,6 +1,7 @@
 import { Injectable, WritableSignal, signal } from '@angular/core';
 import { IMapCoordinate } from '../models/map.model';
 import { IResource } from '../models/resource.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root',
@@ -8,7 +9,7 @@ import { IResource } from '../models/resource.model';
 export class GeneralService {
   public langSignal: WritableSignal<string> = signal(localStorage.getItem('def_lang') || 'en');
 
-  constructor() {}
+  constructor(private translateService: TranslateService) {}
 
   fixValue(input: number | string) {
     return Math.round(+input * 10000) / 10000;
@@ -108,5 +109,26 @@ export class GeneralService {
   convertStringToMapCoordinate(coo: string) {
     const tmp = coo.split(',');
     return { x: +tmp[0], y: +tmp[1] } as IMapCoordinate;
+  }
+
+  formatDateToString(_date: Date | string): string {
+    const date = new Date(_date);
+    const now = new Date();
+    const timeOptions: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
+    const formattedTime = date.toLocaleTimeString(this.translateService.defaultLang, timeOptions);
+
+    // Check if the date is today or yesterday
+    const isToday = date.toDateString() === now.toDateString();
+    const isYesterday = new Date(now.setDate(now.getDate() - 1)).toDateString() === date.toDateString();
+
+    if (isToday) {
+      return `${formattedTime} ${this.translateService.instant('general.today')}`;
+    } else if (isYesterday) {
+      return `${formattedTime} ${this.translateService.instant('general.yesterday')}`;
+    } else {
+      const dayOptions: Intl.DateTimeFormatOptions = { weekday: 'long' };
+      const dayName = date.toLocaleDateString(this.translateService.defaultLang, dayOptions);
+      return `${formattedTime} ${dayName}`;
+    }
   }
 }
