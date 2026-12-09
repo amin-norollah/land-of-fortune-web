@@ -1,4 +1,5 @@
 import { Injectable, WritableSignal, signal } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
 declare const google: any;
 
@@ -20,7 +21,7 @@ export class GoogleAuthService {
     window.onload = () => {
       // Initialize the Google Auth library
       google.accounts.id.initialize({
-        client_id: '657261431156-d9fttpk3ngl9m4hi91j69mbcs9n52uie.apps.googleusercontent.com',
+        client_id: environment.googleClientId,
         callback: (response: any) => this.handleCredentialResponse(response),
       });
     };

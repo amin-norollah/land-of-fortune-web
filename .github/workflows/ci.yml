@@ -35,10 +35,10 @@ jobs:
       - name: SSH into server and run the build process
         run: |
           echo "❗ Copying new files to the server... ❗"
-          scp -r -o StrictHostKeyChecking=no -P 1045 * ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/
+          scp -r -o StrictHostKeyChecking=no -P ${{ vars.SSH_PORT }} * ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/
 
           echo "❗ Removing old files and building application... ❗"
-          ssh -o StrictHostKeyChecking=no -p 1045 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+          ssh -o StrictHostKeyChecking=no -p ${{ vars.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
             echo "--------------------------------------------"
             echo "⚠️ Removing old files from /var/www/psycho-front... ⚠️"
             sudo rm -rf /var/www/psycho-front/*
@@ -105,7 +105,7 @@ jobs:
       - name: Deploy to server
         run: |
           echo "Deploying application to server..."
-          ssh -o StrictHostKeyChecking=no -p 1045 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+          ssh -o StrictHostKeyChecking=no -p ${{ vars.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
             cd /var/www/psycho-front
 
             echo "--------------------------------------------"

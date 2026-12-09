@@ -13,6 +13,12 @@ multiplayer strategy game that runs as a Telegram Mini App.**
 
 </div>
 
+> **The story continues in [Kinhold](https://toyfox.app/en/apps/kinhold/).** Land of Fortune was our
+> first take on a living kingdom. Kinhold is the next version of that idea and goes much further:
+> instead of tapping through menus, you play a character in the world, rescue ducklings from fox
+> camps and lead them home, then watch the animals build, research, marry and rule a kingdom of their
+> own while you guide their Leader. It is an Android game in active development.
+
 ---
 
 <p align="center">
@@ -113,17 +119,33 @@ npm start          # http://localhost:4200, talks to http://localhost:3000/api/v
 | `lint`, `prettier:fix` | Code style |
 | `docker:build`, `docker:up`, `docker:down` | Build and run the Nginx image on port 4210 |
 
-API and Telegram URLs live in `src/environments/environment.ts` (development) and
-`environment.prod.ts` (production).
+The API URL, Telegram link and Google client ID live in `src/environments/environment.ts`
+(development) and `environment.prod.ts` (production).
+
+### Make it yours
+
+The original game is retired: its servers, domains, Telegram bot and social channels are gone and
+every key it used has expired. Every project-specific value is now a placeholder you can replace:
+
+| Placeholder | Where | Replace with |
+|---|---|---|
+| `api.example.com` | `src/environments/environment.prod.ts` | Your API domain |
+| `https://t.me/your_bot/your_app` | `src/environments/*.ts` | Your Telegram bot and Mini App link |
+| `YOUR_GOOGLE_CLIENT_ID` | `src/environments/*.ts` | Your Google OAuth client ID |
+| `REPLACE_WITH_HASH_SIGNED_BY_YOUR_BOT` | `src/app/pages/login/login.component.ts` | Telegram `initData` signed by your bot |
+| `app.example.com` | `nginx.server.conf`, `nginx_backup.conf` | Your app domain |
+| `vars.SSH_PORT` and other secrets | `.github/workflows/ci.yml` | Your server's repository secrets and variables |
+
+Playing locally with email sign-in needs none of them.
 
 ### Signing in locally
 
 Inside Telegram the client signs players in automatically. Outside it, the behaviour depends on the
 build:
 
-- **Development build** (`npm start`): signs in with sample Telegram users defined in
-  `login.component.ts` (pick one with `?user=1`, `2` or `3`). Their signatures only validate against
-  the original bot token, so your own backend rejects them.
+- **Development build** (`npm start`): signs in with the sample Telegram users in
+  `login.component.ts` (pick one with `?user=1`, `2` or `3`). Their data is a placeholder, so the
+  backend rejects them until you replace it with `initData` signed by your own bot.
 - **Production build**: shows the email, Google and Telegram sign-in dialog.
 
 To play against a local backend, point `apiUrl` in `environment.prod.ts` at

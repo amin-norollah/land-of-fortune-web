@@ -70,57 +70,55 @@ export class LoginComponent {
       console.log('---> Dev Selected User:', id);
 
       switch (id) {
+        // Sample Telegram initData for local testing. Replace the values with initData signed by
+        // your own bot token, otherwise the backend rejects them.
         case '1':
           telObj = {
             user: {
-              id: 5614989432,
-              first_name: 'Amin',
-              last_name: '',
-              username: 'Balrug',
+              id: 100000001,
+              first_name: 'Dev',
+              last_name: 'One',
+              username: 'dev_user_1',
               language_code: 'en',
               allows_write_to_pm: true,
-              photo_url:
-                'https://t.me/i/userpic/320/IB96fkKJDHAKhAaXJ9Jsl-PC41LWUBcWeHpoqFSYXY62MQAJ3aceVaFZEMBVhNmp.svg',
             },
-            chat_instance: '4136025800137016308',
+            chat_instance: '1000000000000000001',
             chat_type: 'sender',
-            auth_date: '1731600715',
-            hash: 'ecfbfa5420c5392d32be21e03d48dc23601ebaadae24686fdeb39367c4f961b3',
+            auth_date: '1700000000',
+            hash: 'REPLACE_WITH_HASH_SIGNED_BY_YOUR_BOT',
           };
           break;
         case '2':
           telObj = {
-            query_id: 'AAF48K1OAgAAAHjwrU7KJqVI',
+            query_id: 'REPLACE_WITH_QUERY_ID',
             user: {
-              id: 5614989432,
-              first_name: 'Amin',
-              last_name: '',
-              username: 'Balrug',
+              id: 100000002,
+              first_name: 'Dev',
+              last_name: 'Two',
+              username: 'dev_user_2',
               language_code: 'en',
               allows_write_to_pm: true,
-              photo_url:
-                'https://t.me/i/userpic/320/IB96fkKJDHAKhAaXJ9Jsl-PC41LWUBcWeHpoqFSYXY62MQAJ3aceVaFZEMBVhNmp.svg',
             },
-            auth_date: '1731444304',
-            hash: '63bd170fb05d56473e8fe048618efbbbef6159ba2f621a711fcaef1363571a16',
+            auth_date: '1700000000',
+            hash: 'REPLACE_WITH_HASH_SIGNED_BY_YOUR_BOT',
           };
           break;
         case '3':
         default:
           telObj = {
             user: {
-              id: 1661499000,
-              first_name: 'New 2',
-              last_name: '',
-              username: 'New 2',
+              id: 100000003,
+              first_name: 'New',
+              last_name: 'Player',
+              username: 'new_player',
               language_code: 'en',
               allows_write_to_pm: true,
             },
-            chat_instance: '3323572344877512836',
+            chat_instance: '1000000000000000003',
             chat_type: 'private',
-            start_param: '18581',
-            auth_date: '1728445013',
-            hash: 'c5e62e37a0124f626aef8d6604afdc4dd2d11f4b490d9b214053882589096266',
+            start_param: '1',
+            auth_date: '1700000000',
+            hash: 'REPLACE_WITH_HASH_SIGNED_BY_YOUR_BOT',
           };
           break;
       }
