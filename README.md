@@ -133,7 +133,7 @@ every key it used has expired. Every project-specific value is now a placeholder
 | `https://t.me/your_bot/your_app` | `src/environments/*.ts` | Your Telegram bot and Mini App link |
 | `YOUR_GOOGLE_CLIENT_ID` | `src/environments/*.ts` | Your Google OAuth client ID |
 | `REPLACE_WITH_HASH_SIGNED_BY_YOUR_BOT` | `src/app/pages/login/login.component.ts` | Telegram `initData` signed by your bot |
-| `app.example.com` | `nginx.server.conf`, `nginx_backup.conf` | Your app domain |
+| `app.example.com` | `nginx.server.conf` | Your app domain |
 | `vars.SSH_PORT` and other secrets | `.github/workflows/ci.yml` | Your server's repository secrets and variables |
 
 Playing locally with email sign-in needs none of them.
