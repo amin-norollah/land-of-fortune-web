@@ -171,7 +171,7 @@ export class LoginComponent {
     this.userService
       .createUserConfig({ ...config, refCode: this.refCode })
       .pipe(
-        switchMap(() => of(null).pipe(delay(2000))), //2s delay
+        switchMap(() => of(null).pipe(delay(3000))), //3s delay
         switchMap(() => this.jwtService.getRefreshToken()),
         switchMap((refreshToken: string | null) =>
           this.userService.refreshToken(refreshToken).pipe(
